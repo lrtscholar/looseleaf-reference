@@ -1,0 +1,168 @@
+Looseleaf
+
+shadcn/ui, drawn by hand.
+
+123 components as real, accessible React that you copy into your project. Same parts and props as shadcn/ui, same Radix underneath.
+
+Get started
+Browse components
+
+React 19 / Tailwind v4 / Radix / MIT
+Made by Kevin T. Ngo
+on X (opens in a new tab)
+
+Welcome back
+sign in to pick up where you left off.
+Email
+Password
+Forgot password?
+Remember me on this desk
+Sign in
+
+New here?
+Make an account
+
+This desk is made of real components.
+Signups
+This week. The record is circled.
+0
+20
+40
+60
+80
+Mon
+Tue
+Wed
+Thu
+Fri
+Sat
+Sun
+42
+58
+35
+71
+64
+30
+22
+launch day!
+
+Signups per day this week. Bar chart with 1 series (Signups) and 7 categories from Mon to Sun. Signups: from 22 in Sun to 71 in Thu.
+
+Signups per day this week
+day	Signups
+Mon	42
+Tue	58
+Wed	35
+Thu	71
+Fri	64
+Sat	30
+Sun	22
+Settings
+Airplane mode
+Write in pencil
+Pen pressure
+60
+Keep score with tally marks
+no. 0007
+p. 1
+sharpening a pencil...
+sharpening a pencil...
+sharpening a pencil...
+sharpening a pencil...
+sharpening a pencil...
+Why Looseleaf
+
+A design system that is fun to look at is only worth shipping if it is also a good component library. Both, on purpose.
+
+Practical
+
+Every shadcn component, plus 57 of our own. Same parts, props and data-slot names. Add one with the CLI and it lands in your repo: your code, not a dependency.
+
+drop-in registry
+1 of 4
+Handmade
+
+Lines have pressure. Fills are solid and sit in their outlines. Paper has tooth. Every stroke is seeded, so the server and the client draw the same hand.
+
+no two alike
+2 of 4
+Accessible
+
+Radix underneath: keyboard, focus rings, AA text, 24 px targets, reduced motion, forced colors. The charm is decoration; the semantics are ordinary.
+
+axe-checked
+3 of 4
+Themeable
+
+One set of tokens, three densities. Change --ll-marker and everything follows; switch on calm and a dense dashboard goes quiet.
+
+tokens + themes
+4 of 4
+How it works
+
+A shadcn registry, so you already know the drill. Same command, same folders, a different hand.
+
+1
+
+Point the CLI at the registry
+
+One line in components.json, once per project.
+
+2
+
+Add what you need
+
+The CLI copies the component, its drawing recipe and any packages into your repo.
+
+3
+
+Import it like any shadcn part
+
+The files are yours to read, change and keep.
+
+Read the installation guide
+components.json
+copy
+{
+
+  "registries": {
+
+    "@looseleaf": "https://kevintngo.github.io/looseleaf/r/{name}.json"
+
+  }
+
+}
+terminal
+copy
+npx shadcn@latest add @looseleaf/button
+save.tsx
+copy
+import { Button } from "@/components/ui/button"
+
+export function Save() {
+
+  return <Button>Save</Button>
+
+}
+By the numbers
+components
+123
+one stroke is ten
+drawn things: icons, stickers, doodles, Stubby
+300+
+one stroke is ten
+categories, from buttons to charts
+15
+one stroke each
+tests, with axe on every page
+6,500+
+one stroke is five hundred
+
+Looseleaf
+
+shadcn/ui, drawn by hand. MIT licensed, with accessible parts and a pencil.
+
+Get started
+Components
+Playground
+Changelog

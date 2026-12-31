@@ -1,0 +1,188 @@
+Foundations
+
+Density
+
+Comfortable, compact and calm: charm is a dial, not a mandate.
+
+Charm is a dial
+
+A wobbling pen is delightful on a sign-up button and exhausting on the four-hundredth row of a table. So the hand has three settings, and they are one attribute away: data-density on any element, or the density prop of the provider.
+
+comfortable. The default. Full hand: wobble, taped and tilted sheets, solid fills. For marketing pages, onboarding, anything a thumb will touch.
+compact. The same hand in a smaller box. Hit sizes and control heights shrink, and the fill offset and the pen get a touch lighter. For app screens.
+calm. Hairline pencil, no wobble tricks, no jitter, no fill offset, flat sheets. For dense tables and long forms, where charm is a cost.
+The same card, three densities
+
+One component, one seed for its hand, three providers. Look at the outlines, the fills, the tape at the corner, and how far the sheet leans.
+
+comfortable hit 40 px
+
+Account
+How you show up on the page.
+Name
+The weekly page
+Public profile
+List
+Grid
+3 drafts
+Cancel
+Save
+
+compact hit 32 px
+
+Account
+How you show up on the page.
+Name
+The weekly page
+Public profile
+List
+Grid
+3 drafts
+Cancel
+Save
+
+calm hit 28 px
+
+Account
+How you show up on the page.
+Name
+The weekly page
+Public profile
+List
+Grid
+3 drafts
+Cancel
+Save
+The numbers
+
+Read from the stylesheet when this page was built. Compact is a smaller box, not a quieter hand; calm changes almost everything.
+
+The knobs each density sets, as read from the stylesheet
+Knob	comfortable	compact	calm	Meaning
+Hit size
+--ll-hit
+	40px	32px	28px	a token for your own controls (h-hit, size-hit); the library's controls set their own heights, see the table below. The floor, --ll-hit-min, is 24
+Wobble
+--ll-wobble
+	1	1	0.6	how unsteady the hand is
+Pen weight
+--ll-stroke-fine
+	1.7	1.7	1	scales every pen
+Misregistration
+--ll-misreg-k
+	1	1	0	how far a fill misses its outline
+Word jitter
+--ll-jitter-k
+	1	1	0	per-word baseline wander
+Largest sheet tilt
+--ll-tilt-max
+	2deg	2deg	0deg	no sheet turns further
+Engine multipliers
+resolveKnobs()
+	misreg ×1, width ×1	misreg ×0.85, width ×0.94	own calm flag	calm hands the engine its own switch: hairline, wobble ×0.3, no fill offset, low tier
+Hit boxes, measured
+
+The dashed line is the real hit area, measured in your browser right now: the element's box, or the ::after that a checkbox or switch uses to grow its target. The drawing may be smaller than the target, never larger, and no target is under 24 px.
+
+comfortable
+
+Save
+Button
+71 × 36
+Icon button
+36 × 36
+Input
+112 × 36
+Checkbox
+28 × 28
+Switch
+52 × 32
+
+compact
+
+Save
+Button
+71 × 32
+Icon button
+32 × 32
+Input
+112 × 32
+Checkbox
+28 × 28
+Switch
+52 × 32
+
+calm
+
+Save
+Button
+71 × 28
+Icon button
+28 × 28
+Input
+112 × 28
+Checkbox
+28 × 28
+Switch
+44 × 28
+What actually changes
+What changes in the drawing from comfortable to compact to calm
+Thing	comfortable	compact	calm
+Outline	One felt-tip loop whose ends meet, edges ruled straight.	The same, a touch finer (pen ×0.94).	One hairline pencil loop.
+Fill	One solid pass, in register.	The same.	The same, a shade lighter.
+Hover	Drop-lines, a slight turn of the drawing, the fill nudging further off.	The same.	A second inset hairline. Still visible without hue.
+Focus	A blue ring with corner ticks, 2.2 px, 4 px off.	The same.	The same. The ring is never toned down.
+Word jitter	Every word a hair off the baseline.	Written lighter (×0.7).	Off.
+Sheets	A seeded tilt up to 2°, torn or deckled edges, a full umber shadow.	The same.	Flat, a plain cut edge, a hairline shadow.
+Tape, clips, pins	Shown.	Shown.	Hidden.
+Boil	Runs on the things that are alive.	Runs.	Stands still.
+Button height	36 px	32 px	28 px
+
+Some things never change with density: labels stay at 14 px or more, text input at 16 px on touch, chart axes at 12 px, and every hit box at 24 px or more. Calm is quieter, not smaller print.
+
+Choosing and setting it
+Comfortable for marketing, onboarding, empty states and anything that wants to be remembered.
+Compact for the working screens of an app: lists, settings, dashboards.
+Calm for admin tables, long forms and anything a person will stare at for an hour.
+
+Density nests. A calm table inside a comfortable page is one wrapper.
+
+Three ways to set it
+copy
+// the whole app (the provider also tells the drawing engine)
+
+<InkProvider density="compact">…</InkProvider>
+
+<section data-density="calm">…</section>
+
+<Button className="compact:h-8 calm:h-7">Save</Button>
+Related
+
+Where to go from here.
+
+Pens
+The hand that calm quiets.
+Paper
+Flat sheets and plain cuts.
+Motion
+Why calm stops the boil.
+Theming
+Density is a token block like any other.
+Table
+The component calm is for.
+Previous
+[
+Motion
+Next
+]
+Accessibility
+
+On this page
+
+Charm is a dial
+The same card, three densities
+The numbers
+Hit boxes, measured
+What actually changes
+Choosing and setting it
+Related

@@ -1,0 +1,104 @@
+accordion | rest |kf ll-accordion-down,ll-accordion-up | ver:[&>svg_[data-part=swipe]]:animate-[ll-wipe_var(--ll-dur-sheet)_var(--ll-ease-out)_both] transition-[color] duration-(--ll-dur-sheet) ease-settle data-[state=closed]:animate-[ll-accordion-up_var(--ll-dur-sheet)_var(--ll-ease-out)] data-[state=open]:animate-[ll-accordion-down_var(--ll-dur-sheet)_var(--ll-ease-out)] state=open] | 
+alert-dialog | rest |kf  | duration-(--ll-dur-sheet) data-[state=closed]:animate-out data-[state=open]:animate-in "data-[state=open]:animate-sheet-drop max-sm:data-[state=open]:animate-in max-sm:data-[state=open]:slide-in-from-bottom-16 duration-(--ll-dur-fade) data-[state=closed]:zoom-out-95 max-sm:data-[state=closed]:slide-out-to-bottom-8 | 
+alert | rest |kf  |  | 
+arrow | rest |kf  |  | 
+asterisk |  |kf  | [&>svg]:duration-(--ll-dur-hover) | 
+attachment | rest, hover, focus |kf  | [state=processing]/attachment:animate-pulse -[state=uploading]/attachment:animate-pulse [&>svg_[data-part=bar]]:transition-[clip-path] [&>svg_[data-part=bar]]:duration-(--ll-dur-sheet) nate]:[&>svg_[data-part=bar]]:animate-pulse | 
+avatar | rest |kf  |  | 
+badge | rest, hover, focus |kf  |  | 
+boil |  |kf  |  | setInterval
+bookmark | rest, checked, disabled, hover |kf  |  | 
+bracket | rest |kf  |  | 
+breadcrumb | rest |kf  |  | 
+bubble | rest, hover, focus |kf  |  | 
+button-group | rest |kf  |  | 
+button | rest, hover, pressed, focus, disabled |kf  | ver:[&>svg_[data-part=swipe]]:animate-[ll-wipe_var(--ll-dur-sheet)_var(--ll-ease-out)_both] transition-[translate] duration-(--ll-dur-press) ease-out | 
+calendar | rest |kf  |  | 
+callout |  |kf  | duration-(--ll-dur-sheet) ease-out | 
+card | rest |kf  |  | 
+carousel | rest, hover, checked, focus |kf  |  | 
+chart |  |kf  | group-data-[reveal=on]/canvas:animate-in group-data-[reveal=on]/canvas:duration-(--ll-dur-draw) animate-in transition-[left,top] duration-(--ll-dur-hover) ease-out =on]:[&>svg_[data-part=wipe]]:animate-[ll-wipe_var(--ll-dur-draw)_var(--ll-ease-out)_both] =on]:[&>svg_[data-part=note]]:animate-[ll-pop_var(--ll-dur-pop)_var(--ll-ea | setTimeout
+checkbox | rest, hover, checked, indeterminate, focus |kf  |  | 
+circled | rest |kf  |  | 
+clipboard | rest |kf  |  | 
+code-block | rest |kf  |  | setTimeout
+collapsible |  |kf ll-collapsible-down,ll-collapsible-up | data-[state=closed]:animate-[ll-collapsible-up_var(--ll-dur-sheet)_var(--ll-ease-out)] data-[state=open]:animate-[ll-collapsible-down_var(--ll-dur-sheet)_var(--ll-ease-out)] ate=open]/collapsible-content:animate-soak duration-(--ll-dur-sheet) ease-settle | 
+combobox | rest, hover, focus, open, invalid, disabled |kf  |  | 
+command | rest, focus, disabled |kf  |  | 
+confetti |  |kf  |  | animate(
+context-menu |  |kf  | "data-[state=open]:animate-pop | 
+corkboard | rest |kf  | ease-settle transition-[translate,scale] duration-(--ll-dur-hover) group-data-dropped:animate-pop | setTimeout
+date-picker | rest, hover, focus, open, invalid, disabled |kf  |  | 
+dialog |  |kf  | duration-(--ll-dur-sheet) data-[state=closed]:animate-out data-[state=open]:animate-in "data-[state=open]:animate-sheet-drop max-sm:data-[state=open]:animate-in max-sm:data-[state=open]:slide-in-from-bottom-16 duration-(--ll-dur-fade) data-[state=closed]:zoom-out-95 max-sm:data-[state=closed]:slide-out-to-bottom-8 | 
+drawer |  |kf  | data-[state=closed]:animate-out data-[state=open]:animate-in | 
+dropzone | rest, hover, focus, open, invalid, disabled |kf ll-dz-wiggle | ease-in-out ease-settle | 
+empty | rest |kf  |  | 
+envelope | rest, hover, open |kf  | transition-[height] duration-(--ll-dur-sheet) ease-settle "data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom-[30 data-[state=open]:duration-(--ll-dur-sheet) | 
+field | rest, hover, checked |kf  |  | 
+flip-card | rest, hover, focus |kf ll-flip-lift-a,ll-flip-lift-b | ease-out duration-[calc(var(--ll-dur-sheet) ease-settle | 
+folder | rest, checked, disabled, hover |kf  |  | 
+highlight | rest |kf  |  | 
+hover-card | rest |kf  | duration-(--ll-dur-pop) data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 "data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:zoom-in-95 | 
+index-card | rest |kf  |  | 
+input-group | rest, invalid, disabled, hover, focus |kf  |  | 
+input-otp | rest, invalid, disabled, focus |kf ll-otp-blink | animate-pop | 
+input | rest, hover, focus, invalid, disabled |kf  |  | 
+item |  |kf  | button)]:duration-(--ll-dur-hover) | 
+kbd | rest |kf  | transition-[translate] duration-(--ll-dur-press) ease-out | 
+label-tag | rest, hover |kf  |  | 
+marker | rest |kf  |  | 
+marquee | rest |kf ll-marquee,ll-marquee-rtl |  | 
+menubar | rest |kf  |  | 
+message-scroller |  |kf  | transition-[translate,scale,opacity] duration-(--ll-dur-sheet) ease-settle | 
+message |  |kf  | after:animate-pulse animate-soak | 
+napkin | rest |kf  |  | 
+native-select | rest, hover, focus, invalid, disabled |kf  |  | 
+navigation-menu | rest, hover, open, checked, focus, disabled |kf  | transition-[translate,color] duration-(--ll-dur-hover) ease-settle duration-(--ll-dur-sheet) data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 data-[motion^=from-]:animate-in data-[motion^=to-]:animat | 
+notebook | rest |kf  | transition-[clip-path] duration-(--ll-dur-soak) ease-out | 
+page | rest |kf  |  | 
+paper | rest |kf  |  | 
+peel-corner | rest |kf  |  | requestAnimationFrame,setTimeout
+polaroid | rest |kf  | animate-out duration-(--ll-dur-soak) | 
+popover |  |kf  | duration-(--ll-dur-pop) data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 "data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:zoom-in-95 | 
+progress | rest |kf ll-progress-slide,ll-progress-slide-rtl | transition-[clip-path] duration-(--ll-dur-sheet) ease-out "data-[state=indeterminate]:animate-[ll-progress-slide_1.6s_linear_infinite] | 
+prompt-input | rest, focus, disabled |kf ll-plane | data-flying:animate-[ll-plane_0.9s_ease-in-out_both] | 
+quote | rest |kf  |  | 
+radio-group | rest, hover, checked, focus |kf  |  | 
+rating | rest, checked, indeterminate, focus |kf  | duration-(--ll-dur-pop) ease-pop | 
+receipt | rest |kf  |  | 
+resizable | rest, hover, pressed, focus, disabled |kf  |  | 
+reveal |  |kf ll-reveal-nib | ease-out | 
+ribbon | rest, hover, focus |kf  | transition-[translate] duration-(--ll-dur-hover) ease-settle | 
+scribble | rest |kf  |  | 
+scroll-area | rest |kf  | transition-[color,box-shadow] data-[state=hidden]:animate-out data-[state=visible]:animate-in | 
+select | rest, hover, focus, open, invalid, disabled |kf  | duration-(--ll-dur-pop) ease-pop data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 "data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:zoom-in-95 animate-[ll-wipe_v | 
+separator | rest |kf  |  | 
+sheet | rest |kf  | duration-(--ll-dur-sheet) data-[state=closed]:animate-out data-[state=open]:animate-in ease-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top data-[sta | 
+sidebar | rest |kf  | transition-[width] duration-(--ll-dur-sheet) ease-out transition-[left,right,width] ease-linear transition-[margin,opacity] transition-[width,height,padding] | 
+signature-pad | rest |kf  |  | 
+signature | rest |kf  | &>[data-slot=signature-name]]:animate-[ll-wipe_calc(var(--ll-dur-draw)*1.6)_var(--ll-ease-out)_var(--ll-name-delay,0s)_both] | 
+sketchpad | rest, hover, checked, focus |kf  | transition-[translate] duration-(--ll-dur-press) ease-out | requestAnimationFrame
+slider | rest |kf  | duration-(--ll-dur-press) ease-out | 
+sonner |  |kf  | "data-[x-position=right]:animate-[ll-toss_var(--ll-dur-toss)_var(--ll-ease-settle)_backwards] data-[x-position=left]:animate-[ll-drop_var(--ll-dur-drop)_var(--ll-ease-settle)_backwards] data-[x-position=center]:animate-[ll-drop_var(--ll-dur-drop)_var(--ll-ease-settle)_backwards] transition-[translate] duration-(--ll-dur-press) a | 
+spinner |  |kf ll-write-1,ll-write-2,ll-write-3 | [&_[data-part=reveal]]:animate-[ll-draw_calc(var(--ll-dur-draw)*2)_linear_infinite] | 
+squiggle | rest |kf  |  | 
+stamp-button | rest, hover, pressed, focus, disabled |kf  | ease-out animate-in duration-(--ll-dur-pop) ease-pop zoom-in- transition-[translate] duration-(--ll-dur-press) | animate(
+stepper | rest, hover, focus, invalid, disabled |kf ll-step-shake-a,ll-step-shake-b,ll-step-up-a,ll-step-up-b,ll-step-down-a,ll-step-down-b | ease-out ease-settle | setInterval,setTimeout
+sticker-board | rest, hover, focus |kf  | ease-settle | setTimeout
+sticker-picker |  |kf  | duration-(--ll-dur-hover) transition-[scale,rotate] ease-settle | setTimeout
+sticker-sheet | rest |kf  | transition-[translate,rotate,scale,opacity] duration-(--ll-dur-sheet) ease-settle group-data-[drop]/slot:duration-(--ll-dur-fade) transition-[scale,rotate] duration-(--ll-dur-hover) duration-(--ll-dur-fade) | setTimeout
+sticky-note | rest, checked |kf  |  | 
+strike | rest |kf  |  | 
+switch | rest, hover, checked, focus |kf  | duration-(--ll-dur-pop) ease-pop | 
+table |  |kf  | ease-out | 
+tabs | rest, hover, checked, focus, disabled |kf  | ve]:[&>svg_[data-part=swipe]]:animate-[ll-wipe_var(--ll-dur-sheet)_var(--ll-ease-out)_both] transition-[translate,color] duration-(--ll-dur-hover) ease-settle data-[state=active]:animate-in data-[state=active]:duration-(--ll-dur-fade) | 
+tally | rest |kf  |  | 
+tear-off | rest |kf  | transition-[transform,opacity] duration-(--ll-dur-drop) ease-settle animate-drop | setTimeout
+textarea | rest, hover, focus, invalid, disabled |kf  |  | 
+ticket | rest |kf  |  | 
+toggle-group | rest, disabled |kf  |  | 
+toggle | rest, hover, checked, focus |kf  | transition-[translate] duration-(--ll-dur-press) ease-out | 
+tooltip |  |kf  | duration-(--ll-dur-pop) animate-in zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 "data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 | 
+typewriter | rest |kf ll-caret |  | setTimeout
+typing-indicator | rest |kf ll-type-dot,ll-type-hop,ll-type-wipe,ll-type-walk | "[&>svg_[data-part^=dot]]:animate-[ll-type-dot_2s_ease-out_infinite_both] [&>svg_[data-part=pencil]]:animate-[ll-type-hop_2s_ease-in-out_infinite_both] "[&>svg_[data-part=line]]:animate-[ll-type-wipe_2.2s_ease-in-out_infinite_both] [&>svg_[data-part=pencil]]:animate-[ll-type-walk_2.2s_ease-in-out_infinite_both] | 
+underline | rest |kf  |  | 

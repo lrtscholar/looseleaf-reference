@@ -1,0 +1,231 @@
+Foundations
+
+Motion
+
+Short, physical, and off when asked.
+
+Short, physical, and off when asked
+
+Motion here is what paper and ink do: a marker snaps into register, a sheet drops on the desk and settles, wet ink dries. Three rules cover nearly everything:
+
+Boil only on live things. A line that shivers says "this is alive". Use it on a mascot or a call to action, never on a list.
+Streaming prose soaks in. New words arrive dark and dry to ink.
+Everything else settles. One overshoot, then still.
+
+Everything below runs live. If you would rather watch it with less motion, this switch does what the site's settings button does, for this page only.
+
+Less motion for this page
+
+Durations collapse to zero and the boiling stops. The rest of the page carries on.
+
+Durations
+
+Components read their durations from ten tokens; none writes a literal number of milliseconds. Every token is multiplied by --ll-motion, which is what makes reduced motion a single switch.
+
+Run all ten at once
+
+Every bar has the same length to cover; each takes its own token to do it.
+
+Duration tokens, their length, a bar that takes that long to fill, and what each one is for
+Token	Time	Bar	For
+--ll-dur-press	90 ms	
+	A pressed control snapping into register.
+--ll-dur-hover	120 ms	
+	The hover layer arriving and the fill nudging.
+--ll-dur-fade	150 ms	
+	State layers (focus, invalid, disabled) fading in.
+--ll-dur-pop	180 ms	
+	A chip or a mark stamped on.
+--ll-dur-sheet	300 ms	
+	A sheet turning; the small drop of a dialog.
+--ll-dur-drop	340 ms	
+	A sheet dropped onto the desk.
+--ll-dur-toss	440 ms	
+	A toast thrown in from the corner.
+--ll-dur-soak	520 ms	
+	New text drying like wet ink.
+--ll-dur-boil	480 ms	
+	One step of a boiling line.
+--ll-dur-draw	600 ms	
+	A stroke drawn on.
+Easings
+
+Five curves. Out and in are the browser's own. Settle, pop and dialog overshoot a little and come back, which is what makes a sheet feel like it has weight.
+
+Time
+0.35
+
+Scrub. The dot is where the easing has got to; on settle, pop and dialog it goes past 1 and comes back.
+
+out
+ease-out
+0.51 at 0.35
+
+no overshoot
+
+in
+ease-in
+0.17 at 0.35
+
+no overshoot
+
+settle
+cubic-bezier(0.2, 0.9, 0.25, 1.12)
+0.94 at 0.35
+
+overshoots to 1.03
+
+pop
+cubic-bezier(0.2, 0.9, 0.3, 1.15)
+0.93 at 0.35
+
+overshoots to 1.04
+
+dialog
+cubic-bezier(0.2, 0.85, 0.25, 1.08)
+0.90 at 0.35
+
+overshoots to 1.01
+
+Race them (0.6 s)
+
+Same distance, same time (--ll-dur-draw), five easings.
+
+out
+in
+settle
+pop
+dialog
+Reduced motion is one switch
+
+The OS setting and the in-app one both set --ll-motion to 0 and --ll-jitter-k to 0. Every duration collapses, in nested scopes too.
+
+Animations use fill-mode: both, so with the duration at zero they land on their last frame: nothing is left half-drawn, and nothing hides the content. Tailwind, tw-animate and Radix animate with their own durations, so the stylesheet also zeroes those.
+
+Pretend the OS asked for less motion
+
+The same switch as at the top of the page. It puts data-motion=reduced on a wrapper, exactly as the site's settings button does for the whole page.
+
+Replay all six
+wet ink
+
+animate-soak
+
+STAMPED
+
+animate-pop
+
+dropped on the desk
+
+animate-drop
+
+a dialog sheet
+
+animate-sheet-drop
+
+toast, thrown
+
+animate-toss
+
+a swipe of yellow
+
+animate-wipe
+
+--ll-motion
+1
+--ll-jitter-k
+1
+Draw-on
+
+Marks written on the page draw themselves on the first time they scroll into view, along the reading direction. With reduced motion they are simply there.
+
+Marked up
+
+Switch it off and on again: turning it on plays the draw-on.
+
+Redraw the stroke
+
+The good bits get a swipe of yellow
+, the rules get a wavy blue line
+, and the one thing you must not miss is circled
+.
+
+ll-draw on a path with pathLength="1": dash it, then pull the dash away.
+
+Boil
+
+Three redrawn frames, stepped about six times a second, on the few things that are alive. It stops for reduced motion, in calm density, in a hidden tab, and off screen.
+
+Redraws per second
+6 fps
+
+Hand animation boils at about six.
+
+Different drawings
+3 frames
+How restless
+1.0
+Boiling
+
+Anything that moves for more than five seconds needs a way to stop it.
+
+Save changes
+Soak
+
+The one animation meant for text. Only new words soak; text that was already there never replays.
+
+Stream a sentence
+
+Interaction never redraws
+
+Hover, press and focus are pre-drawn layers inside the same SVG. CSS shows them with opacity and small transforms; React does not re-render, and nothing is measured or redrawn.
+
+Save changes
+at rest
+Save changes
+data-hover
+Save changes
+data-pressed
+Save changes
+data-focus-visible
+Forcing a state, for docs and screenshots
+copy
+<Button data-hover>Save changes</Button>
+
+<Button data-pressed>Save changes</Button>
+
+<Button data-focus-visible>Save changes</Button>
+Related
+
+Where to go from here.
+
+Pens
+The stroke that draw-on reveals.
+Density
+Calm stands the boil down.
+Accessibility
+Motion and the rest of the checklist.
+Boil
+Every prop and hook.
+Reveal
+Wipe, soak, drop, pop and toss on scroll.
+Typewriter
+Text typed out with a cursor.
+Previous
+[
+Stickers & doodles
+Next
+]
+Density
+
+On this page
+
+Short, physical, and off when asked
+Durations
+Easings
+Reduced motion is one switch
+Draw-on
+Boil
+Soak
+Interaction never redraws
+Related

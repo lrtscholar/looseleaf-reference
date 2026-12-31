@@ -1,0 +1,37 @@
+#!/usr/bin/env node
+// Copies all of Looseleaf (and the extras) from a clone of this repo into a React 19 + Tailwind v4 app.
+// Works with no network and with a private repo.
+//   node /path/to/looseleaf-reference/tools/add-to-app.mjs [app folder] [--src src] [--blocks login-01,inbox] [--force]
+import fs from "node:fs"
+import path from "node:path"
+const repo = path.resolve(import.meta.dirname, "..")
+const args = process.argv.slice(2)
+const opt = (n) => { const i = args.indexOf(`--${n}`); return i < 0 ? undefined : args.splice(i, 2)[1] }
+const force = args.includes("--force") && args.splice(args.indexOf("--force"), 1).length > 0
+const src = opt("src"), blocks = opt("blocks")?.split(",") ?? []
+const app = path.resolve(args[0] ?? ".")
+const base = path.join(app, src ?? (fs.existsSync(path.join(app, "src")) ? "src" : "."))
+if (!fs.existsSync(path.join(app, "package.json"))) { console.error(`No package.json in ${app}`); process.exit(1) }
+let n = 0; const kept = []
+const copy = (from, to) => {
+  if (fs.statSync(from).isDirectory()) return fs.readdirSync(from).forEach((f) => copy(path.join(from, f), path.join(to, f)))
+  if (fs.existsSync(to) && !force) { if (!fs.readFileSync(to).equals(fs.readFileSync(from))) kept.push(path.relative(app, to)); return }
+  fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to); n++
+}
+for (const d of ["components/ui", "hooks", "lib", "styles"]) copy(path.join(repo, "original/src", d), path.join(base, d))
+copy(path.join(repo, "extras/components"), path.join(base, "components/extras"))
+for (const b of blocks) copy(path.join(repo, "original/src/blocks", b), path.join(base, "blocks", b))
+copy(path.join(repo, "LICENSE"), path.join(base, "lib/ink/LICENSE"))
+const { dependencies } = JSON.parse(fs.readFileSync(path.join(repo, "original/package.json"), "utf8"))
+const mine = JSON.parse(fs.readFileSync(path.join(app, "package.json"), "utf8"))
+const have = { ...mine.dependencies, ...mine.devDependencies }
+const need = Object.entries(dependencies).filter(([k]) => !have[k]).map(([k, v]) => `"${k}@${v}"`)
+console.log(`Copied ${n} files into ${path.relative(process.cwd(), base) || "."}.`)
+if (kept.length) console.log(`Kept your own version of (use --force to replace):\n  ${kept.join("\n  ")}`)
+if (need.length) console.log(`\n1. npm install ${need.join(" ")}`)
+if (!have.tailwindcss) console.log(`   This app has no Tailwind yet. For Vite: npm install -D tailwindcss @tailwindcss/vite, then add tailwindcss() to plugins in vite.config.ts.`)
+console.log(`\n2. Make your global CSS one line:  @import "./styles/looseleaf.css";
+3. Point the "@/*" alias at ${path.relative(app, base) || "."}/* in tsconfig and the bundler.
+4. Wrap the app once:  <InkProvider><TooltipProvider>{app}</TooltipProvider><Toaster /></InkProvider>
+   from "@/lib/ink/react", "@/components/ui/tooltip", "@/components/ui/sonner".
+5. Put a <Desk> at the root and one <Page> on it. Then read AGENTS.md, "Before you say it is done".`)

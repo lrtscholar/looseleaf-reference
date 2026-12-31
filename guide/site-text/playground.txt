@@ -1,0 +1,87 @@
+More
+
+Playground
+
+A place to try components without leaving the docs.
+
+Density
+
+comfortable
+compact
+calm
+
+Full ink, 40 px hit areas. The default.
+
+Tier
+
+lo
+hi
+
+The interface tier: light, fast, fine at any size.
+
+Tilt
+
+flat
+natural
+lively
+
+Each sheet is turned a fraction of a degree, by its seed.
+
+Motion
+
+Reduce motion
+
+Follows the system setting.
+
+Seed
+
+Reroll
+seed take-1
+
+A new take is a new hand: every stroke on the sheets below is drawn again.
+
+Put everything back
+
+Density comfortable, tier lo, tilt natural, motion system, seed take-1.
+
+Order a notebook
+Ruled, dotted or blank. Ships in a week.
+Name on the cover
+Paper
+Ruled
+Gift wrap it
+Cancel
+Order
+Recent orders
+Three this week.
+Order	Customer	Status	Total
+N-2041	Ada Lovelace	
+Paid	$24.00
+N-2042	Jo Okafor	
+Pending	$18.50
+N-2043	Mika Kobayashi	
+Paid	$31.00
+Your settings
+
+Paste this where you mount the provider; leave out anything you did not change.
+
+providers.tsx
+copy
+import { InkProvider } from "@/lib/ink/react"
+
+export function Providers({ children }: { children: React.ReactNode }) {
+
+  return (
+
+    <InkProvider>
+
+      {children}
+
+    </InkProvider>
+
+  )
+
+}
+Where do these go?
+
+Wrap the app once. The steps for Vite and Next.js are in Getting started, and every prop is listed there. Tier and density change how a drawing is made; the seed and the tilt belong to one sheet, so they are props, not settings.

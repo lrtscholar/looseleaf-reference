@@ -1,0 +1,333 @@
+Foundations
+
+Pens
+
+Every line is a ribbon with pressure: felt-tip, pencil, marker and highlighter each have their own grain.
+
+A stroke is a ribbon, not a line
+
+A normal SVG stroke is one width from end to end, which is exactly what a hand does not do. Here a pen turns a handful of points into a filled polygon whose width follows a speed profile: it swells where the hand slows and on the down-stroke, thins on the up-stroke, blots where it lands, skips where the paper's tooth catches it and flicks as it leaves. There are no filters and no blur; the texture is one color-independent grain mask laid over the ribbons.
+
+Everything is seeded. The same seed draws the same stroke on the server and in the browser; a different seed is a different hand.
+
+ink.brush
+blue
+pencil
+terracotta
+hi
+The pen table
+
+Every named pen, drawn live by the engine as this page loaded. The last column is the honest cost: the size of the markup that one stroke puts in the DOM.
+
+Tier
+lo: what components run
+hi: hero art
+Every named pen: a sample stroke, its kind, width, opacity, grain, color token and the size of its drawing
+Stroke	Pen	Kind	Width	Opacity	Grain	Color	Markup
+
+	ink
+Felt tip, brown-black
+	felt tip	1.7 px	0.92	felt	ink	3.3 KB
+
+	blue
+Felt tip, blue
+	felt tip	1.85 px	0.9	felt	ink-you	3.2 KB
+
+	redfelt
+Felt tip, red
+	felt tip	1.75 px	0.9	felt	red	3.3 KB
+
+	greenfelt
+Felt tip, green
+	felt tip	1.75 px	0.9	felt	green	3.3 KB
+
+	focus
+Felt tip, focus blue
+	felt tip	2.2 px	0.95	felt	focus	3.5 KB
+
+	pencil
+Graphite pencil
+	pencil	1.5 px	0.95	graphite	pencil	2.9 KB
+
+	red
+Red pencil
+	pencil	1.5 px	0.9	waxy	red	3.1 KB
+
+	green
+Green pencil
+	pencil	1.5 px	0.9	waxy	green	3.0 KB
+
+	orange
+Orange pencil
+	pencil	1.5 px	0.9	waxy	tangerine	2.9 KB
+
+	bluepencil
+Blue pencil
+	pencil	1.4 px	0.88	waxy	ink-you	2.9 KB
+
+	terracotta
+Terracotta marker
+	marker	9 px	0.62	marker	marker	4.1 KB
+
+	hi
+Yellow highlighter
+	highlighter	14 px	0.52	marker	hi	3.9 KB
+Fine, regular, brush
+
+Two weight classes give a drawing hierarchy. The fine-liner does detail; the brush does the things that matter.
+
+fine: detail
+
+regular: the pen
+
+brush: the main shapes
+
+ink.fine
+ink
+ink.brush
+blue.fine
+blue
+blue.brush
+pencil.fine
+pencil
+pencil.brush
+red.fine
+red
+red.brush
+Colored pens
+
+Every stationery accent has a marker (m_) and a felt tip (f_). They are for decoration: stickers, washi, chart fills.
+
+m_tomato
+m_tangerine
+m_lemon
+m_grass
+m_teal
+m_sky
+m_grape
+m_bubblegum
+f_tomato
+f_tangerine
+f_lemon
+f_grass
+f_teal
+f_sky
+f_grape
+f_bubblegum
+How a stroke is made
+
+Pick a pen and take its stroke apart into the polygons the engine paints, bottom to top.
+
+Take a stroke apart
+
+Felt brush pen
+Pencil
+Marker
+
+The intention. A handful of points. Everything else is the hand deciding how to round them into a line.
+
+halo ×2. The stain: ink wicking a hair beyond the tip. Faint, wide, soft.
+
+hair. Capillary hairs where the felt bleeds along the paper fibers (hi tier).
+
+body. The line itself: a variable-width ribbon that swells where the hand slows and on down-strokes.
+
+core. The wet core: a darker, narrower ribbon down the middle, where the tip pressed hardest.
+
+Together. The layers, painted in order. Flat color so far.
+
+As shipped. The layers are merged per material and one color-independent grain mask is laid over them (another take by the same pen).
+
+Pooling and flick
+
+The two ends of a stroke are separate decisions, seeded per stroke unless you set them. Here the same line takes three endings.
+
+Pool, then flick. The felt tip lands and blots; the hand lifts off with a quick tapered flick. Most strokes end this way.
+
+Pool, pool. It stops dead and the ink gathers: a dot at each end, like a period.
+
+Soft, soft. A light touch both ways: a small blot, no flick. For small marks and tight rules.
+
+Draw with it
+
+The same engine, with its dials in reach. Speed, wobble, width, pressure and the paper's tooth are options of one call; this page never touches an SVG stroke.
+
+Hold the pen differently
+
+Pen
+ink
+ink.fine
+ink.brush
+blue
+blue.fine
+blue.brush
+redfelt
+redfelt.fine
+redfelt.brush
+greenfelt
+greenfelt.fine
+greenfelt.brush
+focus
+focus.fine
+focus.brush
+pencil
+pencil.fine
+pencil.brush
+red
+red.fine
+red.brush
+green
+green.fine
+green.brush
+orange
+orange.fine
+orange.brush
+bluepencil
+bluepencil.fine
+bluepencil.brush
+terracotta
+hi
+m_tomato
+m_tangerine
+m_lemon
+m_grass
+m_teal
+m_sky
+m_grape
+m_bubblegum
+f_tomato
+f_tangerine
+f_lemon
+f_grass
+f_teal
+f_sky
+f_grape
+f_bubblegum
+
+Tier
+
+lo
+hi
+Speed
+1.00×
+
+Faster is thinner and drier. Slower is juicier.
+
+Wobble
+1.00
+
+How unsteady the hand is.
+
+Width
+1.00×
+Pressure
+even
+
+Leaning in, in the middle of the stroke.
+
+Dry tooth
+1.0×
+
+How often the paper's tooth makes the line skip.
+
+Start
+
+pool
+soft
+
+End
+
+pool
+flick
+soft
+A new hand (seed 3)
+Reset
+The line above, as code
+copy
+import { Ink } from "@/lib/ink"
+
+const ink = new Ink("hello", { tier: "hi" })
+
+ink.stroke(points, "ink.brush")
+
+const { svg, w, h, pad } = ink.toSvg({ w: 440, h: 150, pad: 14 })
+Two weights make a drawing
+
+With one pen for everything a drawing is flat. Put the brush on the two shapes that matter and the fine-liner on the rest and it reads at a glance.
+
+One pen for every line.
+Brush for the title and the tick, fine pencil for the rules.
+Fills sit in register
+
+A fill is its own layer, printed in register with its line: one solid color that reaches just under the outline, so a shape reads at a glance and nothing is left unfilled.
+
+Hatching
+
+Pencil hatching is the pattern channel: destructive buttons, disabled fills and chart series use it so meaning never rides on hue alone.
+
+tones: 1
+tones: 2
+tones: 3
+Materials and grain
+
+Each material has one grain mask: felt, marker, graphite, waxy, stamp. Each has 6 phase variants, so two neighbors never share the same speckle.
+
+Multiply (Notebook)
+
+Markers and highlighters blend with --ll-blend. Where two overlap the pigment doubles, as on paper. A dark theme sets it to normal.
+
+Grain is baked once as a mask and reused for any color, so a theme never rebakes a texture. Components do not call the pen themselves: they hand a defineRecipe function a box and a seed, and it calls shapes (box, underline, bandFill) that call the pen. The page above is the only place the raw pen is on show.
+
+A recipe, the way a component draws
+copy
+import { bandFill } from "@/lib/ink/fills"
+
+import { box } from "@/lib/ink/shapes"
+
+import { roundRectPoly } from "@/lib/ink/geom"
+
+import { defineRecipe } from "@/lib/ink/recipes"
+
+export const chipRecipe = defineRecipe({
+
+  id: "chip",
+
+  layers: ["rest"],
+
+  pad: 12,
+
+  draw(ink, { w, h }) {
+
+    ink.layer("rest", () => {
+
+      ink.part("fill", () => bandFill(ink, roundRectPoly(2, 2, w - 4, h - 4, 4), "hi"))
+
+      box(ink, 0, 0, w, h, { pen: "ink.fine", corner: 4 })
+
+    })
+
+  },
+
+})
+Related
+
+Where to go from here.
+
+Paper
+What all this ink dries on.
+Motion
+Draw-on, boil and soak: the pen in time.
+Density
+Calm: hairlines, no wobble, no offset.
+Underline
+A pen line under real words.
+Highlight
+The highlighter as a component.
+Sketchpad
+Draw with these pens yourself.
+Previous
+[
+Typography
+Next
+]
+Paper

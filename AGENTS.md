@@ -1,0 +1,99 @@
+# Looseleaf: read this file to the end, then build
+
+Looseleaf is the house style for every app, site and document here. It is an interface drawn by hand on real paper: cream sheets on a sage desk, felt-tip lines, one terracotta marker, a yellow highlighter. It looks playful and works like a serious product.
+
+**This file is the only one you must read whole.** It is short on purpose. It holds the rules, tells you which page to open for the thing you are building, and ends with a check you must pass before you say you are done. Do not open the whole library. Do open the pages this file sends you to.
+
+![What it looks like](screens/pages/home.jpg)
+
+## 1. Read in this order
+
+1. This file, to the end.
+2. [guide/flourishes.md](guide/flourishes.md). The small details that make it look like Looseleaf and not like a beige theme. Skipping it is the most common failure.
+3. One of: [apps](guide/apps.md) (phone, desktop, dashboard), [websites](guide/websites.md), [other formats](guide/other-formats.md) (slides, documents, print, email, native, Figma).
+4. The nearest finished screen in [blocks/INDEX.md](blocks/INDEX.md). Start from it.
+5. For each component you use, its page in `components/<name>.md`. Never guess a prop: names differ from what you expect ([common wrong guesses](guide/mistakes.md)).
+
+## 2. The rules
+
+**Structure**
+1. One desk, at the root. On it, one main sheet per screen (`Page`) or a few cards. On phones the sheet may fill the screen.
+2. Use the real components from [original/src/components/ui](original/src/components/ui) and the [extras](extras/README.md). Do not redraw them with CSS borders, `rounded-lg`, blurred shadows or gradients.
+3. Choose the paper by meaning, before decorating: `graph` for numbers, `index-card` for records and lists, `receipt` for anything added up, `kraft` for packaging and footers, sticky notes for tasks and tips, `pad` for navigation, `napkin` for rough ideas. See [paper](guide/paper.md).
+4. No two neighbors alike: vary how sheets are held (tape, pin, clip, nothing) and let the seeded tilt do the rest. Text itself never tilts.
+
+**Color is a pen with a job**
+5. Terracotta marker (`default` button) is the ONE main action on a screen, and the "on" color of checks and switches.
+6. Yellow highlighter means pointed at, selected or current. Blue felt means *you*: what you typed, links, focus, today, your messages.
+7. Red pencil is danger and corrections, always with a word, icon or hatch. Green means done or correct. Graphite is secondary text and everything unavailable.
+8. The eight bright accents (tomato to bubblegum) are for flags, stickers, avatars and chart series, never for text or buttons.
+
+**Type**
+9. `font-script` for titles and big numbers, `font-hand` for everything else, `font-type` for stamps and serials, `font-mono` for code only. No other fonts. Labels are at least 14 px, phone inputs at least 16 px.
+
+**States and motion**
+10. Every state is drawn and already built in: hover adds a second pen line, press sinks 1 px, focus is a blue loop, disabled is dashed, invalid is red pencil with an exclamation mark. Never override them with opacity or background colors.
+11. Things arrive the way their material would: sheets drop, notes toss, ink soaks in, ticks are written. 90 to 340 ms, one small overshoot, then still. Only one thing on a screen may keep moving. See [interaction](guide/interaction.md).
+
+**Charm has a budget**
+12. Per screen: one lettering or marked word in the title, one or two fasteners, at most one mascot, at most two stickers or doodles, and **at least three functional flourishes** from the flourish page (hatched past days, category flags, circled record, tally counts, strike on done).
+13. Dense or serious screens use `data-density="calm"` or `compact`. Data stays level, aligned and in `ll-num` figures.
+14. Decoration never carries meaning alone and is hidden from screen readers. Meaning never rests on color alone.
+
+## 3. Where to look
+
+| You are building or deciding | Open |
+|---|---|
+| The details that make it stand out | [guide/flourishes.md](guide/flourishes.md) |
+| A phone app, desktop app or dashboard | [guide/apps.md](guide/apps.md), [extras](extras/README.md) |
+| A landing page, docs, blog or shop | [guide/websites.md](guide/websites.md) |
+| Slides, PDF, print, email, iOS, Android, Figma, plain HTML | [guide/other-formats.md](guide/other-formats.md), [kit/](kit/) |
+| Which component | [components/INDEX.md](components/INDEX.md) |
+| Which whole screen to start from | [blocks/INDEX.md](blocks/INDEX.md) |
+| Colors, type, the ten laws | [guide/look.md](guide/look.md) |
+| Paper, edges, rulings, tape, shadows | [guide/paper.md](guide/paper.md) |
+| Hover, press, focus, timings, what moves | [guide/interaction.md](guide/interaction.md) |
+| Which things go together | [guide/combining.md](guide/combining.md) |
+| Installing in a project | [guide/setup.md](guide/setup.md) |
+| A new component in the same hand | [guide/draw-your-own.md](guide/draw-your-own.md) |
+| Density, accessibility, right-to-left | [guide/access-and-density.md](guide/access-and-density.md) |
+| Something looks wrong | [guide/mistakes.md](guide/mistakes.md) |
+| Everything the original site said | [guide/site-notes.md](guide/site-notes.md) |
+
+## 4. The shortest correct app
+
+```tsx
+// main.tsx: once. styles/looseleaf.css is your only global stylesheet.
+<InkProvider>            {/* @/lib/ink/react */}
+  <TooltipProvider>      {/* @/components/ui/tooltip */}
+    <Desk className="min-h-dvh p-4 sm:p-10" objects={["clips"]}>
+      <Page tape="corner">
+        <PageHeader><PageTitle>Today</PageTitle></PageHeader>
+        <PageContent>...</PageContent>
+      </Page>
+    </Desk>
+  </TooltipProvider>
+  <Toaster />            {/* @/components/ui/sonner */}
+</InkProvider>
+```
+
+To get the files into a project: `node <this repo>/tools/add-to-app.mjs <app>`. It copies everything, lists the packages to install, and needs no network. Details in [setup](guide/setup.md).
+
+## 5. Before you say it is done
+
+Look at a real screenshot at phone and desktop width, not only the code. Then answer each line. If one is "no", fix it.
+
+- [ ] **Desk and paper:** is there visible sage desk (or one full sheet on a phone), real paper grain, and sheets that differ?
+- [ ] **One terracotta button** per screen?
+- [ ] **Three functional flourishes** present, and can you name them?
+- [ ] **Unavailable is hatched or dashed, today is a blue underline, chosen is circled or highlighted, done is ticked and struck?** Check every list, calendar and form.
+- [ ] **Categories** have one accent each, used the same everywhere (flag, dot, avatar) and written in words?
+- [ ] **Counts and records:** small counts as tallies, the best or total value circled?
+- [ ] **Empty, loading, error, offline and success** states drawn, not left as defaults? (Stubby, Skeleton, FieldError, toast paper)
+- [ ] **Forms** use `noValidate` and `FieldError`, so no browser bubble appears?
+- [ ] **Hover, focus and press** tried on every custom element? Keyboard loop visible?
+- [ ] **No** gray hairline boxes, pill buttons, blur shadows, gradients, emoji icons, other icon sets or system fonts?
+- [ ] **Phone:** no sideways scroll, targets at least 44 px, tab bar for main places?
+- [ ] **Reduced motion and calm density** still read well?
+
+In your summary, name the components used, the three or more flourishes, and what you checked by looking.

@@ -1,0 +1,268 @@
+Foundations
+
+Principles
+
+The ten laws of the hand, what each pen means and a checklist for shipping: the why behind every other page.
+
+A real notebook on a tidy desk
+
+Cream paper, a dark felt-tip, a blue one for you, a pencil for the small print. Every color is a tool, and every tool has one job.
+
+On the desk	It means	In use
+Dark felt-tip	The words and the outlines.	Buy more ink
+Blue felt	You: links, typed text, anything you can act on, and the focus ring.	Forgot password?
+Graphite pencil	Meta: captions, hints, secondary marks.	edited two days ago
+Red pencil	Correction and danger. It comes with a word, an icon or a hatch, never alone.	Enter a valid email
+Green pencil	All good.	Saved
+Terracotta marker	The one main action on a screen.	
+Save
+Yellow highlighter	Emphasis and selection.	this one
+
+Stationery colors	Decoration only: stickers, washi tape, badges, avatars, chart fills, stamps. Never text, never a control.	
+
+The signature moves are solid fills inside a single pen line, soft rounded corners, paper that is taped, pinned or clipped, die-cut stickers, hand-circled words, tally marks and notes in the margin. They are the same few devices everywhere, which is what makes a page of unrelated components look like one person's notebook.
+
+The ten laws of the hand
+
+The review checklist for every component. Each law has a specimen below, made of the library's own parts: this page is the test.
+
+1
+Law 1:
+Lines are ribbons with pressure
+Never a uniform stroke.
+a uniform svg stroke
+a ribbon: it swells, thins and skips
+the same pen at 24 px, 16 px, 12 px
+
+A felt-tip swells on the down-stroke, thins where it lifts and skips where it runs dry. Every line in the library is a filled shape with a changing width, so a 16 px icon and a 400 px rule both look pulled by a hand.
+
+You meet it in: Every icon, underline, rule and outline.
+
+2
+Law 2:
+Straight lines are ruled
+Rules stay level, outlines close, ends ease off.
+a rule drawn against a ruler
+Cancel
+a box that closes
+
+Please reply by Friday
+.
+
+a hand loop, for notes only
+
+A careful hand draws its straight lines against a ruler and closes its boxes. The hand still shows: every rule eases in and out at its ends, and a loop meets itself with a soft overlap instead of a hard join. Only notes, like a circled word, run past their start.
+
+You meet it in: Every rule, divider and outline. Circled and Bracket are the loose exceptions.
+
+3
+Law 3:
+No two things are identical
+Seed everything.
+
+six stars, six seeds. The same seed always draws the same star, on the server and in the browser.
+
+Repetition is the tell of a stamp. Every drawing is generated from a seed, so two buttons differ, and the same seed always draws the same thing: server and browser agree, and a screenshot is stable.
+
+You meet it in: The seed prop on any drawn part; by default a seed from useId().
+
+4
+Law 4:
+Fills are a separate layer
+Offset and imperfect.
+Save
+solid fill, clean line
+color inside the line
+
+the good bits
+ get marked
+
+a swipe behind the words
+
+Marker is laid after the outline and misses it by a few pixels. Hover widens the miss; pressing snaps it into register. The gap between line and color is what reads as ink on paper.
+
+You meet it in: Button, Checkbox, Badge, Highlight and every filled doodle.
+
+5
+Law 5:
+Paper has tooth
+Light from the upper left.
+Aa
+paper
+Aa
+card
+Aa
+slip
+Aa
+graph
+Aa
+kraft
+
+A sheet is a stock color plus a baked relief tile lit from the top left, and one tile serves every color. Nothing sits on a flat fill.
+
+You meet it in: Paper and Card stocks, Desk, and the sticky notes.
+
+6
+Law 6:
+Shadows are warm umber and short
+Never a long gray blur.
+a card
+not this: cool, long, blurred
+a card
+this: umber, a hair of contact and a short lift
+
+A sheet on a desk casts a hair of contact shadow and a soft short one, in brown. Long blurred shadows say floating screen, not paper.
+
+You meet it in: The shadow prop of Paper and the --shadow-* tokens.
+
+7
+Law 7:
+Tilt paper, never text
+The sheet turns; the words stay level.
+
+Buy more ink
+
+Black, blue, and one red for corrections.
+
+the sheet turns 2 degrees, the most any sheet may; the words do not
+
+A note stuck on a wall is never quite straight, but you read it straight. Only the sheet layer rotates, by a fraction of a degree, and density calm turns even that off.
+
+You meet it in: Paper tilt and the ll-tilt utilities.
+
+8
+Law 8:
+Text is handwriting on real baselines
+Real text, lightly jittered.
+
+Ask Sam about the pond, and bring the big umbrella!
+
+Handwritten: every word a hair off the baseline
+
+Ask Sam about the pond, and bring the big umbrella!
+
+strength 0: the same words, level
+
+Kevin Sans for the interface, the titles and the stamps, tuned for each: all of them real DOM text you can select and search. The jitter is a transform per word, and it stops in calm density and under reduced motion.
+
+You meet it in: Handwritten, the font-hand, font-script and font-type tokens.
+
+9
+Law 9:
+Color is ink, pencil and marker
+On paper, multiplied. Never a flat UI fill.
+
+the good bits get marked
+
+not this: a flat rectangle hides the paper
+
+the good bits
+ get marked
+
+this: a highlighter darkens what is under it
+
+Marker and highlighter darken the paper under them instead of covering it, so texture shows through. Saturated stationery colors are for the decoration layer only; the real interface stays calm.
+
+You meet it in: The ll-multiply utility, --ll-blend, Highlight, and every marker fill.
+
+10
+Law 10:
+Calm where it matters
+Charm is a dial, not a mandate.
+Name
+Send me the newsletter
+Sign
+comfortable: marker fills, wobble, a little tilt (the default)
+Name
+Send me the newsletter
+Sign
+calm: pencil hairlines, no jitter, no fill offset. For dense data and long forms
+
+A long form or a table of numbers should not wobble. Density is one switch: comfortable, compact, or calm with hairline pencil rules, no jitter and no fill offset. Nothing else about a component changes.
+
+You meet it in: data-density on any ancestor, or InkProvider density.
+
+Design principles
+
+The decisions the laws lead to, and the reasons behind the shape of the library.
+
+1. Practical first
+
+Underneath the drawing it is shadcn/ui: the same parts, props, data-slots and Radix behavior, so a shadcn user can swap one of our files in without touching their JSX. Extras (tone, seed, tilt) are additions, never changes.
+
+2. Charm is a dial
+
+Comfortable, compact and calm are the same components at three settings. The real interface is calm; the fun lives in the decoration layer of stickers, tape and margin notes, which you can leave out.
+
+3. Drawn, never scaled
+
+A drawing that is made for 96 px is mud at 16. Icons, doodles, stickers and Stubby are redrawn for the small sizes, with a heavier pen and fewer details, instead of being shrunk.
+
+4. States are drawn, not just colored
+
+Hover, pressed, focus, disabled and invalid each change the drawing (an offset, a hatch, a ring, a dash), so none of them depends on seeing a hue.
+
+Send
+rest
+Send
+hover: the fill drifts and drop-lines appear
+Send
+pressed: it clicks into register
+Send
+focus: a blue ring with corner ticks
+Send
+disabled: dashed and pale
+5. Meaning never rides on color alone
+
+Destructive is a hatch and a word. A chart series has its own pencil pattern. Status icons differ by silhouette. A color-blind reader loses nothing.
+
+Delete
+a red pencil hatch, and the word
+Overdue
+the same on a badge
+6. Same seed, same hand
+
+Every random choice comes from a seeded generator, and the seed comes from useId() or a prop. The server and the browser draw the same thing, and a screenshot is stable.
+
+Sign in
+seed="ada"
+Sign in
+seed="ada" again: the same hand
+Sign in
+seed="bob"
+7. Cost is a budget
+
+A drawn control is one svg of a dozen to forty elements and about 3 to 16 KB at the default tier (measured on an input, a button, a checkbox and a switch). Shadows are CSS, never a blur inside the drawing; there are no runtime filters; big surfaces use baked tiles. Rows of a long list are highlighter backgrounds, not drawings.
+
+8. Themes are tokens
+
+Every color, width and duration is a custom property. A second theme is a block of overrides, and no component is edited to get one.
+
+Before you ship
+
+Ten questions for a component or a screen. Ticking them here is only for you; nothing is saved.
+
+Lines are ribbons with pressure: Never a uniform stroke.
+Straight lines are ruled: Rules stay level, outlines close, ends ease off.
+No two things are identical: Seed everything.
+Fills are a separate layer: Offset and imperfect.
+Paper has tooth: Light from the upper left.
+Shadows are warm umber and short: Never a long gray blur.
+Tilt paper, never text: The sheet turns; the words stay level.
+Text is handwriting on real baselines: Real text, lightly jittered.
+Color is ink, pencil and marker: On paper, multiplied. Never a flat UI fill.
+Calm where it matters: Charm is a dial, not a mandate.
+When in doubt, lower the dial
+
+If a screen feels busy, do not remove the drawing: set data-density="calm" on the region. Law ten is a promise that every component still works, and still looks like paper, with the charm turned down.
+
+Next
+]
+Color
+
+On this page
+
+A real notebook on a tidy desk
+The ten laws of the hand
+Design principles
+Before you ship

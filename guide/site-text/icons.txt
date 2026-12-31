@@ -1,0 +1,315 @@
+Foundations
+
+Icons
+
+Hand-drawn doodle icons, redrawn at every size instead of scaled.
+
+Every icon
+
+All 160 drawn icons. Search by name, by an older lucide spelling or by an idea; press one to copy its JSX.
+
+160 icons
+
+Family
+All 160
+Arrows and chevrons 16
+Marks 16
+Status and alerts 16
+Layout and navigation 16
+Files and folders 16
+People and messages 16
+Code, data and settings 16
+Text, nature and odds and ends 16
+Media 16
+Commerce and time 16
+Tone
+ui: ink only
+doodle: with color
+Size
+32 px
+
+The 24 px master.
+
+Jump to a size
+12
+16
+20
+24
+32
+48
+64
+96
+
+Each icon is a button: press it to copy its JSX. Arrow keys move between icons.
+
+Arrows and chevrons
+16
+chevron-down
+chevron-up
+chevron-right
+chevron-left
+arrow-right
+arrow-left
+arrow-down
+arrow-up
+arrow-up-right
+chevrons-up-down
+chevrons-left
+chevrons-right
+arrow-up-down
+undo-2
+redo-2
+rotate-cw
+Marks
+16
+check
+x
+minus
+circle
+circle-check
+plus
+dot
+circle-x
+circle-plus
+circle-minus
+circle-dot
+square-check
+badge-check
+asterisk
+square
+slash
+Status and alerts
+16
+Layout and navigation
+16
+Files and folders
+16
+People and messages
+16
+Code, data and settings
+16
+Text, nature and odds and ends
+16
+Media
+16
+Commerce and time
+16
+
+Press an icon to copy its JSX. Arrow keys move between icons; Tab moves on.
+
+Redrawn, not scaled
+
+A pen has a width. Shrink a 24 px drawing to 16 px and its lines get thin and its details mush; so each icon is drawn again for the small sizes.
+
+Icon
+Tone
+ui
+doodle
+12
+16 px redraw
+16
+16 px redraw
+20
+24 px master
+24
+24 px master
+32
+24 px master
+48
+24 px master
+64
+24 px master
+96
+24 px master
+the 24 px master, scaled to 16
+(what most icon sets do)
+redrawn for 16 px
+(heavier pen, less detail)
+both at their true size
+(16 px on screen)
+
+The engine picks the drawing from the pixel size: up to 13 px the micro redraw when the icon has one (else the 16 px one), 14 to 19 px the 16 px redraw, 20 to 40 px the 24 px master, and from 41 px the master plus extra detail for icons that have it. The pen is a size-dependent width, never a scaled one, and ink icons up to 20 px are drawn a touch heavier (weight changes that) so they hold their own beside bold text.
+
+Using an icon
+icon.tsx
+copy
+import { Icon } from "@/components/ui/icon"
+
+<Icon name="trash" />                          // 1em wide (16 px in a button), the 16 px redraw, ink, decorative (aria-hidden)
+
+<Icon name="trash" size={24} />                // the 24 px master
+
+<Icon name="bell" size={48} tone="doodle" />   // the drawing with its color wash
+
+<Icon name="trash" label="Delete" />           // meaningful on its own: role="img" and aria-label
+
+<Icon name="Trash2" />                         // any lucide spelling: Trash2, trash-2, TrashIcon
+
+<Button>
+
+  <Icon name="plus" />                         // inside a Button it follows the button's size
+
+  New page
+
+</Button>
+Decorative by default. The svg is aria-hidden. Give label when the icon is the only thing that says what a control does.
+Ink is the text color. In ui tone the strokes are currentColor, so text-destructive or a hover state recolors them. doodle tone adds a pale color wash to the icons that carry one.
+Right to left. Direction glyphs (chevrons, arrows, panels) turn themselves around in a right-to-left page. flip mirrors an icon whose art allows it.
+No lucide-react. Every glyph is one of ours. The names are lucide's, so code written for shadcn/ui keeps working.
+Names and aliases
+
+Icons keep lucide's names. Older names and PascalCase exports resolve to the same drawing.
+
+A lucide name
+
+Trash2 means trash
+and it is drawn.
+
+Icons with older names
+badge-check
+verified
+chart-column
+bar-chart-3
+chart-line
+line-chart
+chart-pie
+pie-chart
+circle-alert
+alert-circle
+circle-check
+check-circle-2
+circle-minus
+minus-circle
+circle-play
+play-circle
+circle-plus
+plus-circle
+circle-question-mark
+circle-help, help-circle
+circle-user
+user-circle
+circle-x
+x-circle
+ellipsis
+more-horizontal
+ellipsis-vertical
+more-vertical
+face-slightly-smiling
+smile
+house
+home
+loader-circle
+loader-2
+octagon-alert
+alert-octagon
+octagon-x
+x-octagon
+panel-left
+sidebar
+panel-left-close
+sidebar-close
+panel-left-open
+sidebar-open
+rotate-ccw-clock
+history
+sparkles
+stars
+square-check
+check-square-2
+square-terminal
+terminal-square
+trash
+trash-2
+triangle-alert
+alert-triangle
+Not drawn yet
+
+The 160 drawn icons cover 89 percent of the icon uses in shadcn/ui's own examples (118 of the 194 different names in 434 files). The names below are the rest, most used first. Until one is drawn, <Icon name="telescope" /> draws a hand box with a question mark and sets data-missing on the svg, so a missing icon is easy to spot in a test.
+
+what an undrawn name draws
+gallery-vertical-end
+x16
+(used 16 times)
+message-circle-dashed
+x4
+(used 4 times)
+forward
+x3
+(used 3 times)
+refresh-ccw
+x3
+(used 3 times)
+refresh-cw
+x3
+(used 3 times)
+telescope
+x3
+(used 3 times)
+app-window
+x2
+(used 2 times)
+blocks
+x2
+(used 2 times)
+bluetooth
+x2
+(used 2 times)
+circle-fading-arrow-up
+x2
+(used 2 times)
+clipboard-paste
+x2
+(used 2 times)
+keyboard
+x2
+(used 2 times)
+link-2
+x2
+(used 2 times)
+message-circle-question-mark
+x2
+(used 2 times)
+monitor
+x2
+(used 2 times)
+rotate-ccw
+x2
+(used 2 times)
+scissors
+x2
+(used 2 times)
+star-off
+x2
+(used 2 times)
+user-round-x
+x2
+(used 2 times)
+activity
+x1
+(used 1 times)
+archive-x
+x1
+(used 1 times)
+arrow-down-from-line
+x1
+(used 1 times)
+arrow-up-from-line
+x1
+(used 1 times)
+book-open-check
+x1
+(used 1 times)
+
+Show all 100
+
+What the gallery costs
+Only what you can see is drawn
+
+Drawn by hand means real geometry, not a font: an icon at 24 px is about 3 KB of svg, so the whole set at 24 px is close to half a megabyte, and the sticker gallery (96 drawings at 96 px) is over 3 MB. Every gallery on these pages draws a block of tiles only when it scrolls near the screen, and keeps what it has drawn. In your app an icon costs what it costs on the page it is on.
+
+Previous
+[
+Paper
+Next
+]
+Stickers & doodles

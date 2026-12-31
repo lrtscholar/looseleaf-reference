@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Writes components/*.md and blocks/*.md (and both indexes) from the original's own docs
+plus the hand-written notes in tools/notes. Run after editing a note:  python3 tools/build_docs.py"""
+import json, re, pathlib, sys
+R = pathlib.Path(__file__).resolve().parent.parent
+D = json.loads((R/'tools/data/catalog.json').read_text())
+SITE = 'https://kevintngo.github.io/looseleaf'
+RAW = 'https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r'
+def notes(name):
+    out = {}
+    for l in (R/f'tools/notes/{name}.txt').read_text().splitlines():
+        if l.strip() and not l.startswith('#'):
+            k, *v = [x.strip() for x in l.split(' | ')]; out[k] = v
+    return out
+CN, BN = notes('components'), notes('blocks')
+DUR = {'press': 90, 'hover': 120, 'fade': 150, 'pop': 180, 'sheet': 300, 'drop': 340, 'toss': 440, 'soak': 520, 'boil': 480, 'draw': 600}
+motion = {}
+for l in (R/'tools/data/motion-map.txt').read_text().splitlines():
+    p = [x.strip() for x in l.split('|')]
+    states = [s for s in p[1].split(', ') if s] if len(p) > 1 else []
+    durs = [d for d in DUR if f'--ll-dur-{d}' in l]
+    motion[p[0]] = (states, durs)
+cell = lambda s: re.sub(r'\s+', ' ', str(s or '')).replace('|', '\\|')
+def hands(slug):
+    """The hands-on pass. Written by operating the running site; pictures sit in screens/interactions."""
+    f = R/f'tools/notes/interactions/{slug}.md'
+    if not f.exists(): return ''
+    t = re.sub(r'^# .*\n+', '', f.read_text().strip())
+    t = re.sub(r'\]\((?!http|\.\./)([^)]+\.(?:jpg|png|gif))\)', r'](../screens/interactions/\1)', t)
+    return re.sub(r'^(#+) ', r'#\1 ', t, flags=re.M)
+def img(alt, path): return f'![{alt}](../{path})\n' if (R/path).exists() else ''
+def wr(p, t):
+    p = R/p; p.parent.mkdir(exist_ok=True, parents=True); p.write_text(t.rstrip()+'\n')
+byslug = {c['slug'] for c in D['components']}
+cats = {}
+for c in D['components']:
+    s = c['slug']; use, no, pair, wow = CN[s]; cats.setdefault(c['category'], []).append(c)
+    st, du = motion.get(s, ([], []))
+    o = [f"# {c['title']}\n", c['description']+'\n', img(f"{c['title']} examples", f'screens/components/{s}.jpg')]
+    if (R/f'screens/open/{s}.jpg').exists(): o += ['Open:\n', img(f"{c['title']} open", f'screens/open/{s}.jpg')]
+    o += [f'**Keep this detail.** {wow}\n', '## In an app\n', f'- **Use it for:** {use}', f'- **Not for:** {no}', f'- **Goes with:** {pair}\n']
+    h = hands(s)
+    if h or st or du:
+        o.append('## How it behaves\n')
+        if h: o.append(h+'\n')
+        if [x for x in st if x != 'rest']: o.append(f"Drawn states: {', '.join(st)}. They switch by CSS, so never rebuild them with background colors."+'\n')
+        if du: o.append('Timings used: '+', '.join(f'{d} {DUR[d]} ms' for d in du)+'.\n')
+    o += ['## Code\n', '```tsx\n'+c['usage'].strip()+'\n```\n']
+    o += [f"Source: [`original/src/components/ui/{s}.tsx`](../original/src/components/ui/{s}.tsx). Install: `npx shadcn@latest add {RAW}/{s}.json`\n"]
+    o.append('## Props\n')
+    for p in c['parts']:
+        o.append(f"**`{p['name']}`** {cell(p.get('description'))}\n")
+        if p.get('props'):
+            o += ['| Prop | Type | Default | What it does |', '|---|---|---|---|']
+            o += [f"| `{q['name']}`{' (required)' if q.get('required') else ''} | `{cell(q['type'])}` | {('`'+cell(q['default'])+'`') if q.get('default') else ''} | {cell(q.get('description'))} |" for q in p['props']]
+            o.append('')
+    if c['examples']:
+        o.append('## Examples to copy\n')
+        o += [f"- [{e['title']}](../original/src/docs/examples/{s}/{e['file'] if e['file'].endswith('.tsx') else e['file']+'.tsx'}): {cell(e.get('description'))}" for e in c['examples']]; o.append('')
+    if c['a11y']: o += ['## Accessibility\n'] + [f'- {a}' for a in c['a11y']] + ['']
+    rel = [r for r in c['related'] if r in byslug]
+    if rel: o.append('Related: '+', '.join(f'[{r}]({r}.md)' for r in rel)+f'. [All components](INDEX.md)')
+    wr(f'components/{s}.md', '\n'.join(x for x in o if x is not None))
+o = ['# Components: pick by need\n', 'All 123, by group. The last column is the detail that makes each one look right; do not drop it. Open a component\'s page for its picture, props, behavior and code.\n']
+for cat, cs in cats.items():
+    o += [f'## {cat}\n', '| Component | Use it for | Keep this detail |', '|---|---|---|']
+    for c in cs:
+        use, no, pair, wow = CN[c['slug']]
+        o.append(f"| [{c['title']}]({c['slug']}.md) | {cell(use)} | {cell(re.split(r'(?<=[.!?]) ', wow)[0])} |")
+    o.append('')
+wr('components/INDEX.md', '\n'.join(o))
+bs = [b for b in D['blocks'] if b['slug'] != 'sidebar-shared']
+def uses(slug):
+    t = (R/f'original/src/blocks').glob(f'{slug}*'); src = ''
+    for f in t:
+        for g in ([f] if f.is_file() else f.rglob('*.tsx')): src += g.read_text()
+    return sorted({m for m in re.findall(r'@/components/ui/([a-z0-9-]+)"', src)} & byslug)
+o = ['# Whole screens: start from the nearest one\n', '60 finished screens. Copy the nearest, then change the words and data. Each page shows desktop and phone.\n', '| Screen | Use it for | Flourish to keep |', '|---|---|---|']
+for b in bs:
+    s = b['slug']; use, adapt, wow = BN[s]
+    src = next((str(p.relative_to(R)) for p in [R/f'original/src/blocks/{s}', R/f'original/src/blocks/{s}.tsx'] if p.exists()), None)
+    u = uses(s)
+    t = [f"# {b['title']}\n", b['description']+'\n', '| Desktop | Phone |', '|---|---|', f'| ![desktop](../screens/blocks/{s}.jpg) | ![phone](../screens/blocks/{s}-phone.jpg) |\n',
+         f'- **Use it for:** {use}', f'- **Adapt it by:** {adapt}', f'- **Flourish to keep:** {wow}\n',
+         hands(s), f'Source: [`{src}`](../{src}). Install: `npx shadcn@latest add {RAW}/{s}.json`\n',
+         ('Built from: '+', '.join(f'[{x}](../components/{x}.md)' for x in u)+'\n') if u else '', 'Tags: '+', '.join(b['tags'])+'. [All screens](INDEX.md)']
+    wr(f'blocks/{s}.md', '\n'.join(t)); o.append(f"| [{b['title']}]({s}.md) | {cell(use)} | {cell(wow)} |")
+wr('blocks/INDEX.md', '\n'.join(o))
+print(len(D['components']), 'components,', len(bs), 'screens')

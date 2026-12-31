@@ -1,0 +1,14 @@
+# Looseleaf reference
+
+> A hand-drawn, paper-based design system for apps, sites, slides and documents (React 19, Tailwind v4, Radix). Read AGENTS.md whole first.
+
+- [AGENTS.md](AGENTS.md): rules, reading order, final check
+- [guide/flourishes.md](guide/flourishes.md): the small details that define the look
+- [guide/apps.md](guide/apps.md): phone, desktop, dashboard
+- [guide/websites.md](guide/websites.md)
+- [guide/other-formats.md](guide/other-formats.md): slides, print, email, native, Figma
+- [guide/setup.md](guide/setup.md)
+- [components/INDEX.md](components/INDEX.md): 123 components
+- [blocks/INDEX.md](blocks/INDEX.md): 60 screens
+- [extras/README.md](extras/README.md): 11 additions
+- [guide/mistakes.md](guide/mistakes.md)

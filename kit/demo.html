@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Looseleaf, plain HTML</title>
+<link rel="stylesheet" href="looseleaf-lite.css">
+<style>main{max-width:960px;margin:auto;padding:48px 24px;display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));align-items:start}header{grid-column:1/-1}.row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}</style></head>
+<body class="ll"><main>
+<header><h1 class="riso">Paper without React</h1><p>One stylesheet, the exported drawings, no build step.</p></header>
+<section class="paper"><img class="tape" src="frames/tape-washi-dots.svg" alt=""><h3>Sign the <mark>guest book</mark></h3>
+<div class="field"><label for="n">Name</label><span class="box"><input id="n" placeholder="Ada Lovelace"></span></div><br>
+<div class="field bad"><label for="e">Email</label><span class="box"><input id="e" value="ada" aria-invalid="true" aria-describedby="m"></span><span class="error" id="m">An address needs an @.</span></div><br>
+<div class="row"><button class="btn main">Sign</button><button class="btn">Cancel</button><button class="btn" disabled>Later</button></div></section>
+<section class="paper index"><span class="flag" style="--flag:var(--ll-sky)"></span><h3 style="font-size:26px;line-height:40px">Words</h3>petrichor<br>the smell of rain on dry earth<br><span class="muted">no. 0042</span></section>
+<section class="paper sticky"><img class="pin" src="frames/pin.svg" alt=""><h3>doing</h3>finish the export<br><span class="strike">draw the frames</span></section>
+<section class="paper graph"><p class="muted">Best streak</p><h2><span class="circled">23</span> days</h2><div class="tab-row"><a aria-current="page">Week</a><a>Month</a></div></section>
+<section class="paper kraft"><h3>In kraft</h3><div class="row"><img src="art/doodles/sun.svg" width="56" alt=""><img src="art/stickers/rocket.svg" width="70" alt=""><img src="art/stubby/wave.svg" width="70" alt=""><img src="art/icons/calendar.svg" width="26" alt=""></div><br><button class="btn second">Copy</button></section>
+</main></body></html>

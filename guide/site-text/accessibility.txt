@@ -1,0 +1,361 @@
+Foundations
+
+Accessibility
+
+Radix behavior underneath, ink on top: the drawing never gets in the way.
+
+What is guaranteed
+
+Nine promises, how each is kept and how it is checked. Where a check is missing, the table says so.
+
+Area	The promise	How it is kept	Checked by
+Keyboard	Every control can be reached and used from the keyboard, with the keys shadcn/ui uses.	Radix primitives or native elements do the work. The drawing is a decorative layer on top that never takes focus or a click.	Component tests press the keys and run axe.
+Focus	A visible, drawn focus mark on every focusable part: 7.1 : 1 on paper, 4.3 : 1 on the desk.	A blue rounded-rectangle ring with corner ticks is drawn on :focus-visible, above everything, without moving the layout.	The token check measures the ring against every surface.
+Contrast	Body text is AAA on paper (14.1 : 1); every text pair is at least AA except the known limits listed below.	Color is tokens only. Stationery colors live in the decoration layer, not in text.	node tools/check-tokens.mjs measures 105 pairs and fails on a regression.
+Reduced motion	Nothing animates when the system asks for less, or when the viewer picks calm ink. Nothing is left half drawn.	One token, --ll-motion, collapses every duration; a global rule cuts CSS animations and transitions; boil and jitter switch themselves off.	A rule in the stylesheet; components use duration tokens, never literal milliseconds.
+Forced colors	Controls keep real borders and a system-color focus outline; the overlay drawing steps aside.	An @media (forced-colors: active) block hides overlay ink and gives hosts real outlines.	The rules are in the stylesheet. Not yet looked at in a real browser: see the caveats.
+Right to left	Layout mirrors: logical properties throughout, direction glyphs flip themselves, moving parts have rtl twins.	ms-*, pe-*, start and end in class lists; rtl: variants for anything physical.	A direction audit scans every component's class lists for physical utilities.
+Touch targets	Controls are built so their hit area is at least 24 px, with one known exception (see the limits). Buttons, inputs and icon buttons are 36 px tall, 32 in compact and 28 in calm; the small drawn controls (checkbox, radio, switch, slider thumb) grow their target to 28 px or more. The drawing may be smaller than its target, never larger.	Heights are set per density on the component; small controls extend their hit area with an ::after. --ll-hit-min (24 px) is the floor for anything you build, and --ll-hit (40, 32, 28) is a token for your own controls.	By construction, and the density page measures the boxes in your browser. axe's target-size rule needs real layout, so jsdom cannot run it.
+Screen readers	The drawing is silent. Text is real text, so what is read out is what a plain page would say.	Every ink layer is aria-hidden, focusable=false and pointer-events none. Named art (an icon with a label, a stamp) is role=img.	The linter rejects ink without aria-hidden; every component's test asserts the ink conventions.
+Handwritten text	Jittered text is ordinary text: it wraps, selects, copies, searches and reads as typed.	Words are inline-blocks with real spaces between them, moved by a transform. Calm density and reduced motion turn the jitter off.	Handwritten's tests compare the text content with the source.
+Keyboard
+
+Underneath every part is a Radix primitive or a native element, exactly as in shadcn/ui, so the keys are the ones people already know.
+
+Click into the page, then press Tab. Each control takes one stop; the toggle group takes one stop for all three and the arrow keys move inside it.
+
+Save
+Remember me
+Notify me
+Left
+Center
+Right
+Keys	What they do
+
+Tab 
+Shift + Tab	Move between controls. A radio group, toggle group, tab list, menu bar or slider is one stop, and the arrow keys move inside it.
+
+Enter 
+Space	Press a button, toggle a switch or a checkbox, open a trigger.
+
+Arrow keys	Move inside a group, a menu, a calendar or a list; change a slider by one step (with Shift, or Page Up and Page Down, by ten).
+
+Home 
+End	Jump to the first or last item of a group, a slider's ends, the first and last tile in the galleries of these pages.
+
+Esc	Close a dialog, sheet, popover or menu. Focus goes back to the control that opened it.
+
+A press on a drawn control has no different keyboard path from a plain button: the drawing is an aria-hidden svg with pointer-events: none laid over the element, so it cannot be tabbed to, clicked or read. The hit area is the element's own box.
+
+Focus
+
+A hand-drawn ring in blue felt: the color that means you and anything you can act on.
+
+Save
+default
+Cancel
+outline
+More
+ghost
+Delete
+destructive
+icon button
+toggle
+
+The ring is a rounded rectangle, 2.2 px, 4 px off the control, with a tick at each corner. It shows for :focus-visible only (keyboard, not a mouse click), sits above the drawing, and reaches 8 to 12 px past the box without changing the layout. Round controls get an ellipse. On paper it is 7.1 : 1; on the bare desk 4.3 : 1, above the 3 : 1 that non-text marks need. The specimens above are forced with data-focus-visible, the same layer the keyboard shows.
+
+Because it reaches past the box, a parent with overflow: hidden, auto or clip will cut it off. Pad scroll containers by 12 px, as ScrollArea does.
+
+Contrast
+
+Every color is a token, and every pair that carries text or a mark is measured on the real values.
+
+Sample	Pair	Ratio	Needs	Verdict
+Aa	ink on paper
+card-foreground on card
+	14.06 : 1	7.00 : 1	AAA
+Aa	ink on the desk (text straight on the desk: ink / ink-soft / muted only)
+foreground on background
+	8.49 : 1	7.00 : 1	AAA
+Aa	ink-soft on paper
+--ll-ink-soft on --ll-paper
+	9.04 : 1	7.00 : 1	AAA
+Aa	muted text on paper
+muted-foreground on card
+	8.93 : 1	4.50 : 1	AAA
+Aa	muted text on the desk
+muted-foreground on background
+	5.39 : 1	4.50 : 1	AA
+Aa	blue felt (you, links) on paper
+--ll-ink-you on --ll-paper
+	7.09 : 1	4.50 : 1	AAA
+Aa	red pencil (error text) on paper
+--ll-red on --ll-paper
+	4.72 : 1	4.50 : 1	AA
+Aa	green pencil (ok text) on paper
+--ll-green on --ll-paper
+	4.74 : 1	4.50 : 1	AA
+Aa	ink label on the terracotta marker (primary button)
+primary-foreground on primary
+	4.60 : 1	4.50 : 1	AA
+Aa	label on red pencil (destructive button)
+destructive-foreground on destructive
+	4.84 : 1	4.50 : 1	AA
+Aa	focus mark on paper
+ring on card
+	7.09 : 1	3.00 : 1	AAA
+Aa	focus mark on the desk
+ring on background
+	4.28 : 1	3.00 : 1	AA large text and marks
+Aa	input boundary / drawn line on paper
+border on card
+	3.23 : 1	3.00 : 1	AA large text and marks
+Aa	ink label on a tomato sticker / badge
+--ll-ink on --ll-tomato
+	3.95 : 1	4.50 : 1	
+known limit
+
+Show all 105 pairs
+
+Ink on paper is 14.1 : 1. Text straight on the desk is limited to ink, soft ink and muted text (8.5, 5.5 and 5.4 : 1); the colored inks are for paper.
+Drawn lines are marks, not text. Outlines and field edges are 3.2 : 1 (above the 3 : 1 that WCAG asks of a control's boundary). Ruled lines and shadows are decorative and deliberately fainter.
+Stationery colors never carry text. They live in stickers, tape, badges and chart fills. Ink on a tomato or grape sticker is 4.0 : 1, so words on those stay large or bold, or move to another color.
+Disabled controls are exempt from contrast, as WCAG allows. They are drawn dashed and pale, and a graphite wash keeps them findable.
+Reduced motion
+
+The system setting and the docs' own calm-ink switch (in the settings menu at the top) do the same thing.
+
+Someone is typing
+follows your system setting
+Someone is typing
+inside motion="reduced": nothing moves, and nothing is left half drawn
+
+prefers-reduced-motion and [data-motion="reduced"] both set --ll-motion to 0, which collapses every duration token, and end every animation and transition at once. Animations fill forwards, so the end state is the drawn one: a tick that would have been written on is simply there. The right-hand specimen above is a motion="reduced" island. If your system is already set to reduce motion, both sides are still.
+
+Boiling lines, per-word jitter and hover tilt are decoration and stop with it. What a state means never depends on motion: hover is a drawn offset and drop-lines, not only a movement.
+
+Forced colors
+
+Windows high contrast replaces colors, shadows and svg fills with a handful of system colors. A drawing built from fills would become solid blobs, so it steps aside.
+
+Part	Normally	In forced colors
+Controls, fields, toggles (overlay ink)	A hand-drawn outline and marker fill	The drawing is hidden; the host gets a 1 px ButtonBorder outline.
+Focus	The blue drawn ring	A 3 px Highlight outline, 2 px off the control.
+Paper (cards, sheets)	Tooth, light and a warm shadow	A 1 px CanvasText outline.
+Highlighted text	A highlighter swipe	The system Mark colors.
+Icons, doodles, stickers, stamps, tape, Stubby	Drawn art in ink and color	Kept, because it is the content. Expect it in system colors.
+Charts	Drawn marks with a hatch per series	The visually hidden data table is the way in.
+
+To try it without Windows, use Chrome or Edge DevTools: Rendering, then Emulate CSS media feature forced-colors set to active.
+
+Right to left
+
+The page direction is whatever dir says; the layout, the moving parts and the direction glyphs follow.
+
+Back
+Next
+direction glyphs turn around
+Remember me
+Back
+Next
+direction glyphs turn around
+Remember me
+
+Class lists use logical properties (ms-*, pe-*, start, end) and an rtl: twin for anything that has to be physical, such as a switch thumb. Chevrons, arrows and side panels carry a flag so they turn themselves round. Two things are yours: wrap the app in Radix's DirectionProvider so arrow keys and sliders read the direction, and remember Kevin Sans covers Latin only: Arabic and Hebrew fall back to whatever your system has.
+
+Touch targets
+
+The size of a hit area comes from the component and the density, and never goes under 24 px.
+
+Outline each button's real box
+Save
+comfortable: 36 px tall
+Save
+compact: 32 px tall
+Save
+calm: 28 px tall
+Density	Button, input, icon button	Checkbox, radio, switch	Meant for
+comfortable	36 px tall	28 px or more	Pages, forms, touch screens (the default).
+compact	32 px tall	28 px or more	Toolbars and dense forms on a pointer.
+calm	28 px tall	28 px or more	Data tables and admin screens: hairline rules, no wobble.
+
+The floor is --ll-hit-min: 24px, WCAG 2.5.8 (the xs button sits exactly on it). Text floors do not move with the density: 14 px labels, 16 px input text on touch screens, 12 px chart axes. A checkbox is drawn 16 px, a radio 16 px and a switch 24 px tall (20 in calm), and each grows its target with a pseudo-element, so the target is bigger than what you see. --ll-hit (40, 32 and 28 px) is there for controls you build yourself, as h-hit or size-hit; the library's own controls do not read it.
+
+What a screen reader gets
+
+The svg below each drawing is read straight from the DOM of the row, not written by hand.
+
+Drawn	You write	The svg carries
+
+	<Icon name="trash" />	aria-hidden="true" focusable="false"
+
+	<Icon name="trash" label="Delete" />	role="img" aria-label="Delete" focusable="false"
+
+	<Doodle name="star" />	aria-hidden="true" focusable="false"
+
+	<Sticker name="rocket" />	aria-hidden="true" focusable="false"
+
+	<Sticker name="rocket" label="Launched" />	role="img" aria-label="Launched" focusable="false"
+
+	<Stamp name="stamp-approved" />	role="img" aria-label="Approved" focusable="false"
+
+	<Seal text="BEST" size={48} />	role="img" aria-label="BEST" focusable="false"
+
+	<Mascot pose="wave" />	aria-hidden="true" focusable="false"
+Icons, doodles, stickers and Stubby are decorative until you name them. Pass label when the picture is the message.
+Stamps and seals are the words on them. A stamp is a message by nature, so it is role="img" with its text as the name. Use decorative on a seal that repeats nearby text.
+Ink layers are never in the tree. Every drawing that decorates a control is aria-hidden, focusable="false" and pointer-events: none.
+Charts ship a table. Each chart has its data as a visually hidden table next to the drawing, one tab stop with arrow-key navigation, and a spoken summary.
+Empty-state scenes are decoration. The words in Empty are real text and carry the meaning.
+Handwritten text
+
+Per-word jitter is a transform on ordinary words, not a picture of words.
+
+Ask Sam about the pond, and bring the big umbrella!
+
+textContent: Ask Sam about the pond, and bring the big umbrella!
+
+strength={0}: <Handwritten strength={0}> renders the text with no spans at all.
+
+Handwritten sets each word in an inline-block with a small, seeded offset and turn. The spaces between are real, so the text wraps, selects, copies, is found by the browser's search and is read as one sentence. Code, keys, links, form controls and media inside it are left exactly as typed. Calm density and reduced motion set the strength to zero.
+
+What is not guaranteed
+
+Places where the library is honest about its edges.
+
+Read these before you ship
+Real assistive technology. The checks are axe and Testing Library in jsdom. No screen-reader run (VoiceOver, NVDA, JAWS, TalkBack) is recorded for the library; test your own pages with one.
+Legibility of a hand. Handwriting faces are not equally easy for everyone to read. They start at 14 px (labels) and 16 px (inputs on touch), the script role is for titles and numbers only, and the font tokens can be pointed at any face. Calm density is the quietest setting.
+Known contrast limits. Red pencil on paper-shade is 4.1 : 1 (errors belong on paper); ink on tomato and grape stickers is 4.0 : 1; drawn graphite on paper-shade is 4.6 : 1, for marks and not for small text.
+Target size is by construction, not by a test. The smallest Rating (20 px stars) and any rating that allows half stars (each half is a button 10 to 16 px wide) are under the 24 px floor; use a larger size where people will tap them.
+Focus after a dialog with no trigger. A dialog, alert dialog or sheet opened without its own Trigger (opened from state, a menu item or a shortcut) drops focus on the page when it closes. Send it back yourself until the parts do.
+A clipped ring. A focus ring inside an overflow: hidden parent is cut off (see Focus).
+Zoom and reflow. Text is real text in flex and grid layouts, and drawings redraw when their box changes, but 400 percent zoom has not been walked through screen by screen.
+Other scripts. The hand fonts cover Latin; other scripts fall back to system fonts, which changes the look and the metrics the drawings were made for.
+How to test
+
+What runs here, what to run in your app, and a manual pass that takes ten minutes.
+
+button.a11y.test.tsx
+copy
+import axe from "axe-core"
+
+import { render } from "@testing-library/react"
+
+import userEvent from "@testing-library/user-event"
+
+import { Button } from "@/components/ui/button"
+
+test("Save is a button that can be pressed with the keyboard", async () => {
+
+  const onClick = vi.fn()
+
+  const { container, getByRole } = render(<Button onClick={onClick}>Save</Button>)
+
+  await userEvent.tab()
+
+  expect(getByRole("button", { name: "Save" })).toHaveFocus()
+
+  await userEvent.keyboard("{Enter}")
+
+  expect(onClick).toHaveBeenCalled()
+
+  const results = await axe.run(container, { rules: { "color-contrast": { enabled: false }, "target-size": { enabled: false } } })
+
+  expect(results.violations).toEqual([])
+
+})
+In this repository
+node tools/qa.mjs button            # lint, class check, tokens, types, registry scan, the component's tests, SSR + hydration smoke
+
+node tools/check-tokens.mjs        # every contrast pair, in the default theme and each [data-theme]
+
+node tools/heavy.mjs -- vitest run tests/button.test.tsx
+
+In jsdom nothing has a size, so drawn hosts stay in their plain fallback and your assertions see ordinary elements: that is what you want for roles, names and keys. (This repository's own tests give hosts a box first to check the drawing too.) The manual pass:
+
+Put the mouse away and do the task with the keyboard. Can you see where you are at every step?
+Turn on a screen reader and go through the same page. Is every control named, and is nothing read twice?
+In DevTools, Rendering: emulate prefers-reduced-motion, then forced-colors. Does anything vanish or keep moving?
+Set document.documentElement.dir = "rtl". Does the layout mirror, and do arrows point the right way?
+Set data-density="calm" on the root. Is everything still 24 px or more?
+Zoom to 200 and then 400 percent. Does text reflow without sideways scrolling?
+Known browser caveats
+
+The drawing was built and checked with rendered sheets and jsdom, not in every engine. These are the places we would look first, and what happens if they fail.
+
+Many masked drawings on one page
+
+Every stroke group carries a grain mask, so a page with hundreds of drawn controls costs compositing time.
+
+If it drags: use calm density, fewer drawn hosts (rows in a long list use a highlighter background, not a drawing) and the default low tier.
+
+Not measured in Safari or Firefox
+
+State layers use :has()
+
+Hover, focus, checked and open are separate drawn layers that CSS shows from the host's state, with :has().
+
+An engine without it shows the resting drawing and no state changes; the real element and its attributes still work.
+
+Firefox 121+, Safari 15.4+, Chromium 105+
+
+Svg features that are new to some engines
+
+Animating a child of a mask, clip-path: inset() on svg groups (the slider range, the write-on wipe) and translate or rotate on a g element.
+
+If one fails, the mark appears whole instead of being written on.
+
+Unverified in engines
+
+Drop shadows on svg children
+
+Scene shadows are CSS filter: drop-shadow() on groups inside one svg.
+
+Where it is ignored, papers and stickers lie flat with their hairline edge.
+
+Patchy in WebKit
+
+Auto-growing textareas
+
+The textarea keeps its minimum height instead of growing with its text.
+
+Set rows, or grow it with a few lines of script.
+
+field-sizing: content is missing in Firefox
+
+Multiply blending
+
+Markers and highlighters darken the paper under them with mix-blend-mode. On a busy or dark background they turn muddy.
+
+Draw on paper, not straight on the desk, or set --ll-blend to normal in your theme.
+
+Judge it on your own backgrounds
+
+Content-Security-Policy
+
+Nothing is fetched at runtime, but two things are inline.
+
+The grain masks are <image href="data:image/png;base64,…"> inside the page's svg defs, and the paper tiles and heading rules are url(data:…) images. That needs img-src data:.
+Paper tiles arrive as inline <style> blocks (React hoists one per tile, once), and many parts set custom properties in style attributes. A style nonce covers the blocks. It does not cover a style="" attribute in server-rendered HTML, which needs style-src-attr 'unsafe-inline' (or 'unsafe-inline' for style-src); a client-rendered React app sets styles through the CSSOM, which a policy allows.
+The fonts are files from your own origin. There are no scripts to allow, no eval and no remote calls.
+Content-Security-Policy
+Content-Security-Policy:
+
+  img-src        'self' data:;             /* the grain masks and paper tiles are data: images */
+
+  style-src      'self' 'nonce-…';         /* the paper tiles are inline <style> blocks: give them the nonce */
+
+  style-src-attr 'unsafe-inline';          /* only when you render on the server: a nonce does not cover style="" attributes in HTML */
+
+  font-src       'self';                   /* the hand fonts are ordinary files (@fontsource) */
+Trim what you do not use
+
+InkProvider adds about 100 KB of masks once; each Paper adds only the tiles of its stock. A page with no drawn control can pass defs={false}.
+
+Previous
+[
+Density
+Next
+]
+Theming

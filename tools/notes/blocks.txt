@@ -1,0 +1,61 @@
+# slug | use it for | adapt it by | flourish to keep
+announcement-bar | One piece of site news; an app's update or maintenance notice. | Swap the New ribbon for a status word. Dismiss must stay dismissed. | Kraft strip taped at both ends, with a small ribbon as the label.
+calendar-planner | Schedules, booking admin, content plans, class timetables. | Keep one color per calendar and the day's list on an index card. On a phone, month first, list under it. | Event dots under dates, the clip holding the month, a flag on "Coming up", a doodle beside the month name.
+chat-app | Messaging, support, AI assistants. | Phone: list and thread are two screens. AI: drop avatars, keep the tool notes and code slip. | The chat list hangs from a binder clip; the open chat is a highlighter row; the unread count is a small marker badge.
+checkout-01 | Checkout, booking with payment, long forms with a summary. | Put the receipt beside the form on desktop and after it on a phone. | The order is a real receipt with the total circled; numbered steps in blue script.
+cta-01 | End of a landing page, an upgrade prompt, an invite. | Change the stub: a price, a date, a code. | The call to action is a ticket: riso lettering, and Stubby on the stub.
+dashboard-01 | Admin and SaaS home. | Keep four numbers at most; swap the chart for the one question people open it for. | The sheet is pushpinned over the desk, a circled "best day" on the area chart.
+dashboard-analytics | Reports and trends: traffic, study, training. | Range switch reworks every figure. Put the live number on a sticky. | Four differently drawn sparklines, a circled best day, a sticky note for what is live.
+dashboard-finance | Budgets, spending, any balance sheet. | Budget bars change tone at the limit and say so in words. | Balances as a clipped till receipt; "a slow month" written over a bar.
+empty-inbox | Nothing left to do. | Name the good outcome, offer one next thing. | A hand-circled 0 beside a celebrating Stubby.
+empty-search | No matches. | Quote the query back and offer working searches. | Stubby with his magnifier inside a dashed frame.
+error-404 | Page or item not found. | Keep a search box and two ways out. | A pinned torn scrap with riso 404.
+error-500 | Server or sync failure. | Give a reference to copy. | A pink "sorry!" sticky and an incident receipt with its number circled.
+faq-01 | Help and pricing questions. | In apps, use as the Help screen. | Answers sit on the ruled lines; "Still stuck?" is a flagged index card.
+features-01 | Marketing features; an app's "what's new". | `variant="bento"` for a board of mixed papers. | Three cards held three ways: pin, tape, clip.
+file-explorer | Files, documents, assets, records by project. | Tabs are places, not filters. | A folder whose active tab is one piece with its body.
+footer-01 | Website footer; an app's About screen. | Phones: two columns of links. | Kraft torn along the top, a round rubber stamp, a status badge.
+forgot-password-01 | Any one-field request. | Never reveal whether an account exists. | The card becomes a note that the letter is on its way.
+inbox | Mail, notifications, approvals, form replies. | Phone: list, then letter. | Closed and opened envelopes show unread and read.
+kanban-board | Tasks, hiring, orders, content pipeline. | One color per area of work and arrow buttons as well as drag. | In-progress notes are pinned, done notes get a tick and a strike, column counts are tallies.
+landing-hero-01 | Product landing page with something to show. | Replace the collage with your real objects on the same papers. | A collage of polaroid, sticky, index card and sticker, each held differently.
+landing-hero-02 | Centered hero with the product under it. | Put a working piece of your app on the taped page. | The sample list really ticks, and margin notes point at it.
+login-01 | Default sign-in for an app on the desk. | Phones: the card fills the width. | Stubby peeks over the top edge; "back" is underlined in red.
+login-02 | Sign-in with a brand side. | The picture half is a made cover, not a photograph. | One circled word in the title; a pinned note.
+login-03 | Sign-in with providers first. | For internal tools. | A pencil on the desk and one highlighted word.
+login-04 | Sign-in with pictures. | Use the person's own subject in the polaroids. | Three polaroids held by tape, pin and tape on kraft.
+login-05 | Email link sign-in, phone apps. | A full sheet with no card. | Stubby waves; the product's name is highlighted.
+logos-01 | Customer names, partners, sponsors. | Names in type, not logo images. | Two washi strips running opposite ways.
+newsletter-01 | Sign-up for letters; any single-field capture. | On success open the envelope. | The envelope opens and is stamped SUBSCRIBED.
+notes-app | Notes, journals, docs, reading apps. | Phone: tabs, cards, page as three steps. | Binder tabs on a spine, pages as index cards, marks as the toolbar.
+onboarding-01 | First run, setup, course start. | Five steps or fewer, each with its own button. | Bar and tally count together; the last tick brings a stamp and confetti.
+otp-01 | Verify a code. | Check by itself on the last digit. | Boxes turn red together; the success card wears a rosette.
+pricing-01 | Plans, tiers, packages. | Three at most; the popular one is taller, not louder. | A medal over the corner and a note with an arrow: "two months free".
+profile-page | People, clients, pets, portfolio. | Four facts, then tabs. | A dated polaroid; weeks written in tally marks.
+reset-password-01 | Any rule-checked entry. | Rules tick off as you type. | The checklist ticks itself.
+settings-appearance | Display preferences. | Show a live preview. | The preview is a tiny working page.
+settings-billing | Plan, usage, payment, invoices. | Say what a change costs before it is made. | The plan is a ticket; usage is colored in.
+settings-notifications | Many small choices by channel. | One big dial first, then the table. | A page torn from a pad with hand-ticked boxes.
+settings-profile | Edit a person or record. | Preview beside the form. | "How others see you" is a flagged index card.
+sidebar-01 | Docs or app with grouped links. | Default for 6 to 20 pages. | Binder clip, highlighter row, blue bracket.
+sidebar-02 | Long docs with folding groups. | Close groups that are not in use. | Chevron turns over as on an accordion.
+sidebar-03 | Two-level navigation. | Bold section, pages under it. | Sub-pages hang on a pencil line.
+sidebar-04 | Desktop app where the desk shows. | Leave a margin round the pad. | Pad and page are two sheets, turned a little.
+sidebar-05 | Sections that open and close. | One open at a time. | Plus turns into minus.
+sidebar-06 | Few sections, many actions each. | Menus beside the pad. | A sign-up card tucked in the foot.
+sidebar-07 | App with a rail: the usual SaaS shell. | Remember the collapsed state. | The clip comes off as it narrows.
+sidebar-08 | Inset app shell. | The page is a sheet beside the pad. | Bracket on the current row.
+sidebar-09 | Mail, support, anything list and detail. | Rail, list, page. | A second sheet on the same pad.
+sidebar-10 | Notes and documents with actions. | Actions in a popover from the header. | A star and a slip of actions.
+sidebar-11 | File trees, code, outlines. | Keep letters for changed files. | Letters in the margin.
+sidebar-12 | Calendars. | The month is the navigation. | Calendars as ticked boxes.
+sidebar-13 | Settings in a dialog. | Good for apps with one main canvas. | A small app inside a sheet.
+sidebar-14 | Contents on the right. | Long reading pages. | The pad hangs from the other edge.
+sidebar-15 | Notes and calendar together. | Three-column desktop only. | One pad clipped, one taped.
+sidebar-16 | App with a site-wide top bar. | Search in the bar. | A strip of paper over both.
+signup-01 | Default sign-up. | Ask only what you need. | A guest check with a member number and tear lines.
+signup-02 | Sign-up with a reward beside it. | Show what they get. | An admission ticket with a club stamp across the corner.
+signup-03 | Short sign-up. | Password strength counted, not colored. | Strength as a tally.
+signup-04 | Playful consumer sign-up. | A real gift: the stickers peel. | Welcome kit of stickers.
+signup-05 | Email link sign-up. | Phone friendly. | Torn page, "chair" circled in red.
+testimonials-01 | Quotes, reviews, guest book. | Six quotes, six papers. | Every note is held differently.

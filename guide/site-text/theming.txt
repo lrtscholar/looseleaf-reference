@@ -1,0 +1,535 @@
+Foundations
+
+Theming
+
+One default theme, Notebook. A second one is a block of CSS variables.
+
+A theme is tokens and a few knobs
+
+Notebook is not special-cased anywhere. It is a palette of 45 colors, some numbers for the hand, and a stylesheet that derives everything else from them. A second theme is a block of CSS custom properties that overrides some of those, on <html> or on any subtree, next to a small recipe object for the choices that are not colors. No component is edited.
+
+Edit a theme live
+
+Change any color or knob and the page of real components below re-themes; the contrast table answers at once. Nothing you do here leaves the preview.
+
+Back to Notebook
+Load the finished forest
+Notebook, untouched.
+Trip notes
+Packed for the weekend.
+Where to
+Bring the big umbrella
+Share with Sam
+
+Read the small print or mark it up. Not saved. Saved. Edited a minute ago.
+
+new
+draft
+late
+3 left
+Cancel
+Save
+Delete
+buy more ink!
+Slip --ll-slip
+Kraft
+Desk and paper (6)
+Desk
+the blotter everything lies on
+Paper
+cards, dialogs, the main sheet
+Paper shade
+code chips, muted fills
+Slip
+menus, popovers, tooltips
+Index card
+index-card stock
+Kraft
+envelopes, stitched borders
+Shadow color
+umber in Notebook; the triplet behind every shadow
+Inks (6)
+Ink
+body text, the system's voice
+Ink, soft
+secondary text on the desk
+Ink, muted
+descriptions and hints
+Blue felt
+links, typed input, focus
+Red pencil
+errors and danger
+Green pencil
+ok and added
+Marker and highlighter (4)
+Marker
+the primary action
+Highlighter
+emphasis, selection, hover
+Highlighter, deep
+the highlighter as a mark that must be seen
+Chart series 1
+follows the marker until you set it
+More stocks and rules (9)
+More inks (8)
+Sticky notes (5)
+Stationery accents (8)
+
+Recipe knobs
+
+Wobble
+1
+
+How unsteady the hand is. 0 is a ruler.
+
+Pen weight
+1.7
+
+Every pen's width scales with this (1.7 is Notebook).
+
+Misregistration
+1
+
+How far fills miss their outlines.
+
+Shadow strength
+1
+
+Multiplies every shadow. A dark theme needs about 2.5.
+
+Largest tilt
+2deg
+
+No sheet turns further than this.
+
+Does it still read?
+
+The same math as the build's checker, run on your edits. Every pair the stylesheet's record can recompute from the palette is here.
+
+All 103 pairs hold.3 carry a note.
+
+2 of the build's 105 pairs are not recomputed here: selected text on the highlighter swipe needs the browser to flatten a translucent color.
+
+Nothing to fix. Try pushing the marker toward the paper.
+
+Every pair (103)
+Your block
+Theme name
+Only what you changed
+copy
+[data-theme="my-theme"] {
+
+  /* nothing overridden yet: this is Notebook */
+
+}
+Copy the block
+What a theme is made of
+
+Four tiers of tokens. A theme edits the first, sometimes the third, and never has to touch the other two.
+
+The four tiers of tokens, what is in each and where it is declared
+Tier	Holds	Declared on	Rule
+T0 Palette	surfaces, rules, stickies, inks, accents, tape, the shade triplet	:root	What a theme owns. Hex, one value per material.
+T1 Roles	--background, --primary, --border ... plus paper roles (link, caret, placeholder, syntax)	:root and [data-theme]	Aliases of T0. Recomputed in every scope.
+T2 Recipe knobs	wobble, pen weight, misregistration, tilt, shadow strength, blend	:root, density blocks	Numbers the drawing engine and the CSS read.
+T3 Geometry and motion	spacing, hit size, easings, durations, z-scale	:root, [data-motion]	Durations collapse with --ll-motion.
+What a theme always, usually, sometimes and never overrides
+Always	Every surface (desk, paper, shade, slip, card, graph, kraft, check, pad, photo), every ink (ink, soft, muted, blue, the pencils, red, green, orange-text, focus, link-hover), the shade triplet, and marker, highlighter and highlighter-deep.
+Usually	The rules (rule-blue, rule-red, pad-rule, check-rule and the two ledger inks), the sticky colors, the tape colors, and the eight stationery accents.
+Sometimes	The recipe knobs: wobble, pen weights, misregistration, shadow strength, blend, tilt. And the baked tiles, if the theme bakes others.
+Never in CSS	The shadcn roles, the shadow stacks, gradients, selection, syntax colors: they are derived. Fonts are compile-time; a theme with other typefaces ships its own font items.
+
+Five rules keep a theme "a CSS block and nothing else":
+
+Roles are declared where a re-scope can land. A property that holds var() is computed on the element that declares it, so the color aliases are written on :root and on [data-theme], [data-ll-scope]. A check fails if the two drift.
+Translucent colors are color-mix(), never rgb triplets. The one triplet is --ll-shade, because shadows need an alpha.
+One multiplier for every shadow: --ll-shadow-k. A dark theme sets one number.
+One motion switch: --ll-motion multiplies every duration.
+Per-element inputs (--ll-tilt, --ll-stock, the jitter values) are never set on :root; a component writes them on its own element.
+A worked example: forest
+
+We are not shipping a second theme. This is the process, run on the real checker, so you can do it for yours.
+
+Forest is pale sage felt, warm cream paper, a kraft-colored slip and petrol-teal ink. Each step below adds its declarations to a scratch copy of the stylesheet and runs the same contrast check the build runs. The results are not staged; the first one surprised us too.
+
+1. Start from the slot
+
+The stylesheet already has an empty [data-theme="forest"] block waiting. Nothing is inside it yet, so the theme and Notebook are the same thing. Roles, shadows, gradients, syntax colors, selection and focus all recompute from whatever you put in there; you never touch a component.
+
+looseleaf.css
+[data-theme="forest"] {
+
+}
+2. Surfaces
+
+Pale sage felt for the desk, warm cream for the paper, a kraft-tinted slip. The rules on ruled stocks follow.
+
+Desk
+#cdd2bb
+Desk, deep
+#b6bea0
+Paper
+#f3eee0
+Paper shade
+#e7e0cc
+Slip
+#e7dbbf
+Index card
+#f6f1e1
+Graph paper
+#eef1e2
+Kraft
+#d9c39a
+Guest check
+#e3e7cf
+Order pad
+#f3eddc
+Photo
+#fbf8ee
+Blue rule
+#93a983
+Red rule
+#c98a7a
+Pad rule
+#aebc9c
+Ledger rule
+#8aa47b
+
+The checker now says: 13 of 105 pairs fail.
+
+4.31 : 1
+needs 4.5:
+drawn graphite on paper-shade
+4.43 : 1
+needs 4.5:
+red pencil (error text) on paper
+4.45 : 1
+needs 4.5:
+green pencil (ok text) on paper
+3.74 : 1
+needs 4.5:
+red pencil (error text) on a slip
+…and 9 more.
+Show steps 1–2 in the editor
+3. Inks
+
+The felt tip goes green-black, blue felt becomes petrol teal, and the pencils get a greener gray. Focus follows the blue.
+
+Ink
+#262c24
+Ink, soft
+#454b40
+Ink, muted
+#3f453a
+Blue felt
+#1f5570
+Pencil
+#62625a
+Pencil, text
+#57564f
+Pencil, line
+#7d7c73
+Red pencil
+#943123
+Green pencil
+#385b2e
+Orange text
+#86441a
+Focus
+#1f5570
+Link, hover
+#163f55
+Ledger print
+#3a5b30
+Ledger no
+#a0352a
+
+The checker now says: 4 of 105 pairs fail.
+
+4.30 : 1
+needs 4.5:
+ink label on the terracotta marker (primary button)
+4.30 : 1
+needs 4.5:
+sidebar primary label
+2.87 : 1
+needs 3:
+chart series 1 on paper
+2.42 : 1
+needs 3:
+chart series 1 on a slip (tooltips)
+Show steps 1–3 in the editor
+4. Marker and highlighter
+
+A softer terracotta and a straw-colored highlighter. This is the step the checker will object to.
+
+Marker
+#cf7a3d
+Highlighter
+#e3c86c
+Highlighter, deep
+#8f6d10
+
+The checker now says: 4 of 105 pairs fail.
+
+4.43 : 1
+needs 4.5:
+ink label on the terracotta marker (primary button)
+4.43 : 1
+needs 4.5:
+sidebar primary label
+2.79 : 1
+needs 3:
+chart series 1 on paper
+2.35 : 1
+needs 3:
+chart series 1 on a slip (tooltips)
+Show steps 1–4 in the editor
+5. Shadow color
+
+Shadows are umber in Notebook. In a green room they are green-black. It is one triplet.
+
+--ll-shade
+34 42 28
+
+The checker now says: 4 of 105 pairs fail.
+
+4.43 : 1
+needs 4.5:
+ink label on the terracotta marker (primary button)
+4.43 : 1
+needs 4.5:
+sidebar primary label
+2.79 : 1
+needs 3:
+chart series 1 on paper
+2.35 : 1
+needs 3:
+chart series 1 on a slip (tooltips)
+Show steps 1–5 in the editor
+6. Fix what the checker found
+
+Lighten the marker until the ink label reads, and give the chart its own darker orange.
+
+Marker
+#d07d41
+Chart series 1
+#ac6b38
+
+The checker now says: all 105 pairs hold.
+
+Show steps 1–6 in the editor
+7. The parts that are not CSS
+
+Two of forest's choices are not colors. The hand is a little steadier (--ll-wobble: 0.8, which is a knob, so it lives in the block), and its sheets are deckled instead of cut. An edge profile is not a variable: it is a prop, so a theme sets it once in a wrapper (or in the recipe object it passes the provider) and nobody repeats it.
+
+components/forest-paper.tsx
+copy
+import { Paper, type PaperProps } from "@/components/ui/paper"
+
+export function ForestPaper({ edge = "deckle", ...props }: PaperProps) {
+
+  return <Paper edge={edge} {...props} />
+
+}
+The lesson in step 6
+
+The marker does two jobs: it is a fill under an ink label (which wants it light) and, as --chart-1, a line on paper (which wants it dark). On Notebook's paper the two just fit; on forest's there is no single orange that does both. So the theme lightens the marker and gives the chart its own darker orange. Darkening the marker alone, which is what you might try first, makes the label worse.
+
+Notebook and forest, side by side
+
+Notebook
+
+Trip notes
+Packed for the weekend.
+Where to
+Bring the big umbrella
+Share with Sam
+
+Read the small print or mark it up. Not saved. Saved. Edited a minute ago.
+
+new
+draft
+late
+3 left
+Cancel
+Save
+Delete
+buy more ink!
+Slip --ll-slip
+Kraft
+
+Forest
+
+Trip notes
+Packed for the weekend.
+Where to
+Bring the big umbrella
+Share with Sam
+
+Read the small print or mark it up. Not saved. Saved. Edited a minute ago.
+
+new
+draft
+late
+3 left
+Cancel
+Save
+Delete
+buy more ink!
+Slip --ll-slip
+Kraft
+The finished block
+copy
+[data-theme="forest"] {
+
+  --ll-desk: #cdd2bb;
+
+  --ll-paper: #f3eee0;
+
+  --ll-paper-shade: #e7e0cc;
+
+  --ll-slip: #e7dbbf;
+
+  --ll-card: #f6f1e1;
+
+  --ll-kraft: #d9c39a;
+
+  --ll-ink: #262c24;
+
+  --ll-ink-soft: #454b40;
+
+  --ll-ink-muted: #3f453a;
+
+  --ll-ink-you: #1f5570;
+
+  --ll-red: #943123;
+
+  --ll-green: #385b2e;
+
+  --ll-marker: #d07d41;
+
+  --ll-hi: #e3c86c;
+
+  --ll-hi-deep: #8f6d10;
+
+  --chart-1: #ac6b38;
+
+  --ll-desk-deep: #b6bea0;
+
+  --ll-graph: #eef1e2;
+
+  --ll-check: #e3e7cf;
+
+  --ll-pad: #f3eddc;
+
+  --ll-photo: #fbf8ee;
+
+  --ll-rule-blue: #93a983;
+
+  --ll-rule-red: #c98a7a;
+
+  --ll-pad-rule: #aebc9c;
+
+  --ll-check-rule: #8aa47b;
+
+  --ll-pencil: #62625a;
+
+  --ll-pencil-text: #57564f;
+
+  --ll-pencil-mark: #7d7c73;
+
+  --ll-orange-text: #86441a;
+
+  --ll-focus: #1f5570;
+
+  --ll-link-hover: #163f55;
+
+  --ll-check-ink: #3a5b30;
+
+  --ll-check-no: #a0352a;
+
+  --ll-shade: 34 42 28;
+
+  --ll-wobble: 0.8;
+
+}
+Recipe knobs
+
+The numbers the drawing engine and the stylesheet read. Some are read by the drawing engine, some by CSS, and a few are declared and waiting; the table says which, from a scan of the source.
+
+The recipe knobs, their Notebook value and what reads them
+Knob	Notebook	Read by	Meaning
+--ll-wobble	1	TypeScript (the provider, components)	1 = felt-tip hand; lower is a steadier hand
+--ll-stroke-fine	1.7	TypeScript (the provider, components)	fine-liner weight class
+--ll-stroke-brush	3.2	nobody yet	brush weight class
+--ll-bleed	6	TypeScript (the provider, components)	ink overshoot padding around a control
+--ll-bleed-loop	11	nobody yet	padding for hand-drawn loops and rings
+--ll-bleed-focus	10	nobody yet	focus ring bleed; the ring never changes layout
+--ll-misreg-sm	3.2	nobody yet	marker fill misses the outline by this much
+--ll-misreg-md	4.6	nobody yet	
+--ll-misreg-lg	6	nobody yet	
+--ll-misreg-k	1	the stylesheet and TypeScript	effective misregistration = --ll-misreg-* x this (0 in calm)
+--ll-jitter-k	1	the stylesheet and TypeScript	per-word jitter strength (0 in calm and reduced motion)
+--ll-tilt-max	2deg	the stylesheet and TypeScript	no sheet is turned further than this
+--ll-tilt-turn	0.6deg	nobody yet	typical turn of a page-sized sheet
+--ll-hover-tilt	-0.9deg	the stylesheet and TypeScript	what a hovered control's drawing turns by
+--ll-hover-misreg	0.35	the stylesheet	hover moves each fill further along its misregistration vector by this share (x1.35)
+--ll-press-misreg	-0.78	the stylesheet	pressed pulls it back into register (x.22)
+--ll-press-sink	1px	the stylesheet and TypeScript	how far a pressed control's drawing sinks
+--ll-shadow-k	1	the stylesheet and TypeScript	multiplies every shadow alpha (dark themes: ~2.5)
+--ll-grain	1	nobody yet	opacity multiplier of pen grain masks
+--ll-blend	multiply	the stylesheet and TypeScript	marker and highlighter blend mode (dark themes: normal)
+
+The engine reads its knobs once per theme change: wobble, misreg, bleed and the pen width come from getComputedStyle on the provider's wrapper and again whenever data-theme, density, motion or direction changes. The first render (server and hydration) always uses Notebook's numbers, so hydration is exact and Notebook never redraws.
+
+A dark theme is a different material system, not a recolor: opaque pens (--ll-blend: normal), stronger shadows (--ll-shadow-k around 2.5) and a desk lighter than the paper. It is not started; the shadcn .dark class is not used by any Looseleaf token.
+
+Shipping your own
+Put the block after looseleaf.css (same specificity, later wins) or fill a slot in it. Every name must already exist in the base; a checker rejects a typo.
+Run the contrast record for your theme by name and fix what it lists. The scripts below live in the Looseleaf repository (tools/), not in what the registry installs; the editor above runs the same math in the browser, so it works from anywhere.
+Render the palette sheet and look at it.
+Put data-theme="forest" on <html>, or on a subtree. Density and motion are independent attributes.
+Check a theme (from a checkout of the repository)
+copy
+node tools/lookdev/tokens.mjs --check                # names exist, role blocks agree
+
+node tools/check-tokens.mjs --all                    # every contrast pair, in every theme scope
+
+node tools/lookdev/palette.mjs --theme forest        # the swatch sheet, with the numbers
+Using it
+copy
+<html data-theme="forest">…</html>
+
+<section data-theme="forest">
+
+  <InkProvider theme="forest" knobs={{ wobble: 0.8 }}>…</InkProvider>
+
+</section>
+Related
+
+Where to go from here.
+
+Color
+The palette a theme replaces, and its contrast record.
+Pens
+What the wobble and width knobs do.
+Paper
+The stocks and edges a theme can recut.
+Density
+The other axis: a theme and a density are independent.
+Card
+The component the preview is built around.
+Previous
+[
+Accessibility
+
+On this page
+
+A theme is tokens and a few knobs
+Edit a theme live
+What a theme is made of
+A worked example: forest
+Recipe knobs
+Shipping your own
+Related

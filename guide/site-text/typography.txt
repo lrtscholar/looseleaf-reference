@@ -1,0 +1,371 @@
+Foundations
+
+Typography
+
+Four handwriting-and-typewriter faces, real DOM text on real baselines.
+
+Four faces, one page
+
+Three hands and one typewriter. Every word is real text on a real baseline: nothing on this page is an image of writing.
+
+UI text and prose
+
+Kevin Sans Hand
+
+Sphinx of black quartz, judge my vow.
+
+Aa Bb Cc Dd Ee Ff Gg 0123456789 & ? !
+
+Class
+font-hand
+Token
+--font-hand
+Weights
+400, 700
+License
+MIT
+
+Reach for it: Labels, buttons, menus, body text. One even, monoline hand, set at 88 percent so a 17 px line sits in an interface like a text face.
+
+Not for: Anything below 14 px: the letters are wide and the strokes are thin.
+
+Titles, notes and numbers
+
+Kevin Sans Script
+
+Sphinx of black quartz, judge my vow.
+
+Aa Bb Cc Dd Ee Ff Gg 0123456789 & ? !
+
+Class
+font-script
+Token
+--font-script
+Weights
+400, 700
+License
+MIT
+
+Reach for it: Page and card titles, margin notes, big figures. The same hand set at 75 percent, so a title keeps its line; size it up about a fifth where the hand would stand.
+
+Not for: Paragraphs. A title is lovely for a line and tiring for ten.
+
+Stamps, kickers and receipts
+
+Kevin Sans Type
+
+Sphinx of black quartz, judge my vow.
+
+Aa Bb Cc Dd Ee Ff Gg 0123456789 & ? !
+
+Class
+font-type
+Token
+--font-type
+Weights
+400, 700
+License
+MIT
+
+Reach for it: Kickers above a title, stamps, receipts, small labels in capitals. Upper case wants a little letter-spacing.
+
+Not for: Long runs of capitals: they are for a word or two.
+
+Code, keys and values
+
+IBM Plex Mono
+
+Sphinx of black quartz, judge my vow.
+
+Aa Bb Cc Dd Ee Ff Gg 0123456789 & ? !
+
+Class
+font-mono
+Token
+--font-mono
+Weights
+400, 500
+License
+SIL OFL 1.1
+
+Reach for it: Code, kbd, token names, anything that has to line up. The one face that is not handwriting, on purpose.
+
+Not for: Decoration. If it is not code or a value, it belongs to one of the other three.
+
+The fonts come from Fontsource, so nothing loads from a third-party server. The registry ships the same four families as font items; a site that installs Looseleaf gets them without touching a stylesheet.
+
+The scale
+
+Eleven steps, all of them components in typography.tsx. Body text is 17 px in the hand; titles are in the script role, sized up to match.
+
+H1
+
+Script 48 / 1.02, bold, hand rule
+
+Notes on keeping a notebook
+
+H2
+
+Script 36 / 1.08, bold, hand rule
+
+What goes in the margin
+
+H3
+
+Script 30 / 1.25, bold
+
+A word from someone who knew
+
+H4
+
+Hand 20 / 1.375, bold
+
+Small headings are in the hand
+
+Lead
+
+Hand 20 / 1.55, muted
+
+A notebook is a small argument you have with yourself.
+
+P
+
+Hand 17 / 1.7
+
+Most of what I remember from a book is in the margins: an arrow, a question mark, a small argument with a dead author.
+
+Large
+
+Hand 18, bold
+
+Large is for the line that matters
+
+Small
+
+Hand 14, bold
+
+Small print, still 14
+
+Muted
+
+Hand 14, muted ink
+
+Dates, captions and the second line of a list.
+
+InlineCode
+
+Plex Mono .85em, paper-shade chip
+
+Run npm run notes to see it.
+
+Blockquote
+
+Script 24 / 1.35, marker rule
+
+The best time to write it down was when it happened.
+
+Headings balance their lines and paragraphs use text-wrap: pretty, both set once in the base layer. The h1 and h2 rules under a title are three different hand-drawn masks, chosen by seed, so two headings on a page never carry the same line.
+
+Handwriting has manners
+
+A hand font is not a neutral font with a wobble. Three things go wrong if you treat it like one.
+
+Ink room
+
+Handwriting overhangs its advance width by a pixel or three. Anything that clips text (a pill, an ellipsis, a tab) needs a little room at the end.
+
+Zoom the type
+56 px
+
+Face
+
+Script
+Hand
+Lovely stuff
+A clipped label, as it comes: the box is exactly as wide as the letters' advance widths, so the last one loses its overhang.
+Lovely stuff
+With ll-ink-room: 0.2 em of room at the end, given back with a negative margin, so the layout does not move.
+Jitter
+
+Every word sits a hair off the baseline by a seeded amount, like a line written quickly. It is for notes, captions and titles, never for long reading.
+
+Strength
+1.0×
+
+The strength prop: 1 is the default hand, 2 a hurried one.
+
+Density around it
+
+comfortable
+compact
+calm
+Reduced motion
+
+Jitter is decoration, so a person who asked for less motion gets straight words.
+
+ask sam about the pond, and bring the big umbrella!
+
+The words stay ordinary inline text, so the line wraps, selects, copies and reads aloud as usual. Calm density and reduced motion both set --ll-jitter-k to zero and the words straighten.
+
+Sizes and floors
+
+Kevin Sans Hand, one size per line
+
+12 px — too small for a label
+13 px — too small for a label
+14 px — the floor for labels
+15 px — the quick brown fox
+16 px — the floor for input text on touch
+17 px — the quick brown fox
+18 px — the quick brown fox
+
+Equal visual size
+
+Hand 16 px: the reference.
+
+Script 16 px: visibly smaller.
+
+Script 20 px: about the same as Hand 16.
+
+The script role is set smaller (75 percent against 88). Size it up about a fifth (×1.2) when it stands where the hand would.
+
+The smallest size each kind of text may use
+Text	Floor	Why
+Labels and buttons	14 px	Kevin Sans runs wide for its size, and its thin strokes disappear below this.
+Input text on touch	16 px	Anything smaller makes iOS zoom the page when the field is focused.
+Chart axes and ticks	12 px	A smaller size is allowed here, and only for numbers.
+Code, token names and captions	12 px	Plex Mono has a large x-height and even strokes, so it holds up smaller than the hands. Never for a label or a button.
+Hit targets	24 px	The DOM box, not the drawing. The drawing may be smaller than the target, never larger.
+Numbers
+
+Prices, tallies and stats have to line up. Which face you set them in decides whether they do.
+
+Hand
+
+1,284.50
+640.00
+17.25
+1,111.11
+8.00
+
+equal: every figure is 0.74 em, so the decimal points line up
+
+Script bold
+
+1,284.50
+640.00
+17.25
+1,111.11
+8.00
+
+equal too: bold figures share one width
+
+Type
+
+1,284.50
+640.00
+17.25
+1,111.11
+8.00
+
+equal: ready for receipts
+
+Plex Mono
+
+1,284.50
+640.00
+17.25
+1,111.11
+8.00
+
+monospaced
+
+ll-num asks the font for tabular, lining figures (font-variant-numeric: tabular-nums lining-nums). Kevin Sans does not need the features: its figures are drawn to one width, so columns of money line up in any role. Plex Mono is monospaced. Right-align a column, and keep the class on so a theme with a different face is covered.
+
+Riso titles
+
+A display title can be printed slightly off register, as if a second color went through the press. It is one text-shadow, so the words stay text.
+
+Looseleaf
+
+--ll-riso: marker
+
+Looseleaf
+
+--ll-riso: blue felt
+
+Looseleaf
+
+--ll-riso: red pencil
+
+Looseleaf
+
+--ll-riso: teal
+
+Set --ll-riso on a title or a whole section to change the second color. The offset is multiplied by the misregistration knob, so calm density prints it dead on.
+
+Try your own words
+
+Set a line, then copy the classes. The preview uses inline styles (Tailwind cannot invent a class at runtime); the code below is what you would write.
+
+Your words
+
+Face
+
+Kevin Sans Hand
+Kevin Sans Script
+Kevin Sans Type
+IBM Plex Mono
+Size
+40 px
+Line height
+1.25
+Letter spacing
+0.00 em
+
+Weight
+
+400
+700
+Riso offset
+Hand jitter
+
+Pencil, ink and a little tea.
+
+The same line in your code
+copy
+<p className="font-script text-[40px] leading-[1.25] font-bold text-ink">
+
+  Pencil, ink and a little tea.
+
+</p>
+Related
+
+Where to go from here.
+
+Color
+Which ink each piece of text is written in.
+Density
+Where jitter and the wobble switch off.
+Motion
+Soak, the way new text arrives.
+Typography
+The components in the scale, with props.
+Handwritten
+Per-word jitter as a component.
+Previous
+[
+Color
+Next
+]
+Pens
+
+On this page
+
+Four faces, one page
+The scale
+Handwriting has manners
+Numbers
+Riso titles
+Try your own words
+Related

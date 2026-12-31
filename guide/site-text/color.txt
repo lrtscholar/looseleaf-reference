@@ -1,0 +1,833 @@
+Foundations
+
+Color
+
+Ink, pencil, marker and highlighter on cream paper. Loud colors stay in the decoration layer.
+
+Color means who wrote it
+
+In a real notebook nobody picks color for decoration. The brown-black felt tip is the voice of the page. Blue is you. A pencil in the margin is a note, a red one is a correction, a green one says fine. The terracotta marker means do this and the yellow highlighter means look here.
+
+Looseleaf keeps to that. The loud stationery colors (tomato, teal, bubblegum) exist too, but only where a bright color cannot be mistaken for meaning: stickers, washi tape, badges, avatars and chart fills.
+
+Ink is the voice of the page: body text, headings, everything the system says.
+
+Blue felt
+ is you: links, what you typed, the focus ring.
+
+Graphite is a note in the margin: hints, meta, hairlines.
+
+Red pencil
+ corrects: errors and danger.
+
+Green pencil says fine: ok, added, done.
+
+Terracotta marker
+ means do this: the primary action.
+
+Yellow highlighter
+ means look here: emphasis, selection, hover.
+
+The palette
+
+Every color is a custom property, and every value below was read from the stylesheet when this page was built. Click a chip to copy its var().
+
+Surfaces
+
+Cream paper on a sage desk. The paper is lighter than the desk on purpose (1.95 : 1), so a sheet always reads as a sheet.
+
+Desk
+--ll-desk
+#a8c8bb
+the blotter everything lies on
+ink on it
+8.49 : 1 AAA
+bg-desk
+Desk, deep
+--ll-desk-deep
+#93b4a7
+vignette and desk edges
+ink on it
+6.80 : 1 AA
+bg-desk-deep
+Paper
+--ll-paper
+#f8f5ee
+cards, dialogs, the main sheet
+ink on it
+14.06 : 1 AAA
+bg-paper
+Paper shade
+--ll-paper-shade
+#ece6da
+code chips, muted fills
+ink on it
+12.32 : 1 AAA
+bg-paper-shade
+Slip
+--ll-slip
+#fbf8f1
+menus, popovers, tooltips
+ink on it
+14.43 : 1 AAA
+bg-slip
+Index card
+--ll-card
+#fbf6e9
+index-card stock
+ink on it
+14.19 : 1 AAA
+bg-index-card
+Graph paper
+--ll-graph
+#f4f7ef
+graph and dot-grid stocks
+ink on it
+14.14 : 1 AAA
+bg-graph
+Kraft
+--ll-kraft
+#dcc8a3
+envelopes, stitched borders
+ink on it
+9.36 : 1 AAA
+bg-kraft
+Guest check
+--ll-check
+#dfe9d8
+ledger green
+ink on it
+12.24 : 1 AAA
+bg-check
+Order pad
+--ll-pad
+#f8f2de
+the sidebar
+ink on it
+13.67 : 1 AAA
+bg-pad
+Photo
+--ll-photo
+#fffdf6
+polaroid border, sticker border
+ink on it
+15.04 : 1 AAA
+bg-photo
+Blue rule
+--ll-rule-blue
+#8fb0d4
+index-card ruling
+ink on it
+6.80 : 1 AA
+bg-rule-blue
+Red rule
+--ll-rule-red
+#d9776a
+index-card header line
+ink on it
+4.96 : 1 AA
+bg-rule-red
+Pad rule
+--ll-pad-rule
+#b2c3dc
+sidebar ruling
+ink on it
+8.55 : 1 AAA
+bg-pad-rule
+Ledger rule
+--ll-check-rule
+#7fa37c
+ledger ruling
+ink on it
+5.42 : 1 AA
+bg-check-rule
+Yellow
+--ll-sticky-yellow
+#f7e38a
+the classic
+ink on it
+11.89 : 1 AAA
+bg-sticky-yellow
+Green
+--ll-sticky-green
+#cfe6a8
+sage sticky
+ink on it
+11.33 : 1 AAA
+bg-sticky-green
+Orange
+--ll-sticky-orange
+#f7c08e
+apricot sticky
+ink on it
+9.39 : 1 AAA
+bg-sticky-orange
+Pink
+--ll-sticky-pink
+#f6b8b0
+salmon sticky
+ink on it
+9.04 : 1 AAA
+bg-sticky-pink
+Blue
+--ll-sticky-blue
+#bcd8f0
+powder-blue sticky
+ink on it
+10.37 : 1 AAA
+bg-sticky-blue
+Inks
+
+Each pen has one job. Blue and the pencils are the ones you will meet most often as text.
+
+Ink
+--ll-ink
+#2a2420
+body text, the system's voice
+on paper
+14.06 : 1 AAA
+on desk
+8.49 : 1 AAA
+bg-ink
+Ink, soft
+--ll-ink-soft
+#4a423b
+secondary text on the desk
+on paper
+9.04 : 1 AAA
+on desk
+5.46 : 1 AA
+bg-ink-soft
+Ink, muted
+--ll-ink-muted
+#4a433c
+descriptions and hints
+on paper
+8.93 : 1 AAA
+on desk
+5.39 : 1 AA
+bg-ink-muted
+Blue felt
+--ll-ink-you
+#2c4f9e
+links, typed input, focus
+on paper
+7.09 : 1 AAA
+on desk
+4.28 : 1 large text only
+bg-ink-you
+Pencil
+--ll-pencil
+#6b6660
+drawn meta marks, large text
+on paper
+5.22 : 1 AA
+on desk
+3.15 : 1 large text only
+bg-pencil
+Pencil, text
+--ll-pencil-text
+#5a554e
+graphite that is safe as small text
+on paper
+6.78 : 1 AA
+on desk
+4.09 : 1 large text only
+bg-pencil-text
+Pencil, line
+--ll-pencil-mark
+#8e887f
+borders and hairlines, never text
+on paper
+3.23 : 1 large text only
+on desk
+1.95 : 1 below 3 : 1
+bg-pencil-mark
+Red pencil
+--ll-red
+#c2412d
+errors and danger
+on paper
+4.72 : 1 AA
+on desk
+2.85 : 1 below 3 : 1
+bg-red
+Green pencil
+--ll-green
+#3b7a4b
+ok and added
+on paper
+4.74 : 1 AA
+on desk
+2.86 : 1 below 3 : 1
+bg-green
+Marker
+--ll-marker
+#df6b3c
+the primary action
+on paper
+3.06 : 1 large text only
+on desk
+1.85 : 1 below 3 : 1
+bg-marker
+Orange text
+--ll-orange-text
+#a4502a
+working and warm status text
+on paper
+5.13 : 1 AA
+on desk
+3.10 : 1 large text only
+bg-orange-text
+Highlighter
+--ll-hi
+#f8dc4c
+emphasis, selection, hover
+on paper
+1.26 : 1 below 3 : 1
+on desk
+1.32 : 1 below 3 : 1
+bg-hi
+Highlighter, deep
+--ll-hi-deep
+#a87f0c
+the highlighter as a mark that must be seen
+on paper
+3.38 : 1 large text only
+on desk
+2.04 : 1 below 3 : 1
+bg-hi-deep
+Focus
+--ll-focus
+#2c4f9e
+the drawn focus ring
+on paper
+7.09 : 1 AAA
+on desk
+4.28 : 1 large text only
+bg-focus
+Link, hover
+--ll-link-hover
+#1f3b7a
+the darker blue
+on paper
+9.82 : 1 AAA
+on desk
+5.93 : 1 AA
+bg-link-hover
+Ledger print
+--ll-check-ink
+#2f6b45
+ink printed on the ledger
+on paper
+5.83 : 1 AA
+on desk
+3.52 : 1 large text only
+bg-check-ink
+Ledger no
+--ll-check-no
+#b23a28
+the red printed on the ledger
+on paper
+5.47 : 1 AA
+on desk
+3.30 : 1 large text only
+bg-check-no
+Stationery accents
+
+Decoration only. Ink on tomato and grape is 3.95 : 1, so sticker lettering there stays large or dark.
+
+tomato
+--ll-tomato
+#e8483a
+decoration only: stickers, washi, badges, chart fills
+ink label
+3.95 : 1 large text only
+bg-tomato
+tangerine
+--ll-tangerine
+#f59a2f
+decoration only: stickers, washi, badges, chart fills
+ink label
+6.96 : 1 AA
+bg-tangerine
+lemon
+--ll-lemon
+#fbd63a
+decoration only: stickers, washi, badges, chart fills
+ink label
+10.78 : 1 AAA
+bg-lemon
+grass
+--ll-grass
+#5db85c
+decoration only: stickers, washi, badges, chart fills
+ink label
+6.18 : 1 AA
+bg-grass
+teal
+--ll-teal
+#2fb1a3
+decoration only: stickers, washi, badges, chart fills
+ink label
+5.79 : 1 AA
+bg-teal
+sky
+--ll-sky
+#4aa8e8
+decoration only: stickers, washi, badges, chart fills
+ink label
+5.87 : 1 AA
+bg-sky
+grape
+--ll-grape
+#8f6fd6
+decoration only: stickers, washi, badges, chart fills
+ink label
+3.95 : 1 large text only
+bg-grape
+bubblegum
+--ll-bubblegum
+#f38bb8
+decoration only: stickers, washi, badges, chart fills
+ink label
+6.70 : 1 AA
+bg-bubblegum
+Roles: shadcn's names, our colors
+
+A shadcn project already speaks in --background, --primary and --border. Those names stay; each one is an alias of a palette token, so a theme only ever changes the palette.
+
+Each shadcn role, the Looseleaf token it follows, its color and the contrast that matters for it
+Role	Follows	Color	What it has to clear
+--background	var(--ll-desk)	
+#a8c8bb
+	
+on paper
+1.66 : 1 below 3 : 1
+
+--card	var(--ll-paper)	
+#f8f5ee
+	
+Aa label
+14.06 : 1 AAA
+
+--popover	var(--ll-slip)	
+#fbf8f1
+	
+Aa label
+14.43 : 1 AAA
+
+--primary	var(--ll-marker)	
+#df6b3c
+	
+Aa label
+4.60 : 1 AA
+
+--secondary	color-mix(in srgb, var(--ll-hi) 35%, var(--ll-paper))	
+#f8ecb5
+	
+Aa label
+12.87 : 1 AAA
+
+--muted	var(--ll-paper-shade)	
+#ece6da
+	
+Aa label
+7.83 : 1 AAA
+
+--accent	color-mix(in srgb, var(--ll-hi) 62%, var(--ll-paper))	
+#f8e68a
+	
+Aa label
+12.16 : 1 AAA
+
+--destructive	var(--ll-red)	
+#c2412d
+	
+Aa label
+4.84 : 1 AA
+
+--sidebar	var(--ll-pad)	
+#f8f2de
+	
+Aa label
+13.67 : 1 AAA
+
+--sidebar-primary	var(--ll-marker)	
+#df6b3c
+	
+Aa label
+4.60 : 1 AA
+
+--sidebar-accent	color-mix(in srgb, var(--ll-hi) 40%, var(--ll-pad))	
+#f8e9a4
+	
+Aa label
+12.53 : 1 AAA
+
+--border	var(--ll-pencil-mark)	
+#8e887f
+	
+on paper
+3.23 : 1 large text only
+
+--input	var(--ll-pencil-mark)	
+#8e887f
+	
+on paper
+3.23 : 1 large text only
+
+--ring	var(--ll-focus)	
+#2c4f9e
+	
+on paper
+7.09 : 1 AAA
+
+--chart-1	var(--ll-marker)	
+#df6b3c
+	
+on paper
+3.06 : 1 large text only
+
+--chart-2	var(--ll-ink-you)	
+#2c4f9e
+	
+on paper
+7.09 : 1 AAA
+
+--chart-3	var(--ll-green)	
+#3b7a4b
+	
+on paper
+4.74 : 1 AA
+
+--chart-4	var(--ll-hi-deep)	
+#a87f0c
+	
+on paper
+3.38 : 1 large text only
+
+--chart-5	var(--ll-grape)	
+#8f6fd6
+	
+on paper
+3.56 : 1 large text only
+
+--sidebar-border	var(--ll-pad-rule)	
+#b2c3dc
+	
+on paper
+1.64 : 1 below 3 : 1
+Why the marker is the primary
+
+--primary is the terracotta marker with an ink label on it: 4.60 : 1 as a flat fill, and that flat color is what the token check measures. The button lays the fill down as two overlapping marker sweeps, and where they overlap the pigment is darker, which gives the label a little less than 4.60 : 1 there. Nobody has measured the rendered pixels yet; if you need headroom on a theme, lighten the marker before you touch the label.
+
+Contrast, measured
+
+105 pairs are checked by the QA gate: 102 clear their line and 3 carry a note. Nothing below was rounded in our favour.
+
+Check any two colors
+
+Foreground
+Desk (--ll-desk)
+Desk, deep (--ll-desk-deep)
+Paper (--ll-paper)
+Paper shade (--ll-paper-shade)
+Slip (--ll-slip)
+Index card (--ll-card)
+Graph paper (--ll-graph)
+Kraft (--ll-kraft)
+Guest check (--ll-check)
+Order pad (--ll-pad)
+Photo (--ll-photo)
+Blue rule (--ll-rule-blue)
+Red rule (--ll-rule-red)
+Pad rule (--ll-pad-rule)
+Ledger rule (--ll-check-rule)
+Yellow (--ll-sticky-yellow)
+Green (--ll-sticky-green)
+Orange (--ll-sticky-orange)
+Pink (--ll-sticky-pink)
+Blue (--ll-sticky-blue)
+Ink (--ll-ink)
+Ink, soft (--ll-ink-soft)
+Ink, muted (--ll-ink-muted)
+Blue felt (--ll-ink-you)
+Pencil (--ll-pencil)
+Pencil, text (--ll-pencil-text)
+Pencil, line (--ll-pencil-mark)
+Red pencil (--ll-red)
+Green pencil (--ll-green)
+Marker (--ll-marker)
+Orange text (--ll-orange-text)
+Highlighter (--ll-hi)
+Highlighter, deep (--ll-hi-deep)
+Focus (--ll-focus)
+Link, hover (--ll-link-hover)
+Ledger print (--ll-check-ink)
+Ledger no (--ll-check-no)
+tomato (--ll-tomato)
+tangerine (--ll-tangerine)
+lemon (--ll-lemon)
+grass (--ll-grass)
+teal (--ll-teal)
+sky (--ll-sky)
+grape (--ll-grape)
+bubblegum (--ll-bubblegum)
+background (--background)
+foreground (--foreground)
+card (--card)
+card foreground (--card-foreground)
+popover (--popover)
+popover foreground (--popover-foreground)
+primary (--primary)
+primary foreground (--primary-foreground)
+secondary (--secondary)
+secondary foreground (--secondary-foreground)
+muted (--muted)
+muted foreground (--muted-foreground)
+accent (--accent)
+accent foreground (--accent-foreground)
+destructive (--destructive)
+destructive foreground (--destructive-foreground)
+border (--border)
+input (--input)
+ring (--ring)
+Chart series 1 (--chart-1)
+chart 2 (--chart-2)
+chart 3 (--chart-3)
+chart 4 (--chart-4)
+chart 5 (--chart-5)
+sidebar (--sidebar)
+sidebar foreground (--sidebar-foreground)
+sidebar primary (--sidebar-primary)
+sidebar primary foreground (--sidebar-primary-foreground)
+sidebar accent (--sidebar-accent)
+sidebar accent foreground (--sidebar-accent-foreground)
+sidebar border (--sidebar-border)
+sidebar ring (--sidebar-ring)
+Swap
+Background
+Desk (--ll-desk)
+Desk, deep (--ll-desk-deep)
+Paper (--ll-paper)
+Paper shade (--ll-paper-shade)
+Slip (--ll-slip)
+Index card (--ll-card)
+Graph paper (--ll-graph)
+Kraft (--ll-kraft)
+Guest check (--ll-check)
+Order pad (--ll-pad)
+Photo (--ll-photo)
+Blue rule (--ll-rule-blue)
+Red rule (--ll-rule-red)
+Pad rule (--ll-pad-rule)
+Ledger rule (--ll-check-rule)
+Yellow (--ll-sticky-yellow)
+Green (--ll-sticky-green)
+Orange (--ll-sticky-orange)
+Pink (--ll-sticky-pink)
+Blue (--ll-sticky-blue)
+Ink (--ll-ink)
+Ink, soft (--ll-ink-soft)
+Ink, muted (--ll-ink-muted)
+Blue felt (--ll-ink-you)
+Pencil (--ll-pencil)
+Pencil, text (--ll-pencil-text)
+Pencil, line (--ll-pencil-mark)
+Red pencil (--ll-red)
+Green pencil (--ll-green)
+Marker (--ll-marker)
+Orange text (--ll-orange-text)
+Highlighter (--ll-hi)
+Highlighter, deep (--ll-hi-deep)
+Focus (--ll-focus)
+Link, hover (--ll-link-hover)
+Ledger print (--ll-check-ink)
+Ledger no (--ll-check-no)
+tomato (--ll-tomato)
+tangerine (--ll-tangerine)
+lemon (--ll-lemon)
+grass (--ll-grass)
+teal (--ll-teal)
+sky (--ll-sky)
+grape (--ll-grape)
+bubblegum (--ll-bubblegum)
+background (--background)
+foreground (--foreground)
+card (--card)
+card foreground (--card-foreground)
+popover (--popover)
+popover foreground (--popover-foreground)
+primary (--primary)
+primary foreground (--primary-foreground)
+secondary (--secondary)
+secondary foreground (--secondary-foreground)
+muted (--muted)
+muted foreground (--muted-foreground)
+accent (--accent)
+accent foreground (--accent-foreground)
+destructive (--destructive)
+destructive foreground (--destructive-foreground)
+border (--border)
+input (--input)
+ring (--ring)
+Chart series 1 (--chart-1)
+chart 2 (--chart-2)
+chart 3 (--chart-3)
+chart 4 (--chart-4)
+chart 5 (--chart-5)
+sidebar (--sidebar)
+sidebar foreground (--sidebar-foreground)
+sidebar primary (--sidebar-primary)
+sidebar primary foreground (--sidebar-primary-foreground)
+sidebar accent (--sidebar-accent)
+sidebar accent foreground (--sidebar-accent-foreground)
+sidebar border (--sidebar-border)
+sidebar ring (--sidebar-ring)
+
+Small print, 13 px. The quick brown fox jumps over the lazy dog.
+
+Body text, 17 px. Pencil, ink and a little tea.
+
+Large, 30 px script
+
+Contrast ratio
+4.28 : 1
+
+Large text and marks only.
+
+Body text, AAA
+no (7)
+Body text, AA
+no (4.5)
+Large text and drawn marks
+pass (3)
+
+The record is what node tools/check-tokens.mjs runs. Every pair is re-run inside each theme scope, so a theme cannot ship a label nobody can read. The two kinds of note to look for:
+
+info rows are true but not failures: red pencil sits at 4.13 : 1 on paper-shade, so errors belong on paper, not on muted fills.
+The tomato and grape stickers are 3.95 : 1 with an ink label. That is why sticker lettering stays large or dark.
+Print every row, for every theme scope
+copy
+node tools/check-tokens.mjs --all
+Body text: ink on every stock (AAA) (19 pairs)
+Body text: ink on every stock (AAA)
+Sample	Pair	Ratio	Needs	Result	What it protects
+Aa	foreground
+on background	8.49 : 1	7	ok	ink on the desk (text straight on the desk: ink / ink-soft / muted only)
+Aa	card-foreground
+on card	14.06 : 1	7	ok	ink on paper
+Aa	popover-foreground
+on popover	14.43 : 1	7	ok	ink on a slip (menus, popovers)
+Aa	--ll-ink
+on --ll-paper-shade	12.32 : 1	7	ok	ink on paper-shade (code chips, muted fills)
+Aa	--ll-ink
+on --ll-slip	14.43 : 1	7	ok	ink on slip
+Aa	--ll-ink
+on --ll-card	14.19 : 1	7	ok	ink on index card
+Aa	--ll-ink
+on --ll-graph	14.14 : 1	7	ok	ink on graph paper
+Aa	--ll-ink
+on --ll-kraft	9.36 : 1	7	ok	ink on kraft
+Aa	--ll-ink
+on --ll-check	12.24 : 1	7	ok	ink on ledger
+Aa	--ll-ink
+on --ll-pad	13.67 : 1	7	ok	ink on pad (sidebar)
+Aa	--ll-ink
+on --ll-photo	15.04 : 1	7	ok	ink on photo border
+Aa	--ll-ink
+on --ll-sticky-yellow	11.89 : 1	7	ok	ink on a yellow sticky note
+Aa	--ll-ink
+on --ll-sticky-green	11.33 : 1	7	ok	ink on a green sticky note
+Aa	--ll-ink
+on --ll-sticky-orange	9.39 : 1	7	ok	ink on an orange sticky note
+Aa	--ll-ink
+on --ll-sticky-pink	9.04 : 1	7	ok	ink on a pink sticky note
+Aa	--ll-ink
+on --ll-sticky-blue	10.37 : 1	7	ok	ink on a blue sticky note
+Aa	--ll-ink
+on --ll-hi	11.18 : 1	7	ok	ink on highlighter yellow
+Aa	--ll-selection-text
+on --ll-hi-select	12.16 : 1	7	ok	selected text on paper (highlighter at 62% flattened onto paper)
+Aa	--ll-selection-text
+on --ll-hi-select	9.96 : 1	7	ok	selected text on the desk
+Secondary text (AA) (18 pairs)
+Meaning inks on paper (AA) (29 pairs)
+Filled controls (labels) (7 pairs)
+Focus and non-text marks (WCAG 1.4.11) (18 pairs)
+Chart series (3:1 against the surface they are drawn on; a hatch channel carries the rest) (6 pairs)
+Decoration: sticker labels on the stationery accents (informational; stickers are not the only carrier of meaning) (8 pairs)
+Where each color is allowed
+On the desk: ink, soft ink, muted
+
+Text straight on the sage desk may only be one of the three inks. Blue felt drops to 3.64 : 1 there, which is enough for a focus ring and not for a sentence.
+
+Straight on the desk: ink
+8.49 : 1
+Straight on the desk: ink-soft
+5.46 : 1
+Straight on the desk: muted
+5.39 : 1
+Straight on the desk: blue felt: large marks only
+4.28 : 1
+The loud colors live on tape
+
+Stationery accents are decoration, so they are washi, stickers and stamps. They never carry the only copy of a meaning.
+
+Meaning never rides on color alone
+Destructive buttons are red pencil hatching with a word on top, so they differ by pattern as well as hue.
+Chart series get a hatch channel next to their color, for people who cannot tell the pencils apart.
+Hover is a highlighter swipe or a drop-line, never just a change of hue.
+Red text goes on paper, never on paper-shade or a sticker.
+Using the colors
+
+In Tailwind the names are the token without its prefix. In your own CSS use the custom property. Drawing code never writes a hex: the engine asks the one color choke point, which hands back a var(), so a theme reaches every stroke.
+
+Three ways to use one color
+copy
+// Tailwind: the token name without --ll-
+
+<p className="bg-paper text-ink">Ink on paper</p>
+
+<a className="text-ink-you hover:text-link-hover">A link</a>
+
+.note { background: var(--ll-sticky-yellow); color: var(--ll-ink); }
+
+import { paint } from "@/lib/ink/paint"
+
+const fill = paint("marker")   // "var(--ll-marker)"
+Pick a role before you pick a color
+
+Reach for bg-primary, text-muted-foreground and border-border in app code; they follow the theme and keep shadcn class strings working. Use palette names (text-ink-you) when you mean the pen, not the role.
+
+Related
+
+Where to go from here.
+
+Theming
+Change the palette and watch the contrast table answer.
+Paper
+The stocks these colors are printed on.
+Accessibility
+The rest of the contrast and focus story.
+Button
+The marker as a primary action, in every state.
+Badge
+Stationery accents in small doses.
+Previous
+[
+Principles
+Next
+]
+Typography
+
+On this page
+
+Color means who wrote it
+The palette
+Roles: shadcn's names, our colors
+Contrast, measured
+Where each color is allowed
+Using the colors
+Related

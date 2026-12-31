@@ -1,0 +1,468 @@
+Start here
+
+Getting started
+
+Looseleaf is a shadcn registry: the CLI copies drawn-by-hand components into your project, and you own the code.
+
+Requirements
+Install
+Vite
+Next.js
+Manual
+Fonts
+Tokens
+Provider
+Server rendering
+CSP
+Troubleshooting
+
+Looseleaf is made by Kevin T. Ngo. Questions, ideas, or something you built with it? Say hi on X at @kevin_t_ngo
+(opens in a new tab)
+.
+
+Requirements
+React 19. Sheets hoist their texture tiles with React 19's <style href precedence>, and ref is an ordinary prop throughout.
+Tailwind CSS v4. The theme is a Tailwind v4 stylesheet (@theme inline, @utility, @custom-variant).
+shadcn CLI 4.x and a project set up with shadcn init. Looseleaf keeps shadcn's file layout, aliases and component APIs, so its files land where shadcn's would.
+The @/* import alias. Installed files import each other through it.
+A modern browser. The drawings use :has(), clip-path on SVG groups and mix-blend-mode; anything from the last two years is fine.
+npm
+pnpm
+yarn
+bun
+Terminal
+copy
+npx shadcn@latest init
+Install with the registry
+
+The fastest route: the CLI adds the files, the packages, the theme and the fonts.
+
+1. Register the namespace
+
+Once per project. Either run the command, or add the entry to components.json.
+
+npm
+pnpm
+yarn
+bun
+Terminal
+copy
+npx shadcn@latest registry add "@looseleaf=https://kevintngo.github.io/looseleaf/r/{name}.json"
+components.json
+copy
+{
+
+  "registries": {
+
+    "@looseleaf": "https://kevintngo.github.io/looseleaf/r/{name}.json"
+
+  }
+
+}
+
+Without the namespace, every item also works by URL: npx shadcn@latest add https://kevintngo.github.io/looseleaf/r/button.json.
+
+2. Add what you need
+npm
+pnpm
+yarn
+bun
+Everything
+copy
+npx shadcn@latest add @looseleaf/looseleaf
+This one overwrites your color tokens
+
+looseleaf is the umbrella: theme, fonts, the ink engine and every component. Installing it replaces your shadcn color tokens with the Notebook palette (the CLI asks first). To keep your own palette, add single components instead.
+
+npm
+pnpm
+yarn
+bun
+One component
+copy
+npx shadcn@latest add @looseleaf/button
+
+A component install keeps color tokens you already have and adds the Looseleaf ones you are missing. It brings the drawing engine (ink) and its own recipe with it, but not the sticker book: art is separate (ink-icons, ink-stickers, ink-doodles, ink-mascot) and arrives only with the components that draw it. Blocks land under components/blocks/: npx shadcn@latest add @looseleaf/login-01.
+
+3. Check it worked
+App.tsx
+copy
+import { Button } from "@/components/ui/button"
+
+export default function App() {
+
+  return <Button>Hello, paper</Button>
+
+}
+
+A button with a solid terracotta fill inside a clean felt-tip outline. If it is a plain outlined box, read Troubleshooting.
+
+Recipe: Vite
+Terminal
+copy
+npm create vite@latest my-app -- --template react-ts
+
+cd my-app
+
+npm install tailwindcss @tailwindcss/vite
+
+npm install -D @types/node
+src/index.css
+copy
+/* src/index.css */
+
+@import "tailwindcss";
+vite.config.ts
+copy
+// vite.config.ts
+
+import path from "path"
+
+import tailwindcss from "@tailwindcss/vite"
+
+import react from "@vitejs/plugin-react"
+
+import { defineConfig } from "vite"
+
+export default defineConfig({
+
+  plugins: [react(), tailwindcss()],
+
+  resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
+
+})
+tsconfig
+copy
+// tsconfig.json AND tsconfig.app.json (Vite splits them; both need it)
+
+{
+
+  "compilerOptions": {
+
+    "baseUrl": ".",
+
+    "paths": { "@/*": ["./src/*"] }
+
+  }
+
+}
+
+Then run the three steps above (init, register, add) and wrap the app once:
+
+main.tsx
+copy
+// src/main.tsx
+
+import { StrictMode } from "react"
+
+import { createRoot } from "react-dom/client"
+
+import { InkProvider } from "@/lib/ink/react"
+
+import { Toaster } from "@/components/ui/sonner"
+
+import { TooltipProvider } from "@/components/ui/tooltip"
+
+import App from "./App"
+
+import "./index.css"
+
+createRoot(document.getElementById("root")!).render(
+
+  <StrictMode>
+
+    <InkProvider>
+
+      <TooltipProvider>
+
+        <App />
+
+      </TooltipProvider>
+
+      <Toaster />
+
+    </InkProvider>
+
+  </StrictMode>,
+
+)
+Recipe: Next.js (App Router)
+Terminal
+copy
+npx create-next-app@latest my-app --typescript --tailwind --app
+
+cd my-app
+
+npx shadcn@latest init
+
+Then register and add. In a Next.js project the CLI wires the fonts with next/font/google in app/layout.tsx. The provider is a client component: give it a client file of its own.
+
+app/providers.tsx
+copy
+// app/providers.tsx
+
+"use client"
+
+import { InkProvider } from "@/lib/ink/react"
+
+import { Toaster } from "@/components/ui/sonner"
+
+import { TooltipProvider } from "@/components/ui/tooltip"
+
+export function Providers({ children }: { children: React.ReactNode }) {
+
+  return (
+
+    <InkProvider>
+
+      <TooltipProvider>{children}</TooltipProvider>
+
+      <Toaster />
+
+    </InkProvider>
+
+  )
+
+}
+app/layout.tsx
+copy
+// app/layout.tsx
+
+import { Providers } from "./providers"
+
+import "./globals.css"
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+
+  return (
+
+    <html lang="en">
+
+      <body>
+
+        <Providers>{children}</Providers>
+
+      </body>
+
+    </html>
+
+  )
+
+}
+
+Server components can render Looseleaf parts that have no state (Card, Paper, Badge); anything interactive already carries "use client". More about what lands in the HTML is under Server rendering.
+
+Manual installation
+
+No CLI? Copy the pieces yourself.
+
+Install the shared packages: radix-ui, class-variance-authority, clsx, tailwind-merge and tw-animate-css. Each component page lists anything extra it imports (sonner, cmdk, react-day-picker...).
+Copy src/styles/looseleaf.css and src/styles/fonts.css into your project and import the first from your entry file, once. It starts with @import "tailwindcss" and @import "tw-animate-css".
+Copy src/lib/ink/ (the drawing engine) and src/lib/utils.ts (cn()).
+Copy the components you want into src/components/ui/, with the recipe each one imports from src/lib/ink/recipes/<name>-ink.ts. Every component page has a Manual tab with its exact source.
+tsconfig.json
+copy
+{
+
+  "compilerOptions": {
+
+    "paths": { "@/*": ["./src/*"] }
+
+  }
+
+}
+Fonts
+
+Kevin Sans in three tuned roles, and IBM Plex Mono for code.
+
+font-hand (UI text), font-script (titles and notes) and font-type (stamps and kickers) are all Kevin Sans, each tuned for its job; font-mono (IBM Plex Mono) is code. Through the registry they arrive with the theme; by hand, load the hosted Kevin Sans faces and Plex Mono:
+
+npm
+pnpm
+yarn
+bun
+Terminal
+copy
+npm install @fontsource/ibm-plex-mono
+index.css
+copy
+@import url("https://kevintngo.github.io/looseleaf/fonts/kevin-sans.css");
+
+@import "@fontsource/ibm-plex-mono/400.css";
+
+@import "@fontsource/ibm-plex-mono/500.css";
+index.css
+copy
+@theme inline {
+
+  --font-hand: "Kevin Sans Hand", "Kevin Sans", cursive;
+
+  --font-script: "Kevin Sans Script", "Kevin Sans", cursive;
+
+  --font-type: "Kevin Sans Type", "Kevin Sans", cursive;
+
+  --font-mono: "IBM Plex Mono", monospace;
+
+}
+
+Handwriting faces run wide: labels start at 14 px and touch inputs at 16 px. More on the typography page.
+
+Tokens
+
+Every color, width and duration is a CSS custom property, so theming never touches component code.
+
+The palette lives in --ll-* variables. shadcn's semantic names (--background, --primary, --ring, ...) alias them, and Tailwind sees them as utilities:
+
+Using the palette
+copy
+<div className="bg-paper text-ink font-hand p-4">
+
+  <h2 className="font-script text-2xl text-ink-you">Notes</h2>
+
+</div>
+Overriding a token
+copy
+:root {
+
+  --ll-marker: #2f7d6b;   /* the primary action color */
+
+  --ll-hi: #f4d35e;       /* highlighter */
+
+}
+
+The full list, with contrast notes, is on color; how a second theme is built is on theming.
+
+Provider
+
+One wrapper for the drawing layer: quality tier, density, motion and direction.
+
+root.tsx
+copy
+import { InkProvider } from "@/lib/ink/react"
+
+export function Root({ children }: { children: React.ReactNode }) {
+
+  return (
+
+    <InkProvider tier="lo" density="comfortable">
+
+      {children}
+
+    </InkProvider>
+
+  )
+
+}
+
+The props: tier ("lo" by default; "hi" is for hero art and screenshots), density (comfortable, compact or calm: hairline pencil rules for dense screens), motion ("reduced" stops the hover tilt and the draw-on), theme, dir (default: the dir of the page, followed when it changes), knobs (override pen numbers), defs (the grain masks, on by default), textures (paper and desk tiles, off by default) and patterns (tiles as SVG patterns for drawn edges). Try them live in the playground.
+
+Density and motion can also be set with attributes on any ancestor (usually html). The Notebook theme is a light theme; the dark variant exists for a second theme to use.
+
+Two more things belong at the root of an app that uses them: TooltipProvider (from @/components/ui/tooltip) for every Tooltip, and one Toaster (from @/components/ui/sonner) for toast(). The recipes above mount both.
+
+index.html
+<html lang="en" data-density="compact" data-motion="reduced">
+The desk
+
+Paper needs nothing. The desk, the linen the pages lie on, is opt-in: it is the ll-desk utility plus its two tiles (the Desk component does both).
+
+root.tsx
+copy
+<InkProvider textures={["linen"]}>
+
+  <div className="ll-desk min-h-screen">{children}</div>
+
+</InkProvider>
+Portals
+
+A Radix portal mounts under body, outside the provider's wrapper. Looseleaf's own popovers, menus and dialogs already repeat its scope; if you write your own, spread useInkScope() on the portalled root.
+
+my-popover.tsx
+copy
+import { useInkScope } from "@/lib/ink/react"
+
+<PopoverPrimitive.Content {...useInkScope()} />
+Server rendering
+
+Next.js, Remix and friends: what ends up in the HTML.
+
+Every drawing is seeded from useId() or a seed prop, so the server and the client draw the same hand and hydration is exact. Controls are measured in the browser, so on the server they show a plain pencil outline until they mount. Intrinsic art (icons, stickers, stamps, tape, Stubby) needs no measuring and is complete in the server HTML.
+
+Textures. The grain masks are baked bitmaps (data: URLs). InkProvider adds them once per page, about 100 KB of HTML. Each Paper adds the tiles of its own stock once, not per sheet, as a hoisted style block: a page with a card and a few slips is about 170 KB in all, and a page with no Paper pays for none. If a page has no drawn control at all, pass defs={false} and mount InkDefs only where you need it.
+
+layout.tsx
+<InkProvider>{children}</InkProvider>                 // grain masks, once (about 100 KB of HTML)
+
+<InkProvider defs={false}>{children}</InkProvider>    // you mount <InkDefs /> yourself, once, near the top of <body>
+
+<InkProvider patterns={["relief", "fibre"]}>...       // paper tiles as SVG patterns, so torn sheets are drawn in the server HTML
+a sheet with a drawn edge
+<Paper stock="paper" edge="torn" size={[360, 220]}>...</Paper>   // a drawn edge is in the server markup when you say how big it is
+Content-Security-Policy
+A strict policy needs three allowances
+
+The grain masks are data: images and the paper tiles are inline style blocks. Allow img-src data: and a style nonce (or 'unsafe-inline' for style-src). Nothing is fetched from another origin, and no script is inlined.
+
+A nonce covers style elements, not the style="" attributes that server-rendered HTML carries (the tilt of a sheet, the size of a drawing). Those need style-src-attr 'unsafe-inline'. A page rendered in the browser sets its styles through the CSSOM, which the policy allows, so only server rendering asks for it.
+
+Content-Security-Policy
+Content-Security-Policy:
+
+  img-src 'self' data:;                 /* the grain masks and paper tiles are data: images */
+
+  style-src 'self' 'nonce-...';         /* the paper tiles are inline <style> blocks: give them the nonce */
+
+  style-src-attr 'unsafe-inline';       /* only when you render on the server: a nonce does not cover style="" attributes in HTML */
+
+The tiles are hoisted style tags. If your framework does not put the nonce on them, allow 'unsafe-inline' for style-src; the images stay data: either way.
+
+Troubleshooting
+
+The things people actually run into, with the fix.
+
+Controls show a plain pencil outline and never get their drawing
+The drawing is measured in the browser, so the server (and the very first paint) shows a pencil outline. If it stays: mount InkProvider once near the root, check the console for a failed @/lib/ink import, and make sure no ancestor is display: none at mount, because a box with no size cannot be drawn.
+Everything is in the browser's default font
+The four faces come from Fontsource. Install the packages, import the weights (see Fonts) and check that --font-hand and friends are defined in an @theme inline block. Through the registry, looseleaf does all of this; a single component does not.
+The colors are wrong, or my shadcn palette disappeared
+Installing looseleaf or looseleaf-theme overwrites the color tokens with the Notebook palette (the CLI asks first). Add single components to keep yours; missing Looseleaf tokens are added, the ones you have are left alone. The Notebook theme is a light theme: there is no .dark block yet.
+Classes like ll-desk, text-ink or font-script do nothing
+Those come from the theme file. Look in the CSS file that components.json names under tailwind.css: it should contain the --ll-* tokens and the @utility blocks. If it does not, run npx shadcn@latest add @looseleaf/looseleaf-theme.
+Cannot find module '@/lib/ink/react' (or '@/components/ui/button')
+The @/* alias must exist in both the TypeScript config (paths) and the bundler (Vite: resolve.alias; Next.js reads paths itself). Vite projects have two tsconfig files; add it to both.
+Hydration mismatch warnings
+Every drawing is seeded from useId() or a seed prop, so server and client agree as long as they run the same React 19 build. Do not build a seed from Math.random() or the time; pass a string. A svg inside table, tbody or tr is invalid: use the Looseleaf Table, which keeps its rules out of those elements.
+Paper is flat on the server, or a torn edge is straight until hydration
+A sheet brings its own texture tiles as a hoisted <style href>, which needs React 19. A drawn edge (torn, deckle, scallop) is measured, so give the sheet a size, or add patterns to the provider.
+No paper grain, or the images are blocked in production
+Almost always a Content-Security-Policy: the textures are data: images and inline style blocks. See CSP.
+toast() does nothing
+Mount <Toaster /> once (from @/components/ui/sonner) and import toast from the same file. Two Toasters need distinct ids and toast(..., { toasterId }).
+Tooltip must be used within TooltipProvider
+Like upstream's source, Looseleaf's Tooltip is a bare Radix root. Wrap the app in TooltipProvider (from @/components/ui/tooltip) once, next to InkProvider, as in the recipes above.
+A dialog or menu ignores calm density or the theme
+Portals mount under body, outside the provider's wrapper. Looseleaf's own portalled parts repeat its scope; spread useInkScope() on your own.
+A screen with hundreds of controls feels heavy
+Set density="calm" on the provider (hairline pencil rules, no jitter, the light tier), keep tier at "lo" and leave rows of a table to plain CSS: the table parts do not draw one svg per row.
+Windows high contrast looks different
+On purpose: the overlay drawings hide and real borders show, so every control keeps an edge. Sticker, doodle, stamp and mascot art is kept.
+
+Something not here? The look-dev notes travel with the source (notes/), and every component page has an Accessibility section with its keyboard behavior.
+
+Next steps
+Browse the components and open one: each has live examples with their code.
+Turn the knobs in the playground and copy the provider snippet.
+Start from a block if you would rather begin with a whole page.
+Read the foundations to see why things are drawn the way they are, or the changelog to see what is new.
+
+On this page
+
+Requirements
+Install with the registry
+Manual installation
+Fonts
+Tokens
+Provider
+Server rendering
+Troubleshooting
+Next steps

@@ -1,0 +1,47 @@
+# Mistakes agents make, and the fix
+
+## It looks like a beige theme
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Cream cards, thin gray borders | Built with `div` and Tailwind borders | Use the components |
+| Everything is a white card in a grid | One paper for all | Give at least one object its own paper |
+| Nothing is marked | Flourishes skipped | [Flourishes](flourishes.md), group A |
+| Tape on every card | Decoration as style | One or two held sheets |
+| Two or three orange buttons | Every button left on `default` | One `default`; the rest `outline`, `secondary`, `ghost` |
+| Past dates simply gray | `disabled` not passed | `disabled={{ before: today }}` |
+| Tilted text | `rotate` on the card | `tilt` prop on the paper |
+| Flat fill on hover | Overridden with `hover:bg-` | Remove it |
+| Small gray text | 12 px meta | 14 px, `text-muted-foreground` |
+| Emoji or lucide icons | Habit | `<Icon name="...">`, same names as lucide |
+| Browser's own error bubble | Native validation | `noValidate` and `FieldError` |
+| Circle stretched across the card | `Circled` is a direct child of a flex or grid box (every `Card` is one) | Wrap the line in a `<p>` or `<span>` |
+| Tape or flag cut off | Parent clips or has no gutter | 16 to 24 px of room, no `overflow-hidden` |
+| `stock="graph"` shows no grid on a `Card` | `Card` starts with `rules="none"` so text stays clear | Add `rules="graph"`, or use `Paper` |
+| Page scrolls sideways on a phone | A table or chart stretches a grid column, or a torn bar bleeds past the edge | `grid-cols-1` (not bare `grid`) and `min-w-0`; `overflow-x-clip` on the root |
+| Circle touches the word beside it | The loop bleeds about 8 px past its text | `ms-3 me-3` on `Circled` |
+| Fewer refunds shown in red | Down treated as bad | Color by welcome or unwelcome, not by direction |
+| Toast is painted over by the page | `Toaster` mounted inside a sheet; each sheet is its own stacking group | Mount it once at the app root, beside the desk |
+| Button stretches to the full width | `PageContent` and `Card` stack their children | `className="w-fit"`, or put it in a `flex` row |
+| Stamp covers the words | Placed without looking | Give the sheet extra bottom padding and cross the edge, not the text |
+
+## Common wrong guesses about props
+
+| You would guess | It is |
+|---|---|
+| `<Receipt><ReceiptLine label amount>` | `<ReceiptLine qty={2} price="6.20">croissant</ReceiptLine>` |
+| `<ReceiptTotal amount="10.70">` | `<ReceiptTotal circled>10.70</ReceiptTotal>` |
+| `<Stamp color="green">PAID</Stamp>` | `<Stamp text="PAID" ink="green" />` |
+| `<Page punch="left" coffee>` | `<Page holes="start" stain>` |
+| `<Napkin coffee>` | `<Napkin stain>` |
+| `<Callout from="top">` | `<Callout direction="up-left">` (the way the arrow points) |
+| `<Lettering accent="tomato">` | `<Lettering tone="tomato" size="lg">` |
+| `<Underline weight="bold">` | `weight="brush"` |
+| `<PolaroidImage scene="lake">` | `hills`, `sea`, `house`, `night`, or a real `<img>` inside |
+| `<Arrow to={ref}>` | `<Arrow pointAt={ref}>` |
+| `<Sparkline width height>` | `className="h-8 w-20"` |
+| `<BarChart highlight="max">` | `annotations={[{ at: "max", text: "...", pen: "blue" }]}` |
+| `<Checkbox size="lg">` | `className="size-5"` |
+| Sticky `tone` | `<StickyNote color="yellow">` |
+
+Marks share one set of tones: `ink`, `blue`, `red`, `green`, `pencil`, `marker`, `orange`. `Highlight` and paper props use accents instead. Run the type checker: it catches all of these at once.

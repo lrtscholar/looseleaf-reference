@@ -1,0 +1,433 @@
+Foundations
+
+Paper
+
+Sheets, edges, desk and the small props that hold them together.
+
+A sheet is a recipe
+
+Nothing on the desk is a flat rectangle. A sheet is a stock color, a baked tooth tile lit from the upper left, an edge, and a short warm shadow in umber. Only the sheet turns, by less than two degrees; the words on it never do. Paper looks right only against something darker than itself, so the pages below sit on the desk.
+
+The cheap case is the common one: edge="cut" is plain CSS, so an ordinary Card draws no SVG at all. Torn, deckled and pinked sheets draw their outline once.
+
+Nineteen stocks, seven edges
+
+Pick an edge and every stock is cut that way. The stocks differ in color, tooth, shadow and the rules printed on them, not just in paint.
+
+Cut every sheet
+
+as sold
+cut
+torn
+deckle
+crimp
+zig
+perf
+scallop
+per side
+
+Every stock is cut the way it is sold: the order pad is torn along its top, receipts are pinked, parchment is deckled, a guest check is perforated. Everything else is a guillotine cut.
+
+Paper
+stock="paper"
+cold tooth, paper shadow
+Card
+stock="card"
+cold tooth, card shadow
+Slip
+stock="slip"
+fine tooth, slip shadow
+Index card
+stock="index-card"
+fine tooth, card shadow
+Graph
+stock="graph"
+fine tooth, paper shadow
+Dot grid
+stock="dot-grid"
+fine tooth, paper shadow
+Guest check
+stock="check"
+fine tooth, check shadow
+Ledger
+stock="ledger"
+fine tooth, check shadow
+Order pad
+stock="pad"
+fine tooth, pad shadow
+Kraft
+stock="kraft"
+kraft tooth, slip shadow
+Napkin
+stock="napkin"
+cold tooth, paper shadow
+Sticky yellow
+stock="sticky-yellow"
+fine tooth, sticky shadow
+Sticky green
+stock="sticky-green"
+fine tooth, sticky shadow
+Sticky orange
+stock="sticky-orange"
+fine tooth, sticky shadow
+Sticky pink
+stock="sticky-pink"
+fine tooth, sticky shadow
+Sticky blue
+stock="sticky-blue"
+fine tooth, sticky shadow
+Photo
+stock="photo"
+fine tooth, card shadow
+Parchment
+stock="parchment"
+cold tooth, paper shadow
+Receipt
+stock="receipt"
+no tooth, slip shadow
+The nineteen stocks
+Stock	Printed on	Tooth	Shadow	Cut	Rules	Tilt
+paper	--ll-paper	cold	paper	cut	none	≤ 0.6°
+card	--ll-paper	cold	card	cut	none	≤ 0.5°
+slip	--ll-slip	fine	slip	cut	none	≤ 0.7°
+index-card	--ll-card	fine	card	cut	index	≤ 0.5°
+graph	--ll-graph	fine	paper	cut	graph	≤ 0.5°
+dot-grid	--ll-graph	fine	paper	cut	dots	≤ 0.5°
+check	--ll-check	fine	check	perf	ledger	≤ 0.8°
+ledger	--ll-check	fine	check	cut	ledger	≤ 0.5°
+pad	--ll-pad	fine	pad	torn	pad	≤ 0.45°
+kraft	--ll-kraft	kraft	slip	cut	none	≤ 1°
+napkin	--ll-paper	cold	paper	crimp	none	≤ 1.2°
+sticky-yellow	--ll-sticky-yellow	fine	sticky	cut	none	≤ 1.6°
+sticky-green	--ll-sticky-green	fine	sticky	cut	none	≤ 1.6°
+sticky-orange	--ll-sticky-orange	fine	sticky	cut	none	≤ 1.6°
+sticky-pink	--ll-sticky-pink	fine	sticky	cut	none	≤ 1.6°
+sticky-blue	--ll-sticky-blue	fine	sticky	cut	none	≤ 1.6°
+photo	--ll-photo	fine	card	cut	window	≤ 1.5°
+parchment	paper + 34% kraft	cold	paper	deckle	none	≤ 0.6°
+receipt	--ll-photo	none	slip	zig	none	≤ 0.9°
+Build a sheet
+
+Every prop of Paper on one page. The code below the sheet is what you would write.
+
+Dear notebook,
+
+This is the sheet you asked for. Only the paper turns; these words stay level.
+
+Props
+
+stock
+paper
+card
+slip
+index-card
+graph
+dot-grid
+check
+ledger
+pad
+kraft
+napkin
+sticky-yellow
+sticky-green
+sticky-orange
+sticky-pink
+sticky-blue
+photo
+parchment
+receipt
+edge
+as sold
+cut
+torn
+deckle
+crimp
+zig
+perf
+scallop
+per side
+rules
+as sold
+none
+ruled
+ruled-hand
+index
+graph
+dots
+ledger
+pad
+window
+shadow
+the stock's own
+none
+hair
+loose
+lift
+slip
+card
+pad
+check
+paper
+sticky
+tape
+none
+corner
+top
+both corners
+tapeKind
+masking
+washi-dots
+washi-stripes
+washi-zigzag
+washi-gingham
+kraft
+clear
+fastener
+none
+clip
+pin
+staple
+binder-clip
+tilt (seeded)
+The same sheet in your code
+copy
+<Paper stock="index-card" edge="torn" tape="corner" tapeKind="washi-dots" className="p-5">
+
+  …
+
+</Paper>
+Shadows
+
+Warm umber, short, with a negative spread so only the soft part peeks out under the sheet. Never gray. Nine stacks, one multiplier.
+
+Lift
+1 (the token)
+
+How high the sheet is held. Higher casts a longer, softer shadow; 0 leaves only the contact line.
+
+--ll-shadow-k
+1.0
+
+Multiplies every alpha at once. A dark theme sets about 2.5.
+
+hair
+
+kbd caps, chips
+
+loose
+
+loose objects: stickers, tape
+
+lift
+
+popovers, menus, dialogs
+
+slip
+
+slips and scraps
+
+card
+
+index cards and cards
+
+pad
+
+the order pad
+
+check
+
+guest checks
+
+paper
+
+the big sheet
+
+sticky
+
+sticky notes (the foot is lifted)
+
+Offset, blur, spread and alpha of every layer in every shadow stack
+Stack	Token	Layers: y, blur, spread, alpha
+hair	--ll-shadow-hair	1 1.5 0 0.16
+loose	--ll-shadow-loose	1 2 0 0.12 · 6 16 -2 0.12
+lift	--ll-shadow-lift	1 1.5 0 0.2 · 7 16 -4 0.2
+slip	--ll-shadow-slip	1 1 0 0.2 · 4 8 -3 0.2
+card	--ll-shadow-card	1 1.5 0 0.2 · 6 11 -5 0.24
+pad	--ll-shadow-pad	1 1.5 0 0.18 · 10 20 -8 0.22
+check	--ll-shadow-check	1 1.5 0 0.22 · 6 12 -5 0.24
+paper	--ll-shadow-paper	1 1.5 0 0.2 · 2 5 -1 0.1 · 12 22 -8 0.2
+sticky	--ll-shadow-sticky	1 1 0 0.2 · 9 10 -7 0.34
+Tilt rules
+
+Big sheets turn less than slips, and slips less than sticky notes.
+
+A tilt is seeded: tiltFor(seed, max) is never under a quarter of the stock's maximum, so nothing lies exactly square.
+Ruled stocks turn less than half as much, because their lines would otherwise fight the text on them.
+CSS clamps every tilt to ±--ll-tilt-max (2°), and calm density sets that to 0.
+Only the sheet layer rotates. The text is upright, and so is anything you put on top.
+Tilt the sheet
+1.2°
+
+CSS clamps it to ±2° (--ll-tilt-max), so 3 is the same as 2.
+
+Calm density
+
+Calm sets --ll-tilt-max to 0: every sheet lies flat.
+
+The text never tilts
+
+The dashed line is level. The paper behind it is not.
+
+Any seed gets its own angle
+
+A card seeded my-card lies at -0.21°. The same seed gives the same angle on every machine.
+
+Tape and fasteners
+
+Small objects that hold a sheet to the desk. They are intrinsic drawings: complete in the server HTML, with no measuring, and hidden in calm density.
+
+Tape
+
+masking
+
+washi-dots
+
+washi-stripes
+
+washi-zigzag
+
+washi-gingham
+
+kraft
+
+clear
+
+ends="saw"
+
+ends="torn"
+
+ends="straight"
+
+ends="scissor"
+
+tomato
+
+tangerine
+
+lemon
+
+grass
+
+teal
+
+sky
+
+grape
+
+bubblegum
+
+Clips, pins and staples
+
+clip · steel
+
+clip · tomato
+
+clip · sky
+
+clip · grass
+
+pin · tomato
+
+pin · sky
+
+pin · lemon
+
+pin · grass
+
+staple
+
+binder-clip
+
+Texture notes
+
+There are no filters and no noise at runtime. The tooth is seven baked, seamless tiles, embedded as base64 in a generated module and laid over any stock color.
+
+Stretch the contrast
+
+On cream the real tiles move about 3 of 255 levels. Stretched, you can see what they are made of.
+
+relief
+
+192 × 192 css px · 35.5 KB
+
+Cold-press tooth, lit from the upper left. Big sheets: paper, card, napkin, parchment.
+
+slip
+
+128 × 128 css px · 19.8 KB
+
+Fine tooth. Slips, index cards, sticky notes, graph and check stocks.
+
+fibre
+
+240 × 240 css px · 3.4 KB
+
+Light and dark fibers with faint plant flecks. Sparse, so the file is tiny.
+
+cloud
+
+720 × 720 css px · 11.4 KB
+
+A slow tonal mottling drawn very large, so a page never looks evenly gray.
+
+mottle
+
+720 × 720 css px · 6.6 KB
+
+Dyed-cloth mottling for the desk.
+
+linen
+
+160 × 160 css px · 33.6 KB
+
+Plain-weave bookcloth over the desk color.
+
+kraft
+
+192 × 96 css px · 20.3 KB
+
+Fibrous, with a machine direction. Kraft only.
+
+Which tiles a stock wears depends on its tooth:
+
+The tiles layered by each tooth, top to bottom
+Tooth	Tiles, top to bottom	Stocks
+cold	fibre (240×240), relief (192×192), cloud (720×720)	paper, card, napkin, parchment
+fine	fibre (240×240), slip (128×128), cloud (720×720)	slip, index-card, graph, dot-grid, check, ledger, pad, sticky-yellow, sticky-green, sticky-orange, sticky-pink, sticky-blue, photo
+kraft	fibre (240×240), kraft (192×96), cloud (720×720)	kraft
+none	cloud (720×720)	receipt
+
+The periods are unrelated (192, 240 and 720 px for paper), so the layers never line up into a visible lattice. Each sheet gets seeded offsets, so no two sheets share a grid. Saturated sticky notes lay a veil of their own color over the tooth, or orange and pink would read as plaster.
+
+Related
+
+Where to go from here.
+
+Pens
+The ink that goes on the paper.
+Color
+The stock colors and their contrast.
+Density
+Calm: flat, cut, hairline shadow.
+Paper
+Every prop, with a11y notes.
+Card
+Paper with shadcn's layout.
+Tape
+Strips for corners and labels.
+Previous
+[
+Pens
+Next
+]
+Icons

@@ -1,0 +1,100 @@
+More
+
+Changelog
+
+What changed, newest first.
+
+0.1.0 First sheet
+
+September 2026. The first version: the whole library, the registry and this site.
+
+Versions before 1.0
+
+The shadcn API of each component (parts, props, data-slots) is the contract and will not break. Looseleaf's own additions (tone, seed, tilt, stock...) are additive, but until 1.0 a minor version may still rename one. Read this page when you update.
+
+Highlights
+Every shadcn/ui component, with the same parts, props and data-slot names, on Radix. Swap a file, keep your JSX.
+Around sixty originals that shadcn does not have: paper objects, hand marks, stickers, a sketchpad, hand-drawn charts and a chat kit.
+A drawing engine that writes with pressure and grain, fills in register, and a theme made only of CSS variables.
+A shadcn registry: one command adds a component, its recipe and its packages to your repo.
+Three densities, so the charm can be turned down to a hairline for dense screens.
+Components
+
+123 components in 15 categories.
+
+Actions
+5
+Forms
+21
+Feedback
+6
+Overlays
+10
+Navigation
+6
+Layout
+8
+Data display
+5
+Charts
+1
+Paper
+16
+Marks
+15
+Stickers & doodles
+6
+Chat
+8
+Interactive
+10
+Typography
+5
+Icons
+1
+
+Everything upstream is here, from Accordion to Toggle Group, including the newer ones (Field, Item, Empty, Button Group, Input Group, Spinner, Kbd). The originals are grouped like this:
+
+Paper. Page, Desk, Notebook, Index card, Sticky note, Napkin, Polaroid, Receipt, Ticket, Envelope, Folder, Clipboard, Label tag, Bookmark, Tape and fasteners.
+Marks. Annotate, Highlight, Circled, Underline, Strike, Bracket, Callout, Arrow, Asterisk, Squiggle, Scribble, Tally, Lettering, Handwritten.
+Stickers and doodles. Sticker, Sticker board, Sticker picker, Sticker sheet, Stamp, Doodle, and Stubby the pencil (fifteen poses).
+Drawing. Sketchpad with replay and export, Signature pad.
+Charts. Bar, line, area, pie and donut, radar, radial and gauge, scatter, heatmap, tally chart, sparklines, with hand-drawn annotations and a color-is-not-the-only-channel mode.
+Chat. Message, Bubble, Prompt input, Typing indicator, Message scroller, Attachment, Code block.
+Interactive. Rating, Stepper, Marquee, Typewriter, Reveal, Confetti, Flip card, Tear-off, Boil.
+Icons. 160 hand-drawn icons under lucide's names, redrawn for small sizes instead of scaled.
+The engine
+Pens with pressure, swell and dry-tooth skips: felt, brush, pencil, marker and highlighter, each with a baked grain mask. No filters at runtime and no SVG turbulence.
+Every random choice is seeded from useId() or a seed prop, so the server and the client draw the same hand and hydration is exact.
+Drawings are pure functions of (recipe, size, seed, tier, density), memoised in 4 px buckets. States are CSS on the host (hover, pressed, focus-visible, checked, invalid, disabled), so a click never redraws.
+Two tiers (lo for the interface, hi for hero art and screenshots) and three densities (comfortable, compact, calm).
+Paper is CSS wherever it can be: a cut sheet costs no SVG at all, and torn, deckled, pinked or scalloped edges draw their outline once.
+Theme and tokens
+The Notebook theme: cream paper on a sage desk, felt-tip ink, terracotta marker, yellow highlighter. Contrast is measured: ink on paper is 14:1, and every text pair in the token table is checked by the QA gate.
+Everything is a --ll-* custom property that shadcn's semantic names alias, so a second theme is a CSS block, not a fork.
+Reduced motion (the OS setting or data-motion="reduced") zeroes every duration; forced-colors mode swaps the overlay drawings for real borders.
+Kevin Sans in three tuned roles, and IBM Plex Mono for code.
+Registry and install
+An umbrella item (looseleaf) and one item per component, hook, block and font. Art ships as separate items, so installing a button does not download the sticker book.
+Works with the namespace (@looseleaf/button) or by URL. Verified with the real shadcn CLI against a standard project, a Next.js-shaped one and one with non-standard aliases.
+A component brings its own recipe file. Installing twice changes nothing.
+
+Start with npx shadcn@latest add @looseleaf/button, or read Getting started.
+
+Quality
+Around 6,500 automated tests: roles and names, keyboard behavior, controlled and uncontrolled use, forms, axe on every component and every docs page.
+Every example is also rendered to a string twice and compared, hydrated with console errors trapped, and mounted at four box sizes to check that something was drawn.
+A house-rules linter, a Tailwind class checker and a token checker run in one gate (node tools/qa.mjs).
+Known limits
+
+Said plainly, so nobody finds them by surprise.
+
+The Notebook theme is light only. The dark variant exists for a later theme; a dark material system (opaque pens, no multiply) is planned.
+Long lists do not draw a rule per row on purpose: table and menu rows use plain CSS, and calm density is there for the rest.
+A few CSS effects only a real engine can confirm, such as filters on SVG roots and clip-path on SVG groups, are still to be checked in every browser: Safari and Firefox get the first pass.
+Textarea auto-grow uses field-sizing, which Firefox does not ship yet; the textarea keeps a minimum height there.
+What is next
+A second theme, to prove the token architecture on real ground: a heavier-pen zine look and a forest sketchbook.
+A dark material system.
+A browser pass over the CSS that only a real engine can confirm.
+More blocks, and templates built from them.

@@ -1,0 +1,21 @@
+import path from "node:path"
+import { defineConfig } from "vite"
+import react from "@vitejs/plugin-react"
+import tailwindcss from "@tailwindcss/vite"
+
+const root = path.resolve(import.meta.dirname, "..")
+export default defineConfig({
+  root: import.meta.dirname,
+  base: "./",
+  publicDir: path.join(root, "original/public"),
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: [
+      { find: /^@extras\//, replacement: path.join(root, "extras") + "/" },
+      { find: /^@demos\//, replacement: path.join(root, "demos") + "/" },
+      { find: /^@\//, replacement: path.join(root, "original/src") + "/" },
+    ],
+  },
+  server: { fs: { allow: [root] } },
+  build: { outDir: path.join(root, "dist"), emptyOutDir: true, chunkSizeWarningLimit: 9000 },
+})

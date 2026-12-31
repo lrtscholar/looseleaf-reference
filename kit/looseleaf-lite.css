@@ -1,0 +1,48 @@
+/* Looseleaf without React or Tailwind: for static pages, emails' web view, slides in HTML, prototypes, other frameworks.
+   Drawn frames come from kit/frames (nine-slice), so controls keep their ink. For the full thing use the React components. */
+@import "./fonts/kevin-sans.css";
+@import "../tokens/tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) { :root { --ll-motion: 0; } }
+
+.ll { margin: 0; min-height: 100vh; color: var(--ll-ink); font: 400 17px/1.7 "Kevin Sans Hand", Kalam, "Comic Sans MS", sans-serif; background: var(--ll-desk-vignette), url(textures/linen.png) 0 0/128px, var(--ll-desk); }
+.ll h1, .ll h2, .ll h3, .ll .script { font-family: "Kevin Sans Script", "Kevin Sans Hand", cursive; font-weight: 700; margin: 0; text-wrap: balance; }
+.ll h1 { font-size: 48px; line-height: 1.05; } .ll h2 { font-size: 36px; line-height: 1.1; } .ll h3 { font-size: 30px; line-height: 1.25; }
+.ll p { margin: .5em 0; } .ll .muted { color: var(--ll-ink-muted); font-size: 14px; }
+.ll a { color: var(--ll-link); text-underline-offset: 4px; } .ll a:hover { color: var(--ll-link-hover); background: linear-gradient(var(--ll-hi-select), var(--ll-hi-select)) 0 60%/100% 60% no-repeat; }
+.ll .riso { text-shadow: .05em .045em 0 var(--riso, var(--ll-riso)); }
+
+/* Paper: the sheet turns, the words do not. */
+.paper { position: relative; isolation: isolate; padding: 24px 28px; }
+.paper::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 1px; rotate: var(--tilt, -.35deg); box-shadow: var(--ll-shadow-paper);
+  background: var(--rules, linear-gradient(transparent, transparent)), url(textures/relief.png) 0 0/192px, url(textures/fibre.png) 0 0/240px, var(--ll-paper-light), var(--stock, var(--ll-paper)); }
+.paper:nth-of-type(2n) { --tilt: .4deg; } .paper:nth-of-type(3n) { --tilt: -.6deg; }
+.paper.card { --stock: var(--ll-card); } .paper.graph { --stock: var(--ll-graph); --rules: linear-gradient(#7fa37c55 1px, transparent 1px) 0 0/100% 18px, linear-gradient(90deg, #7fa37c55 1px, transparent 1px) 0 0/18px 100%; }
+.paper.index { --stock: var(--ll-card); --rules: linear-gradient(var(--ll-rule-red), var(--ll-rule-red)) 0 50px/100% 1.2px no-repeat, repeating-linear-gradient(transparent 0 29px, #8fb0d4aa 29px 30px) 0 51px; line-height: 30px; padding-top: 10px; }
+.paper.kraft::before { background: url(textures/kraft.png) 0 0/256px, var(--ll-kraft); }
+.paper.sticky { --stock: var(--sticky, var(--ll-sticky-yellow)); --tilt: -1.3deg; font-family: "Kevin Sans Script", cursive; line-height: 1.3; }
+.paper.sticky::before { box-shadow: var(--ll-shadow-sticky); }
+.flag { position: absolute; right: -15px; top: 40px; width: 24px; height: 40px; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); background: linear-gradient(90deg, #fffdf64d 9px, transparent 9px), var(--flag, var(--ll-tomato)); }
+.tape { position: absolute; top: -14px; left: -30px; width: 74px; rotate: -38deg; } .tape.right { left: auto; right: -30px; rotate: 36deg; } .pin { position: absolute; top: -10px; left: calc(50% - 12px); }
+
+/* Controls: border-image keeps the drawn corners at any size. */
+.btn { appearance: none; position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 9px 18px; border: 0; background: none; color: var(--ll-ink); font: 700 16px/1.2 "Kevin Sans Hand", sans-serif; text-decoration: none; cursor: pointer; transition: translate calc(90ms * var(--ll-motion)); }
+.btn::before { content: ""; position: absolute; inset: -12px; z-index: -1; border: 26px solid transparent; border-image: url(frames/button-outline.svg) 26 fill; transition: rotate calc(120ms * var(--ll-motion)) var(--ll-ease-settle); }
+.btn.main::before { border-image-source: url(frames/button-marker.svg); } .btn.second::before { border-image-source: url(frames/button-highlighter.svg); } .btn.danger { color: var(--ll-paper); } .btn.danger::before { border-image-source: url(frames/button-red.svg); }
+.btn:hover::before { rotate: var(--ll-hover-tilt); } .btn:active { translate: 0 1px; } .btn:active::before { rotate: 0deg; }
+.btn:hover::after { content: ""; position: absolute; inset: 6px -4px -4px 6px; border: solid var(--ll-ink); border-width: 0 1.5px 1.5px 0; border-radius: 0 0 5px 0; }
+.btn:disabled { color: var(--ll-pencil-text); pointer-events: none; } .btn:disabled::before { border-image-source: url(frames/button-disabled.svg); }
+.btn:focus-visible, .field input:focus-visible, .ll a:focus-visible { outline: 2.5px solid var(--ll-focus); outline-offset: 5px; border-radius: 6px; }
+.field { display: grid; gap: 4px; } .field label { font-weight: 700; font-size: 16px; }
+.field .box { position: relative; isolation: isolate; } .field .box::before { content: ""; position: absolute; inset: -12px; z-index: -1; border: 26px solid transparent; border-image: url(frames/field.svg) 26 fill; }
+.field input { width: 100%; min-height: 44px; border: 0; background: none; padding: 0 12px; color: var(--ll-input-ink); font: 400 17px "Kevin Sans Hand", sans-serif; } .field input::placeholder { color: var(--ll-placeholder); opacity: 1; }
+.field.bad .box::before { border-image-source: url(frames/field-invalid.svg); } .field .error { color: var(--ll-red); font-size: 14px; text-decoration: underline wavy 1px; text-underline-offset: 4px; }
+
+/* Marks */
+mark { color: inherit; background: linear-gradient(95deg, transparent 1%, var(--ll-hi) 2% 98%, transparent 99%) 0 65%/100% 78% no-repeat; padding: 0 .2em; }
+.circled { position: relative; display: inline-block; padding: 0 .3em; } .circled::after { content: ""; position: absolute; inset: -.15em -.25em; background: url(frames/circle.svg) center/100% 100% no-repeat; }
+.strike { text-decoration: line-through 2px var(--ll-red); } .tab-row { display: flex; border-bottom: 1.2px solid var(--ll-pencil-mark); }
+.tab-row > * { padding: 5px 14px; border: 1.2px solid var(--ll-pencil-mark); border-bottom: 0; border-radius: 6px 6px 0 0; margin-bottom: -1.2px; color: inherit; } .tab-row > [aria-selected="true"], .tab-row > [aria-current] { background: var(--ll-hi); border-color: var(--ll-ink); border-width: 1.6px 1.6px 0; font-weight: 700; padding-top: 8px; margin-top: -3px; }
+.rule { height: 0; border: 0; border-top: 1.4px solid var(--ll-pencil-mark); }
+.tab-row a { text-decoration: none; color: var(--ll-ink); }
