@@ -14,6 +14,11 @@ A name signed in the script font with the pen's flourish under it: a swoosh with
 
 ## How it behaves
 
+- A name in blue ink with a flourish that starts as a curl under the first letter and sweeps past the last. "Sign again" writes it anew.
+- Flourishes differ (curl and double line, single line, none), so two signatures on a page do not match.
+
+![Ink](../screens/interactions/signature-ink.jpg)
+
 Timings used: draw 600 ms.
 
 ## Code

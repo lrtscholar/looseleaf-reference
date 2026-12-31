@@ -14,6 +14,13 @@ Stars, hearts or suns somebody drew, where you pick how many are filled. Hover p
 
 ## How it behaves
 
+- Empty stars are pencil outlines. Filled ones are marker yellow that misses the outline slightly.
+- **Hover previews** the fill up to the pointer, and the star under it pops a little (180 ms). Moving away puts the old rating back.
+- Hovering a lower star un-fills the ones above it, faster (90 ms) than they fill.
+- Half stars, hearts and suns use the same behavior. Disabled rows are gray.
+
+![Stars](../screens/interactions/rating-stars.jpg)
+
 Drawn states: rest, checked, indeterminate, focus. They switch by CSS, so never rebuild them with background colors.
 
 Timings used: pop 180 ms.

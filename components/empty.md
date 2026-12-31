@@ -14,6 +14,10 @@ What a page says when there is nothing on it yet: media, a title in the script f
 
 ## How it behaves
 
+- One filled button, one outline button, one underlined link with an arrow. On hover the link's underline doubles in weight.
+
+![Actions](../screens/interactions/empty-actions.jpg)
+
 ## Code
 
 ```tsx

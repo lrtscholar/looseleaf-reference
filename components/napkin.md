@@ -14,6 +14,11 @@ A paper napkin to write on: tissue with a pinked edge and a pressed border, fold
 
 ## How it behaves
 
+- Soft, creased paper with a visible cross fold.
+- Sending the form **writes the note on the napkin**, replacing the field and the button, under the heading "Sent!". The blue draft becomes black ink.
+
+![Sending](../screens/interactions/napkin-send.jpg)
+
 ## Code
 
 ```tsx

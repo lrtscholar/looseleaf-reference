@@ -12,6 +12,13 @@ The row of a chat message: an avatar, a column with a header, the bubbles and a 
 - **Not for:** Comments on a document (card or item).
 - **Goes with:** bubble, avatar, message-scroller
 
+## How it behaves
+
+- Streamed words **soak into the paper**: each fades in like wet ink (520 ms) while older words stay still.
+- Buttons on a message (download, copy) get the yellow wash only on hover.
+
+![Attachment button](../screens/interactions/message-scroll.jpg)
+
 ## Code
 
 ```tsx

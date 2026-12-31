@@ -14,6 +14,11 @@ A red pencil through real words: one line, two lines, or a cross-out. The text s
 
 ## How it behaves
 
+- Ticking a task **draws a red line through its words** from left to right, starting just before the first letter and overshooting the last.
+- Other kinds: a double line, a zigzag, and an old price crossed out.
+
+![Drawing](../screens/interactions/strike-draw.jpg)
+
 ## Code
 
 ```tsx

@@ -14,6 +14,10 @@ Text that types itself in the typewriter face, with an inked caret. Keys land at
 
 ## How it behaves
 
+- Text is typed out behind a thick inked caret. After the last letter the caret keeps blinking.
+
+![Caret](../screens/interactions/typewriter-caret.jpg)
+
 ## Code
 
 ```tsx

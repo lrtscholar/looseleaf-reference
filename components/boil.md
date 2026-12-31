@@ -12,6 +12,11 @@ Makes drawn things shiver the way hand-animated line drawings do. About six time
 - **Not for:** Text, tables, forms, or more than one or two things per view.
 - **Goes with:** doodle, mascot, sticker, empty
 
+## How it behaves
+
+- Doodles **tremble** between three drawings (480 ms, in 3 steps, no easing), like hand-drawn animation.
+- Use it on one or two decorations at a time. Reduced motion stops it.
+
 ## Code
 
 ```tsx

@@ -14,6 +14,12 @@ A square of colored paper with a gum band, turned a little more than a page. Fiv
 
 ## How it behaves
 
+- **Color carries meaning**: yellow to do, green done, orange careful, pink urgent, blue tip. Do not pick them at random.
+- How it is held changes the shape: pinned notes curl at the bottom, taped ones lie flat under see-through tape.
+- **Ticking the box** draws the tick, then strikes through **every written line separately**, by hand, not as one flat CSS line.
+
+![Notes](../screens/interactions/sticky-note-done.jpg)
+
 Drawn states: rest, checked. They switch by CSS, so never rebuild them with background colors.
 
 ## Code

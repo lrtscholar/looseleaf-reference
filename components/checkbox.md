@@ -14,6 +14,12 @@ A hand-drawn box you tick. Checking fills it with solid marker and writes a heav
 
 ## How it behaves
 
+- **Hover** thickens the box and adds the drop line.
+- **Tick**: the fill pops in (180 ms) and the tick is then **drawn stroke by stroke** (300 ms), overshooting the box.
+- **Untick**: no reverse drawing. The mark fades in 90 ms. Doing is celebrated, undoing is quick.
+
+![Ticking](../screens/interactions/checkbox-tick.jpg)
+
 Drawn states: rest, hover, checked, indeterminate, focus. They switch by CSS, so never rebuild them with background colors.
 
 ## Code

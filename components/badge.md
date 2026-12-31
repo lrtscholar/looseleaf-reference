@@ -14,6 +14,11 @@ A small mark that sits next to a word: a marker stamp, a highlighter swipe, a re
 
 ## How it behaves
 
+- Badges that are links react like tiny buttons: a drop line below, or a yellow wash for the outlined one. Link badges get a **thicker pen underline**.
+- Badges that are not links do nothing.
+
+![Hover](../screens/interactions/badge-hover.jpg)
+
 Drawn states: rest, hover, focus. They switch by CSS, so never rebuild them with background colors.
 
 ## Code

@@ -14,6 +14,11 @@ An on/off switch drawn as one clean felt pill: the terracotta marker fills the t
 
 ## How it behaves
 
+- The knob slides with a small overshoot (180 ms pop) while the track fill pops in.
+- Turning off is quicker (fill 90 ms), without the pop in the fill.
+
+![Flipping](../screens/interactions/switch-flip.jpg)
+
 Drawn states: rest, hover, checked, focus. They switch by CSS, so never rebuild them with background colors.
 
 Timings used: pop 180 ms.

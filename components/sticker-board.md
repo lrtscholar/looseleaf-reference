@@ -14,6 +14,12 @@ A page you can stick stickers on: drag them anywhere, turn them, size them, stac
 
 ## How it behaves
 
+- **Hover**: a thin dashed pencil box appears around the sticker.
+- **Selected**: the box turns blue and gains a rotate knob on a stem and a resize handle.
+- The toolbar (forward, back, remove) is dashed until a sticker is selected, then solid.
+
+![Editing](../screens/interactions/sticker-board-edit.jpg)
+
 Drawn states: rest, hover, focus. They switch by CSS, so never rebuild them with background colors.
 
 ## Code

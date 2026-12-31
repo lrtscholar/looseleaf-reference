@@ -14,6 +14,11 @@ Pick exactly one. Each choice is a hand-circled ring; picking it colors the dot 
 
 ## How it behaves
 
+- The chosen dot is **drawn as a small scribble** (300 ms), not faded in.
+- Focus moves with the arrow keys and draws the blue loop around the circle.
+
+![Choosing](../screens/interactions/radio-group-pick.jpg)
+
 Drawn states: rest, hover, checked, focus. They switch by CSS, so never rebuild them with background colors.
 
 ## Code

@@ -14,6 +14,10 @@ A ribbon label: a band of colored paper with words on it, folded ends and all. F
 
 ## How it behaves
 
+- A ribbon that is a link gets a thicker outline on hover. The folded ends do not move.
+
+![Hover](../screens/interactions/ribbon-hover.jpg)
+
 Drawn states: rest, hover, focus. They switch by CSS, so never rebuild them with background colors.
 
 Timings used: hover 120 ms.

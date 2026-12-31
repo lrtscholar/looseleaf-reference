@@ -12,6 +12,14 @@ Holds its children back until they scroll into view, then draws them on: a wipe 
 - **Not for:** Content people wait for; every element on a page.
 - **Goes with:** lettering, card, list
 
+## How it behaves
+
+- Things arrive the first time they scroll into view: **wipe** (marker), **soak** (ink), **drop** (a sheet lands), **pop** (a stamp), **toss** (a note is thrown on the desk).
+- Several items follow each other 80 ms apart.
+- It never replays when you scroll back, and with reduced motion everything is simply there.
+
+![Arriving](../screens/interactions/reveal-steps.jpg)
+
 ## Code
 
 ```tsx

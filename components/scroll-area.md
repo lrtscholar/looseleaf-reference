@@ -14,6 +14,10 @@ A scroll container whose bar is a pencil "scroll mark": a graphite pull sliding 
 
 ## How it behaves
 
+- The scrollbar is a pencil stroke. In the chat example, sending scrolls to the newest line and Send goes back to dashed.
+
+![Compose](../screens/interactions/scroll-area-compose.jpg)
+
 ## Code
 
 ```tsx

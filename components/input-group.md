@@ -14,6 +14,13 @@ One hand-drawn field around an icon, some text, a button and the control, so a s
 
 ## How it behaves
 
+- One outline surrounds the field and its buttons, and the blue loop goes around **the whole group**.
+- **Copy** swaps its icon for a tick, then swaps back.
+- **Send** is dashed until there is text.
+- An invalid field that has focus shows both: red outline inside, blue loop outside.
+
+![States](../screens/interactions/input-group-states.jpg)
+
 Drawn states: rest, invalid, disabled, hover, focus. They switch by CSS, so never rebuild them with background colors.
 
 ## Code

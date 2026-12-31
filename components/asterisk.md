@@ -14,6 +14,8 @@ Hand-drawn footnote marks: an asterisk, a star, a dagger or a double dagger, in 
 
 ## How it behaves
 
+- A drawn asterisk that grows on hover (120 ms) and leads to its footnote. The same mark, in red, means "required".
+
 Timings used: hover 120 ms.
 
 ## Code

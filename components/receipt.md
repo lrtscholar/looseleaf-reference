@@ -14,6 +14,12 @@ Thermal till paper: pinked (or perforated, or torn) at both ends, printed in the
 
 ## How it behaves
 
+- Zigzag cut edge. Adding or removing a line makes the paper **longer or shorter**, and the total is recounted.
+- When the total passes ten, it gets circled by hand.
+- A minus button at zero turns to dashed pencil.
+
+![Changing lines](../screens/interactions/receipt-lines.jpg)
+
 ## Code
 
 ```tsx

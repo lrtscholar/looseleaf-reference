@@ -14,6 +14,12 @@ A sheet of die-cut stickers on backing paper, each in its own kiss-cut outline. 
 
 ## How it behaves
 
+- **Hover**: one corner of the sticker lifts off the backing.
+- **Drag**: the sticker comes away and follows the pointer.
+- **After**: a **gray die-cut silhouette** stays where it was, and the count drops ("10 left" to "9 left").
+
+![Peeling](../screens/interactions/sticker-sheet-peel.jpg)
+
 Timings used: hover 120 ms, fade 150 ms, sheet 300 ms.
 
 ## Code

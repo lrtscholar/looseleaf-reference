@@ -14,6 +14,11 @@ A row of toggles that belong together: pick one (alignment) or several (bold, it
 
 ## How it behaves
 
+- One outline around all the options with pencil lines between them. The chosen one is filled with marker.
+- Pointing at the chosen one deepens its yellow.
+
+![Group](../screens/interactions/toggle-group-states.jpg)
+
 Drawn states: rest, disabled. They switch by CSS, so never rebuild them with background colors.
 
 ## Code

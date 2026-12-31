@@ -14,6 +14,12 @@ A one-line text field: a pencil box on paper around a real <input>, with blue fe
 
 ## How it behaves
 
+- Placeholder is faint pencil. **What the person types is blue ink**, so filled and empty fields are easy to tell apart.
+- Hover thickens the outline. Focus draws the blue loop around it.
+- The file picker's button is styled yellow; date and number fields keep the browser's own controls inside the drawn frame.
+
+![Focus](../screens/interactions/input-focus.jpg)
+
 Drawn states: rest, hover, focus, invalid, disabled. They switch by CSS, so never rebuild them with background colors.
 
 ## Code

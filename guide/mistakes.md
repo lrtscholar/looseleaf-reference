@@ -23,6 +23,9 @@
 | Fewer refunds shown in red | Down treated as bad | Color by welcome or unwelcome, not by direction |
 | Toast is painted over by the page | `Toaster` mounted inside a sheet; each sheet is its own stacking group | Mount it once at the app root, beside the desk |
 | Button stretches to the full width | `PageContent` and `Card` stack their children | `className="w-fit"`, or put it in a `flex` row |
+| A mark never draws itself | `animate` is off by default | Add `animate` |
+| Search results run off the sheet | The original's Ctrl K dialog lets long text widen its list | `min-w-0` on the list and its rows |
+| Carousel arrows jump on press | Bug in the original, about 17 px | Keep the arrows' own position classes on a wrapper, or check yours by pressing them |
 | Stamp covers the words | Placed without looking | Give the sheet extra bottom padding and cross the edge, not the text |
 
 ## Common wrong guesses about props

@@ -14,6 +14,11 @@ A row for lists of things: an icon or photo, a title with a line of description,
 
 ## How it behaves
 
+- Rows that are links wash flat yellow on hover (120 ms). Rows that are not links do nothing.
+- Lists can be separated by blue ruled lines, like writing paper, instead of boxes.
+
+![Rows](../screens/interactions/item-link.jpg)
+
 Timings used: hover 120 ms.
 
 ## Code

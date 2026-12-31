@@ -14,6 +14,12 @@ A button that is a rubber stamp: a wooden knob on an inked die, in the color of 
 
 ## How it behaves
 
+- The button **is the rubber stamp**: wooden handle, rubber face, ink pad.
+- **Press** pushes it down and darkens it. The mark lands on the paper as it lifts: uneven ink, slightly turned, with the date.
+- A second stamp (VOID, red) prints **over** the first. Both stay visible, so the paper keeps its history.
+
+![Stamping](../screens/interactions/stamp-button-press.jpg)
+
 Drawn states: rest, hover, pressed, focus, disabled. They switch by CSS, so never rebuild them with background colors.
 
 Timings used: press 90 ms, pop 180 ms.

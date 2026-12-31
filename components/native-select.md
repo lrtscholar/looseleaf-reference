@@ -14,6 +14,9 @@ The browser's own <select> in a hand-drawn frame with a pencil chevron. You keep
 
 ## How it behaves
 
+- The closed field is drawn like every other input, with the same loop on focus.
+- The **open list is the browser's own**, with no paper. Use `select` when the open list matters, and this one for phones and long lists.
+
 Drawn states: rest, hover, focus, invalid, disabled. They switch by CSS, so never rebuild them with background colors.
 
 ## Code

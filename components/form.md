@@ -12,6 +12,13 @@ react-hook-form wired to the drawn controls, exactly like shadcn's Form. FormCon
 - **Not for:** A single search field.
 - **Goes with:** field, button, alert, sonner
 
+## How it behaves
+
+- On a failed submit, the label turns red, the outline turns red, and a red sentence appears under a red wavy line. Focus goes to the first wrong field, whose blue loop surrounds the red outline.
+- The page pushes down to make room, so error text never covers anything.
+
+![Error](../screens/interactions/form-error.jpg)
+
 ## Code
 
 ```tsx

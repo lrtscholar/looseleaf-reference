@@ -12,6 +12,14 @@ One component for every mark, in the spirit of RoughNotation: put a highlight, a
 - **Not for:** More than two or three marks in one view; replacing real emphasis in body copy.
 - **Goes with:** callout, arrow, typography, chart
 
+## How it behaves
+
+- Pressing Review draws the marks on the text in turn: a black scribble hides two words, a red cross goes over a passage, blue brackets hold the lines to keep.
+- Every mark sits on top of the words and overshoots them. The text under it does not move.
+- Clear takes them all off again.
+
+![Marks](../screens/interactions/annotate-marks.jpg)
+
 ## Code
 
 ```tsx

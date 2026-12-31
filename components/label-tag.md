@@ -14,6 +14,11 @@ A hang tag: cut card with clipped corners (or an arched top, or a luggage tag's 
 
 ## How it behaves
 
+- A cut-corner price tag with a metal eyelet and a loop of colored twine.
+- **Hover** turns the tag by under one degree (300 ms settle). It is felt more than seen. Tags that are not links do not move.
+
+![Swing](../screens/interactions/label-tag-swing.jpg)
+
 Drawn states: rest, hover. They switch by CSS, so never rebuild them with background colors.
 
 ## Code

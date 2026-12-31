@@ -12,6 +12,12 @@ Page links as drawn buttons: each number is a Button around your own link, the p
 - **Not for:** Feeds (load more).
 - **Goes with:** table, button
 
+## How it behaves
+
+- The current page is a small yellow button. Every other page is ghost: nothing at rest, a marker swipe on hover.
+
+![Hover](../screens/interactions/pagination-hover.jpg)
+
 ## Code
 
 ```tsx

@@ -14,6 +14,12 @@ Panels you can drag apart. The seam between two panels is stitched by hand, gets
 
 ## How it behaves
 
+- **Rest**: the divider is a dashed pencil line with a small grip.
+- **Hover**: the line darkens and the grip turns yellow.
+- **Drag**: the line becomes a **solid blue pen line** the whole time it is held.
+
+![Dragging](../screens/interactions/resizable-drag.jpg)
+
 Drawn states: rest, hover, pressed, focus, disabled. They switch by CSS, so never rebuild them with background colors.
 
 ## Code

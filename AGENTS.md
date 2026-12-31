@@ -33,7 +33,7 @@ Looseleaf is the house style for every app, site and document here. It is an int
 
 **States and motion**
 10. Every state is drawn and already built in: hover adds a second pen line, press sinks 1 px, focus is a blue loop, disabled is dashed, invalid is red pencil with an exclamation mark. Never override them with opacity or background colors.
-11. Things arrive the way their material would: sheets drop, notes toss, ink soaks in, ticks are written. 90 to 340 ms, one small overshoot, then still. Only one thing on a screen may keep moving. See [interaction](guide/interaction.md).
+11. Things arrive the way their material would: sheets drop, notes toss, ink soaks in, ticks are written. 90 to 340 ms, one small overshoot, then still. Marks draw themselves only with the `animate` prop (off by default). Only one thing on a screen may keep moving. See [interaction](guide/interaction.md).
 
 **Charm has a budget**
 12. Per screen: one lettering or marked word in the title, one or two fasteners, at most one mascot, at most two stickers or doodles, and **at least three functional flourishes** from the flourish page (hatched past days, category flags, circled record, tally counts, strike on done).
@@ -53,6 +53,8 @@ Looseleaf is the house style for every app, site and document here. It is an int
 | Colors, type, the ten laws | [guide/look.md](guide/look.md) |
 | Paper, edges, rulings, tape, shadows | [guide/paper.md](guide/paper.md) |
 | Hover, press, focus, timings, what moves | [guide/interaction.md](guide/interaction.md) |
+| Exactly what each control does, seen by hand | [guide/hands-on/00-interaction-grammar.md](guide/hands-on/00-interaction-grammar.md), then the component's page |
+| 40 more flourishes, each with a picture | [guide/hands-on/flourishes.md](guide/hands-on/flourishes.md) |
 | Which things go together | [guide/combining.md](guide/combining.md) |
 | Installing in a project | [guide/setup.md](guide/setup.md) |
 | A new component in the same hand | [guide/draw-your-own.md](guide/draw-your-own.md) |

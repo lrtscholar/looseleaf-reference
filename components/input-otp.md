@@ -14,6 +14,12 @@ A one-time code as a row of separate hand-drawn boxes. The box that takes the ne
 
 ## How it behaves
 
+- One pencil box per digit, a hand-drawn dash in the middle. Digits are written in **blue ink**, like every value a person types.
+- Only the **box waiting for the next digit** has the blue loop, and the loop moves along as you type.
+- When the code is full the loop stays on the last box, and typing again replaces that last digit.
+
+![Typing](../screens/interactions/input-otp-type.jpg)
+
 Drawn states: rest, invalid, disabled, focus. They switch by CSS, so never rebuild them with background colors.
 
 ## Code

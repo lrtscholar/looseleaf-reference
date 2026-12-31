@@ -14,6 +14,11 @@ A two-state button that stays down: a whisper of pencil box at rest, and a highl
 
 ## How it behaves
 
+- **On** is a yellow marker fill that pops in slightly turned (180 ms). **Off** fades in 90 ms.
+- Press nudges it down 90 ms like a button.
+
+![States](../screens/interactions/toggle-states.jpg)
+
 Drawn states: rest, hover, checked, focus. They switch by CSS, so never rebuild them with background colors.
 
 Timings used: press 90 ms.

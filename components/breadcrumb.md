@@ -14,6 +14,11 @@ The path to the page you are on, written in a notebook: names between pencil sla
 
 ## How it behaves
 
+- Hover puts highlighter behind the word. The current page has a double blue underline.
+- The "..." step opens a small menu of the hidden levels.
+
+![Hover](../screens/interactions/breadcrumb-hover.jpg)
+
 ## Code
 
 ```tsx

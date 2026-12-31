@@ -14,6 +14,13 @@ A number you can nudge: minus, the value, plus. One hand-drawn box with a tick b
 
 ## How it behaves
 
+- **Hover** washes only the half you point at (minus or plus) in yellow.
+- The number sits on a pencil underline and is typed in blue.
+- Holding the button repeats.
+- **At the limit** the whole stepper **shakes its head** (440 ms, `ll-step-shake`) instead of doing nothing. The button is not grayed out, so the shake is the message.
+
+![Stepping](../screens/interactions/stepper-limit.jpg)
+
 Drawn states: rest, hover, focus, invalid, disabled. They switch by CSS, so never rebuild them with background colors.
 
 ## Code

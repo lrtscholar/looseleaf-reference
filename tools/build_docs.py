@@ -87,3 +87,19 @@ for b in bs:
     wr(f'blocks/{s}.md', '\n'.join(t)); o.append(f"| [{b['title']}]({s}.md) | {cell(use)} | {cell(wow)} |")
 wr('blocks/INDEX.md', '\n'.join(o))
 print(len(D['components']), 'components,', len(bs), 'screens')
+
+# Hands-on pages that belong to no single component go to guide/hands-on/.
+SLUGS = {p.stem for p in (R/'components').glob('*.md')} - {'INDEX'}
+GENERAL = {'00-interaction-grammar', 'flourishes', 'blocks', 'foundations', 'site-shell', 'static-decoration'}
+out = R/'guide/hands-on'; out.mkdir(exist_ok=True)
+def _link(m):
+    u = m.group(1)
+    if u.startswith(('http', '#', '../')): return m.group(0)
+    if u.endswith(('.jpg', '.png', '.gif')): return f'](../../screens/interactions/{u})'
+    return f'](../../components/{u})' if u.removesuffix('.md') in SLUGS else m.group(0)
+for name in GENERAL:
+    f = R/f'tools/notes/interactions/{name}.md'
+    if f.exists():
+        t = re.sub(r'\]\(([^)]+)\)', _link, f.read_text())
+        t = re.sub(r'`([\w-]+)\.md`', lambda m: f'[{m[1]}](../../components/{m[1]}.md)' if m[1] in SLUGS else f'[{m[1]}]({m[1]}.md)' if m[1] in GENERAL else m[0], t)
+        (out/f'{name}.md').write_text(t)
