@@ -6,7 +6,7 @@ A rubber stamp: solid ink pressed through a worn pad, double-rule border, typewr
 
 ## Must know
 
-- **Set:** `text`, `ink`: red, ink-you, green, ink; `shape`, `sub`, `w`
+- **Set:** `text` (or a preset: `name="stamp-paid"`), `ink`: red, ink-you, green, ink; `shape`, `sub`, `w`
 - **Watch:** `text` is a prop, not children. Cross the sheet's edge, not the words
 - **Keep:** Uneven pad ink, a slight tilt, sometimes a ghost of a first impression. Overlap an edge or a line of text.
 

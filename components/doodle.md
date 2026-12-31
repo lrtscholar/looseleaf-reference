@@ -7,7 +7,7 @@ Margin doodles: a star, a sun, a flower, a mushroom. Line-led, with one flat fil
 ## Must know
 
 - **Set:** `name`, `size`, `accent`
-- **Watch:** One or two per screen
+- **Watch:** One or two per screen. 48 names: [NAMES](../kit/art/NAMES.md). In a toggle or button add `className="size-auto"`
 - **Keep:** Redrawn per size, never scaled, so a 24 px flower is a simpler drawing than a 128 px one.
 
 ```tsx

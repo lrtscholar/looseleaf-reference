@@ -7,6 +7,7 @@ A pencil that will not stop scribbling: a hand-wound spiral whose line is drawn 
 ## Must know
 
 - **Set:** `variant`, `size`
+- **Watch:** In a button use `aria-busy`, not `disabled`: dashed means unavailable
 - **Keep:** A scribbled spiral that winds and unwinds. For a longer wait let Stubby write.
 
 ```tsx

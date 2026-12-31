@@ -116,7 +116,7 @@ export const habitGridRecipe = defineRecipe<{ cells: string; cols: number; cell:
           box(ink, x, y, cell, cell, { pen: "pencil.fine", corner: 2.5, opts: { simple: true, alpha: 0.6 } })
         } else if (c === "t") {
           dashedBox(ink, x, y, cell, cell, { r: 2.5, pen: "blue.fine", dash: 4, gap: 3, opts: { width: 1.4 } })
-        } else {
+        } else if (c === "f") {
           box(ink, x, y, cell, cell, { pen: "pencil.fine", corner: 2.5, opts: { simple: true, alpha: 0.32 } })
         }
       })

@@ -49,3 +49,4 @@ const tiles = fs.readFileSync("original/src/lib/ink/textures-paper.generated.ts"
 fs.mkdirSync("kit/textures", { recursive: true })
 for (const m of tiles.matchAll(/PAPER_([A-Z]+): PaperTile = \{\s*uri: 'data:image\/(\w+);base64,([^']+)'/g)) fs.writeFileSync(`kit/textures/${m[1].toLowerCase()}.${m[2]}`, Buffer.from(m[3], "base64"))
 await b.close()
+await import("./kit_tidy.mjs")

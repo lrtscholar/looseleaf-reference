@@ -7,7 +7,7 @@ An order pad hung from the top of the screen: cream paper with a torn top edge a
 ## Must know
 
 - **Set:** `isActive`, `tooltip` on the button; `collapsible="icon"`
-- **Watch:** Needs `SidebarProvider` and `SidebarInset`. The main column needs `min-w-0`. Becomes a sheet on phones
+- **Watch:** Needs `SidebarProvider` and `SidebarInset`. The main column needs `min-w-0`. Becomes a sheet on phones. `SidebarInset` is already the `<main>`: do not put another in it
 - **Keep:** An order pad held by a binder clip, torn along the top. The current row has a highlighter swipe and a blue bracket in the margin.
 
 ```tsx

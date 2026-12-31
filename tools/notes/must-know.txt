@@ -16,11 +16,11 @@ breadcrumb | `BreadcrumbPage` for the current page, `asChild` on links | -
 bubble | `variant="default"` is you (blue), `secondary` is them; `align="end"` for you; `tail` | Keep blue for the person using the app
 button-group | `orientation` | Children are ordinary `Button`s, usually `variant="outline"`
 button | `variant`: default (terracotta, one per screen), outline, secondary, ghost, destructive, link; `size`: sm, lg, icon | 36 px high, `lg` 40. For touch add `min-h-11`. Stretches in a Card or Page: `className="w-fit"`
-calendar | `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }}` | No hatching without `disabled`. No paper of its own: put it in a Card
+calendar | `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }}` | No hatching without `disabled`. No paper of its own: put it in a Card. Cells 40 px, arrows 32: on phones `className="[--cell:2.75rem]"` and `min-h-11` arrows, or use `DayStrip`
 callout | `direction="up-left"` (where the arrow points), `tone` | Not `from`
 card | `stock`, `tape`, `fastener`, `tilt={false}` for tables | Title is a div. `stock="graph"` prints no grid until you add `rules="graph"`. It is a flex column: wrap inline marks in a `<p>`
 carousel | `opts`, `orientation` | Arrows jump about 17 px when pressed (bug in the original). Slides are counted in tallies
-chart | `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart | The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button
+chart | `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart | The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button. A note can be moved with `dx`, `dy` (px, right and down) when it covers an axis
 checkbox | `checked`, `onCheckedChange` | 16 px: `className="size-5"` on phones, no `size` prop. Let the label be the 44 px target, or use `CheckRow` from extras
 circled | `tone`, `shape`, `animate` | Bleeds 8 px: add `ms-3 me-3`. Stretches as a direct child of a flex or grid box: wrap in a `<p>`
 clipboard | `tone`; `stock`, `rules` on `ClipboardPaper` | At most 28rem wide
@@ -32,23 +32,23 @@ confetti | `ConfettiTrigger`, or call `confetti({ origin: element })` | Once per
 context-menu | Same parts as a dropdown menu; `variant="destructive"` | Always offer the same actions behind a visible button
 corkboard | `value`, `onValueChange`; `x`, `y`, `pinned` on each note | Needs a height. Give each note a `label`
 date-picker | `value`, `onValueChange`, `min`, `max`, `format` | Pass `min` so past days are hatched
-desk | `objects={["clips"]}`, `as="main"` | One, at the root. Only headings may stand on it
+desk | `objects={["clips"]}`, `as="main"` | One, at the root. Headings and one short line may stand on it; longer text needs paper
 dialog | `DialogTitle` is required; `tape`, `stock` on the content | On phones use `Drawer`
 direction | `dir="rtl"` | Use `ps-`, `pe-`, `start-`, `end-` classes
-doodle | `name`, `size`, `accent` | One or two per screen
+doodle | `name`, `size`, `accent` | One or two per screen. 48 names: [NAMES](../kit/art/NAMES.md). In a toggle or button add `className="size-auto"`
 drawer | `open`, `onOpenChange`; `DrawerTitle` is required | Put the main button in `DrawerFooter`
 dropdown-menu | `align="end"`; `variant="destructive"` on an item | -
 dropzone | `accept`, `maxSize`, `onDrop`; `file`, `progress`, `status` on items | -
 empty | `pose` or `doodle` on `EmptyMedia` | Title is a div. Always offer a way out
 envelope | `open`, `onOpenChange`, `stamp`, `airmail` | At most 24rem wide
 field | `data-invalid` on `Field`, `orientation="horizontal"`; `errors` or children on `FieldError` | Also set `aria-invalid` on the control, and `noValidate` on the form
-flip-card | `flipped`, `onFlippedChange`, `label` | Both faces must be the same size
+flip-card | `flipped`, `onFlippedChange`, `label` | Both faces must be the same size. Turns in 600 ms, mostly in the first 150: `className="x-flip"` shows the turn. Change the word after it has turned back
 folder | `defaultValue`; `value` on tabs and contents | Three to five tabs
 form | React Hook Form's `control`, `name`, `render` | Add `noValidate`
 handwritten | `as`, `strength` | A few words only
 highlight | `tone` (yellow, pink, green, blue...), `cover`, `animate` | Uses its own tone names, not the pen names. Nothing draws itself without `animate`
 hover-card | `HoverCardTrigger asChild` | Never the only way to reach something: touch has no hover
-icon | `name` (lucide names), `size`, `label` | Only 160 names. TypeScript lists them
+icon | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color | 160 names and 16 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class
 index-card | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a div. Lines are 30 px apart: for rows with checkboxes use `<Card stock="index-card">`. A flag needs 16 px of room beside it
 input-group | `align="inline-start"` on the addon | Button sizes start at `xs`
 input-otp | `maxLength={6}`; `index` on slots | -
@@ -68,16 +68,16 @@ napkin | `fold`, `stain` | Title is a div. Not `coffee`
 native-select | `value`, `onChange`, `className="h-11"` | Words sit at the top in new Chromium without `styles/looseleaf-fixes.css`
 navigation-menu | `viewport={false}` for simple menus; `active` on links | On phones use a `Sheet`
 notebook | `binding`, `side`, `pages`, `tone`, `curl` | Buttons stretch: `className="w-fit"`. Leave 16 px beside the wire
-page | `width`: sm (32rem), md, lg, xl, full; `holes="start"`, `tape`, `torn`, `stain` | `PageTitle as` sets the heading level, `h1` by default. Content stretches buttons: `className="w-fit"`
+page | `width`: sm (32rem), md, lg, xl, full; `holes="start"`, `tape`, `torn`, `stain` | `PageTitle as` sets the heading level, `h1` by default. Content stretches buttons: `className="w-fit"`. No underline: `underline="none"`, not `false`
 pagination | `isActive`, `size` | Links are 36 px
-paper | `stock`, `edge={{ top: "torn" }}`, `tape`, `fastener`, `tilt={false}`, `rules` | Pass `size={[w, h]}` for drawn edges on a server
+paper | `stock`, `edge={{ top: "torn" }}`, `tape`, `fastener`, `tilt={false}`, `rules` | Pass `size={[w, h]}` for drawn edges on a server. `ruled`: `leading-7`, top padding 16 px plus a multiple of 28
 peel-corner | `peeled`, `onPeeledChange`, `corner` | -
-polaroid | `scene` or an `<img>` inside `PolaroidImage`; `develop`, `date` | Scenes are hills, sea, house, night
+polaroid | `scene` or an `<img>` inside `PolaroidImage`; `develop`, `date` | Scenes are hills, sea, house, night. For a drawing instead of a photo put it inside `PolaroidImage`: `<div className="grid size-full place-items-center bg-index-card"><Doodle … /></div>`
 popover | `PopoverTrigger asChild`; `pin`, `tape` on the content | -
-progress | `value`, `tone` (marker, hi, green, blue), `size` | Default is terracotta: pick another beside a terracotta button. Needs `aria-label`
+progress | `value`, `tone` (marker, hi, green, blue), `size` | Default is terracotta: pick another beside a terracotta button. Needs `aria-label`. No red tone. For "low" use `tone="hi"` and say it in a red badge
 prompt-input | `onSubmit(value)`, `status`: ready, submitted, streaming, error; `onStop` | -
 quote | `size`, `rule` on `QuoteText` | -
-radio-group | `value`, `onValueChange` | 16 px circles: wrap in `FieldLabel card` for touch
+radio-group | `value`, `onValueChange` | 16 px circles. As a card people can tap: `<FieldLabel card><Field orientation="horizontal"><FieldContent><FieldTitle className="w-full">…</FieldTitle></FieldContent><RadioGroupItem /></Field></FieldLabel>`
 rating | `value`, `onValueChange`, `icon` (star, heart, sun), `readOnly` | -
 receipt | `ends`; `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>` | `price` is text, format it yourself. Not `label` and `amount` on a line
 resizable | `defaultSize`, `minSize`; `withHandle` | Needs a height. Stack on phones
@@ -88,29 +88,29 @@ scroll-area | `orientation`, `className="h-72"` | Needs a height
 seal | `variant`, `text`, `tone` | One per page
 select | `value`, `onValueChange`; `className="h-11"` on the trigger | On phones prefer `NativeSelect`
 separator | `variant`: pencil, dashed, wavy, dotted, tape, stitched, torn | -
-sheet | `side`, `binding` on the content; `SheetTitle` is required | -
-sidebar | `isActive`, `tooltip` on the button; `collapsible="icon"` | Needs `SidebarProvider` and `SidebarInset`. The main column needs `min-w-0`. Becomes a sheet on phones
+sheet | `side`, `binding` on the content; `SheetTitle` is required | Links to places on the same page: see "Links inside a phone menu" in guide/websites.md
+sidebar | `isActive`, `tooltip` on the button; `collapsible="icon"` | Needs `SidebarProvider` and `SidebarInset`. The main column needs `min-w-0`. Becomes a sheet on phones. `SidebarInset` is already the `<main>`: do not put another in it
 signature-pad | `value`, `onValueChange`, `penColor`, `required` | -
 signature | `flourish`, `size` | -
 skeleton | `className="h-4 w-40"` | Match the shape of what is coming
 sketchpad | `tools`, `width`, `height`; `paper` on the canvas | -
 slider | `value={[40]}` (always an array), `min`, `max`, `step`, `ticks` | Needs `aria-label`
-sonner | `<Toaster position="top-center" />` once at the root; `toast.success("...", { description })` | Never inside a sheet. Bottom positions cover a tab bar
-spinner | `variant`, `size` | -
+sonner | `<Toaster position="top-center" />` once at the root; `toast.success("...", { description })` | Never inside a sheet. On phones `top-center` (the bottom covers a tab bar), on desktops `bottom-right` (the top covers the title)
+spinner | `variant`, `size` | In a button use `aria-busy`, not `disabled`: dashed means unavailable
 squiggle | `kind`, `tone` | -
 stamp-button | `text`, `ink`, `onStamp`, `place` | Works inside a `StampSurface`
-stamp | `text`, `ink`: red, ink-you, green, ink; `shape`, `sub`, `w` | `text` is a prop, not children. Cross the sheet's edge, not the words
+stamp | `text` (or a preset: `name="stamp-paid"`), `ink`: red, ink-you, green, ink; `shape`, `sub`, `w` | `text` is a prop, not children. Cross the sheet's edge, not the words
 stepper | `value`, `onValueChange`, `min`, `max`, `step` | Buttons are 30 px. For touch: `className="h-11 [&_button]:size-11"`. Draws its own buttons; no parts needed
 sticker-board | `value`, `onValueChange`, `bounds` | Needs a height
 sticker-picker | `onSelect`, `recent` | -
 sticker-sheet | `stickers`, `columns`, `onPeel` | -
-sticker | `name`, `size`, `rotate`, `peel` | Cross an edge. Two per screen
+sticker | `name`, `size`, `rotate`, `peel` | Cross an edge. Two per screen. 96 names: [NAMES](../kit/art/NAMES.md)
 sticky-note | `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"` | Not `tone`. Title is a div. Fills its column: give it a width
 strike | `tone`, `kind`, `show`, `animate` | `show={done}` turns it on and off
 switch | `checked`, `onCheckedChange`, `size` | 24 px high: let its row be the target
-table | `sticky`; `data-state="selected"` on a row | Put it in `grid-cols-1` or `min-w-0` or it widens the page. `tilt={false}` on its sheet
+table | `sticky`; `data-state="selected"` on a row | Put it in `grid-cols-1` or `min-w-0` or it widens the page. `tilt={false}` on its sheet. On phones turn rows into a list: guide/apps.md, "Patterns people ask for"
 tabs | `defaultValue`; `variant="line"` on the list | Tab and page are one sheet: put the list right above a Card, or use `line` when the content is several cards on the desk
-tally | `count`, `size`, `tone`, `label` | Avoid `animate` for a count people need at once
+tally | `count`, `size`, `tone`, `label` | Avoid `animate` for a count people need at once. Leave `animate` off a count people need at once. For one that grows: `TallyUp` in extras
 tape | `kind`, `length`, `angle` | Usually you want `tape` on the paper
 tear-off | `onTear`, `orientation`, `tornMessage` | -
 textarea | `ruled`, `showCount` | Does not grow by itself in Firefox: set `rows`

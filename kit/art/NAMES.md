@@ -1,0 +1,25 @@
+# Every drawing, by name
+
+Written by `node tools/names.mjs --write`. Search in here before you draw: `node tools/names.mjs plant`. Check your spelling: `node tools/names.mjs --check src`, because a wrong name compiles and draws a boxed question mark.
+
+The 21 from extras need `import "@/components/extras/art/register"` once: `alarm-clock`, `backpack`, `bed`, `bike`, `car`, `droplet`, `dumbbell`, `flame`, `gold-medal`, `graduation-cap`, `leaf`, `party-cake`, `paw`, `pill`, `plane`, `potted-plant`, `sofa`, `thermometer`, `ticket`, `utensils`, `watering-can`.
+
+**Want it small, in a line of text or a button?** `Icon`. **A colored picture on paper, 48 px and up?** `Doodle`. **Stuck on, with a white border, a little loud?** `Sticker`.
+
+## Icons: `<Icon name="">` (176)
+
+![](../../screens/boards/icons.jpg)
+
+`archive`, `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-up-down`, `arrow-up-right`, `asterisk`, `audio-lines`, `audio-waveform`, `badge-check`, `ban`, `bed`, `bell`, `bike`, `bold`, `book-open`, `bookmark`, `bot`, `bug`, `calculator`, `calendar`, `calendar-check`, `calendar-days`, `calendar-plus`, `camera`, `car`, `chart-column`, `chart-line`, `chart-pie`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `chevrons-left`, `chevrons-right`, `chevrons-up-down`, `circle`, `circle-alert`, `circle-check`, `circle-dot`, `circle-minus`, `circle-play`, `circle-plus`, `circle-question-mark`, `circle-user`, `circle-x`, `clipboard`, `clock`, `cloud`, `code`, `command`, `copy`, `credit-card`, `dollar-sign`, `dot`, `download`, `droplet`, `dumbbell`, `ellipsis`, `ellipsis-vertical`, `external-link`, `eye`, `eye-off`, `face-slightly-smiling`, `file`, `file-code`, `file-plus`, `file-text`, `film`, `flag`, `flame`, `folder`, `folder-open`, `folder-plus`, `frame`, `gift`, `git-branch`, `globe`, `graduation-cap`, `grip-vertical`, `headphones`, `heart`, `hourglass`, `house`, `image`, `inbox`, `info`, `italic`, `key-round`, `layout-dashboard`, `layout-grid`, `leaf`, `life-buoy`, `lightbulb`, `link`, `list`, `list-filter`, `loader`, `loader-circle`, `lock`, `log-in`, `log-out`, `mail`, `mail-check`, `map`, `menu`, `message-circle`, `message-square`, `mic`, `minus`, `moon`, `music`, `octagon-alert`, `octagon-x`, `panel-left`, `panel-left-close`, `panel-left-open`, `paperclip`, `pause`, `paw`, `pencil`, `pill`, `plane`, `play`, `plus`, `receipt`, `redo-2`, `repeat`, `rotate-ccw-clock`, `rotate-cw`, `save`, `search`, `send`, `settings`, `settings-2`, `share`, `shield-alert`, `shield-check`, `shopping-cart`, `shuffle`, `skip-back`, `skip-forward`, `slash`, `sliders-horizontal`, `sofa`, `sparkles`, `square`, `square-check`, `square-terminal`, `star`, `sun`, `table`, `tag`, `terminal`, `thermometer`, `ticket`, `timer`, `trash`, `trending-down`, `trending-up`, `triangle-alert`, `underline`, `undo-2`, `upload`, `user`, `user-plus`, `users`, `utensils`, `video`, `volume-2`, `volume-off`, `wallet`, `watering-can`, `x`
+
+## Doodles: `<Doodle name="">` (51)
+
+`alarm-clock`, `arrow-block`, `arrow-bounce`, `arrow-loop`, `arrow-swoop`, `asterisk-burst`, `backpack`, `balloon`, `book`, `cat-face`, `cloud`, `confetti`, `corner-flourish`, `corner-vine`, `crown`, `cup`, `dotted-trail`, `exclaim-burst`, `eye`, `feather`, `fish`, `flower`, `heart`, `house`, `key`, `leaf`, `light-bulb`, `lightning`, `moon`, `mushroom`, `music-note`, `paper-plane`, `pencil`, `potted-plant`, `radial-burst`, `rain-cloud`, `smiley`, `sparkle`, `sparkle-trio`, `spiral`, `sprout`, `squiggle-border`, `star`, `sun`, `swirl`, `tree`, `tulip`, `umbrella`, `underline-flourish`, `underline-scribble`, `wave`
+
+## Stickers: `<Sticker name="">` (98)
+
+`a-plus`, `acorn-pair`, `arrow-curved`, `arrow-down-bounce`, `arrow-striped`, `astronaut-helmet`, `avocado-half`, `balloon-bunch`, `bee`, `beta`, `boba-tea`, `bunny`, `cactus`, `cake-slice`, `calculator`, `cat-loaf`, `cherries`, `cloud-smile`, `coffee-to-go`, `comet`, `cookie-bitten`, `cool-shades`, `cupcake`, `cursor-click`, `desk-lamp`, `done`, `donut`, `envelope-heart`, `exclamation-badge`, `eyes-look`, `fireworks`, `first-place`, `fox`, `frog`, `ghost-boo`, `gift-wrapped`, `gold-medal`, `hand-point-right`, `hand-point-up`, `heart-eyes`, `highlighter`, `hundred`, `ice-cream-cone`, `laptop-open`, `lemon-slice`, `magnifier`, `monstera-leaf`, `moon-sleepy`, `new`, `notebook`, `number-one`, `ok`, `owl`, `party-cake`, `party-popper`, `pencil-cup`, `pizza-slice`, `popcorn-tub`, `potted-plant`, `pro`, `puppy`, `question-badge`, `rainbow`, `raindrop-pal`, `rating-five`, `ringed-planet`, `rocket`, `ruler`, `sale`, `scissors`, `scribble-circle`, `shocked`, `sleepy`, `smiley`, `snowflake`, `stamp-approved`, `stamp-draft`, `stamp-member`, `stamp-new`, `stamp-paid`, `stamp-received`, `stamp-urgent`, `stamp-void`, `stapler`, `storm-cloud`, `sun-shades`, `sunflower`, `tape-roll`, `teacup`, `thinking-face`, `thumbs-up`, `turtle`, `twenty-four-seven`, `ufo`, `watering-can`, `wink-tongue`, `wip`, `wow`
+
+## Stubby: `<Mascot pose="">` (15)
+
+`carry`, `celebrate`, `halt`, `idle`, `oops`, `peek`, `point`, `search`, `shrug`, `sketch`, `sleep`, `think`, `unplug`, `wave`, `write`

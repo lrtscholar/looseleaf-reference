@@ -7,7 +7,7 @@ An index card with two sides. It turns over in 3D when you click it or press Spa
 ## Must know
 
 - **Set:** `flipped`, `onFlippedChange`, `label`
-- **Watch:** Both faces must be the same size
+- **Watch:** Both faces must be the same size. Turns in 600 ms, mostly in the first 150: `className="x-flip"` shows the turn. Change the word after it has turned back
 - **Keep:** It lifts off the desk as it turns and lands with the tilt it had. The small curled arrow in the corner says it has a back.
 
 ```tsx

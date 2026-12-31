@@ -1,6 +1,6 @@
 # Drawing new icons, doodles and stickers in the same hand
 
-There are 160 icons, 48 doodles, 96 stickers and 15 Stubby poses. **Look there first** (`original/src/lib/ink/art`, pictures in [kit/art](../kit/art)); icons take lucide names. Twenty-one more are in [extras/components/art](../extras/components/art), all drawn with this page: flame, droplet, leaf, dumbbell, utensils, pill, bed, bike, car, plane, paw, thermometer, graduation-cap, sofa, watering-can, ticket; backpack, potted-plant, alarm-clock; party-cake, gold-medal. Never bring in another icon set or an emoji: one foreign icon breaks the page.
+There are 160 icons, 48 doodles, 96 stickers and 15 Stubby poses. **Look there first**: `node <this repo>/tools/names.mjs plant` searches names and tags of all kinds, [NAMES.md](../kit/art/NAMES.md) lists them, and `screens/boards` has [the icons as one picture](../screens/boards/icons.jpg). A cactus may exist as a sticker and not as an icon: then copy its shapes and redraw them simpler. Icons take lucide names. Twenty-one more are in [extras/components/art](../extras/components/art), all drawn with this page: flame, droplet, leaf, dumbbell, utensils, pill, bed, bike, car, plane, paw, thermometer, graduation-cap, sofa, watering-can, ticket; backpack, potted-plant, alarm-clock; party-cake, gold-medal. Never bring in another icon set or an emoji: one foreign icon breaks the page.
 
 ![The new icons at real sizes, beside three originals](../screens/extras/icons.jpg)
 
@@ -46,7 +46,7 @@ Do the same with `doodles` and `stickers`. For the 21 above: `import "@/componen
 | `["d", x, y, radius?]` | a blot: an eye, a dot, a button |
 | `["t", text, x, y, size]` | hand lettering |
 
-Path commands: `M L l Q C Z`, plus `O cx cy rx [ry]` for a circle drawn by hand (it overlaps where it closes) and `E cx cy rx ry from to` for an arc. No `A`, `H`, `V` or `S`. Colors are token names (`tomato`, `sky`, `photo`, `kraft`), never hex. `acc` is the icon's own accent: it shows only in the `doodle` tone, so an icon must read without it.
+Path commands: `M L l Q C Z`, plus `O cx cy rx [ry]` for a circle drawn by hand (it overlaps where it closes) and `E cx cy rx ry from to` for an arc. No `A`, `H`, `V` or `S`. Colors are token names (`tomato`, `sky`, `photo`, `kraft`), never hex. `acc` is the icon's own accent: it shows only in the `doodle` tone, so an icon must read without it. To see the wash: `<Icon name="mist" tone="doodle" size={40} />`.
 
 ## The rules that make it look right
 
@@ -57,17 +57,17 @@ Path commands: `M L l Q C Z`, plus `O cx cy rx [ry]` for a circle drawn by hand 
 | Outline weight | 1.05 to 1.2 | 1 to 1.1 | 1.1 to 1.2 |
 | Inner lines | 0.7 to 0.95 | 0.7 to 0.9 | 0.6 to 0.95 |
 | Color | one accent wash, optional | 2 or 3 flat accents and one white glint | 3 or 4 flat accents, one or two glints, white border added for you |
-| Used at | 14 to 32 px, 40+ in doodle tone | 48 to 160 px | 64 to 140 px |
+| Used at | 14 to 32 px, 40+ in doodle tone | 48 to 160 px. As the one hero picture up to about 280 px: same data, no extra detail, on a sheet with room around it | 64 to 140 px |
 
 1. **Start from the object's outline, in one stroke if you can.** Ask what is left if you have five strokes. Leave out the rest.
 2. **Nothing is exact.** Write one decimal and avoid whole numbers. Verticals lean 0.1 to 0.4, "parallel" lines are not quite, the left half is not the mirror of the right. Off by a little, never by a lot: it must look drawn by someone good at it.
 3. **Corners are round because a pen turns**, and curves bulge a little. Use `L` for straight sides, `Q` or `C` for anything else.
-4. **Closed shapes end with `Z`**, which makes the pen overshoot its start. Lines that should not close stop short.
+4. **Closed shapes end with `Z`**, which makes the pen overshoot its start. `Z` needs at least three segments before it, in strokes and in fills; split a side in two if you have fewer. Lines that should not close stop short.
 5. **Color misses the line.** Draw the fill 0.6 to 1.4 units inside the outline and shift it right and down by about 0.7, so white shows on the upper left. Never trace the outline for the fill.
 6. **`small` is a new drawing**, not a copy: bigger in its box, one or two details fewer, inner lines heavier. It is used under 20 px. It is required.
 7. **One gesture.** End a single stroke with `flick`, or start it with `pool`. More looks nervous.
 8. **Front or side view, flat.** No perspective, no shading, no shadow, no gradient, no outline in color.
-9. **A little life, no more.** Steam, a drip, two rays, a tilt of 3 degrees. Faces belong to Stubby and to stickers.
+9. **A little life, no more.** Steam, a drip, two rays, a tilt of 3 degrees. Faces belong to Stubby and to stickers. **People without photos:** draw what each of them makes or uses (a teapot, a brush jar) in a `Polaroid`, with the name below. Not a generic face.
 
 ## Steps
 
@@ -76,6 +76,7 @@ Path commands: `M L l Q C Z`, plus `O cx cy rx [ry]` for a circle drawn by hand 
 3. Check and look:
    `node <this repo>/tools/draw-check.mjs src/art/my-icons.ts look.jpg` (run `npm install` in this repo once first)
    It lists broken rules, then draws every size next to originals. Fix all errors. Then answer by looking: is the weight the same as its neighbors, can you name it at 16 px, would it pass for one of the set?
+   Names in your code: `node <this repo>/tools/names.mjs --check src`.
 4. If it does not read at 16 px, take a stroke away. Do not make it finer.
 
 ![New doodles and stickers beside originals](../screens/extras/doodles.jpg)

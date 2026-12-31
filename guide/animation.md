@@ -6,25 +6,26 @@ Looseleaf is a **moving** design. Screens built from it look finished in a scree
 
 ## 1. The motion every app needs
 
-Six moments. If a screen has the moment, it has the motion.
+Seven moments. If a screen has the moment, it has the motion. If it does not, leave it out.
 
 | Moment | Motion | Code |
 |---|---|---|
 | **The screen opens** | The title's mark draws itself, then the main cards drop in, 60 to 80 ms apart. Once per visit, not on every tab change | `<PageTitle>To<Underline animate>day</Underline></PageTitle>` and `<Reveal effect="drop" stagger={0.07} className="grid gap-4">…cards…</Reveal>` |
-| **Something is finished** | The tick is written, then red pencil goes through the words, then the count is rewritten | `CheckRow` (extras) and `<FreshNumber value={left} />` (extras) |
+| **Something is finished** | The tick is written, then red pencil goes through the words, then the count is rewritten. To make it feel special, let **one drawing on the screen grow** with each one done ([part 7](#7-sequences-worth-copying)) | `CheckRow`, `<FreshNumber value={left} />`, `<TallyUp count={done} />` (extras) |
 | **The last one, or a goal** | Confetti from the thing that did it, or a stamp, or a drawing that writes itself. One of them | `onCheckedChange={(c, row) => { … if (c && last) confetti({ origin: row }) }}`, `<WriteOn name="gift" size={96} />` |
 | **Something new arrives** | A row or note is tossed in, a word soaks in, a toast lands on the pile | `className="animate-toss"` on the new item only, `<MessageText streaming>`, `toast.success("Saved")` |
-| **A value changes** | The pen carries on from where it was. Nothing jumps and nothing counts up | `Progress`, `ProgressLoop` (extras), `FreshNumber` |
+| **Something leaves** | It goes *somewhere*: onto the pile, under the deck, over the top of the pad, off the desk ([part 4](#4-paper-that-leaves)). Closing and undoing just fade | `className="x-file"`, `x-tuck`, `x-turn-up`, `x-bin` on the thing that goes |
+| **A value changes** | The pen carries on from where it was. Nothing jumps and nothing counts up | `Progress`, `ProgressLoop`, `FreshNumber`, `TallyUp` (extras) |
 | **The app is waiting** | Something is being drawn: a spiral, a pencil writing dots, hatching | `Spinner`, `TypingIndicator`, `Skeleton` |
 
 ![The phone demo opening: title drawn, cards dropping one after another](../screens/motion/phone-opens.jpg)
 
-The [phone demo](../demos/phone/index.tsx) does all six, so copy from it. Hover, press, focus, menus, dialogs, tabs and switches already move. Do not add to them, and do not turn them off.
+The [phone demo](../demos/phone/index.tsx) does most of them, the [plant demo](../demos/plants/today.tsx) grows a drawing, and the [flashcard demo](../demos/flashcards/study.tsx) has a movement for every action. Copy from them. Hover, press, focus, menus, dialogs, tabs and switches already move. Do not add to them, and do not turn them off.
 
 **The four laws**
 1. **Motion follows the material.** Paper drops, loose notes are tossed, ink soaks, a pen draws. Nothing zooms, bounces twice, spins or glows.
 2. **Arriving is slow and drawn, leaving is quick and plain** (90 to 150 ms fade). Doing is celebrated, undoing is not.
-3. **Marks move, text does not.** Words never slide, rotate or scale on their own. They ride on their paper or are wiped in by the pen.
+3. **Marks move, text does not.** Words never slide, rotate or scale on their own. They ride on their paper (a stamp or sticker that pops counts as paper) or are wiped in by the pen.
 4. **One thing may keep moving** per screen, and only while it is true (waiting, live, recording). Everything else plays once and rests.
 
 **The trap:** marks (`Underline`, `Circled`, `Highlight`, `Strike`, `Annotate`, `Tally`, `Callout`, `Arrow`, `Squiggle`, `Bracket`, `Quote`, `Scribble`, `Signature`) are **still by default**. Without `animate` nothing is drawn. Charts are the other way round: they draw themselves unless `animate={false}`.
@@ -55,7 +56,7 @@ The [phone demo](../demos/phone/index.tsx) does all six, so copy from it. Hover,
 <WriteOn def={myDrawing} label="Three weeks in a row" />
 ```
 
-Use it once on a screen: an empty state, a finished goal, a section icon on a website. Not for toolbar icons.
+At rest, once on a screen: an empty state, a finished goal, a section icon on a website. As a short answer to a tap (the watering can beside the row just watered) as often as people tap. Not for toolbar icons.
 
 ## 3. Paper: things that arrive
 
@@ -75,9 +76,33 @@ For something added after a click, use the class on the **new** element, not on 
 {notes.map((n) => <StickyNote key={n.id} color="yellow" className={n.id === justAdded ? "animate-toss" : undefined}>…</StickyNote>)}
 ```
 
+**The screen loads first?** Show `Skeleton`s, then let the real cards drop in place of them, once. On later visits they simply lie there: remember what was seen in a `Set` ([parts.tsx](../demos/bakery/parts.tsx), `Arrive`).
+
 Never put these classes on an element that has its own `rotate` or `translate` through `transform`: wrap it and animate the wrapper.
 
-## 4. Overlays and waiting (built in)
+## 4. Paper that leaves
+
+![A known card: circled in green, lifted, laid on the pile, and the next word is there](../screens/motion/leaves.jpg)
+
+The original only has arrivals. These come with `looseleaf-fixes.css`. Put the class on the thing that goes, and change your data when it has landed:
+
+```tsx
+<div className={cn("relative", going === card.id && "x-file")}
+     style={{ "--dx": "120px", "--dy": "260px", "--s": 0.2 } as CSSProperties}
+     onAnimationEnd={(e) => e.animationName === "x-file" && setCards(rest)}>
+```
+
+| Class | What it does | For |
+|---|---|---|
+| `x-file` | lifted, then laid on a pile elsewhere. `--dx`, `--dy`, `--s` point at the pile (measure both boxes) | known cards, archive, add to basket |
+| `x-tuck` | drawn out sideways, pushed in under the pile | later, not yet, skip |
+| `x-turn-up` | the page turns up over the pad. The next one already lies below | next question, next day |
+| `x-lift-off`, with `x-away` on the others | taken from the desk towards you | opening one of several |
+| `x-bin` | drops off the desk, turning | delete, with Undo in the toast |
+
+`--wait: calc(var(--ll-dur-draw) * 0.9)` lets a mark be drawn on it first: circle in green, then file. Lock the buttons with `inert` while it goes. One screen to the next needs nothing more: the new cards drop in.
+
+## 5. Overlays and waiting (built in)
 
 ![A dialog landing, a toast being tossed in, a spinner and a typing pencil](../screens/motion/overlays.jpg)
 
@@ -94,7 +119,7 @@ Never put these classes on an element that has its own `rotate` or `translate` t
 | `Skeleton` | hatching that shifts between drawings | the real thing replaces it, no fade |
 | `Progress` without `value` | a scribble slides along | |
 
-## 5. Objects with a movement of their own
+## 6. Objects with a movement of their own
 
 Each is a small event. Use one where its meaning is true.
 
@@ -103,7 +128,7 @@ Each is a small event. Use one where its meaning is true.
 | `StampButton` | presses down, leaves an uneven mark with the date | approve, pay, void |
 | `Polaroid` with `develop` | the picture comes up from blank cream | photos loading |
 | `Envelope` | the flap opens, the letter rises | invitations, unread mail, a gift |
-| `FlipCard` | lifts, turns in depth, lands | flashcards, back of a card |
+| `FlipCard` | lifts, turns in depth, lands (600 ms, nearly all in the first 150; add `className="x-flip"` to see it turn) | flashcards, back of a card. Change the word only after it has turned back |
 | `TearOff` | bends with your drag, then tears and keeps a ragged edge | redeem, dismiss for good |
 | `PeelCorner` | the corner folds along your drag | hint, code, P.S. |
 | `StickerSheet`, `StickerBoard` | peels off and leaves its silhouette | rewards, decorating |
@@ -117,7 +142,20 @@ Each is a small event. Use one where its meaning is true.
 | `Boil` | three redrawn frames, six times a second | the one live drawing: waiting, recording |
 | `confetti()`, `<Confetti burstKey={n} />` | paper scraps burst and fall | a real finish, once |
 
-## 6. Moving something you drew yourself
+## 7. Sequences worth copying
+
+- **Today screen:** title underline (0 ms), cards drop (from 150 ms, 70 ms apart), the day's hatching is simply there. Total under 700 ms.
+- **Finish the list:** tick (300), strike (from 260), count soaks in, `confetti({ origin: row })`, then Stubby `celebrate` replaces the list with `animate-pop`.
+- **A drawing that grows:** a pot plant puts out a leaf for each job done and flowers at the last ([growing-plant.tsx](../demos/plants/growing-plant.tsx), 40 lines). Cut one doodle into a base and parts, stack a `WriteOn def={part}` for each one done in the same box, and give the base `animate={false}`. Also: a house with a window per chapter, candles on a cake, a rope of flags.
+- **Know it, or not yet:** known: the word is circled in green, the card is filed on the pile, `TallyUp` adds a stroke. Not yet: a wavy red line, the card is tucked under the deck. The next card straightens as it becomes the top one ([study.tsx](../demos/flashcards/study.tsx)).
+- **A status moves on:** spinner in the button, the `Timeline` mark is wiped on, a stamp pops over the sheet's edge if it was the last step, toast with Undo ([OrderPage.tsx](../demos/bakery/OrderPage.tsx)).
+- **A streak grows:** today's cell in `HabitGrid` is stamped on, the number soaks in, `TallyUp` adds its stroke.
+- **Log a glass of water:** button sinks, `ProgressLoop` carries on, `FreshNumber` soaks in. At 100% the loop turns green and closes, and a "Done" stamp gets `animate-pop`.
+- **Save a form:** spinner in the button, dialog fades, the new row is tossed into the list, toast with Undo.
+- **Answer a quiz:** the choice is circled by the pen (`Circled animate show`), then a green tick is written beside it; if it was wrong, red pencil strikes it and the right answer is underlined in **green**.
+- **Website hero:** lettering is there at once, the one marked word is circled at 300 ms, a callout arrow draws at 800 ms. Below, each section's cards drop as they scroll in. Never hide the headline behind an animation.
+
+## 8. Moving something you drew yourself
 
 **A state change** needs no code: put the mark in the `checked`, `hover` or `pressed` layer of a recipe and CSS switches it in the right time ([draw-your-own](draw-your-own.md)).
 
@@ -148,18 +186,10 @@ className={cn("relative isolate", REVEAL_DASH, "[&>svg_[data-part=reveal]]:anima
 
 Curves: `ease-settle` for paper, `ease-pop` for marks, `ease-dialog` for sheets, `ease-out` for pens. In plain CSS: `var(--ll-ease-settle)` and so on.
 
-## 7. Sequences worth copying
+## 9. Reduced motion, calm, and checking
 
-- **Today screen:** title underline (0 ms), cards drop (from 150 ms, 70 ms apart), the day's hatching is simply there. Total under 700 ms.
-- **Finish the list:** tick (300), strike (from 260), count soaks in, `confetti({ origin: row })`, then Stubby `celebrate` replaces the list with `animate-pop`.
-- **Log a glass of water:** button sinks, `ProgressLoop` carries on, `FreshNumber` soaks in. At 100% the loop turns green and closes, and a "Done" stamp gets `animate-pop`.
-- **Save a form:** spinner in the button, dialog fades, the new row is tossed into the list, toast with Undo.
-- **Answer a quiz:** the choice is circled by the pen (`Circled animate show`), then a green tick is written or the right answer is underlined in red.
-- **Website hero:** lettering is there at once, the one marked word is circled at 300 ms, a callout arrow draws at 800 ms. Below, each section's cards drop as they scroll in. Never hide the headline behind an animation.
-
-## 8. Reduced motion, calm, and checking
-
-- All tokens multiply by `--ll-motion`, which is 0 when the person asks for less motion, so everything above ends in its final state at once. For JavaScript timers use `useReducedMotion()` from `@/hooks/use-live-motion`.
-- In `data-density="calm"` keep parts 4 and the tick. Drop confetti, `Boil`, `WriteOn` and staggered arrivals.
-- **Look at it.** `node <this repo>/tools/film.mjs http://localhost:5173 strip.jpg --clip "#list" --click "#list [role=checkbox]" --at 0,100,200,300,500` saves a film strip like the ones above, slowed ten times. Run `npm install` in this repo once first.
+- All tokens multiply by `--ll-motion`, which is 0 when the person asks for less motion, so every movement jumps to its end. Marks with `animate` still wait until they are scrolled into view and for their `delay`; they then appear at once. For JavaScript timers use `useReducedMotion()` from `@/hooks/use-live-motion`.
+- In `data-density="calm"` keep part 5 and the tick. Drop confetti, `Boil`, `WriteOn` and staggered arrivals.
+- **Look at it.** `node <this repo>/tools/film.mjs http://localhost:5173 strip.jpg --clip "#list" --click "#list [role=checkbox]" --at 0,100,200,300,500` saves a film strip like the ones above. It films your own app, slows CSS, timers and confetti ten times, and gets to a later screen with `--before "click:text=Start; wait:800"`. Run `npm install` in this repo once first.
 - The live board of every movement is `#/s/motion` in the lab: `npm run lab`.
+- No React? The same motions as plain CSS classes: [plain-html](plain-html.md).

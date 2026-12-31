@@ -7,7 +7,7 @@ An instant photograph: a white frame with the thick foot, a recessed square wind
 ## Must know
 
 - **Set:** `scene` or an `<img>` inside `PolaroidImage`; `develop`, `date`
-- **Watch:** Scenes are hills, sea, house, night
+- **Watch:** Scenes are hills, sea, house, night. For a drawing instead of a photo put it inside `PolaroidImage`: `<div className="grid size-full place-items-center bg-index-card"><Doodle … /></div>`
 - **Keep:** A fresh photo develops from gray. The caption is script on the thick foot.
 
 ```tsx

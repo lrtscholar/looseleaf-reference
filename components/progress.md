@@ -7,7 +7,7 @@ A bar somebody hatched in pencil and is coloring in with a marker. The marker is
 ## Must know
 
 - **Set:** `value`, `tone` (marker, hi, green, blue), `size`
-- **Watch:** Default is terracotta: pick another beside a terracotta button. Needs `aria-label`
+- **Watch:** Default is terracotta: pick another beside a terracotta button. Needs `aria-label`. No red tone. For "low" use `tone="hi"` and say it in a red badge
 - **Keep:** Pencil hatch being colored in by marker; with no value a scribble slides across. Change tone by meaning: marker, highlighter, green, red.
 
 ```tsx

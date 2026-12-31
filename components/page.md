@@ -7,7 +7,7 @@ The app's main paper column: a sheet on the desk with a header, content and a fo
 ## Must know
 
 - **Set:** `width`: sm (32rem), md, lg, xl, full; `holes="start"`, `tape`, `torn`, `stain`
-- **Watch:** `PageTitle as` sets the heading level, `h1` by default. Content stretches buttons: `className="w-fit"`
+- **Watch:** `PageTitle as` sets the heading level, `h1` by default. Content stretches buttons: `className="w-fit"`. No underline: `underline="none"`, not `false`
 - **Keep:** Punched holes show the desk through them, with gummed rings. Pick one binding detail: holes, torn top, tape or a coffee ring.
 
 ```tsx

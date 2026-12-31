@@ -1,48 +1,104 @@
-/* Looseleaf without React or Tailwind: for static pages, emails' web view, slides in HTML, prototypes, other frameworks.
-   Drawn frames come from kit/frames (nine-slice), so controls keep their ink. For the full thing use the React components. */
+/* Looseleaf without React or Tailwind: static pages, slides in HTML, prototypes, other frameworks.
+   Copy the whole kit folder; it needs nothing outside itself. How to use it: guide/plain-html.md. Example: kit/demo.html.
+   Every selector is wrapped in :where(), so one class of your own always wins. */
 @import "./fonts/kevin-sans.css";
-@import "../tokens/tokens.css";
+@import "./fonts/kevin-sans-extra.css";
+@import "./tokens.css";
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { :root { --ll-motion: 0; } }
 
-.ll { margin: 0; min-height: 100vh; color: var(--ll-ink); font: 400 17px/1.7 "Kevin Sans Hand", Kalam, "Comic Sans MS", sans-serif; background: var(--ll-desk-vignette), url(textures/linen.png) 0 0/128px, var(--ll-desk); }
-.ll h1, .ll h2, .ll h3, .ll .script { font-family: "Kevin Sans Script", "Kevin Sans Hand", cursive; font-weight: 700; margin: 0; text-wrap: balance; }
-.ll h1 { font-size: 48px; line-height: 1.05; } .ll h2 { font-size: 36px; line-height: 1.1; } .ll h3 { font-size: 30px; line-height: 1.25; }
-.ll p { margin: .5em 0; } .ll .muted { color: var(--ll-ink-muted); font-size: 14px; }
-.ll a { color: var(--ll-link); text-underline-offset: 4px; } .ll a:hover { color: var(--ll-link-hover); background: linear-gradient(var(--ll-hi-select), var(--ll-hi-select)) 0 60%/100% 60% no-repeat; }
-.ll .riso { text-shadow: .05em .045em 0 var(--riso, var(--ll-riso)); }
+/* ---- the desk and its type ---- */
+:where(.ll) { margin: 0; min-height: 100vh; overflow-x: clip; color: var(--ll-ink); font: 400 17px/1.7 "Kevin Sans Hand", Kalam, "Comic Sans MS", sans-serif; background: var(--ll-desk-vignette), url(textures/linen.png) 0 0/128px, var(--ll-desk); }
+:where(.ll) :where(h1, h2, h3, .script) { font-family: "Kevin Sans Script", "Kevin Sans Hand", cursive; font-weight: 700; margin: 0; text-wrap: balance; }
+:where(.ll h1) { font-size: 48px; line-height: 1.05; } :where(.ll h2) { font-size: 36px; line-height: 1.1; } :where(.ll h3) { font-size: 30px; line-height: 1.25; }
+:where(.ll p) { margin: .5em 0; } :where(.muted) { color: var(--ll-ink-muted); font-size: 14px; } :where(.num) { font-variant-numeric: tabular-nums; }
+:where(.you) { color: var(--ll-ink-you); } :where(.type) { font-family: "Kevin Sans Type", monospace; text-transform: uppercase; letter-spacing: .08em; }
+:where(.riso) { text-shadow: .05em .045em 0 var(--riso, var(--ll-riso)); }
+:where(.sr) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* links: blue felt, a highlighter swipe under the pointer and under the keyboard */
+:where(.ll a:not(.btn)) { color: var(--ll-link); text-underline-offset: 4px; background: linear-gradient(95deg, transparent 1%, var(--ll-hi-select) 2% 98%, transparent 99%) 0 65%/0 74% no-repeat; transition: background-size calc(200ms * var(--ll-motion)) var(--ll-ease-out); }
+:where(.ll a:not(.btn)):hover { color: var(--ll-link-hover); background-size: 100% 74%; }
+:where(.ll) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2.5px solid var(--ll-focus); outline-offset: 5px; border-radius: 6px; }
 
-/* Paper: the sheet turns, the words do not. */
-.paper { position: relative; isolation: isolate; padding: 24px 28px; }
-.paper::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 1px; rotate: var(--tilt, -.35deg); box-shadow: var(--ll-shadow-paper);
+/* ---- paper: the sheet turns, the words do not ---- */
+:where(.paper) { position: relative; isolation: isolate; padding: 24px 28px; }
+.paper::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 1px; rotate: var(--tilt, var(--auto-tilt, -.35deg)); box-shadow: var(--ll-shadow-paper);
   background: var(--rules, linear-gradient(transparent, transparent)), url(textures/relief.png) 0 0/192px, url(textures/fibre.png) 0 0/240px, var(--ll-paper-light), var(--stock, var(--ll-paper)); }
-.paper:nth-of-type(2n) { --tilt: .4deg; } .paper:nth-of-type(3n) { --tilt: -.6deg; }
-.paper.card { --stock: var(--ll-card); } .paper.graph { --stock: var(--ll-graph); --rules: linear-gradient(#7fa37c55 1px, transparent 1px) 0 0/100% 18px, linear-gradient(90deg, #7fa37c55 1px, transparent 1px) 0 0/18px 100%; }
-.paper.index { --stock: var(--ll-card); --rules: linear-gradient(var(--ll-rule-red), var(--ll-rule-red)) 0 50px/100% 1.2px no-repeat, repeating-linear-gradient(transparent 0 29px, #8fb0d4aa 29px 30px) 0 51px; line-height: 30px; padding-top: 10px; }
-.paper.kraft::before { background: url(textures/kraft.png) 0 0/256px, var(--ll-kraft); }
-.paper.sticky { --stock: var(--sticky, var(--ll-sticky-yellow)); --tilt: -1.3deg; font-family: "Kevin Sans Script", cursive; line-height: 1.3; }
-.paper.sticky::before { box-shadow: var(--ll-shadow-sticky); }
-.flag { position: absolute; right: -15px; top: 40px; width: 24px; height: 40px; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); background: linear-gradient(90deg, #fffdf64d 9px, transparent 9px), var(--flag, var(--ll-tomato)); }
-.tape { position: absolute; top: -14px; left: -30px; width: 74px; rotate: -38deg; } .tape.right { left: auto; right: -30px; rotate: 36deg; } .pin { position: absolute; top: -10px; left: calc(50% - 12px); }
+:where(.paper:nth-of-type(2n)) { --auto-tilt: .4deg; } :where(.paper:nth-of-type(3n)) { --auto-tilt: -.6deg; } :where(.level) { --tilt: 0deg; }
+:where(.card) { --stock: var(--ll-card); } :where(.graph) { --stock: var(--ll-graph); --rules: linear-gradient(#7fa37c55 1px, transparent 1px) 0 0/100% 18px, linear-gradient(90deg, #7fa37c55 1px, transparent 1px) 0 0/18px 100%; }
+:where(.ruled) { --rules: repeating-linear-gradient(transparent 0 27px, #8fb0d4aa 27px 28px) 0 22px; line-height: 28px; padding-top: 22px; }
+:where(.index) { --stock: var(--ll-card); --rules: linear-gradient(var(--ll-rule-red), var(--ll-rule-red)) 0 50px/100% 1.2px no-repeat, repeating-linear-gradient(transparent 0 29px, #8fb0d4aa 29px 30px) 0 51px; line-height: 30px; padding-top: 10px; }
+:where(.index) > :where(h2, h3):first-of-type { font-size: 26px; line-height: 40px; }
+.kraft::before { background: url(textures/kraft.png) 0 0/256px, var(--ll-kraft); }
+:where(.sticky) { --stock: var(--sticky, var(--ll-sticky-yellow)); --auto-tilt: -1.3deg; font-family: "Kevin Sans Script", cursive; line-height: 1.3; } .sticky::before { box-shadow: var(--ll-shadow-sticky); }
+:where(.bar) { --stock: var(--ll-slip); --tilt: 0deg; padding: 8px 24px; z-index: 2; } .bar::before { box-shadow: var(--ll-shadow-slip); }
+/* a receipt is cut with a zigzag at the foot, a ticket has a stub you could tear off */
+:where(.receipt) { --stock: var(--ll-slip); font-family: "Kevin Sans Type", monospace; font-size: 15px; } .receipt { filter: drop-shadow(0 1px 1px #5a463433) drop-shadow(0 9px 12px #5a463429); }
+.receipt::before { box-shadow: none; inset-block-end: -8px; mask: linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat, conic-gradient(from -60deg at 50% 100%, #000 120deg, #0000 0) bottom/14px 8.5px repeat-x; }
+:where(.receipt .line) { display: flex; justify-content: space-between; gap: 16px; } :where(.receipt .total) { border-top: 1.4px dashed var(--ll-pencil-mark); margin-top: 10px; padding-top: 10px; font-weight: 700; }
+:where(.ticket) { --stock: var(--ll-kraft); display: grid; grid-template-columns: 1fr auto; padding: 0; } :where(.ticket > *) { padding: 20px 24px; } :where(.ticket > :last-child) { border-left: 2px dashed var(--ll-pencil-mark); display: grid; place-items: center; }
+/* what holds it, what sticks out */
+:where(.flag) { position: absolute; right: -15px; top: 40px; width: 24px; height: 40px; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); background: linear-gradient(90deg, #fffdf64d 9px, transparent 9px), var(--flag, var(--ll-tomato)); }
+:where(.tape) { position: absolute; top: -14px; left: -30px; width: 74px; rotate: -38deg; } :where(.tape.right) { left: auto; right: -30px; rotate: 36deg; } :where(.pin) { position: absolute; top: -10px; left: calc(50% - 12px); }
+:where(.rule) { height: 0; border: 0; border-top: 1.4px solid var(--ll-pencil-mark); }
 
-/* Controls: border-image keeps the drawn corners at any size. */
-.btn { appearance: none; position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 9px 18px; border: 0; background: none; color: var(--ll-ink); font: 700 16px/1.2 "Kevin Sans Hand", sans-serif; text-decoration: none; cursor: pointer; transition: translate calc(90ms * var(--ll-motion)); }
-.btn::before { content: ""; position: absolute; inset: -12px; z-index: -1; border: 26px solid transparent; border-image: url(frames/button-outline.svg) 26 fill; transition: rotate calc(120ms * var(--ll-motion)) var(--ll-ease-settle); }
-.btn.main::before { border-image-source: url(frames/button-marker.svg); } .btn.second::before { border-image-source: url(frames/button-highlighter.svg); } .btn.danger { color: var(--ll-paper); } .btn.danger::before { border-image-source: url(frames/button-red.svg); }
-.btn:hover::before { rotate: var(--ll-hover-tilt); } .btn:active { translate: 0 1px; } .btn:active::before { rotate: 0deg; }
-.btn:hover::after { content: ""; position: absolute; inset: 6px -4px -4px 6px; border: solid var(--ll-ink); border-width: 0 1.5px 1.5px 0; border-radius: 0 0 5px 0; }
-.btn:disabled { color: var(--ll-pencil-text); pointer-events: none; } .btn:disabled::before { border-image-source: url(frames/button-disabled.svg); }
-.btn:focus-visible, .field input:focus-visible, .ll a:focus-visible { outline: 2.5px solid var(--ll-focus); outline-offset: 5px; border-radius: 6px; }
-.field { display: grid; gap: 4px; } .field label { font-weight: 700; font-size: 16px; }
-.field .box { position: relative; isolation: isolate; } .field .box::before { content: ""; position: absolute; inset: -12px; z-index: -1; border: 26px solid transparent; border-image: url(frames/field.svg) 26 fill; }
-.field input { width: 100%; min-height: 44px; border: 0; background: none; padding: 0 12px; color: var(--ll-input-ink); font: 400 17px "Kevin Sans Hand", sans-serif; } .field input::placeholder { color: var(--ll-placeholder); opacity: 1; }
-.field.bad .box::before { border-image-source: url(frames/field-invalid.svg); } .field .error { color: var(--ll-red); font-size: 14px; text-decoration: underline wavy 1px; text-underline-offset: 4px; }
+/* ---- buttons: border-image keeps the drawn corners at any size ---- */
+:where(.btn) { appearance: none; position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 18px; border: 0; background: none; color: var(--ll-ink); font: 700 16px/1.2 "Kevin Sans Hand", sans-serif; text-decoration: none; cursor: pointer; transition: translate var(--ll-dur-press); }
+.btn::before { content: ""; position: absolute; inset: -12px; z-index: -1; border: 26px solid transparent; border-image: url(frames/button-outline.svg) 26 fill; transition: rotate var(--ll-dur-hover) var(--ll-ease-settle); }
+.btn.main::before { border-image-source: url(frames/button-marker.svg); } .btn.second::before { border-image-source: url(frames/button-highlighter.svg); } :where(.btn.danger) { color: var(--ll-paper); } .btn.danger::before { border-image-source: url(frames/button-red.svg); }
+/* hover: the sheet turns a hair and a second pen line appears; an outline button also takes a wash of highlighter */
+.btn::after { content: ""; position: absolute; inset: 6px -4px -4px 6px; border: solid var(--ll-ink); border-width: 0 1.5px 1.5px 0; border-radius: 0 0 5px 0; opacity: 0; transition: opacity var(--ll-dur-hover); pointer-events: none; }
+.btn:hover::before { rotate: var(--ll-hover-tilt); } .btn:hover::after { opacity: 1; } .btn:not(.main, .second, .danger, :disabled):hover { background: linear-gradient(var(--ll-hi-select), var(--ll-hi-select)) center/calc(100% - 6px) calc(100% - 6px) no-repeat; }
+.btn:active { translate: 0 1px; } .btn:active::before { rotate: 0deg; } .btn:active::after { opacity: 0; }
+.btn:disabled, .btn[aria-disabled="true"] { color: var(--ll-pencil-text); pointer-events: none; } .btn:disabled::before { border-image-source: url(frames/button-disabled.svg); }
 
-/* Marks */
-mark { color: inherit; background: linear-gradient(95deg, transparent 1%, var(--ll-hi) 2% 98%, transparent 99%) 0 65%/100% 78% no-repeat; padding: 0 .2em; }
-.circled { position: relative; display: inline-block; padding: 0 .3em; } .circled::after { content: ""; position: absolute; inset: -.15em -.25em; background: url(frames/circle.svg) center/100% 100% no-repeat; }
-.strike { text-decoration: line-through 2px var(--ll-red); } .tab-row { display: flex; border-bottom: 1.2px solid var(--ll-pencil-mark); }
-.tab-row > * { padding: 5px 14px; border: 1.2px solid var(--ll-pencil-mark); border-bottom: 0; border-radius: 6px 6px 0 0; margin-bottom: -1.2px; color: inherit; } .tab-row > [aria-selected="true"], .tab-row > [aria-current] { background: var(--ll-hi); border-color: var(--ll-ink); border-width: 1.6px 1.6px 0; font-weight: 700; padding-top: 8px; margin-top: -3px; }
-.rule { height: 0; border: 0; border-top: 1.4px solid var(--ll-pencil-mark); }
-.tab-row a { text-decoration: none; color: var(--ll-ink); }
+/* ---- fields ---- */
+:where(.field) { display: grid; gap: 4px; } :where(.field label) { font-weight: 700; font-size: 16px; }
+:where(.field .box) { position: relative; isolation: isolate; display: block; } .field .box::before { content: ""; position: absolute; inset: -12px; z-index: -1; border: 26px solid transparent; border-image: url(frames/field.svg) 26 fill; }
+.field .box::after { content: ""; position: absolute; inset: 7px -4px -4px 8px; border: solid var(--ll-ink-soft); border-width: 0 1.5px 1.5px 0; border-radius: 0 0 5px 0; opacity: 0; transition: opacity var(--ll-dur-fade); pointer-events: none; } .field .box:hover:not(:focus-within)::after { opacity: 1; }
+:where(.field) :where(input, select, textarea) { width: 100%; min-height: 44px; border: 0; background: none; padding: 0 12px; color: var(--ll-input-ink); font: 400 17px "Kevin Sans Hand", sans-serif; } :where(.field textarea) { padding: 8px 12px; min-height: 96px; } .field ::placeholder { color: var(--ll-placeholder); opacity: 1; }
+/* .bad: red outline. The exclamation mark is already in the frame, so do not add one */
+.field.bad .box::before { border-image-source: url(frames/field-invalid.svg); } .field.bad .box::after { content: none; } :where(.field.bad input) { padding-right: 38px; } :where(.field .error) { color: var(--ll-red); font-size: 15px; text-decoration: underline wavy 1px; text-underline-offset: 4px; }
+/* <label class="check"><input type="checkbox"><i></i><span>Words</span></label>: the tick is wiped on. type="radio" gets a ring and a dot */
+:where(.check) { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; } :where(.check input) { position: absolute; opacity: 0; width: 26px; height: 26px; margin: 0; cursor: inherit; }
+.check i { position: relative; flex: none; width: 26px; height: 26px; transition: rotate var(--ll-dur-hover); } .check i::before, .check i::after { content: ""; position: absolute; inset: -13px; background: url(frames/checkbox.svg) center/contain no-repeat; }
+.check i::after { background-image: url(frames/checkbox-checked.svg); clip-path: inset(-10% 100% -10% -10%); } .check input:checked + i::after { clip-path: inset(-10%); transition: clip-path var(--ll-dur-sheet) var(--ll-ease-out); }
+.check input[type="radio"] + i { border: 1.8px solid var(--ll-ink); border-radius: 52% 48% 50% 51%; } .check input[type="radio"] + i::before { content: none; } .check input[type="radio"] + i::after { inset: 5px; border-radius: 48% 52% 50% 50%; background: var(--ll-marker); }
+.check:hover i { rotate: -3deg; } .check:hover span { background: linear-gradient(var(--ll-hi-select), var(--ll-hi-select)) 0 60%/100% 60% no-repeat; } .check input:focus-visible + i { outline: 2.5px solid var(--ll-focus); outline-offset: 5px; border-radius: 6px; }
+.check.todo:has(input:checked) span { text-decoration: line-through 2px var(--ll-red); color: var(--ll-pencil-text); }
+.check:has(input:disabled) { color: var(--ll-pencil-text); pointer-events: none; opacity: .75; }
+
+/* ---- tables: blue heads on a double rule, pencil between rows, a highlighter for the row you mean ---- */
+:where(.table) { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } :where(.table) :where(th, td) { padding: 9px 10px; text-align: left; } :where(.table) :where(.num) { text-align: right; }
+:where(.table thead th) { color: var(--ll-ink-you); border-bottom: 4px double var(--ll-ink-soft); } :where(.table tbody tr > *) { border-bottom: 1.2px solid var(--ll-line-soft); } :where(.table tfoot tr > *) { border-top: 4px double var(--ll-ink-soft); font-weight: 700; }
+.table tbody tr { background: linear-gradient(95deg, transparent .5%, var(--swipe, var(--ll-hi-select)) 1.5% 98.5%, transparent 99.5%) 0 50%/0 82% no-repeat; transition: background-size var(--ll-dur-sheet) var(--ll-ease-out); } .table tbody tr:hover, .table tbody tr.now { background-size: 100% 82%; } .table tbody tr.now { --swipe: var(--ll-hi); }
+
+/* ---- marks with a meaning ---- */
+:where(.ll) mark { color: inherit; padding: 0 .2em; background: linear-gradient(95deg, transparent 1%, var(--ll-hi) 2% 98%, transparent 99%) 0 65%/100% 78% no-repeat; }
+.circled { position: relative; display: inline-block; padding: 0 .35em; } .circled::after { content: ""; position: absolute; inset: -.12em -.3em; background: url(frames/circle.svg) center/100% 100% no-repeat; pointer-events: none; }
+.strike { text-decoration: line-through 2px var(--ll-red); } .today { font-weight: 700; text-decoration: underline 2.5px var(--ll-ink-you); text-underline-offset: 5px; }
+.hatched { color: var(--ll-pencil-text); background: url(frames/hatch.svg) 0 50%/132px 90% repeat-x; }
+.stamp { display: inline-block; padding: 7px 14px; border: 4px double currentColor; border-radius: 4px; color: var(--stamp, var(--ll-red)); font: 700 22px/1.2 "Kevin Sans Type", monospace; text-transform: uppercase; letter-spacing: .08em; mix-blend-mode: multiply; rotate: -5deg; }
+/* the pen line under a word: <span class="pen">four days<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12C46 6 92 9 141 8s104-5 154 1"/></svg></span> */
+.pen { position: relative; display: inline-block; } .pen svg { position: absolute; left: -2%; bottom: -.14em; width: 104%; height: .26em; overflow: visible; }
+.pen path, path.pen-line { fill: none; stroke: var(--pen, var(--ll-ink-you)); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1 1.1; animation: ll-lite-draw var(--ll-dur-draw) var(--ll-ease-out) calc(var(--wait, .3s) * var(--ll-motion)) both; }
+:where(.tab-row) { display: flex; border-bottom: 1.2px solid var(--ll-pencil-mark); } :where(.ll .tab-row > *) { padding: 5px 14px; border: 1.2px solid var(--ll-pencil-mark); border-bottom: 0; border-radius: 6px 6px 0 0; margin-bottom: -1.2px; color: var(--ll-ink); text-decoration: none; }
+.tab-row > [aria-selected="true"], .tab-row > [aria-current] { background: var(--ll-hi); border-color: var(--ll-ink); border-width: 1.6px 1.6px 0; font-weight: 700; padding-top: 8px; margin-top: -3px; }
+
+/* ---- motion: put the class on the thing that arrives. --wait in seconds puts one after another ---- */
+@keyframes ll-lite-draw { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
+@keyframes ll-lite-drop { from { opacity: 0; transform: translateY(-26px) rotate(-1.4deg); } 60% { opacity: 1; transform: translateY(2px); } to { transform: none; } }
+@keyframes ll-lite-toss { from { opacity: 0; transform: translate(26px, 22px) rotate(3deg); } 60% { opacity: 1; transform: translate(-2px, -1px); } to { transform: none; } }
+@keyframes ll-lite-pop { from { opacity: 0; transform: scale(.7); } 60% { opacity: 1; transform: scale(1.06); } to { transform: none; } }
+@keyframes ll-lite-soak { from { opacity: 0; filter: blur(1.5px); } to { opacity: 1; filter: none; } }
+@keyframes ll-lite-wipe { from { clip-path: inset(-20% 100% -20% -10%); } to { clip-path: inset(-20% -10%); } }
+@keyframes ll-lite-bin { 20% { transform: translateY(-6px) rotate(-1deg); } 100% { transform: translateY(90px) rotate(7deg); opacity: 0; } }
+.drop { animation: ll-lite-drop var(--ll-dur-drop) var(--ll-ease-settle) calc(var(--wait, 0s) * var(--ll-motion)) both; } .toss { animation: ll-lite-toss var(--ll-dur-toss) var(--ll-ease-settle) calc(var(--wait, 0s) * var(--ll-motion)) both; }
+.pop { animation: ll-lite-pop var(--ll-dur-pop) var(--ll-ease-pop) calc(var(--wait, 0s) * var(--ll-motion)) both; } .soak { animation: ll-lite-soak var(--ll-dur-soak) var(--ll-ease-out) calc(var(--wait, 0s) * var(--ll-motion)) both; }
+.wipe { animation: ll-lite-wipe var(--ll-dur-draw) var(--ll-ease-out) calc(var(--wait, 0s) * var(--ll-motion)) both; } .bin { animation: ll-lite-bin var(--ll-dur-drop) cubic-bezier(.5, 0, .9, .6) both; }
+/* waiting: a scribble written again and again. <svg class="busy" viewBox="0 0 34 12"><path pathLength="1" d="M3 7c3-5 5-5 6 0s3 4 6-1 5-3 6 1 4 3 9-2"/></svg>. And hatching where something will be */
+.busy { width: 34px; height: 12px; } .busy path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1 1.1; animation: ll-lite-draw calc(1.2s * var(--ll-motion)) var(--ll-ease-out) infinite; }
+.loading { min-height: 1.4em; border-radius: 3px; background: url(frames/hatch.svg) 0 0/132px 40px; animation: ll-lite-shift calc(.9s * var(--ll-motion)) steps(3) infinite; } @keyframes ll-lite-shift { to { background-position: 132px 0; } }
+@media (forced-colors: active) { .btn, .field input, .check i { border: 1px solid; } }

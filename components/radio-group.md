@@ -7,7 +7,7 @@ Pick exactly one. Each choice is a hand-circled ring; picking it colors the dot 
 ## Must know
 
 - **Set:** `value`, `onValueChange`
-- **Watch:** 16 px circles: wrap in `FieldLabel card` for touch
+- **Watch:** 16 px circles. As a card people can tap: `<FieldLabel card><Field orientation="horizontal"><FieldContent><FieldTitle className="w-full">…</FieldTitle></FieldContent><RadioGroupItem /></Field></FieldLabel>`
 - **Keep:** The dot is a terracotta blot with a felt spiral written into it.
 
 ```tsx

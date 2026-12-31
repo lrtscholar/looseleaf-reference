@@ -7,7 +7,7 @@ Die-cut vinyl stickers: the art with a white border, a cut line, a soft shadow a
 ## Must know
 
 - **Set:** `name`, `size`, `rotate`, `peel`
-- **Watch:** Cross an edge. Two per screen
+- **Watch:** Cross an edge. Two per screen. 96 names: [NAMES](../kit/art/NAMES.md)
 - **Keep:** White die-cut border, a peeled corner option, slapped across a card's corner at a tilt.
 
 ```tsx

@@ -7,7 +7,7 @@ The surface everything else lies on: sage bookcloth under a lamp (linen weave, m
 ## Must know
 
 - **Set:** `objects={["clips"]}`, `as="main"`
-- **Watch:** One, at the root. Only headings may stand on it
+- **Watch:** One, at the root. Headings and one short line may stand on it; longer text needs paper
 - **Keep:** Linen weave, a lamp at the upper left and a few things lying about: paper clip, pencil, ruler, pins. They hide on phones. Two objects are plenty.
 
 ```tsx

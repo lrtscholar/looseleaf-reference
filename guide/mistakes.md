@@ -13,6 +13,13 @@
 | Tilted text | `rotate` on the card | `tilt` prop on the paper |
 | Flat fill on hover | Overridden with `hover:bg-` | Remove it |
 | Small gray text | 12 px meta | 14 px, `text-muted-foreground` |
+| A boxed question mark, or a `WriteOn` that draws nothing | A name that does not exist. It still compiles | [NAMES.md](../kit/art/NAMES.md); `node tools/names.mjs --check src` |
+| A `Doodle` or big `Icon` shrinks to 16 px inside a button or toggle | They set `size-4` on every svg without a size class | `className="size-auto"` or `className="size-10"` on the drawing |
+| Lines run through the words on `ruled` paper | Text is not on the 28 px grid | `leading-7` and a top padding of 16 px plus a multiple of 28 (`pt-4`, `pt-11`); every margin 28 px |
+| Lines run through the words on `graph` paper | The grid prints under text too | Keep text on `graph` short and large, or leave `rules="none"` and only the green color |
+| The words in a button jump when an icon appears | The icon changes the padding | Always render it, `invisible` until needed |
+| A mark or a "checked" look never shows on your own piece | The state sits on an element that is not the svg's parent | [draw-your-own](draw-your-own.md), "The host is the switch" |
+| Playwright cannot click a checkbox | A label covers it | Click the label's text, as people do |
 | Emoji or lucide icons | Habit | `<Icon name="...">`, same names as lucide |
 | Browser's own error bubble | Native validation | `noValidate` and `FieldError` |
 | Circle stretched across the card | `Circled` is a direct child of a flex or grid box (every `Card` is one) | Wrap the line in a `<p>` or `<span>` |
@@ -31,6 +38,7 @@
 | `cta-01` ticket button crosses the perforation on a phone | Two buttons side by side | Stack them below `sm` |
 | `landing-hero-01` header button leaves the sheet near 780 px | Too many items at tablet width | Move links into a `Sheet` below `lg` |
 | Words sit at the top of a `NativeSelect` | New Chromium lays selects out as flex | Import `looseleaf-fixes.css` |
+| Prices in a serif font: £286 | The font has no £ € ¥ ° ½ or ø | Import `looseleaf-fixes.css` |
 | A mark is missing in a screenshot | It was still drawing | Wait 2 seconds; leave `animate` off a count people need at once |
 | Confetti bursts from the wrong place | No origin given | `confetti({ origin: element })` |
 | A ticket sits to one side | It stops at 32rem | `mx-auto`, or `max-w-none` |
@@ -52,7 +60,10 @@
 | `<Arrow to={ref}>` | `<Arrow pointAt={ref}>` |
 | `<Sparkline width height>` | `className="h-8 w-20"` |
 | `<BarChart highlight="max">` | `annotations={[{ at: "max", text: "...", pen: "blue" }]}` |
+| `<PageTitle underline={false}>` | `underline="none"` |
+| `<Doodle name="trophy">` | look in [NAMES.md](../kit/art/NAMES.md) |
+| `<TimelineItem icon>` on the original | only the extras' `Timeline` has `icon` |
 | `<Checkbox size="lg">` | `className="size-5"` |
 | Sticky `tone` | `<StickyNote color="yellow">` |
 
-Marks share one set of tones: `ink`, `blue`, `red`, `green`, `pencil`, `marker`, `orange`. `Highlight` and paper props use accents instead. Run the type checker: it catches all of these at once.
+Marks share one set of tones: `ink`, `blue`, `red`, `green`, `pencil`, `marker`, `orange`. `Highlight` and paper props use accents instead. Run the type checker: it catches these. It does **not** catch a wrong `name` on an icon, doodle or sticker, because any string is allowed; `tools/names.mjs --check` does.

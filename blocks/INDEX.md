@@ -1,15 +1,21 @@
 # Whole screens: start from the nearest one
 
-60 finished screens. Copy the nearest, then change the words and data. Each page shows desktop and phone.
+9 demos and 60 finished screens. Copy the nearest, then change the words and data.
 
-**Building a phone app? Start from the demos, not from these.** They are short, complete and use the phone parts in [extras](../extras/README.md).
+**Look at the demos first.** They were built from this guide, are complete, move, and can be copied as they are. Pick the nearest one, read its code, then use the screens further down for single parts.
 
-| Demo | Use it for | Picture |
+| Demo | Start from it for | Picture |
 |---|---|---|
-| [phone](../demos/phone/index.tsx) | A phone app that becomes a sidebar app from `md` up: week strip, flagged cards, drawer form, tab bar | [phone](../screens/demos/phone.jpg), [desktop](../screens/demos/phone-desktop.jpg) |
-| [dashboard](../demos/dashboard/index.tsx) | Figures, a chart, a receipt, a table | [see](../screens/demos/dashboard.jpg) |
-| [website](../demos/website/index.tsx) | A landing page | [see](../screens/demos/website.jpg) |
-| [slides](../demos/slides/index.tsx), [email](../demos/email.html) | A deck; an order email | [slides](../screens/demos/slides.jpg), [email](../screens/demos/email.jpg) |
+| [phone](../demos/phone/index.tsx) | A phone app that becomes a sidebar app from `md` up: week strip, flagged cards, drawer form, tab bar. One file | [phone](../screens/demos/phone.jpg), [desktop](../screens/demos/phone-desktop.jpg) |
+| [plants](../demos/plants/app.tsx) | A phone app with a **detail page and history**, an add form, its own icons, a drawing that grows with each job done | [see](../screens/demos/plants.jpg) |
+| [bakery](../demos/bakery/App.tsx) | A desktop back office: overview, **table with filter, sort, selection**, a status that changes, low stock, and **every loading, empty, error, saving and failed state** | [see](../screens/demos/bakery.jpg) |
+| [flashcards](../demos/flashcards/App.tsx) | Games and lessons: **a movement for every action**, quiz, score, streak | [see](../screens/demos/flashcards.jpg) |
+| [pottery](../demos/pottery/App.tsx) | A whole website: hero, classes, steps, people without photos, prices, questions, phone menu, **booking form to confirmation**, its own drawings and an invented control | [see](../screens/demos/pottery.jpg) |
+| [website](../demos/website/index.tsx) | A short landing page | [see](../screens/demos/website.jpg) |
+| [dashboard](../demos/dashboard/index.tsx) | One page of figures: chart, receipt, table | [see](../screens/demos/dashboard.jpg) |
+| [slides](../demos/slides/index.tsx), [email](../demos/email.html), [plain HTML](../kit/demo.html) | A deck; an order email; a page without React | [slides](../screens/demos/slides.jpg), [email](../screens/demos/email.jpg), [plain](../screens/kit/demo.jpg) |
+
+## 60 screens from the original
 
 | Screen | Use it for | Flourish to keep |
 |---|---|---|

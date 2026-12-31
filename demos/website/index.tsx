@@ -14,8 +14,8 @@ import { Reveal } from "@/components/ui/reveal"
 import { Stamp } from "@/components/ui/stamp"
 import { StickyNote, StickyNoteContent, StickyNoteTitle } from "@/components/ui/sticky-note"
 import { Ticket, TicketBody, TicketDescription, TicketNumber, TicketStub, TicketTitle } from "@/components/ui/ticket"
-import { EdgeFlag } from "@extras/components/edge-flag"
-import { Timeline, TimelineItem } from "@extras/components/timeline"
+import { EdgeFlag } from "@/components/extras/edge-flag"
+import { Timeline, TimelineItem } from "@/components/extras/timeline"
 import { Underline } from "@/components/ui/underline"
 
 const TODAY = new Date(2026, 8, 17)

@@ -10,7 +10,9 @@ node looseleaf-reference/tools/add-to-app.mjs ./my-app            # all componen
 node looseleaf-reference/tools/add-to-app.mjs ./my-app --blocks login-01,inbox
 ```
 
-It keeps files you have changed and prints the `npm install` line and the steps. Unused components are dropped by the bundler.
+It keeps files you have changed and prints the `npm install` line and the steps. **Updating later:** run it again with `--force`, or new files arrive beside old ones and do not fit. Unused components are dropped by the bundler; what stays is about 500 KB gzipped for a full app, because every icon and the ink engine come along.
+
+The installer puts the extras in `@/components/extras`, and the demos import them from there, so demo files can be copied as they are (put them in `src/demo/`).
 
 ## B. One component by URL (public repo only)
 
@@ -27,7 +29,7 @@ npx shadcn@latest registry add "@looseleaf=https://raw.githubusercontent.com/lrt
 ```css
 /* src/index.css, the whole file */
 @import "./styles/looseleaf.css";
-@import "./styles/looseleaf-fixes.css"; /* small repairs, from extras/ */
+@import "./styles/looseleaf-fixes.css"; /* small repairs, missing letters (£ € ° ø ß), paper that leaves */
 ```
 
 ```tsx
@@ -35,7 +37,7 @@ import { InkProvider } from "@/lib/ink/react"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Toaster } from "@/components/ui/sonner"
 
-<InkProvider>
+<InkProvider textures={["linen"]}>   {/* the desk's weave, for ll-desk on any element */}
   <TooltipProvider><App /></TooltipProvider>
   <Toaster />
 </InkProvider>
@@ -43,7 +45,22 @@ import { Toaster } from "@/components/ui/sonner"
 
 - Mount `Toaster` once, here at the root. Inside a sheet it would be trapped under later content.
 - `looseleaf.css` already imports Tailwind and the fonts. Do not import Tailwind twice.
-- Vite: put the alias in `vite.config.ts` and in both `tsconfig.json` and `tsconfig.app.json`.
+- Vite: put the alias in `vite.config.ts` and in both `tsconfig.json` and `tsconfig.app.json`. The whole of both:
+
+```ts
+// vite.config.ts
+import { fileURLToPath, URL } from "node:url"
+import tailwindcss from "@tailwindcss/vite"
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
+export default defineConfig({ plugins: [react(), tailwindcss()], resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } } })
+```
+
+```json
+// tsconfig.json, for one tsconfig
+{ "compilerOptions": { "target": "ES2022", "lib": ["ES2023", "DOM", "DOM.Iterable"], "module": "ESNext", "moduleResolution": "Bundler", "jsx": "react-jsx", "strict": true, "noEmit": true, "skipLibCheck": true, "types": ["vite/client"], "paths": { "@/*": ["./src/*"] } }, "include": ["src"] }
+```
+
 - Next.js: put the provider in a client file (`"use client"`), and render it in `app/layout.tsx`.
 - Monorepo, or components outside `src`: add `@source "../path"` to the CSS so Tailwind sees the classes.
 
@@ -60,15 +77,28 @@ import { Toaster } from "@/components/ui/sonner"
 | System font | `fonts.css` not found beside `looseleaf.css`, or the bundler dropped `styles/fonts` |
 | Unstyled menus in portals | Your own portal: spread `useInkScope()` on its root |
 | Tooltip error | `TooltipProvider` missing |
-| Flat green desk | use `<Desk>`, or `textures={["linen"]}` with `ll-desk` |
+| Flat green desk | `textures={["linen"]}` on `InkProvider`, or use `<Desk>` instead of `ll-desk` |
+| A boxed question mark | no icon has that name: `node <this repo>/tools/names.mjs --check src` |
+| £, € or ø in a serif | `looseleaf-fixes.css` is missing |
 | Classes missing | add `@source` |
 | Tape cut off | a parent has `overflow-hidden`; give it padding or remove it |
+
+## Look at your own app
+
+Run `npm install` once in this repo, then, with your app running:
+
+```bash
+node <this repo>/tools/shot.mjs 390x844 today.jpg http://localhost:5173 --before "click:text=Orders; wait:500"
+node <this repo>/tools/film.mjs http://localhost:5173 tick.jpg --size 390x844 --click "[role=checkbox]" --clip main --at 0,150,300,500
+```
+
+Steps: `click:`, `fill:#name=Ada`, `key:Escape`, `hover:`, `scroll:`, `wait:`. In your own Playwright scripts, wait 2 seconds before a picture.
 
 ## Run this repo
 
 ```bash
 npm install
-npm run lab              # http://localhost:5180/#/c/button  #/b/kanban-board  #/x/all  #/d/phone  #/s/flourishes
+npm run lab              # http://localhost:5180/#/c/button  ?d=bakery#/orders  #/b/kanban-board  #/x/all  #/d/phone  #/s/flourishes
 npm run check            # links, pictures, sizes, types
 cd original && npm install && npm run dev   # the original documentation site, complete
 ```

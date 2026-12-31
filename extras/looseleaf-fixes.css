@@ -1,4 +1,37 @@
-/* Small repairs to the original, kept apart so original/ stays untouched. Import after looseleaf.css. */
+/* Small repairs and additions to the original, kept apart so original/ stays untouched. Import after looseleaf.css. */
+@import "./kevin-sans-extra.css"; /* the letters and signs the font lacks: £ € ¥ ° ½ ø æ œ ß ł š ¿ and 100 more */
 
 /* Chromium 159 lays a select out as flex, which puts its words at the top of the box. */
 [data-slot="native-select"]:not([multiple]) { align-items: center; }
+
+/* The icon of a destructive alert was red on its own red disc. */
+[data-slot="alert"].text-destructive > svg:not(.absolute) { color: var(--ll-paper); }
+
+/* ---- Movements for paper that LEAVES. The original only has arrivals. See guide/animation.md, part 4. ----
+   Put the class on when it goes, and change the data in onAnimationEnd. Times are tokens, so reduced motion ends them at once. */
+
+/* Chosen: lifted off the desk and drawn towards you. Give the others x-away. */
+@keyframes x-lift-off { 35% { transform: translateY(-14px) rotate(-1.2deg); } 100% { transform: translateY(-34px) rotate(0.4deg) scale(1.03); opacity: 0; } }
+.x-lift-off { position: relative; z-index: 5; animation: x-lift-off calc(var(--ll-dur-drop) * 1.2) var(--ll-ease-out) both; }
+@keyframes x-away { to { opacity: 0; } }
+.x-away { animation: x-away var(--ll-dur-fade) var(--ll-ease-out) both; }
+
+/* Filed: lifted, then laid on a pile somewhere else. Set --dx, --dy (px to the pile) and --s (its size). --wait lets a mark be drawn first. */
+@keyframes x-file { 22% { transform: translate(0, -14px) rotate(-1.5deg); } 100% { transform: translate(var(--dx, 0px), var(--dy, 200px)) rotate(3deg) scale(var(--s, 0.2)); } }
+.x-file { z-index: 20; animation: x-file calc(var(--ll-dur-toss) * 1.15) cubic-bezier(0.45, 0, 0.3, 1) var(--wait, 0s) both; }
+
+/* Later: drawn out to the side, then pushed in under the pile, to come round again. */
+@keyframes x-tuck { 0% { transform: none; z-index: 20; } 48% { transform: translate(-78%, -8px) rotate(-5deg); z-index: 20; } 49% { z-index: -1; } 100% { transform: translate(0, 10px) rotate(0.6deg) scale(0.99); z-index: -1; } }
+.x-tuck { animation: x-tuck calc(var(--ll-dur-toss) * 1.5) ease-in-out var(--wait, 0s) both; }
+
+/* Next page: turned up over the top of the pad. The next page already lies underneath. */
+@keyframes x-turn-up { 15% { transform: perspective(1100px) rotateX(6deg); } 100% { transform: perspective(1100px) rotateX(96deg); } }
+.x-turn-up { transform-origin: 50% 0; backface-visibility: hidden; animation: x-turn-up calc(var(--ll-dur-toss) * 1.1) ease-in both; }
+
+/* Thrown away: dropped off the desk, turning. For delete, with Undo in a toast. */
+@keyframes x-bin { 20% { transform: translateY(-6px) rotate(-1deg); } 100% { transform: translateY(90px) rotate(7deg); opacity: 0; } }
+.x-bin { animation: x-bin var(--ll-dur-drop) cubic-bezier(0.5, 0, 0.9, 0.6) both; }
+
+/* FlipCard spends nearly all its 600 ms turn in the first 150. With this class you see it turn. */
+.x-flip > [data-slot="flip-card-inner"] { transition-timing-function: cubic-bezier(0.4, 0, 0.3, 1.04); }
+.x-flip [data-side] { transition: visibility 0s linear calc(var(--ll-dur-sheet) * 0.72); }

@@ -1,6 +1,6 @@
-# Quick sheet: every component in one read
+# Quick sheet: every component, one line each
 
-What to set and what goes wrong, for all 123. Read this once, then open a component's own page only for its code and picture. All imports are `@/components/ui/<name>`.
+What to set and what goes wrong, for all 123. Read down to Layout, then the groups you will use. A component's own page has its code and picture. All imports are `@/components/ui/<name>`.
 
 **Titles are plain divs** in Card, IndexCard, Item, StickyNote, Ticket, Napkin, LabelTag, Alert and Empty. For a real heading put one inside: `<CardTitle><h2>Orders</h2></CardTitle>`. `PageTitle` takes `as`. Dialog, Drawer and Sheet titles are headings already.
 
@@ -31,7 +31,7 @@ What to set and what goes wrong, for all 123. Read this once, then open a compon
 | [dropdown-menu](dropdown-menu.md) | `align="end"`; `variant="destructive"` on an item |  |
 | [hover-card](hover-card.md) | `HoverCardTrigger asChild` | Never the only way to reach something: touch has no hover |
 | [popover](popover.md) | `PopoverTrigger asChild`; `pin`, `tape` on the content |  |
-| [sheet](sheet.md) | `side`, `binding` on the content; `SheetTitle` is required |  |
+| [sheet](sheet.md) | `side`, `binding` on the content; `SheetTitle` is required | Links to places on the same page: see "Links inside a phone menu" in guide/websites.md |
 | [tooltip](tooltip.md) | `TooltipTrigger asChild` | Needs `TooltipProvider` at the root. Not a name for an icon button |
 
 ## Feedback
@@ -40,10 +40,10 @@ What to set and what goes wrong, for all 123. Read this once, then open a compon
 |---|---|---|
 | [alert](alert.md) | `variant`: info, success, warning, note, destructive | Title is a div |
 | [empty](empty.md) | `pose` or `doodle` on `EmptyMedia` | Title is a div. Always offer a way out |
-| [progress](progress.md) | `value`, `tone` (marker, hi, green, blue), `size` | Default is terracotta: pick another beside a terracotta button. Needs `aria-label` |
+| [progress](progress.md) | `value`, `tone` (marker, hi, green, blue), `size` | Default is terracotta: pick another beside a terracotta button. Needs `aria-label`. No red tone. For "low" use `tone="hi"` and say it in a red badge |
 | [skeleton](skeleton.md) | `className="h-4 w-40"` | Match the shape of what is coming |
-| [sonner](sonner.md) | `<Toaster position="top-center" />` once at the root; `toast.success("...", { description })` | Never inside a sheet. Bottom positions cover a tab bar |
-| [spinner](spinner.md) | `variant`, `size` |  |
+| [sonner](sonner.md) | `<Toaster position="top-center" />` once at the root; `toast.success("...", { description })` | Never inside a sheet. On phones `top-center` (the bottom covers a tab bar), on desktops `bottom-right` (the top covers the title) |
+| [spinner](spinner.md) | `variant`, `size` | In a button use `aria-busy`, not `disabled`: dashed means unavailable |
 
 ## Marks
 
@@ -62,7 +62,7 @@ What to set and what goes wrong, for all 123. Read this once, then open a compon
 | [signature](signature.md) | `flourish`, `size` |  |
 | [squiggle](squiggle.md) | `kind`, `tone` |  |
 | [strike](strike.md) | `tone`, `kind`, `show`, `animate` | `show={done}` turns it on and off |
-| [tally](tally.md) | `count`, `size`, `tone`, `label` | Avoid `animate` for a count people need at once |
+| [tally](tally.md) | `count`, `size`, `tone`, `label` | Avoid `animate` for a count people need at once. Leave `animate` off a count people need at once. For one that grows: `TallyUp` in extras |
 | [underline](underline.md) | `kind`, `weight="brush"`, `tone`, `animate` | Not `bold`. Nothing draws itself without `animate` |
 
 ## Chat
@@ -86,7 +86,7 @@ What to set and what goes wrong, for all 123. Read this once, then open a compon
 | [badge](badge.md) | `variant`, `tone`, `count`, `tally` | Status that changes; use `Stamp` for final ones |
 | [carousel](carousel.md) | `opts`, `orientation` | Arrows jump about 17 px when pressed (bug in the original). Slides are counted in tallies |
 | [item](item.md) | `variant`, `size`; `ruled` on `ItemGroup`; `asChild` for links | Title is a div |
-| [table](table.md) | `sticky`; `data-state="selected"` on a row | Put it in `grid-cols-1` or `min-w-0` or it widens the page. `tilt={false}` on its sheet |
+| [table](table.md) | `sticky`; `data-state="selected"` on a row | Put it in `grid-cols-1` or `min-w-0` or it widens the page. `tilt={false}` on its sheet. On phones turn rows into a list: guide/apps.md, "Patterns people ask for" |
 
 ## Interactive
 
@@ -95,7 +95,7 @@ What to set and what goes wrong, for all 123. Read this once, then open a compon
 | [boil](boil.md) | `active`, `fps` | One per screen at most |
 | [confetti](confetti.md) | `ConfettiTrigger`, or call `confetti({ origin: element })` | Once per achievement. Pass the row or button as `origin`, or it bursts from the wrong place |
 | [corkboard](corkboard.md) | `value`, `onValueChange`; `x`, `y`, `pinned` on each note | Needs a height. Give each note a `label` |
-| [flip-card](flip-card.md) | `flipped`, `onFlippedChange`, `label` | Both faces must be the same size |
+| [flip-card](flip-card.md) | `flipped`, `onFlippedChange`, `label` | Both faces must be the same size. Turns in 600 ms, mostly in the first 150: `className="x-flip"` shows the turn. Change the word after it has turned back |
 | [marquee](marquee.md) | `speed`, `tape`, `controls` | One per page, and never for something people must read |
 | [peel-corner](peel-corner.md) | `peeled`, `onPeeledChange`, `corner` |  |
 | [reveal](reveal.md) | `effect`: wipe, soak, drop, pop, toss; `stagger` | Hidden until scrolled to: scroll before a screenshot |
@@ -109,16 +109,16 @@ What to set and what goes wrong, for all 123. Read this once, then open a compon
 |---|---|---|
 | [bookmark](bookmark.md) | `pressed`, `onPressedChange`, `tone` | Needs an `aria-label` |
 | [clipboard](clipboard.md) | `tone`; `stock`, `rules` on `ClipboardPaper` | At most 28rem wide |
-| [desk](desk.md) | `objects={["clips"]}`, `as="main"` | One, at the root. Only headings may stand on it |
+| [desk](desk.md) | `objects={["clips"]}`, `as="main"` | One, at the root. Headings and one short line may stand on it; longer text needs paper |
 | [envelope](envelope.md) | `open`, `onOpenChange`, `stamp`, `airmail` | At most 24rem wide |
 | [folder](folder.md) | `defaultValue`; `value` on tabs and contents | Three to five tabs |
 | [index-card](index-card.md) | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a div. Lines are 30 px apart: for rows with checkboxes use `<Card stock="index-card">`. A flag needs 16 px of room beside it |
 | [label-tag](label-tag.md) | `shape`: price, round, luggage; `twine`, `string` | Title is a div. Twine sticks out above: leave room |
 | [napkin](napkin.md) | `fold`, `stain` | Title is a div. Not `coffee` |
 | [notebook](notebook.md) | `binding`, `side`, `pages`, `tone`, `curl` | Buttons stretch: `className="w-fit"`. Leave 16 px beside the wire |
-| [page](page.md) | `width`: sm (32rem), md, lg, xl, full; `holes="start"`, `tape`, `torn`, `stain` | `PageTitle as` sets the heading level, `h1` by default. Content stretches buttons: `className="w-fit"` |
-| [paper](paper.md) | `stock`, `edge={{ top: "torn" }}`, `tape`, `fastener`, `tilt={false}`, `rules` | Pass `size={[w, h]}` for drawn edges on a server |
-| [polaroid](polaroid.md) | `scene` or an `<img>` inside `PolaroidImage`; `develop`, `date` | Scenes are hills, sea, house, night |
+| [page](page.md) | `width`: sm (32rem), md, lg, xl, full; `holes="start"`, `tape`, `torn`, `stain` | `PageTitle as` sets the heading level, `h1` by default. Content stretches buttons: `className="w-fit"`. No underline: `underline="none"`, not `false` |
+| [paper](paper.md) | `stock`, `edge={{ top: "torn" }}`, `tape`, `fastener`, `tilt={false}`, `rules` | Pass `size={[w, h]}` for drawn edges on a server. `ruled`: `leading-7`, top padding 16 px plus a multiple of 28 |
+| [polaroid](polaroid.md) | `scene` or an `<img>` inside `PolaroidImage`; `develop`, `date` | Scenes are hills, sea, house, night. For a drawing instead of a photo put it inside `PolaroidImage`: `<div className="grid size-full place-items-center bg-index-card"><Doodle … /></div>` |
 | [receipt](receipt.md) | `ends`; `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>` | `price` is text, format it yourself. Not `label` and `amount` on a line |
 | [sticky-note](sticky-note.md) | `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"` | Not `tone`. Title is a div. Fills its column: give it a width |
 | [tape](tape.md) | `kind`, `length`, `angle` | Usually you want `tape` on the paper |
@@ -132,7 +132,7 @@ What to set and what goes wrong, for all 123. Read this once, then open a compon
 | [menubar](menubar.md) | `MenubarMenu` for each menu | Desktop only |
 | [navigation-menu](navigation-menu.md) | `viewport={false}` for simple menus; `active` on links | On phones use a `Sheet` |
 | [pagination](pagination.md) | `isActive`, `size` | Links are 36 px |
-| [sidebar](sidebar.md) | `isActive`, `tooltip` on the button; `collapsible="icon"` | Needs `SidebarProvider` and `SidebarInset`. The main column needs `min-w-0`. Becomes a sheet on phones |
+| [sidebar](sidebar.md) | `isActive`, `tooltip` on the button; `collapsible="icon"` | Needs `SidebarProvider` and `SidebarInset`. The main column needs `min-w-0`. Becomes a sheet on phones. `SidebarInset` is already the `<main>`: do not put another in it |
 | [tabs](tabs.md) | `defaultValue`; `variant="line"` on the list | Tab and page are one sheet: put the list right above a Card, or use `line` when the content is several cards on the desk |
 
 ## Actions
@@ -149,7 +149,7 @@ What to set and what goes wrong, for all 123. Read this once, then open a compon
 
 | Component | Set | Watch |
 |---|---|---|
-| [calendar](calendar.md) | `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }}` | No hatching without `disabled`. No paper of its own: put it in a Card |
+| [calendar](calendar.md) | `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }}` | No hatching without `disabled`. No paper of its own: put it in a Card. Cells 40 px, arrows 32: on phones `className="[--cell:2.75rem]"` and `min-h-11` arrows, or use `DayStrip` |
 | [checkbox](checkbox.md) | `checked`, `onCheckedChange` | 16 px: `className="size-5"` on phones, no `size` prop. Let the label be the 44 px target, or use `CheckRow` from extras |
 | [combobox](combobox.md) | `items`, `value`, `onValueChange`, `multiple`, `loading` | On phones prefer `NativeSelect` |
 | [date-picker](date-picker.md) | `value`, `onValueChange`, `min`, `max`, `format` | Pass `min` so past days are hatched |
@@ -161,7 +161,7 @@ What to set and what goes wrong, for all 123. Read this once, then open a compon
 | [input](input.md) | `aria-invalid`, `className="h-11"` for touch | 36 px high, 16 px text |
 | [label](label.md) | `htmlFor`, `required` |  |
 | [native-select](native-select.md) | `value`, `onChange`, `className="h-11"` | Words sit at the top in new Chromium without `styles/looseleaf-fixes.css` |
-| [radio-group](radio-group.md) | `value`, `onValueChange` | 16 px circles: wrap in `FieldLabel card` for touch |
+| [radio-group](radio-group.md) | `value`, `onValueChange` | 16 px circles. As a card people can tap: `<FieldLabel card><Field orientation="horizontal"><FieldContent><FieldTitle className="w-full">…</FieldTitle></FieldContent><RadioGroupItem /></Field></FieldLabel>` |
 | [rating](rating.md) | `value`, `onValueChange`, `icon` (star, heart, sun), `readOnly` |  |
 | [select](select.md) | `value`, `onValueChange`; `className="h-11"` on the trigger | On phones prefer `NativeSelect` |
 | [signature-pad](signature-pad.md) | `value`, `onValueChange`, `penColor`, `required` |  |
@@ -175,18 +175,18 @@ What to set and what goes wrong, for all 123. Read this once, then open a compon
 
 | Component | Set | Watch |
 |---|---|---|
-| [chart](chart.md) | `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart | The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button |
+| [chart](chart.md) | `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart | The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button. A note can be moved with `dx`, `dy` (px, right and down) when it covers an axis |
 
 ## Stickers & doodles
 
 | Component | Set | Watch |
 |---|---|---|
-| [doodle](doodle.md) | `name`, `size`, `accent` | One or two per screen |
+| [doodle](doodle.md) | `name`, `size`, `accent` | One or two per screen. 48 names: [NAMES](../kit/art/NAMES.md). In a toggle or button add `className="size-auto"` |
 | [mascot](mascot.md) | `pose`: wave, search, sleep, celebrate, shrug, unplug, peek...; `size` | One per screen |
 | [seal](seal.md) | `variant`, `text`, `tone` | One per page |
-| [stamp](stamp.md) | `text`, `ink`: red, ink-you, green, ink; `shape`, `sub`, `w` | `text` is a prop, not children. Cross the sheet's edge, not the words |
+| [stamp](stamp.md) | `text` (or a preset: `name="stamp-paid"`), `ink`: red, ink-you, green, ink; `shape`, `sub`, `w` | `text` is a prop, not children. Cross the sheet's edge, not the words |
 | [sticker-sheet](sticker-sheet.md) | `stickers`, `columns`, `onPeel` |  |
-| [sticker](sticker.md) | `name`, `size`, `rotate`, `peel` | Cross an edge. Two per screen |
+| [sticker](sticker.md) | `name`, `size`, `rotate`, `peel` | Cross an edge. Two per screen. 96 names: [NAMES](../kit/art/NAMES.md) |
 
 ## Typography
 
@@ -202,4 +202,4 @@ What to set and what goes wrong, for all 123. Read this once, then open a compon
 
 | Component | Set | Watch |
 |---|---|---|
-| [icon](icon.md) | `name` (lucide names), `size`, `label` | Only 160 names. TypeScript lists them |
+| [icon](icon.md) | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color | 160 names and 16 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class |

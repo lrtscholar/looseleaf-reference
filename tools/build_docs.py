@@ -69,7 +69,7 @@ for cat, cs in cats.items():
         o.append(f"| [{c['title']}]({c['slug']}.md) | {cell(use)} | {cell(re.split(r'(?<=[.!?]) ', wow)[0])} |")
     o.append('')
 wr('components/INDEX.md', '\n'.join(o))
-q = ['# Quick sheet: every component in one read\n', 'What to set and what goes wrong, for all 123. Read this once, then open a component\'s own page only for its code and picture. All imports are `@/components/ui/<name>`.\n',
+q = ['# Quick sheet: every component, one line each\n', 'What to set and what goes wrong, for all 123. Read down to Layout, then the groups you will use. A component\'s own page has its code and picture. All imports are `@/components/ui/<name>`.\n',
      '**Titles are plain divs** in Card, IndexCard, Item, StickyNote, Ticket, Napkin, LabelTag, Alert and Empty. For a real heading put one inside: `<CardTitle><h2>Orders</h2></CardTitle>`. `PageTitle` takes `as`. Dialog, Drawer and Sheet titles are headings already.\n',
      '**Touch:** default controls are 36 px high. On phones aim for 44: `min-h-11` on buttons, `h-11` on fields.\n']
 for cat, cs in cats.items():
@@ -82,13 +82,18 @@ def uses(slug):
     for f in t:
         for g in ([f] if f.is_file() else f.rglob('*.tsx')): src += g.read_text()
     return sorted({m for m in re.findall(r'@/components/ui/([a-z0-9-]+)"', src)} & byslug)
-o = ['# Whole screens: start from the nearest one\n', '60 finished screens. Copy the nearest, then change the words and data. Each page shows desktop and phone.\n',
-     '**Building a phone app? Start from the demos, not from these.** They are short, complete and use the phone parts in [extras](../extras/README.md).\n',
-     '| Demo | Use it for | Picture |', '|---|---|---|',
-     '| [phone](../demos/phone/index.tsx) | A phone app that becomes a sidebar app from `md` up: week strip, flagged cards, drawer form, tab bar | [phone](../screens/demos/phone.jpg), [desktop](../screens/demos/phone-desktop.jpg) |',
-     '| [dashboard](../demos/dashboard/index.tsx) | Figures, a chart, a receipt, a table | [see](../screens/demos/dashboard.jpg) |',
-     '| [website](../demos/website/index.tsx) | A landing page | [see](../screens/demos/website.jpg) |',
-     '| [slides](../demos/slides/index.tsx), [email](../demos/email.html) | A deck; an order email | [slides](../screens/demos/slides.jpg), [email](../screens/demos/email.jpg) |\n',
+o = ['# Whole screens: start from the nearest one\n', '9 demos and 60 finished screens. Copy the nearest, then change the words and data.\n',
+     '**Look at the demos first.** They were built from this guide, are complete, move, and can be copied as they are. Pick the nearest one, read its code, then use the screens further down for single parts.\n',
+     '| Demo | Start from it for | Picture |', '|---|---|---|',
+     '| [phone](../demos/phone/index.tsx) | A phone app that becomes a sidebar app from `md` up: week strip, flagged cards, drawer form, tab bar. One file | [phone](../screens/demos/phone.jpg), [desktop](../screens/demos/phone-desktop.jpg) |',
+     '| [plants](../demos/plants/app.tsx) | A phone app with a **detail page and history**, an add form, its own icons, a drawing that grows with each job done | [see](../screens/demos/plants.jpg) |',
+     '| [bakery](../demos/bakery/App.tsx) | A desktop back office: overview, **table with filter, sort, selection**, a status that changes, low stock, and **every loading, empty, error, saving and failed state** | [see](../screens/demos/bakery.jpg) |',
+     '| [flashcards](../demos/flashcards/App.tsx) | Games and lessons: **a movement for every action**, quiz, score, streak | [see](../screens/demos/flashcards.jpg) |',
+     '| [pottery](../demos/pottery/App.tsx) | A whole website: hero, classes, steps, people without photos, prices, questions, phone menu, **booking form to confirmation**, its own drawings and an invented control | [see](../screens/demos/pottery.jpg) |',
+     '| [website](../demos/website/index.tsx) | A short landing page | [see](../screens/demos/website.jpg) |',
+     '| [dashboard](../demos/dashboard/index.tsx) | One page of figures: chart, receipt, table | [see](../screens/demos/dashboard.jpg) |',
+     '| [slides](../demos/slides/index.tsx), [email](../demos/email.html), [plain HTML](../kit/demo.html) | A deck; an order email; a page without React | [slides](../screens/demos/slides.jpg), [email](../screens/demos/email.jpg), [plain](../screens/kit/demo.jpg) |\n',
+     '## 60 screens from the original\n',
      '| Screen | Use it for | Flourish to keep |', '|---|---|---|']
 for b in bs:
     s = b['slug']; use, adapt, wow = BN[s]

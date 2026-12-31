@@ -11,6 +11,7 @@ Open:
 ## Must know
 
 - **Set:** `side`, `binding` on the content; `SheetTitle` is required
+- **Watch:** Links to places on the same page: see "Links inside a phone menu" in guide/websites.md
 - **Keep:** It slides in as a bound page: spiral, holes, perforated or torn along the inner edge.
 
 ```tsx

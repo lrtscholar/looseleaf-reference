@@ -9,16 +9,16 @@ import { cn } from "@/lib/utils"
 /**
  * A to-do row for phones. The whole line is the target. The felt tick is written first, then the
  * red pencil goes through the words, and the row fades to graphite. A row that loads done does not replay.
- * The second argument of `onCheckedChange` is the row itself, for `confetti({ origin: row })`.
+ * `disabled` is for a list that can only be read (a day gone by). The second argument of `onCheckedChange` is the row itself, for `confetti({ origin: row })`.
  */
-function CheckRow({ checked, onCheckedChange, children, detail, trailing, className, ...props }: Omit<React.ComponentProps<"div">, "onChange" | "ref"> & { checked: boolean; onCheckedChange?: (c: boolean, row: HTMLElement | null) => void; detail?: React.ReactNode; trailing?: React.ReactNode }) {
+function CheckRow({ checked, onCheckedChange, children, detail, trailing, disabled, className, ...props }: Omit<React.ComponentProps<"div">, "onChange" | "ref"> & { checked: boolean; onCheckedChange?: (c: boolean, row: HTMLElement | null) => void; detail?: React.ReactNode; trailing?: React.ReactNode; disabled?: boolean }) {
   const id = React.useId()
   const row = React.useRef<HTMLDivElement>(null)
   const [touched, setTouched] = React.useState(false)
   return (
     <div ref={row} data-slot="check-row" data-done={checked || undefined} className={cn("relative flex min-h-12 items-center gap-3 py-1.5", className)} {...props}>
-      <Checkbox id={id} className="size-5" checked={checked} onCheckedChange={(c) => { setTouched(true); onCheckedChange?.(c === true, row.current) }} aria-describedby={detail ? `${id}-d` : undefined} />
-      <label htmlFor={id} className="min-w-0 flex-1 cursor-pointer font-hand text-[17px] leading-snug after:absolute after:inset-0">
+      <Checkbox id={id} className="z-[1] size-5" disabled={disabled} checked={checked} onCheckedChange={(c) => { setTouched(true); onCheckedChange?.(c === true, row.current) }} aria-describedby={detail ? `${id}-d` : undefined} />
+      <label htmlFor={id} className={cn("min-w-0 flex-1 font-hand text-[17px] leading-snug after:absolute after:inset-0", !disabled && "cursor-pointer")}>
         <Strike asChild show={checked} animate={touched} delay={touched ? 260 : 0}>
           <span className={cn("transition-colors duration-(--ll-dur-sheet)", checked && "text-muted-foreground")}>{children}</span>
         </Strike>

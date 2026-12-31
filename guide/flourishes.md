@@ -4,6 +4,8 @@ Any agent can produce cream cards on green. What makes a screen stand out is tha
 
 ![29 flourishes](../screens/boards/flourishes.jpg)
 
+*(The numbers in the picture are its own; the words below each one match the names here.)*
+
 ## A. Functional: they carry information, so use them first
 
 | # | The detail | What it says | How to get it | Use it in apps for |
@@ -11,7 +13,7 @@ Any agent can produce cream cards on green. What makes a screen stand out is tha
 | 1 | **Days gone by are hatched in pencil. The hatching stops at today**, which has only a short blue underline. The chosen day is circled in marker. | Over, now, chosen | `<Calendar disabled={{ before: today }} />`. For a week row, `DayStrip` in extras | Planners, bookings, streaks, rotas |
 | 2 | **A colored flag sticks out of the card's far edge**, half on the paper and half over the desk, lighter where it covers paper | Which category | `<IndexCard flag="sky">`, or `EdgeFlag` in extras for any sheet | Projects, contacts, subjects, notes. One color per category across the app, and say it in words too |
 | 3 | **The best or final figure is circled**, with a few words and an arrow | This is the one that matters | Charts: `annotations={[{ at: "max", text: "best day!", pen: "blue" }]}`. Totals: `<ReceiptTotal circled>`. Anywhere: `Circled` | Dashboards, budgets, results |
-| 4 | **Small counts are tally marks**, the fifth stroke across the other four | How many, at a glance | `<Tally count={7} />` | Visits, votes, sets, position in a list |
+| 4 | **Small counts are tally marks**, the fifth stroke across the other four | How many, at a glance | `<Tally count={7} />`. If it grows while people look, `TallyUp` (extras) adds only the new stroke | Visits, votes, sets, position in a list |
 | 5 | **Done is written, not faded**: the tick is drawn, then red pencil goes through the words | Finished | `Checkbox` with `Strike`, `CheckRow` in extras, `<StickyNote done>` | To-dos, onboarding, packing lists |
 | 6 | **What is in progress is pinned** to the board; what is waiting lies loose | Being worked on | `fastener="pin"` on the active note only | Kanban, orders |
 | 7 | **The open tab stands taller and the pencil line breaks under it**, so tab and page are one sheet | You are here | `Tabs`; `Folder` for the bigger version | Views of one thing |
@@ -47,7 +49,7 @@ Any agent can produce cream cards on green. What makes a screen stand out is tha
 
 ## D. In motion
 
-Half of the charm is here, and a screenshot does not show it. The six motions every app needs, with code, are in [animation](animation.md). The small ones people notice:
+Half of the charm is here, and a screenshot does not show it. The seven motions every app needs, with code, are in [animation](animation.md). The small ones people notice:
 
 - Hover draws a **second pen line** along the bottom and right, and the color shifts inside its outline as if printed out of register.
 - A tick is **drawn along its path**, and its tail pokes out of the box. Then the words are struck.

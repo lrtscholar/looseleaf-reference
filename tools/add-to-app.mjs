@@ -21,6 +21,8 @@ const copy = (from, to) => {
 for (const d of ["components/ui", "hooks", "lib", "styles"]) copy(path.join(repo, "original/src", d), path.join(base, d))
 copy(path.join(repo, "extras/components"), path.join(base, "components/extras"))
 copy(path.join(repo, "extras/looseleaf-fixes.css"), path.join(base, "styles/looseleaf-fixes.css"))
+copy(path.join(repo, "extras/kevin-sans-extra.css"), path.join(base, "styles/kevin-sans-extra.css"))
+copy(path.join(repo, "extras/fonts"), path.join(base, "styles/fonts"))
 for (const b of blocks) copy(path.join(repo, "original/src/blocks", b), path.join(base, "blocks", b))
 copy(path.join(repo, "LICENSE"), path.join(base, "lib/ink/LICENSE"))
 const { dependencies } = JSON.parse(fs.readFileSync(path.join(repo, "original/package.json"), "utf8"))
@@ -35,4 +37,4 @@ console.log(`\n2. Make your global CSS two lines:  @import "./styles/looseleaf.c
 3. Point the "@/*" alias at ${path.relative(app, base) || "."}/* in tsconfig and the bundler.
 4. Wrap the app once:  <InkProvider><TooltipProvider>{app}</TooltipProvider><Toaster /></InkProvider>
    from "@/lib/ink/react", "@/components/ui/tooltip", "@/components/ui/sonner".
-5. Put a <Desk> at the root and one <Page> on it. Then read AGENTS.md, "Before you say it is done".`)
+5. Put a <Desk> at the root. On it one <Page> or a few cards (on phones: AppBar, cards, TabBar). Then read AGENTS.md, "Before you say it is done".`)

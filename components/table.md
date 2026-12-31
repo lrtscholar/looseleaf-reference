@@ -7,7 +7,7 @@ Rows and columns on a ruled page. Every rule is a pencil pull drawn once by the 
 ## Must know
 
 - **Set:** `sticky`; `data-state="selected"` on a row
-- **Watch:** Put it in `grid-cols-1` or `min-w-0` or it widens the page. `tilt={false}` on its sheet
+- **Watch:** Put it in `grid-cols-1` or `min-w-0` or it widens the page. `tilt={false}` on its sheet. On phones turn rows into a list: guide/apps.md, "Patterns people ask for"
 - **Keep:** Headings are blue over an accountant's double rule; a selected row is one highlighter swipe; numbers align right in tabular figures.
 
 ```tsx

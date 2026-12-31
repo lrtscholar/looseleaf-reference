@@ -11,6 +11,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: [
+      { find: /^@\/components\/extras\//, replacement: path.join(root, "extras/components") + "/" }, // where the installer puts them
       { find: /^@extras\//, replacement: path.join(root, "extras") + "/" },
       { find: /^@demos\//, replacement: path.join(root, "demos") + "/" },
       { find: /^@\//, replacement: path.join(root, "original/src") + "/" },

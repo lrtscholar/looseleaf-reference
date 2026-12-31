@@ -1,6 +1,6 @@
 # Drawing a new piece in the same hand
 
-First look for it: 123 components, 60 screens, 14 [extras](../extras/README.md). If it is missing, compose it from those. Draw only what composition cannot give you.
+First look for it: 123 components, 60 screens, 15 [extras](../extras/README.md). If it is missing, compose it from those. Draw only what composition cannot give you.
 
 ## How the ink works
 
@@ -36,7 +36,18 @@ return <button ref={hostRef} {...hostProps} aria-pressed={on} className="relativ
 - **Lines:** `line`, `box`, `loop`, `underline`, `strike`, `arrow`, `check`, `cross`, `bracket`, `tally`, `spiral`, `star`, `dashedBox`, `focusRing`, from `@/lib/ink/shapes`.
 - **Fills:** `solidFill`, `blobFill`, `wash`, `hatch` (angle in degrees), `highlight`, `flatFill`, from `@/lib/ink/fills`.
 - **Outlines to fill:** `roundRectPoly`, `ellipsePoly`, `pillPoly`, from `@/lib/ink/geom`.
+- **The host is the switch.** Layers change only when the state attribute sits on the svg's **direct parent**, the element that gets `ref={hostRef}` and `{...hostProps}`. One extra `<span>` between the button and its svg, and "checked" never shows.
 - **State switches:** `aria-pressed`, `aria-selected`, `data-state="active|on|checked|open"`, `data-selected`, `aria-invalid`, `disabled`, `aria-busy`. To force one for a picture: `data-hover`, `data-pressed`, `data-focus-visible`.
+
+## Whole examples to copy
+
+| You are making | Copy |
+|---|---|
+| A choice of several (radio) with an unavailable one and its own movement when chosen | [glaze-tiles.tsx](../demos/pottery/glaze-tiles.tsx): test tiles on a rail; the chosen one is dipped. Its host is the `RadioGroup.Item` itself |
+| A link with an active state | [tab-bar.tsx](../extras/components/tab-bar.tsx) |
+| A value | [progress-loop.tsx](../extras/components/progress-loop.tsx) |
+| Many small marks in one svg | [habit-grid.tsx](../extras/components/habit-grid.tsx) |
+| Something drawn from parts that grows | [growing-plant.tsx](../demos/plants/growing-plant.tsx) |
 
 ## Rules for a new recipe
 
@@ -53,4 +64,4 @@ For a mark repeated many times, draw it once and use it as a CSS mask, as `calen
 
 ## Fitting a new idea into the world
 
-How to turn an idea into a desk object, and how to draw icons, doodles and stickers: [draw-icons](draw-icons.md). How to make your drawing move: [animation, part 6](animation.md).
+How to turn an idea into a desk object, and how to draw icons, doodles and stickers: [draw-icons](draw-icons.md). How to make your drawing move: [animation, part 8](animation.md).

@@ -77,7 +77,7 @@ The small things that make Looseleaf feel made by hand, in one list. Each links 
 | Two pads on one page are held differently, one clipped and one taped | [sidebar-15](sidebars.md) | [see](sidebars-all.jpg) |
 
 ## Five rules behind all of them
-1. **Marks move, paper does not.** Ink is drawn, wiped or soaked in. Sheets stay still until someone picks them up.
+1. **Lying paper does not move; marks do.** Ink is drawn, wiped or soaked in. A sheet drops once when it arrives, then stays still until someone picks it up.
 2. **Doing is slow and drawn, undoing is quick and plain** (300 ms against 90 ms).
 3. **Change the object, not only its color.** Punch it, stamp it, pin it, tear it.
 4. **One color, one job**: blue is the person's pen and focus, yellow is attention, terracotta is the main action, red is wrong, green is done.

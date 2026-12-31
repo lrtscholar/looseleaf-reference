@@ -11,7 +11,7 @@ import { Paper } from "@/components/ui/paper"
  *   #/c/button/01-variants   one example
  *   #/b/kanban-board      one block, full window
  *   #/x                   the extras board        #/x/tab-bar   one extra
- *   #/d/habit-app         one demo screen
+ *   #/d/phone             one demo        ?d=bakery#/orders   a demo that keeps its own address after the #
  *   #/art/<kind>          raw art (icons, doodles, stickers, stamps, mascots)
  *   #/s/<board>           a specimen board (states, stocks, ...)
  * Add ?density=calm or ?motion=reduced before the hash to force a mode.
@@ -24,7 +24,8 @@ const demos = import.meta.glob<Mod>("../demos/*/index.tsx")
 const boards = import.meta.glob<Mod>("./boards/*.tsx")
 
 const q = new URLSearchParams(location.search)
-const [kind, slug, file] = location.hash.replace(/^#\//, "").split("/")
+const own = q.get("d")
+const [kind, slug, file] = own ? ["d", own] : location.hash.replace(/^#\//, "").split("/")
 
 function load(fn?: () => Promise<Mod>) {
   if (!fn) return () => <p className="p-8">Nothing at {location.hash}</p>
@@ -70,4 +71,4 @@ createRoot(document.getElementById("root")!).render(
     <InkTiles tiles={["linen"]} />
   </StrictMode>,
 )
-window.addEventListener("hashchange", () => location.reload())
+if (!own) window.addEventListener("hashchange", () => location.reload())

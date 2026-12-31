@@ -9,18 +9,32 @@ The rules hold everywhere: a desk, real paper, one marker, blue for you, red pen
 | [textures](../kit/textures) | Seamless paper, kraft and linen tiles, transparent, to lay over a stock color |
 | [fonts](../kit/fonts) | Kevin Sans as TTF and WOFF2 |
 | [tokens](../tokens) | Every color, shadow and timing as CSS and JSON |
-| [looseleaf-lite.css](../kit/looseleaf-lite.css), [demo.html](../kit/demo.html) | The style in plain HTML |
+| [looseleaf-lite.css](../kit/looseleaf-lite.css), [demo.html](../kit/demo.html) | The style in plain HTML: see [plain-html](plain-html.md) |
 
 Recipe for paper in any tool: fill with the stock color; tile `fibre` at 240 px and `relief` at 192 px over it; add the umber shadow (1 px down, 1.5 px blur, 20%; then 12 px down, 22 px blur, -8 spread, 20%); turn the sheet by at most 0.6 degrees; keep the text level.
 
 ## Slides (HTML, PowerPoint, Google Slides, Keynote)
 
-- In React, `SlideSheet` from [extras](../extras/README.md): 16:9, sized from its own width. Example: [demos/slides](../demos/slides/index.tsx) ([picture](../screens/demos/slides.jpg)).
-- One idea per sheet. Title in script, 60 to 72 pt on a 1920 slide; body 30 to 36 pt; nothing under 20.
+- In React, `SlideSheet` from [extras](../extras/README.md): 16:9, sized from its own width. Example with a cover, a chart, a **comparison**, a **quote**, a **timeline** and the ask: [demos/slides](../demos/slides/index.tsx) ([picture](../screens/demos/slides.jpg)).
+- **Lay every slide out 960 px wide** (`<div className="w-[960px]">`). `SlideSheet`'s own type scales with its width, but the parts you put in it (`Timeline`, `Ticket`, `Mascot`, `Badge`) keep their pixel sizes and would look tiny at 1920. The tool below makes it sharp.
+- One idea per sheet. At 960 px: title 44 px in script (`SlideSheet` does this), body 18 to 21 px, nothing under 13. Set by hand in PowerPoint on a 13.3 inch slide: title 40 to 44 pt, body 20 to 24 pt, nothing under 14.
 - Change paper by purpose: cover on taped paper, numbers on graph, a quote on an index card, section breaks on kraft, the ask as a ticket.
 - Circle the one number. Put the conclusion in the title and the evidence below it.
 - In PowerPoint and Slides: install the TTFs, set the desk as the master's background, place a paper picture on it, and add tape and stickers from the kit as SVG or PNG. Use native text and native charts in ink, terracotta and blue so they stay editable.
 - Animate by appearing only. No fly-ins.
+- A slide has no tab bar, toast or offline state. From the checklist in AGENTS.md answer: desk and paper, one terracotta thing, three flourishes, categories, counts, reduced decoration, contrast. Add: can the title alone tell the story, and is it readable from four meters?
+
+**To PDF and PNG:** `node <this repo>/tools/slides.mjs http://localhost:5173 out` writes `slide-1.png`... and `deck.pdf` from every `SlideSheet` on the page, with real, searchable words. Printing the page yourself gives a 50 MB file.
+
+**Social image:** one `SlideSheet` with `className="aspect-square w-[540px]"` (or `aspect-[1200/630] w-[600px]`), then `node tools/slides.mjs <url> out --width 540 --no-pdf` for 1080 px. Big lettering, one mark, one drawing, no more than 15 words.
+
+| Slide | How |
+|---|---|
+| Comparison | two smaller sheets on kraft, held differently, the same rows in the same order; circle only what changed |
+| Quote | `Quote` on index-card paper, one highlighted phrase, the name below |
+| Timeline | `Timeline` left, one sticky with the one thing to remember right |
+| Week, opening days | `DayStrip` with `closed`, or `dayCellRecipe` for named days |
+| The ask | a `Ticket` with a `Stamp` over its edge |
 
 ## Documents and PDF
 

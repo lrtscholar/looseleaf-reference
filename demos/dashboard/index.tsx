@@ -14,7 +14,7 @@ import { StickyNote, StickyNoteContent, StickyNoteTitle } from "@/components/ui/
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Underline } from "@/components/ui/underline"
-import { StatSlip } from "@extras/components/stat-slip"
+import { StatSlip } from "@/components/extras/stat-slip"
 
 const NAV: [IconName, string][] = [["layout-dashboard", "Overview"], ["receipt", "Orders"], ["users", "Customers"], ["calendar", "Schedule"], ["settings", "Settings"]]
 const WEEK = [["Mon", 42], ["Tue", 55], ["Wed", 38], ["Thu", 71], ["Fri", 64], ["Sat", 96], ["Sun", 47]].map(([day, n]) => ({ day, orders: n }))
@@ -36,7 +36,7 @@ export default function Dashboard() {
         </SidebarMenu></SidebarGroupContent></SidebarGroup></SidebarContent>
       </Sidebar>
       <SidebarInset className="min-w-0 bg-transparent">
-        <main className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-7 px-4 py-6 sm:px-8">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-7 px-4 py-6 sm:px-8">
           <header className="flex flex-wrap items-end gap-x-4 gap-y-3">
             <SidebarTrigger className="mb-1" />
             <div className="me-auto"><h1 className="font-script text-4xl font-bold sm:text-5xl"><Underline weight="brush" animate>Good morning</Underline></h1><p className="mt-2 text-ink-soft">Thursday 17 September. Six parcels go out today.</p></div>
@@ -73,7 +73,7 @@ export default function Dashboard() {
               <div className="relative w-56"><StickyNote color="yellow"><StickyNoteTitle>Before noon</StickyNoteTitle><StickyNoteContent className="pb-10">Six parcels for the courier. Labels are printed.</StickyNoteContent></StickyNote><Stamp text="URGENT" ink="red" className="absolute -end-8 -bottom-4" w={110} /></div>
             </div>
           </div>
-        </main>
+        </div>
       </SidebarInset>
     </SidebarProvider>
   )

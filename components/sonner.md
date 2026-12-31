@@ -11,7 +11,7 @@ Open:
 ## Must know
 
 - **Set:** `<Toaster position="top-center" />` once at the root; `toast.success("...", { description })`
-- **Watch:** Never inside a sheet. Bottom positions cover a tab bar
+- **Watch:** Never inside a sheet. On phones `top-center` (the bottom covers a tab bar), on desktops `bottom-right` (the top covers the title)
 - **Keep:** Tossed onto the desk: guest check for success, pink sticky for error, yellow for warning, blue for news. Tape or pin holds it.
 
 ```tsx
