@@ -4,24 +4,10 @@ A pencil that will not stop scribbling: a hand-wound spiral whose line is drawn 
 
 ![Spinner examples](../screens/components/spinner.jpg)
 
-**Keep this detail.** A scribbled spiral that winds and unwinds. For a longer wait let Stubby write.
+## Must know
 
-## In an app
-
-- **Use it for:** Inside a button or a short unknown wait.
-- **Not for:** Whole pages with known layout (skeleton).
-- **Goes with:** button, badge, mascot
-
-## How it behaves
-
-- The spinner never rotates. A **spiral is drawn** from one end to the other, wiped, and drawn again (1200 ms loop). It works at 12 px and at 48 px, and in blue, red, green or gray.
-- For long waits the pencil mascot scribbles a curl over and over, with a line of plain, friendly copy ("Pencils are slow, and careful.").
-
-![Drawing](../screens/interactions/spinner-draw.jpg)
-
-Timings used: draw 600 ms.
-
-## Code
+- **Set:** `variant`, `size`
+- **Keep:** A scribbled spiral that winds and unwinds. For a longer wait let Stubby write.
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -42,6 +28,23 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Inside a button or a short unknown wait.
+- **Not for:** Whole pages with known layout (skeleton).
+- **Goes with:** button, badge, mascot
+
+## How it behaves
+
+- The spinner never rotates. A **spiral is drawn** from one end to the other, wiped, and drawn again (1200 ms loop). It works at 12 px and at 48 px, and in blue, red, green or gray.
+- For long waits the pencil mascot scribbles a curl over and over, with a line of plain, friendly copy ("Pencils are slow, and careful.").
+
+![Drawing](../screens/interactions/spinner-draw.jpg)
+
+Timings used: draw 600 ms.
 
 Source: [`original/src/components/ui/spinner.tsx`](../original/src/components/ui/spinner.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/spinner.json`
 

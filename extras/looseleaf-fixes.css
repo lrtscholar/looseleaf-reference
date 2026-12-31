@@ -1,0 +1,4 @@
+/* Small repairs to the original, kept apart so original/ stays untouched. Import after looseleaf.css. */
+
+/* Chromium 159 lays a select out as flex, which puts its words at the top of the box. */
+[data-slot="native-select"]:not([multiple]) { align-items: center; }

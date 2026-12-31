@@ -4,17 +4,11 @@ Words scribbled out with tight back-and-forth strokes, like a note someone chang
 
 ![Scribble examples](../screens/components/scribble.jpg)
 
-**Keep this detail.** Tight back-and-forth strokes with the ends poking out.
+## Must know
 
-## In an app
-
-- **Use it for:** A changed mind, spoilers, playful edits.
-- **Not for:** Hiding private data: the text is still in the page.
-- **Goes with:** strike, annotate
-
-## How it behaves
-
-## Code
+- **Set:** `tone`, `animate`
+- **Watch:** Nothing draws itself without `animate`
+- **Keep:** Tight back-and-forth strokes with the ends poking out.
 
 ```tsx
 import { Scribble } from "@/components/ui/scribble"
@@ -27,6 +21,16 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** A changed mind, spoilers, playful edits.
+- **Not for:** Hiding private data: the text is still in the page.
+- **Goes with:** strike, annotate
+
+## How it behaves
 
 Source: [`original/src/components/ui/scribble.tsx`](../original/src/components/ui/scribble.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/scribble.json`
 

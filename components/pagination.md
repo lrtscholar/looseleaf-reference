@@ -4,21 +4,11 @@ Page links as drawn buttons: each number is a Button around your own link, the p
 
 ![Pagination examples](../screens/components/pagination.jpg)
 
-**Keep this detail.** The current page is a block of highlighter.
+## Must know
 
-## In an app
-
-- **Use it for:** Tables, search results, archives.
-- **Not for:** Feeds (load more).
-- **Goes with:** table, button
-
-## How it behaves
-
-- The current page is a small yellow button. Every other page is ghost: nothing at rest, a marker swipe on hover.
-
-![Hover](../screens/interactions/pagination-hover.jpg)
-
-## Code
+- **Set:** `isActive`, `size`
+- **Watch:** Links are 36 px
+- **Keep:** The current page is a block of highlighter.
 
 ```tsx
 import {
@@ -57,6 +47,20 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Tables, search results, archives.
+- **Not for:** Feeds (load more).
+- **Goes with:** table, button
+
+## How it behaves
+
+- The current page is a small yellow button. Every other page is ghost: nothing at rest, a marker swipe on hover.
+
+![Hover](../screens/interactions/pagination-hover.jpg)
 
 Source: [`original/src/components/ui/pagination.tsx`](../original/src/components/ui/pagination.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/pagination.json`
 

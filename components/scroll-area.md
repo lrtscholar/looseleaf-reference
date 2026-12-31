@@ -4,21 +4,11 @@ A scroll container whose bar is a pencil "scroll mark": a graphite pull sliding 
 
 ![Scroll Area examples](../screens/components/scroll-area.jpg)
 
-**Keep this detail.** The bar is a graphite pull that darkens when your hand is on it.
+## Must know
 
-## In an app
-
-- **Use it for:** Panels, menus, logs with a visible edge.
-- **Not for:** The page itself.
-- **Goes with:** sidebar, table, card
-
-## How it behaves
-
-- The scrollbar is a pencil stroke. In the chat example, sending scrolls to the newest line and Send goes back to dashed.
-
-![Compose](../screens/interactions/scroll-area-compose.jpg)
-
-## Code
+- **Set:** `orientation`, `className="h-72"`
+- **Watch:** Needs a height
+- **Keep:** The bar is a graphite pull that darkens when your hand is on it.
 
 ```tsx
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -31,6 +21,20 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Panels, menus, logs with a visible edge.
+- **Not for:** The page itself.
+- **Goes with:** sidebar, table, card
+
+## How it behaves
+
+- The scrollbar is a pencil stroke. In the chat example, sending scrolls to the newest line and Send goes back to dashed.
+
+![Compose](../screens/interactions/scroll-area-compose.jpg)
 
 Source: [`original/src/components/ui/scroll-area.tsx`](../original/src/components/ui/scroll-area.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/scroll-area.json`
 

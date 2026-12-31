@@ -4,15 +4,10 @@ The words that go with a field, in the bold hand font, with an optional red penc
 
 ![Label examples](../screens/components/label.jpg)
 
-**Keep this detail.** A small red pencil star marks required.
+## Must know
 
-## In an app
-
-- **Use it for:** Every control needs one.
-- **Not for:** Placeholder as label.
-- **Goes with:** field, input, checkbox
-
-## Code
+- **Set:** `htmlFor`, `required`
+- **Keep:** A small red pencil star marks required.
 
 ```tsx
 import { Input } from "@/components/ui/input"
@@ -27,6 +22,14 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Every control needs one.
+- **Not for:** Placeholder as label.
+- **Goes with:** field, input, checkbox
 
 Source: [`original/src/components/ui/label.tsx`](../original/src/components/ui/label.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/label.json`
 

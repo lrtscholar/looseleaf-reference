@@ -8,7 +8,29 @@ Open:
 
 ![Date Picker open](../screens/open/date-picker.jpg)
 
-**Keep this detail.** It reads "tomorrow" and "9/17/26" as typed, in blue felt because you wrote it.
+## Must know
+
+- **Set:** `value`, `onValueChange`, `min`, `max`, `format`
+- **Watch:** Pass `min` so past days are hatched
+- **Keep:** It reads "tomorrow" and "9/17/26" as typed, in blue felt because you wrote it.
+
+```tsx
+import * as React from "react"
+import { DatePicker } from "@/components/ui/date-picker"
+import { Label } from "@/components/ui/label"
+
+export function Example() {
+  const [date, setDate] = React.useState<Date | undefined>()
+  return (
+    <div className="grid w-64 gap-2">
+      <Label htmlFor="due">Due date</Label>
+      <DatePicker id="due" value={date} onValueChange={setDate} />
+    </div>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -26,24 +48,6 @@ Open:
 ![States](../screens/interactions/date-picker-states.jpg)
 
 Drawn states: rest, hover, focus, open, invalid, disabled. They switch by CSS, so never rebuild them with background colors.
-
-## Code
-
-```tsx
-import * as React from "react"
-import { DatePicker } from "@/components/ui/date-picker"
-import { Label } from "@/components/ui/label"
-
-export function Example() {
-  const [date, setDate] = React.useState<Date | undefined>()
-  return (
-    <div className="grid w-64 gap-2">
-      <Label htmlFor="due">Due date</Label>
-      <DatePicker id="due" value={date} onValueChange={setDate} />
-    </div>
-  )
-}
-```
 
 Source: [`original/src/components/ui/date-picker.tsx`](../original/src/components/ui/date-picker.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/date-picker.json`
 

@@ -4,26 +4,11 @@ One hand-drawn field around an icon, some text, a button and the control, so a s
 
 ![Input Group examples](../screens/components/input-group.jpg)
 
-**Keep this detail.** One box round everything; the focus ring goes round the whole group.
+## Must know
 
-## In an app
-
-- **Use it for:** Search, URL with a prefix, amount with a currency, comment box.
-- **Not for:** Unrelated controls in one frame.
-- **Goes with:** button, icon, kbd, field
-
-## How it behaves
-
-- One outline surrounds the field and its buttons, and the blue loop goes around **the whole group**.
-- **Copy** swaps its icon for a tick, then swaps back.
-- **Send** is dashed until there is text.
-- An invalid field that has focus shows both: red outline inside, blue loop outside.
-
-![States](../screens/interactions/input-group-states.jpg)
-
-Drawn states: rest, invalid, disabled, hover, focus. They switch by CSS, so never rebuild them with background colors.
-
-## Code
+- **Set:** `align="inline-start"` on the addon
+- **Watch:** Button sizes start at `xs`
+- **Keep:** One box round everything; the focus ring goes round the whole group.
 
 ```tsx
 import { Icon } from "@/components/ui/icon"
@@ -41,6 +26,25 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Search, URL with a prefix, amount with a currency, comment box.
+- **Not for:** Unrelated controls in one frame.
+- **Goes with:** button, icon, kbd, field
+
+## How it behaves
+
+- One outline surrounds the field and its buttons, and the blue loop goes around **the whole group**.
+- **Copy** swaps its icon for a tick, then swaps back.
+- **Send** is dashed until there is text.
+- An invalid field that has focus shows both: red outline inside, blue loop outside.
+
+![States](../screens/interactions/input-group-states.jpg)
+
+Drawn states: rest, invalid, disabled, hover, focus. They switch by CSS, so never rebuild them with background colors.
 
 Source: [`original/src/components/ui/input-group.tsx`](../original/src/components/ui/input-group.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/input-group.json`
 

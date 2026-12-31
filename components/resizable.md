@@ -4,7 +4,27 @@ Panels you can drag apart. The seam between two panels is stitched by hand, gets
 
 ![Resizable examples](../screens/components/resizable.jpg)
 
-**Keep this detail.** The seam is stitched; while you drag, it pulls tight into one blue line.
+## Must know
+
+- **Set:** `defaultSize`, `minSize`; `withHandle`
+- **Watch:** Needs a height. Stack on phones
+- **Keep:** The seam is stitched; while you drag, it pulls tight into one blue line.
+
+```tsx
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
+
+export function Example() {
+  return (
+    <ResizablePanelGroup orientation="horizontal" className="h-64 max-w-md">
+      <ResizablePanel defaultSize="50%">One</ResizablePanel>
+      <ResizableHandle withHandle aria-label="Resize" />
+      <ResizablePanel defaultSize="50%">Two</ResizablePanel>
+    </ResizablePanelGroup>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -21,22 +41,6 @@ Panels you can drag apart. The seam between two panels is stitched by hand, gets
 ![Dragging](../screens/interactions/resizable-drag.jpg)
 
 Drawn states: rest, hover, pressed, focus, disabled. They switch by CSS, so never rebuild them with background colors.
-
-## Code
-
-```tsx
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
-
-export function Example() {
-  return (
-    <ResizablePanelGroup orientation="horizontal" className="h-64 max-w-md">
-      <ResizablePanel defaultSize="50%">One</ResizablePanel>
-      <ResizableHandle withHandle aria-label="Resize" />
-      <ResizablePanel defaultSize="50%">Two</ResizablePanel>
-    </ResizablePanelGroup>
-  )
-}
-```
 
 Source: [`original/src/components/ui/resizable.tsx`](../original/src/components/ui/resizable.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/resizable.json`
 

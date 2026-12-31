@@ -8,26 +8,11 @@ Open:
 
 ![Combobox open](../screens/open/combobox.jpg)
 
-**Keep this detail.** Multi-select choices are hang-tags with a punched hole, colored by group, that you can take back.
+## Must know
 
-## In an app
-
-- **Use it for:** Country, assignee, tags, any list over about ten options.
-- **Not for:** Three to six options (radio-group or select).
-- **Goes with:** field, popover, badge, avatar
-
-## How it behaves
-
-- **Open field turns yellow.** Select, combobox and date picker all fill with highlighter yellow while their list is open, so you can see which field the paper belongs to.
-- **Chosen values are cut paper tags**: pointed at one end with a punched hole, each category in its own color. Hovering a tag's x dabs only that end yellow. Click removes the tag and the rest close up.
-- The active option is a wide yellow highlighter band. The chosen one has a small blue tick.
-- **No results** shows Stubby the pencil holding a magnifying glass and one short line ("No label like that.").
-
-![Tags and empty state](../screens/interactions/combobox-tags.jpg)
-
-Drawn states: rest, hover, focus, open, invalid, disabled. They switch by CSS, so never rebuild them with background colors.
-
-## Code
+- **Set:** `items`, `value`, `onValueChange`, `multiple`, `loading`
+- **Watch:** On phones prefer `NativeSelect`
+- **Keep:** Multi-select choices are hang-tags with a punched hole, colored by group, that you can take back.
 
 ```tsx
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger, ComboboxValue } from "@/components/ui/combobox"
@@ -59,6 +44,25 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Country, assignee, tags, any list over about ten options.
+- **Not for:** Three to six options (radio-group or select).
+- **Goes with:** field, popover, badge, avatar
+
+## How it behaves
+
+- **Open field turns yellow.** Select, combobox and date picker all fill with highlighter yellow while their list is open, so you can see which field the paper belongs to.
+- **Chosen values are cut paper tags**: pointed at one end with a punched hole, each category in its own color. Hovering a tag's x dabs only that end yellow. Click removes the tag and the rest close up.
+- The active option is a wide yellow highlighter band. The chosen one has a small blue tick.
+- **No results** shows Stubby the pencil holding a magnifying glass and one short line ("No label like that.").
+
+![Tags and empty state](../screens/interactions/combobox-tags.jpg)
+
+Drawn states: rest, hover, focus, open, invalid, disabled. They switch by CSS, so never rebuild them with background colors.
 
 Source: [`original/src/components/ui/combobox.tsx`](../original/src/components/ui/combobox.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/combobox.json`
 

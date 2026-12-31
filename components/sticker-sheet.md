@@ -4,7 +4,26 @@ A sheet of die-cut stickers on backing paper, each in its own kiss-cut outline. 
 
 ![Sticker sheet examples](../screens/components/sticker-sheet.jpg)
 
-**Keep this detail.** A taken sticker leaves its kiss-cut outline on the shiny backing.
+## Must know
+
+- **Set:** `stickers`, `columns`, `onPeel`
+- **Keep:** A taken sticker leaves its kiss-cut outline on the shiny backing.
+
+```tsx
+import { StickerSheet, StickerSheetItem } from "@/components/ui/sticker-sheet"
+
+export function Example() {
+  return (
+    <StickerSheet title="Rewards" onPeel={({ name }) => award(name)}>
+      <StickerSheetItem name="rocket" />
+      <StickerSheetItem name="first-place" />
+      <StickerSheetItem name="a-plus" />
+    </StickerSheet>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -21,22 +40,6 @@ A sheet of die-cut stickers on backing paper, each in its own kiss-cut outline. 
 ![Peeling](../screens/interactions/sticker-sheet-peel.jpg)
 
 Timings used: hover 120 ms, fade 150 ms, sheet 300 ms.
-
-## Code
-
-```tsx
-import { StickerSheet, StickerSheetItem } from "@/components/ui/sticker-sheet"
-
-export function Example() {
-  return (
-    <StickerSheet title="Rewards" onPeel={({ name }) => award(name)}>
-      <StickerSheetItem name="rocket" />
-      <StickerSheetItem name="first-place" />
-      <StickerSheetItem name="a-plus" />
-    </StickerSheet>
-  )
-}
-```
 
 Source: [`original/src/components/ui/sticker-sheet.tsx`](../original/src/components/ui/sticker-sheet.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/sticker-sheet.json`
 

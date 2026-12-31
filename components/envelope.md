@@ -4,7 +4,30 @@ An envelope on the desk with a stamp, a postmark and address lines. It opens: th
 
 ![Envelope examples](../screens/components/envelope.jpg)
 
-**Keep this detail.** The flap stands up behind, the letter slides out from between the panels. Closed means unread. The airmail edge is striped red and blue.
+## Must know
+
+- **Set:** `open`, `onOpenChange`, `stamp`, `airmail`
+- **Watch:** At most 24rem wide
+- **Keep:** The flap stands up behind, the letter slides out from between the panels. Closed means unread. The airmail edge is striped red and blue.
+
+```tsx
+import { Envelope, EnvelopeAddress, EnvelopeFront, EnvelopeLetter, EnvelopeSender, EnvelopeTrigger } from "@/components/ui/envelope"
+
+<Envelope>
+  <EnvelopeFront>
+    <EnvelopeSender>The Stationer</EnvelopeSender>
+    <EnvelopeAddress><p>Ada Lovelace</p><p>Paris</p></EnvelopeAddress>
+    <EnvelopeTrigger>Read the letter from The Stationer</EnvelopeTrigger>
+  </EnvelopeFront>
+  {/* after the front in the source, behind it on the page: focus goes trigger, then letter */}
+  <EnvelopeLetter>
+    <p className="font-script text-2xl">Dear Ada,</p>
+    <p>the flap is up and the letter comes out.</p>
+  </EnvelopeLetter>
+</Envelope>
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -27,25 +50,6 @@ An envelope on the desk with a stamp, a postmark and address lines. It opens: th
 Drawn states: rest, hover, open. They switch by CSS, so never rebuild them with background colors.
 
 Timings used: sheet 300 ms.
-
-## Code
-
-```tsx
-import { Envelope, EnvelopeAddress, EnvelopeFront, EnvelopeLetter, EnvelopeSender, EnvelopeTrigger } from "@/components/ui/envelope"
-
-<Envelope>
-  <EnvelopeFront>
-    <EnvelopeSender>The Stationer</EnvelopeSender>
-    <EnvelopeAddress><p>Ada Lovelace</p><p>Paris</p></EnvelopeAddress>
-    <EnvelopeTrigger>Read the letter from The Stationer</EnvelopeTrigger>
-  </EnvelopeFront>
-  {/* after the front in the source, behind it on the page: focus goes trigger, then letter */}
-  <EnvelopeLetter>
-    <p className="font-script text-2xl">Dear Ada,</p>
-    <p>the flap is up and the letter comes out.</p>
-  </EnvelopeLetter>
-</Envelope>
-```
 
 Source: [`original/src/components/ui/envelope.tsx`](../original/src/components/ui/envelope.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/envelope.json`
 

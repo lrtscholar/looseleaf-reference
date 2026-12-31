@@ -4,7 +4,25 @@ A coupon, ticket or raffle strip with a stub you tear off along a perforated lin
 
 ![Tear-off examples](../screens/components/tear-off.jpg)
 
-**Keep this detail.** The stub swings on its far corner as you pull and leaves a torn edge behind.
+## Must know
+
+- **Set:** `onTear`, `orientation`, `tornMessage`
+- **Keep:** The stub swings on its far corner as you pull and leaves a torn edge behind.
+
+```tsx
+import { TearOff, TearOffBody, TearOffStub } from "@/components/ui/tear-off"
+
+export function Example() {
+  return (
+    <TearOff onTear={() => redeem()}>
+      <TearOffBody>Studio night. Friday, doors at 7.</TearOffBody>
+      <TearOffStub>10% off your next visit</TearOffStub>
+    </TearOff>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -22,21 +40,6 @@ A coupon, ticket or raffle strip with a stub you tear off along a perforated lin
 ![Tearing](../screens/interactions/tear-off-pull.jpg)
 
 Timings used: drop 340 ms.
-
-## Code
-
-```tsx
-import { TearOff, TearOffBody, TearOffStub } from "@/components/ui/tear-off"
-
-export function Example() {
-  return (
-    <TearOff onTear={() => redeem()}>
-      <TearOffBody>Studio night. Friday, doors at 7.</TearOffBody>
-      <TearOffStub>10% off your next visit</TearOffStub>
-    </TearOff>
-  )
-}
-```
 
 Source: [`original/src/components/ui/tear-off.tsx`](../original/src/components/ui/tear-off.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/tear-off.json`
 

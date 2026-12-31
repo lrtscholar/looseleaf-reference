@@ -4,7 +4,28 @@ A ribbon label: a band of colored paper with words on it, folded ends and all. F
 
 ![Ribbon examples](../screens/components/ribbon.jpg)
 
-**Keep this detail.** Folded ends pass behind the band. The corner flag wraps over a card's edge.
+## Must know
+
+- **Set:** `variant`, `tone`
+- **Watch:** One per screen
+- **Keep:** Folded ends pass behind the band. The corner flag wraps over a card's edge.
+
+```tsx
+import { Ribbon } from "@/components/ui/ribbon"
+
+export function Example() {
+  return (
+    <>
+      <Ribbon size="lg">New arrivals</Ribbon>
+      <Ribbon asChild variant="flag" tone="lemon">
+        <a href="/sale">Sale ends Friday</a>
+      </Ribbon>
+    </>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -21,23 +42,6 @@ A ribbon label: a band of colored paper with words on it, folded ends and all. F
 Drawn states: rest, hover, focus. They switch by CSS, so never rebuild them with background colors.
 
 Timings used: hover 120 ms.
-
-## Code
-
-```tsx
-import { Ribbon } from "@/components/ui/ribbon"
-
-export function Example() {
-  return (
-    <>
-      <Ribbon size="lg">New arrivals</Ribbon>
-      <Ribbon asChild variant="flag" tone="lemon">
-        <a href="/sale">Sale ends Friday</a>
-      </Ribbon>
-    </>
-  )
-}
-```
 
 Source: [`original/src/components/ui/ribbon.tsx`](../original/src/components/ui/ribbon.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/ribbon.json`
 

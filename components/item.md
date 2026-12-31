@@ -4,24 +4,11 @@ A row for lists of things: an icon or photo, a title with a line of description,
 
 ![Item examples](../screens/components/item.jpg)
 
-**Keep this detail.** Rows sit on ruled paper and a link row lights under a highlighter swipe. It costs no drawings, so use hundreds.
+## Must know
 
-## In an app
-
-- **Use it for:** Inbox rows, settings rows, search results, people, files. The workhorse of phone apps.
-- **Not for:** Rich dashboards (card); columns to compare (table).
-- **Goes with:** avatar, icon, button, badge, separator
-
-## How it behaves
-
-- Rows that are links wash flat yellow on hover (120 ms). Rows that are not links do nothing.
-- Lists can be separated by blue ruled lines, like writing paper, instead of boxes.
-
-![Rows](../screens/interactions/item-link.jpg)
-
-Timings used: hover 120 ms.
-
-## Code
+- **Set:** `variant`, `size`; `ruled` on `ItemGroup`; `asChild` for links
+- **Watch:** Title is a div
+- **Keep:** Rows sit on ruled paper and a link row lights under a highlighter swipe. It costs no drawings, so use hundreds.
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -54,6 +41,23 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Inbox rows, settings rows, search results, people, files. The workhorse of phone apps.
+- **Not for:** Rich dashboards (card); columns to compare (table).
+- **Goes with:** avatar, icon, button, badge, separator
+
+## How it behaves
+
+- Rows that are links wash flat yellow on hover (120 ms). Rows that are not links do nothing.
+- Lists can be separated by blue ruled lines, like writing paper, instead of boxes.
+
+![Rows](../screens/interactions/item-link.jpg)
+
+Timings used: hover 120 ms.
 
 Source: [`original/src/components/ui/item.tsx`](../original/src/components/ui/item.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/item.json`
 

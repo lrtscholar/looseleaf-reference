@@ -4,7 +4,26 @@ A manila file folder that is also a set of tabs: a row of paper tabs standing on
 
 ![Folder examples](../screens/components/folder.jpg)
 
-**Keep this detail.** The active tab and the body are one piece of paper; the others stand lower and darker behind.
+## Must know
+
+- **Set:** `defaultValue`; `value` on tabs and contents
+- **Watch:** Three to five tabs
+- **Keep:** The active tab and the body are one piece of paper; the others stand lower and darker behind.
+
+```tsx
+import { Folder, FolderContent, FolderTab, FolderTabs } from "@/components/ui/folder"
+
+<Folder defaultValue="inbox">
+  <FolderTabs aria-label="Mail">
+    <FolderTab value="inbox">Inbox</FolderTab>
+    <FolderTab value="drafts">Drafts</FolderTab>
+  </FolderTabs>
+  <FolderContent value="inbox">Three letters are waiting.</FolderContent>
+  <FolderContent value="drafts">Two drafts.</FolderContent>
+</Folder>
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -21,21 +40,6 @@ A manila file folder that is also a set of tabs: a row of paper tabs standing on
 ![Tabs](../screens/interactions/folder-tabs.jpg)
 
 Drawn states: rest, checked, disabled, hover. They switch by CSS, so never rebuild them with background colors.
-
-## Code
-
-```tsx
-import { Folder, FolderContent, FolderTab, FolderTabs } from "@/components/ui/folder"
-
-<Folder defaultValue="inbox">
-  <FolderTabs aria-label="Mail">
-    <FolderTab value="inbox">Inbox</FolderTab>
-    <FolderTab value="drafts">Drafts</FolderTab>
-  </FolderTabs>
-  <FolderContent value="inbox">Three letters are waiting.</FolderContent>
-  <FolderContent value="drafts">Two drafts.</FolderContent>
-</Folder>
-```
 
 Source: [`original/src/components/ui/folder.tsx`](../original/src/components/ui/folder.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/folder.json`
 

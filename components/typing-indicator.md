@@ -4,22 +4,10 @@
 
 ![Typing indicator examples](../screens/components/typing-indicator.jpg)
 
-**Keep this detail.** A tiny pencil draws the three dots, or scrawls a line.
+## Must know
 
-## In an app
-
-- **Use it for:** Someone or something is writing.
-- **Not for:** Loading a page.
-- **Goes with:** bubble, message
-
-## How it behaves
-
-- A tiny yellow pencil **writes** the three dots one at a time, or scrawls a loop. The dots appear under the pencil tip as it moves.
-- The plain version is three blue felt dots with no pencil.
-
-![Loop](../screens/interactions/typing-indicator-loop.jpg)
-
-## Code
+- **Set:** `pencil`, `label`
+- **Keep:** A tiny pencil draws the three dots, or scrawls a line.
 
 ```tsx
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
@@ -37,6 +25,21 @@ export function Example({ typing }: { typing: boolean }) {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Someone or something is writing.
+- **Not for:** Loading a page.
+- **Goes with:** bubble, message
+
+## How it behaves
+
+- A tiny yellow pencil **writes** the three dots one at a time, or scrawls a loop. The dots appear under the pencil tip as it moves.
+- The plain version is three blue felt dots with no pencil.
+
+![Loop](../screens/interactions/typing-indicator-loop.jpg)
 
 Source: [`original/src/components/ui/typing-indicator.tsx`](../original/src/components/ui/typing-indicator.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/typing-indicator.json`
 

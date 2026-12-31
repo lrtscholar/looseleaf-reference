@@ -1,0 +1,124 @@
+# slug | props you will actually set | traps (sizes, headings, names). "-" for none. Shown first on each component page and in components/QUICK.md
+accordion | `type="single" collapsible` or `type="multiple"`, `defaultValue` | Each item needs a `value`
+alert-dialog | On the content: `tone="danger"`, `size="sm"` | The action button is terracotta unless you pass `variant="destructive"`
+alert | `variant`: info, success, warning, note, destructive | Title is a div
+annotate | `type`: highlight, underline, circle, box, brackets; `color`, `animate` | Nothing draws itself without `animate`
+arrow | `direction`, `curve`, `tone`, `pointAt={ref}` | The prop is `pointAt`, not `to`
+aspect-ratio | `ratio={16 / 9}` | -
+asterisk | `mark`, `tone`, `href`, `label` | Give `label` when it links to a note
+attachment | `state`: uploading, processing, error, done; `size`; `orientation` | `AttachmentProgress value` draws the bar
+avatar | `size`: sm to xl, `ring`; `tone` on the fallback; `status` on the badge | One tone per person, everywhere
+badge | `variant`, `tone`, `count`, `tally` | Status that changes; use `Stamp` for final ones
+boil | `active`, `fps` | One per screen at most
+bookmark | `pressed`, `onPressedChange`, `tone` | Needs an `aria-label`
+bracket | `kind="curly"`, `side`, `tone`, `animate` | Nothing draws itself without `animate`
+breadcrumb | `BreadcrumbPage` for the current page, `asChild` on links | -
+bubble | `variant="default"` is you (blue), `secondary` is them; `align="end"` for you; `tail` | Keep blue for the person using the app
+button-group | `orientation` | Children are ordinary `Button`s, usually `variant="outline"`
+button | `variant`: default (terracotta, one per screen), outline, secondary, ghost, destructive, link; `size`: sm, lg, icon | 36 px high, `lg` 40. For touch add `min-h-11`. Stretches in a Card or Page: `className="w-fit"`
+calendar | `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }}` | No hatching without `disabled`. No paper of its own: put it in a Card
+callout | `direction="up-left"` (where the arrow points), `tone` | Not `from`
+card | `stock`, `tape`, `fastener`, `tilt={false}` for tables | Title is a div. `stock="graph"` prints no grid until you add `rules="graph"`. It is a flex column: wrap inline marks in a `<p>`
+carousel | `opts`, `orientation` | Arrows jump about 17 px when pressed (bug in the original). Slides are counted in tallies
+chart | `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart | The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button
+checkbox | `checked`, `onCheckedChange` | 16 px: `className="size-5"` on phones, no `size` prop. Let the label be the 44 px target, or use `CheckRow` from extras
+circled | `tone`, `shape`, `animate` | Bleeds 8 px: add `ms-3 me-3`. Stretches as a direct child of a flex or grid box: wrap in a `<p>`
+clipboard | `tone`; `stock`, `rules` on `ClipboardPaper` | At most 28rem wide
+code-block | `code`, `language`, `filename`, `diff`, `lineNumbers` | -
+collapsible | `defaultOpen`; `bracket="curly"` on the content | No brace without `bracket`
+combobox | `items`, `value`, `onValueChange`, `multiple`, `loading` | On phones prefer `NativeSelect`
+command | `CommandDialog` with `open`, `onOpenChange`, `title` | Give the list and its rows `min-w-0` so long text does not widen it
+confetti | `ConfettiTrigger`, or call `confetti({ origin: element })` | Once per achievement. Pass the row or button as `origin`, or it bursts from the wrong place
+context-menu | Same parts as a dropdown menu; `variant="destructive"` | Always offer the same actions behind a visible button
+corkboard | `value`, `onValueChange`; `x`, `y`, `pinned` on each note | Needs a height. Give each note a `label`
+date-picker | `value`, `onValueChange`, `min`, `max`, `format` | Pass `min` so past days are hatched
+desk | `objects={["clips"]}`, `as="main"` | One, at the root. Only headings may stand on it
+dialog | `DialogTitle` is required; `tape`, `stock` on the content | On phones use `Drawer`
+direction | `dir="rtl"` | Use `ps-`, `pe-`, `start-`, `end-` classes
+doodle | `name`, `size`, `accent` | One or two per screen
+drawer | `open`, `onOpenChange`; `DrawerTitle` is required | Put the main button in `DrawerFooter`
+dropdown-menu | `align="end"`; `variant="destructive"` on an item | -
+dropzone | `accept`, `maxSize`, `onDrop`; `file`, `progress`, `status` on items | -
+empty | `pose` or `doodle` on `EmptyMedia` | Title is a div. Always offer a way out
+envelope | `open`, `onOpenChange`, `stamp`, `airmail` | At most 24rem wide
+field | `data-invalid` on `Field`, `orientation="horizontal"`; `errors` or children on `FieldError` | Also set `aria-invalid` on the control, and `noValidate` on the form
+flip-card | `flipped`, `onFlippedChange`, `label` | Both faces must be the same size
+folder | `defaultValue`; `value` on tabs and contents | Three to five tabs
+form | React Hook Form's `control`, `name`, `render` | Add `noValidate`
+handwritten | `as`, `strength` | A few words only
+highlight | `tone` (yellow, pink, green, blue...), `cover`, `animate` | Uses its own tone names, not the pen names. Nothing draws itself without `animate`
+hover-card | `HoverCardTrigger asChild` | Never the only way to reach something: touch has no hover
+icon | `name` (lucide names), `size`, `label` | Only 160 names. TypeScript lists them
+index-card | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a div. Lines are 30 px apart: for rows with checkboxes use `<Card stock="index-card">`. A flag needs 16 px of room beside it
+input-group | `align="inline-start"` on the addon | Button sizes start at `xs`
+input-otp | `maxLength={6}`; `index` on slots | -
+input | `aria-invalid`, `className="h-11"` for touch | 36 px high, 16 px text
+item | `variant`, `size`; `ruled` on `ItemGroup`; `asChild` for links | Title is a div
+kbd | Children are the key | Hide on touch
+label-tag | `shape`: price, round, luggage; `twine`, `string` | Title is a div. Twine sticks out above: leave room
+label | `htmlFor`, `required` | -
+lettering | `as="h1"`, `size`: sm to hero, `tone` (accents) | Not `accent`. One per screen
+marker | `variant="separator"`, `tone="new"` | This is a divider in a chat, not a pen
+marquee | `speed`, `tape`, `controls` | One per page, and never for something people must read
+mascot | `pose`: wave, search, sleep, celebrate, shrug, unplug, peek...; `size` | One per screen
+menubar | `MenubarMenu` for each menu | Desktop only
+message-scroller | `autoScroll`, `messageId` on items | Needs a height
+message | `align="end"` for you; `streaming` on `MessageText` | -
+napkin | `fold`, `stain` | Title is a div. Not `coffee`
+native-select | `value`, `onChange`, `className="h-11"` | Words sit at the top in new Chromium without `styles/looseleaf-fixes.css`
+navigation-menu | `viewport={false}` for simple menus; `active` on links | On phones use a `Sheet`
+notebook | `binding`, `side`, `pages`, `tone`, `curl` | Buttons stretch: `className="w-fit"`. Leave 16 px beside the wire
+page | `width`: sm (32rem), md, lg, xl, full; `holes="start"`, `tape`, `torn`, `stain` | `PageTitle as` sets the heading level, `h1` by default. Content stretches buttons: `className="w-fit"`
+pagination | `isActive`, `size` | Links are 36 px
+paper | `stock`, `edge={{ top: "torn" }}`, `tape`, `fastener`, `tilt={false}`, `rules` | Pass `size={[w, h]}` for drawn edges on a server
+peel-corner | `peeled`, `onPeeledChange`, `corner` | -
+polaroid | `scene` or an `<img>` inside `PolaroidImage`; `develop`, `date` | Scenes are hills, sea, house, night
+popover | `PopoverTrigger asChild`; `pin`, `tape` on the content | -
+progress | `value`, `tone` (marker, hi, green, blue), `size` | Default is terracotta: pick another beside a terracotta button. Needs `aria-label`
+prompt-input | `onSubmit(value)`, `status`: ready, submitted, streaming, error; `onStop` | -
+quote | `size`, `rule` on `QuoteText` | -
+radio-group | `value`, `onValueChange` | 16 px circles: wrap in `FieldLabel card` for touch
+rating | `value`, `onValueChange`, `icon` (star, heart, sun), `readOnly` | -
+receipt | `ends`; `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>` | `price` is text, format it yourself. Not `label` and `amount` on a line
+resizable | `defaultSize`, `minSize`; `withHandle` | Needs a height. Stack on phones
+reveal | `effect`: wipe, soak, drop, pop, toss; `stagger` | Hidden until scrolled to: scroll before a screenshot
+ribbon | `variant`, `tone` | One per screen
+scribble | `tone`, `animate` | Nothing draws itself without `animate`
+scroll-area | `orientation`, `className="h-72"` | Needs a height
+seal | `variant`, `text`, `tone` | One per page
+select | `value`, `onValueChange`; `className="h-11"` on the trigger | On phones prefer `NativeSelect`
+separator | `variant`: pencil, dashed, wavy, dotted, tape, stitched, torn | -
+sheet | `side`, `binding` on the content; `SheetTitle` is required | -
+sidebar | `isActive`, `tooltip` on the button; `collapsible="icon"` | Needs `SidebarProvider` and `SidebarInset`. The main column needs `min-w-0`. Becomes a sheet on phones
+signature-pad | `value`, `onValueChange`, `penColor`, `required` | -
+signature | `flourish`, `size` | -
+skeleton | `className="h-4 w-40"` | Match the shape of what is coming
+sketchpad | `tools`, `width`, `height`; `paper` on the canvas | -
+slider | `value={[40]}` (always an array), `min`, `max`, `step`, `ticks` | Needs `aria-label`
+sonner | `<Toaster position="top-center" />` once at the root; `toast.success("...", { description })` | Never inside a sheet. Bottom positions cover a tab bar
+spinner | `variant`, `size` | -
+squiggle | `kind`, `tone` | -
+stamp-button | `text`, `ink`, `onStamp`, `place` | Works inside a `StampSurface`
+stamp | `text`, `ink`: red, ink-you, green, ink; `shape`, `sub`, `w` | `text` is a prop, not children. Cross the sheet's edge, not the words
+stepper | `value`, `onValueChange`, `min`, `max`, `step` | Buttons are 30 px. For touch: `className="h-11 [&_button]:size-11"`. Draws its own buttons; no parts needed
+sticker-board | `value`, `onValueChange`, `bounds` | Needs a height
+sticker-picker | `onSelect`, `recent` | -
+sticker-sheet | `stickers`, `columns`, `onPeel` | -
+sticker | `name`, `size`, `rotate`, `peel` | Cross an edge. Two per screen
+sticky-note | `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"` | Not `tone`. Title is a div. Fills its column: give it a width
+strike | `tone`, `kind`, `show`, `animate` | `show={done}` turns it on and off
+switch | `checked`, `onCheckedChange`, `size` | 24 px high: let its row be the target
+table | `sticky`; `data-state="selected"` on a row | Put it in `grid-cols-1` or `min-w-0` or it widens the page. `tilt={false}` on its sheet
+tabs | `defaultValue`; `variant="line"` on the list | Tab and page are one sheet: put the list right above a Card, or use `line` when the content is several cards on the desk
+tally | `count`, `size`, `tone`, `label` | Avoid `animate` for a count people need at once
+tape | `kind`, `length`, `angle` | Usually you want `tape` on the paper
+tear-off | `onTear`, `orientation`, `tornMessage` | -
+textarea | `ruled`, `showCount` | Does not grow by itself in Firefox: set `rows`
+ticket | `stub`, `stock`, `punched` | At most 32rem wide: `mx-auto`, or `max-w-none`. Title is a div
+toggle-group | `type="single"`, `value`, `onValueChange`, `variant="outline"` | Single can be cleared: ignore an empty value. `size="lg"` for touch
+toggle | `pressed`, `onPressedChange`, `variant` | Icon only needs `aria-label`
+tooltip | `TooltipTrigger asChild` | Needs `TooltipProvider` at the root. Not a name for an icon button
+typewriter | `text`, `mode`, `speed`, `loop` | -
+typing-indicator | `pencil`, `label` | -
+typography | `H1` to `H4`, `Lead`, `P`, `List` | `H1` and `H2` draw a rule: `rule={false}` to drop it
+underline | `kind`, `weight="brush"`, `tone`, `animate` | Not `bold`. Nothing draws itself without `animate`

@@ -4,25 +4,11 @@ One panel that folds away behind a trigger. Minimal by design: the panel slides,
 
 ![Collapsible examples](../screens/components/collapsible.jpg)
 
-**Keep this detail.** Ask for the brace and it is written beside the panel as it opens.
+## Must know
 
-## In an app
-
-- **Use it for:** "Show 4 more", advanced options, a quoted email.
-- **Not for:** Several sections that belong together (accordion).
-- **Goes with:** button, item, field
-
-## How it behaves
-
-- The repositories example opens to a stack of **colored paper strips** (yellow, blue, green), each at its own slight angle, revealed from the top down in 300 ms.
-- As a link trigger: hover doubles the blue underline. Open content gets a **blue curly brace** drawn beside it (600 ms), and on closing the brace is cut off with the height.
-- The chevron turns with the settle overshoot (300 ms).
-
-![States](../screens/interactions/collapsible-states.jpg)
-
-Timings used: sheet 300 ms.
-
-## Code
+- **Set:** `defaultOpen`; `bracket="curly"` on the content
+- **Watch:** No brace without `bracket`
+- **Keep:** Ask for the brace and it is written beside the panel as it opens.
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -42,6 +28,24 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** "Show 4 more", advanced options, a quoted email.
+- **Not for:** Several sections that belong together (accordion).
+- **Goes with:** button, item, field
+
+## How it behaves
+
+- The repositories example opens to a stack of **colored paper strips** (yellow, blue, green), each at its own slight angle, revealed from the top down in 300 ms.
+- As a link trigger: hover doubles the blue underline. Open content gets a **blue curly brace** drawn beside it (600 ms), and on closing the brace is cut off with the height.
+- The chevron turns with the settle overshoot (300 ms).
+
+![States](../screens/interactions/collapsible-states.jpg)
+
+Timings used: sheet 300 ms.
 
 Source: [`original/src/components/ui/collapsible.tsx`](../original/src/components/ui/collapsible.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/collapsible.json`
 

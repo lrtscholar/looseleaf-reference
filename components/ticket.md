@@ -4,7 +4,25 @@ A ticket with concave corners, a bite out of both edges where the stub tears off
 
 ![Ticket examples](../screens/components/ticket.jpg)
 
-**Keep this detail.** Bites and holes are cut out, so the desk shows through. Serial number in red.
+## Must know
+
+- **Set:** `stub`, `stock`, `punched`
+- **Watch:** At most 32rem wide: `mx-auto`, or `max-w-none`. Title is a div
+- **Keep:** Bites and holes are cut out, so the desk shows through. Serial number in red.
+
+```tsx
+import { Ticket, TicketBody, TicketDescription, TicketNumber, TicketStub, TicketTitle } from "@/components/ui/ticket"
+
+<Ticket role="group" aria-label="Ticket 0042">
+  <TicketBody>
+    <TicketTitle>Admit one</TicketTitle>
+    <TicketDescription>Le Grand Jardin</TicketDescription>
+  </TicketBody>
+  <TicketStub><TicketNumber>No. 0042</TicketNumber></TicketStub>
+</Ticket>
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -19,20 +37,6 @@ A ticket with concave corners, a bite out of both edges where the stub tears off
 - This is the pattern for every "spent" state: change the object, do not only gray it out.
 
 ![Punched](../screens/interactions/ticket-punch.jpg)
-
-## Code
-
-```tsx
-import { Ticket, TicketBody, TicketDescription, TicketNumber, TicketStub, TicketTitle } from "@/components/ui/ticket"
-
-<Ticket role="group" aria-label="Ticket 0042">
-  <TicketBody>
-    <TicketTitle>Admit one</TicketTitle>
-    <TicketDescription>Le Grand Jardin</TicketDescription>
-  </TicketBody>
-  <TicketStub><TicketNumber>No. 0042</TicketNumber></TicketStub>
-</Ticket>
-```
 
 Source: [`original/src/components/ui/ticket.tsx`](../original/src/components/ui/ticket.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/ticket.json`
 

@@ -4,7 +4,26 @@ A ribbon bookmark you can press. Unpressed, a dashed pencil ghost of a ribbon ma
 
 ![Bookmark examples](../screens/components/bookmark.jpg)
 
-**Keep this detail.** At rest a dashed pencil ghost shows where the ribbon would hang; pressed, a stitched cloth ribbon drops in with its own shadow. The ghost is what teaches the gesture.
+## Must know
+
+- **Set:** `pressed`, `onPressedChange`, `tone`
+- **Watch:** Needs an `aria-label`
+- **Keep:** At rest a dashed pencil ghost shows where the ribbon would hang; pressed, a stitched cloth ribbon drops in with its own shadow. The ghost is what teaches the gesture.
+
+```tsx
+import { Bookmark, BookmarkRibbon } from "@/components/ui/bookmark"
+
+<Card className="relative">
+  <Bookmark className="absolute -top-1 end-6" defaultPressed onPressedChange={save}>
+    Save this article
+  </Bookmark>
+  …
+</Card>
+
+<Paper className="relative"><BookmarkRibbon tone="grape" className="absolute -top-1 end-8" /></Paper>
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -21,21 +40,6 @@ A ribbon bookmark you can press. Unpressed, a dashed pencil ghost of a ribbon ma
 ![Toggling](../screens/interactions/bookmark-toggle.jpg)
 
 Drawn states: rest, checked, disabled, hover. They switch by CSS, so never rebuild them with background colors.
-
-## Code
-
-```tsx
-import { Bookmark, BookmarkRibbon } from "@/components/ui/bookmark"
-
-<Card className="relative">
-  <Bookmark className="absolute -top-1 end-6" defaultPressed onPressedChange={save}>
-    Save this article
-  </Bookmark>
-  …
-</Card>
-
-<Paper className="relative"><BookmarkRibbon tone="grape" className="absolute -top-1 end-8" /></Paper>
-```
 
 Source: [`original/src/components/ui/bookmark.tsx`](../original/src/components/ui/bookmark.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/bookmark.json`
 

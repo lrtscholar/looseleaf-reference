@@ -4,23 +4,11 @@ A placeholder someone sketched in pencil: a pale hatch inside a rough ruled outl
 
 ![Skeleton examples](../screens/components/skeleton.jpg)
 
-**Keep this detail.** Pencil hatch inside a rough outline that boils gently, like a sketch still being thought about.
+## Must know
 
-## In an app
-
-- **Use it for:** Waits of over about 300 ms with a known layout.
-- **Not for:** Short waits; unknown layouts (spinner).
-- **Goes with:** card, item, table
-
-## How it behaves
-
-- Loading shapes are **pencil boxes filled with diagonal hatching**, not gray gradients. The hatching and outlines shift between a few drawings (1080 ms loop, in steps), as if someone kept shading.
-- Neighbors are offset by a third of the loop, so they never move together.
-- Boxes keep the size of the real content.
-
-![Hatching](../screens/interactions/skeleton-hatch.jpg)
-
-## Code
+- **Set:** `className="h-4 w-40"`
+- **Watch:** Match the shape of what is coming
+- **Keep:** Pencil hatch inside a rough outline that boils gently, like a sketch still being thought about.
 
 ```tsx
 import { Skeleton } from "@/components/ui/skeleton"
@@ -37,6 +25,22 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Waits of over about 300 ms with a known layout.
+- **Not for:** Short waits; unknown layouts (spinner).
+- **Goes with:** card, item, table
+
+## How it behaves
+
+- Loading shapes are **pencil boxes filled with diagonal hatching**, not gray gradients. The hatching and outlines shift between a few drawings (1080 ms loop, in steps), as if someone kept shading.
+- Neighbors are offset by a third of the loop, so they never move together.
+- Boxes keep the size of the real content.
+
+![Hatching](../screens/interactions/skeleton-hatch.jpg)
 
 Source: [`original/src/components/ui/skeleton.tsx`](../original/src/components/ui/skeleton.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/skeleton.json`
 

@@ -4,25 +4,10 @@ A one-time code as a row of separate hand-drawn boxes. The box that takes the ne
 
 ![Input OTP examples](../screens/components/input-otp.jpg)
 
-**Keep this detail.** Separate boxes with a blinking pencil stroke in the next one; a wrong code turns all boxes red.
+## Must know
 
-## In an app
-
-- **Use it for:** Sign-in codes, PINs, invite codes.
-- **Not for:** Phone numbers or cards.
-- **Goes with:** field, card, seal
-
-## How it behaves
-
-- One pencil box per digit, a hand-drawn dash in the middle. Digits are written in **blue ink**, like every value a person types.
-- Only the **box waiting for the next digit** has the blue loop, and the loop moves along as you type.
-- When the code is full the loop stays on the last box, and typing again replaces that last digit.
-
-![Typing](../screens/interactions/input-otp-type.jpg)
-
-Drawn states: rest, invalid, disabled, focus. They switch by CSS, so never rebuild them with background colors.
-
-## Code
+- **Set:** `maxLength={6}`; `index` on slots
+- **Keep:** Separate boxes with a blinking pencil stroke in the next one; a wrong code turns all boxes red.
 
 ```tsx
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/ui/input-otp"
@@ -45,6 +30,24 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Sign-in codes, PINs, invite codes.
+- **Not for:** Phone numbers or cards.
+- **Goes with:** field, card, seal
+
+## How it behaves
+
+- One pencil box per digit, a hand-drawn dash in the middle. Digits are written in **blue ink**, like every value a person types.
+- Only the **box waiting for the next digit** has the blue loop, and the loop moves along as you type.
+- When the code is full the loop stays on the last box, and typing again replaces that last digit.
+
+![Typing](../screens/interactions/input-otp-type.jpg)
+
+Drawn states: rest, invalid, disabled, focus. They switch by CSS, so never rebuild them with background colors.
 
 Source: [`original/src/components/ui/input-otp.tsx`](../original/src/components/ui/input-otp.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/input-otp.json`
 

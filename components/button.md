@@ -4,7 +4,30 @@ The thing you press. A marker-filled primary, a highlighter secondary, an inked 
 
 ![Button examples](../screens/components/button.jpg)
 
-**Keep this detail.** Hover swipes ink across, press moves the ink 1 px onto its shadow, focus draws a blue loop that bleeds past the box, disabled becomes dashes. Colored fills sit a hair off the outline.
+## Must know
+
+- **Set:** `variant`: default (terracotta, one per screen), outline, secondary, ghost, destructive, link; `size`: sm, lg, icon
+- **Watch:** 36 px high, `lg` 40. For touch add `min-h-11`. Stretches in a Card or Page: `className="w-fit"`
+- **Keep:** Hover swipes ink across, press moves the ink 1 px onto its shadow, focus draws a blue loop that bleeds past the box, disabled becomes dashes. Colored fills sit a hair off the outline.
+
+```tsx
+import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return (
+    <div className="flex gap-3">
+      <Button>Save changes</Button>
+      <Button variant="outline">Cancel</Button>
+      <Button variant="destructive" size="sm">Delete</Button>
+      <Button asChild variant="link">
+        <a href="/docs">Read the docs</a>
+      </Button>
+    </div>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -34,25 +57,6 @@ The thing you press. A marker-filled primary, a highlighter secondary, an inked 
 Drawn states: rest, hover, pressed, focus, disabled. They switch by CSS, so never rebuild them with background colors.
 
 Timings used: press 90 ms, sheet 300 ms.
-
-## Code
-
-```tsx
-import { Button } from "@/components/ui/button"
-
-export function Example() {
-  return (
-    <div className="flex gap-3">
-      <Button>Save changes</Button>
-      <Button variant="outline">Cancel</Button>
-      <Button variant="destructive" size="sm">Delete</Button>
-      <Button asChild variant="link">
-        <a href="/docs">Read the docs</a>
-      </Button>
-    </div>
-  )
-}
-```
 
 Source: [`original/src/components/ui/button.tsx`](../original/src/components/ui/button.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/button.json`
 

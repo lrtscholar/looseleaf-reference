@@ -2,6 +2,15 @@
 
 60 finished screens. Copy the nearest, then change the words and data. Each page shows desktop and phone.
 
+**Building a phone app? Start from the demos, not from these.** They are short, complete and use the phone parts in [extras](../extras/README.md).
+
+| Demo | Use it for | Picture |
+|---|---|---|
+| [phone](../demos/phone/index.tsx) | A phone app that becomes a sidebar app from `md` up: week strip, flagged cards, drawer form, tab bar | [phone](../screens/demos/phone.jpg), [desktop](../screens/demos/phone-desktop.jpg) |
+| [dashboard](../demos/dashboard/index.tsx) | Figures, a chart, a receipt, a table | [see](../screens/demos/dashboard.jpg) |
+| [website](../demos/website/index.tsx) | A landing page | [see](../screens/demos/website.jpg) |
+| [slides](../demos/slides/index.tsx), [email](../demos/email.html) | A deck; an order email | [slides](../screens/demos/slides.jpg), [email](../screens/demos/email.jpg) |
+
 | Screen | Use it for | Flourish to keep |
 |---|---|---|
 | [Announcement bar](announcement-bar.md) | One piece of site news; an app's update or maintenance notice. | Kraft strip taped at both ends, with a small ribbon as the label. |

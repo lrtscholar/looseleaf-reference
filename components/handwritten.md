@@ -4,15 +4,11 @@ Text that looks written, not typeset: every word sits a hair off the baseline an
 
 ![Handwritten examples](../screens/components/handwritten.jpg)
 
-**Keep this detail.** Each word sits a hair off the line by a seeded amount, so it never changes between visits.
+## Must know
 
-## In an app
-
-- **Use it for:** Notes, quotes, a letter, a sticky's text.
-- **Not for:** Data, buttons, instructions, long reading.
-- **Goes with:** sticky-note, napkin, quote
-
-## Code
+- **Set:** `as`, `strength`
+- **Watch:** A few words only
+- **Keep:** Each word sits a hair off the line by a seeded amount, so it never changes between visits.
 
 ```tsx
 import { Handwritten } from "@/components/ui/handwritten"
@@ -25,6 +21,14 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Notes, quotes, a letter, a sticky's text.
+- **Not for:** Data, buttons, instructions, long reading.
+- **Goes with:** sticky-note, napkin, quote
 
 Source: [`original/src/components/ui/handwritten.tsx`](../original/src/components/ui/handwritten.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/handwritten.json`
 

@@ -4,24 +4,11 @@ Pick exactly one. Each choice is a hand-circled ring; picking it colors the dot 
 
 ![Radio Group examples](../screens/components/radio-group.jpg)
 
-**Keep this detail.** The dot is a terracotta blot with a felt spiral written into it.
+## Must know
 
-## In an app
-
-- **Use it for:** Pick one of two to six.
-- **Not for:** On/off (switch), long lists (select).
-- **Goes with:** field choice cards, card
-
-## How it behaves
-
-- The chosen dot is **drawn as a small scribble** (300 ms), not faded in.
-- Focus moves with the arrow keys and draws the blue loop around the circle.
-
-![Choosing](../screens/interactions/radio-group-pick.jpg)
-
-Drawn states: rest, hover, checked, focus. They switch by CSS, so never rebuild them with background colors.
-
-## Code
+- **Set:** `value`, `onValueChange`
+- **Watch:** 16 px circles: wrap in `FieldLabel card` for touch
+- **Keep:** The dot is a terracotta blot with a felt spiral written into it.
 
 ```tsx
 import { Label } from "@/components/ui/label"
@@ -42,6 +29,23 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Pick one of two to six.
+- **Not for:** On/off (switch), long lists (select).
+- **Goes with:** field choice cards, card
+
+## How it behaves
+
+- The chosen dot is **drawn as a small scribble** (300 ms), not faded in.
+- Focus moves with the arrow keys and draws the blue loop around the circle.
+
+![Choosing](../screens/interactions/radio-group-pick.jpg)
+
+Drawn states: rest, hover, checked, focus. They switch by CSS, so never rebuild them with background colors.
 
 Source: [`original/src/components/ui/radio-group.tsx`](../original/src/components/ui/radio-group.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/radio-group.json`
 

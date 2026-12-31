@@ -4,7 +4,25 @@ A count as tally marks, 1 to 99: bundles of four struck through by a fifth. The 
 
 ![Tally examples](../screens/components/tally.jpg)
 
-**Keep this detail.** Four strokes and a fifth through them. Written in marker for the current period and pencil for the past.
+## Must know
+
+- **Set:** `count`, `size`, `tone`, `label`
+- **Watch:** Avoid `animate` for a count people need at once
+- **Keep:** Four strokes and a fifth through them. Written in marker for the current period and pencil for the past.
+
+```tsx
+import { Tally } from "@/components/ui/tally"
+
+export function Example() {
+  return (
+    <p>
+      Votes for tea: <Tally count={12} label="12 votes for tea" />
+    </p>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -19,20 +37,6 @@ A count as tally marks, 1 to 99: bundles of four struck through by a fifth. The 
 - Use it for small counts people build up themselves (votes, times read, steps done). Keep a number for screen readers.
 
 ![Drawing](../screens/interactions/tally-draw.jpg)
-
-## Code
-
-```tsx
-import { Tally } from "@/components/ui/tally"
-
-export function Example() {
-  return (
-    <p>
-      Votes for tea: <Tally count={12} label="12 votes for tea" />
-    </p>
-  )
-}
-```
 
 Source: [`original/src/components/ui/tally.tsx`](../original/src/components/ui/tally.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/tally.json`
 

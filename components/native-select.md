@@ -4,22 +4,11 @@ The browser's own <select> in a hand-drawn frame with a pencil chevron. You keep
 
 ![Native Select examples](../screens/components/native-select.jpg)
 
-**Keep this detail.** It keeps the platform's own picker, so a phone gets its wheel.
+## Must know
 
-## In an app
-
-- **Use it for:** Long lists on phones, country and time zone, dense admin forms.
-- **Not for:** Rich options with icons (select).
-- **Goes with:** field, input
-
-## How it behaves
-
-- The closed field is drawn like every other input, with the same loop on focus.
-- The **open list is the browser's own**, with no paper. Use `select` when the open list matters, and this one for phones and long lists.
-
-Drawn states: rest, hover, focus, invalid, disabled. They switch by CSS, so never rebuild them with background colors.
-
-## Code
+- **Set:** `value`, `onChange`, `className="h-11"`
+- **Watch:** Words sit at the top in new Chromium without `styles/looseleaf-fixes.css`
+- **Keep:** It keeps the platform's own picker, so a phone gets its wheel.
 
 ```tsx
 import { Label } from "@/components/ui/label"
@@ -37,6 +26,21 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Long lists on phones, country and time zone, dense admin forms.
+- **Not for:** Rich options with icons (select).
+- **Goes with:** field, input
+
+## How it behaves
+
+- The closed field is drawn like every other input, with the same loop on focus.
+- The **open list is the browser's own**, with no paper. Use `select` when the open list matters, and this one for phones and long lists.
+
+Drawn states: rest, hover, focus, invalid, disabled. They switch by CSS, so never rebuild them with background colors.
 
 Source: [`original/src/components/ui/native-select.tsx`](../original/src/components/ui/native-select.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/native-select.json`
 

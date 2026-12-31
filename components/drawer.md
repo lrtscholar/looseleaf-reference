@@ -8,23 +8,11 @@ Open:
 
 ![Drawer open](../screens/open/drawer.jpg)
 
-**Keep this detail.** Torn off a pad along its top edge, with a strip of kraft tape as the grab tab. Snap points let it rest half open.
+## Must know
 
-## In an app
-
-- **Use it for:** Phone actions, quick add, filters, a cart, details of a row.
-- **Not for:** Desktop-first forms (dialog).
-- **Goes with:** dialog, button, item, slider
-
-## How it behaves
-
-- The sheet slides up over 500 ms, slower than a dialog, while the gray wash fades in.
-- Its top edge is **torn**, and a strip of kraft tape hangs over that edge.
-- It can be dragged down to close.
-
-![Opening](../screens/interactions/drawer-open.jpg)
-
-## Code
+- **Set:** `open`, `onOpenChange`; `DrawerTitle` is required
+- **Watch:** Put the main button in `DrawerFooter`
+- **Keep:** Torn off a pad along its top edge, with a strip of kraft tape as the grab tab. Snap points let it rest half open.
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -55,6 +43,22 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Phone actions, quick add, filters, a cart, details of a row.
+- **Not for:** Desktop-first forms (dialog).
+- **Goes with:** dialog, button, item, slider
+
+## How it behaves
+
+- The sheet slides up over 500 ms, slower than a dialog, while the gray wash fades in.
+- Its top edge is **torn**, and a strip of kraft tape hangs over that edge.
+- It can be dragged down to close.
+
+![Opening](../screens/interactions/drawer-open.jpg)
 
 Source: [`original/src/components/ui/drawer.tsx`](../original/src/components/ui/drawer.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/drawer.json`
 

@@ -4,24 +4,11 @@ A keyboard key, drawn in pencil as a little keycap with a shaded thickness that 
 
 ![Kbd examples](../screens/components/kbd.jpg)
 
-**Keep this detail.** The drawn keycap presses flat when the real key is down.
+## Must know
 
-## In an app
-
-- **Use it for:** Shortcuts in menus, tooltips and help.
-- **Not for:** Phones; decoration.
-- **Goes with:** tooltip, command, dropdown-menu
-
-## How it behaves
-
-- Keys are drawn with a thicker bottom side, like real key caps.
-- **They press down when you press the real key.** The cap sinks 1.6 px onto its base while the key is held. This is wired up per example (`data-pressed`), not automatic: the shortcut sheet example does not do it.
-
-![Keys](../screens/interactions/kbd-press.jpg)
-
-Timings used: press 90 ms.
-
-## Code
+- **Set:** Children are the key
+- **Watch:** Hide on touch
+- **Keep:** The drawn keycap presses flat when the real key is down.
 
 ```tsx
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
@@ -41,6 +28,23 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Shortcuts in menus, tooltips and help.
+- **Not for:** Phones; decoration.
+- **Goes with:** tooltip, command, dropdown-menu
+
+## How it behaves
+
+- Keys are drawn with a thicker bottom side, like real key caps.
+- **They press down when you press the real key.** The cap sinks 1.6 px onto its base while the key is held. This is wired up per example (`data-pressed`), not automatic: the shortcut sheet example does not do it.
+
+![Keys](../screens/interactions/kbd-press.jpg)
+
+Timings used: press 90 ms.
 
 Source: [`original/src/components/ui/kbd.tsx`](../original/src/components/ui/kbd.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/kbd.json`
 

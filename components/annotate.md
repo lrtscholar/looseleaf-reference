@@ -4,7 +4,26 @@ One component for every mark, in the spirit of RoughNotation: put a highlight, a
 
 ![Annotate examples](../screens/components/annotate.jpg)
 
-**Keep this detail.** Marks draw themselves on in order when they scroll into view, one after the other, as a person would mark a page.
+## Must know
+
+- **Set:** `type`: highlight, underline, circle, box, brackets; `color`, `animate`
+- **Watch:** Nothing draws itself without `animate`
+- **Keep:** Marks draw themselves on in order when they scroll into view, one after the other, as a person would mark a page.
+
+```tsx
+import { Annotate } from "@/components/ui/annotate"
+
+export function Example() {
+  return (
+    <p>
+      Read <Annotate type="circle" color="red" animate>this</Annotate> twice, and{" "}
+      <Annotate type="highlight" animate>underline nothing</Annotate>.
+    </p>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -19,21 +38,6 @@ One component for every mark, in the spirit of RoughNotation: put a highlight, a
 - Clear takes them all off again.
 
 ![Marks](../screens/interactions/annotate-marks.jpg)
-
-## Code
-
-```tsx
-import { Annotate } from "@/components/ui/annotate"
-
-export function Example() {
-  return (
-    <p>
-      Read <Annotate type="circle" color="red" animate>this</Annotate> twice, and{" "}
-      <Annotate type="highlight" animate>underline nothing</Annotate>.
-    </p>
-  )
-}
-```
 
 Source: [`original/src/components/ui/annotate.tsx`](../original/src/components/ui/annotate.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/annotate.json`
 

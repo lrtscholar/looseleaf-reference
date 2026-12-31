@@ -4,7 +4,20 @@ Text that types itself in the typewriter face, with an inked caret. Keys land at
 
 ![Typewriter examples](../screens/components/typewriter.jpg)
 
-**Keep this detail.** Keys land unevenly and pause at commas, with an inked block caret.
+## Must know
+
+- **Set:** `text`, `mode`, `speed`, `loop`
+- **Keep:** Keys land unevenly and pause at commas, with an inked block caret.
+
+```tsx
+import { Typewriter } from "@/components/ui/typewriter"
+
+export function Example() {
+  return <Typewriter text="Every screen, drawn by hand." className="text-3xl" />
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -17,16 +30,6 @@ Text that types itself in the typewriter face, with an inked caret. Keys land at
 - Text is typed out behind a thick inked caret. After the last letter the caret keeps blinking.
 
 ![Caret](../screens/interactions/typewriter-caret.jpg)
-
-## Code
-
-```tsx
-import { Typewriter } from "@/components/ui/typewriter"
-
-export function Example() {
-  return <Typewriter text="Every screen, drawn by hand." className="text-3xl" />
-}
-```
 
 Source: [`original/src/components/ui/typewriter.tsx`](../original/src/components/ui/typewriter.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/typewriter.json`
 

@@ -12,7 +12,7 @@ def notes(name):
         if l.strip() and not l.startswith('#'):
             k, *v = [x.strip() for x in l.split(' | ')]; out[k] = v
     return out
-CN, BN = notes('components'), notes('blocks')
+CN, BN, MK = notes('components'), notes('blocks'), notes('must-know')
 DUR = {'press': 90, 'hover': 120, 'fade': 150, 'pop': 180, 'sheet': 300, 'drop': 340, 'toss': 440, 'soak': 520, 'boil': 480, 'draw': 600}
 motion = {}
 for l in (R/'tools/data/motion-map.txt').read_text().splitlines():
@@ -38,14 +38,14 @@ for c in D['components']:
     st, du = motion.get(s, ([], []))
     o = [f"# {c['title']}\n", c['description']+'\n', img(f"{c['title']} examples", f'screens/components/{s}.jpg')]
     if (R/f'screens/open/{s}.jpg').exists(): o += ['Open:\n', img(f"{c['title']} open", f'screens/open/{s}.jpg')]
-    o += [f'**Keep this detail.** {wow}\n', '## In an app\n', f'- **Use it for:** {use}', f'- **Not for:** {no}', f'- **Goes with:** {pair}\n']
+    sets, trap = MK[s]
+    o += ['## Must know\n', f'- **Set:** {sets}'] + ([f'- **Watch:** {trap}'] if trap != '-' else []) + [f'- **Keep:** {wow}\n', '```tsx\n'+c['usage'].strip()+'\n```\n', 'That is enough to use it. The rest of this page is for looking things up.\n', '## In an app\n', f'- **Use it for:** {use}', f'- **Not for:** {no}', f'- **Goes with:** {pair}\n']
     h = hands(s)
     if h or st or du:
         o.append('## How it behaves\n')
         if h: o.append(h+'\n')
         if [x for x in st if x != 'rest']: o.append(f"Drawn states: {', '.join(st)}. They switch by CSS, so never rebuild them with background colors."+'\n')
         if du: o.append('Timings used: '+', '.join(f'{d} {DUR[d]} ms' for d in du)+'.\n')
-    o += ['## Code\n', '```tsx\n'+c['usage'].strip()+'\n```\n']
     o += [f"Source: [`original/src/components/ui/{s}.tsx`](../original/src/components/ui/{s}.tsx). Install: `npx shadcn@latest add {RAW}/{s}.json`\n"]
     o.append('## Props\n')
     for p in c['parts']:
@@ -69,13 +69,27 @@ for cat, cs in cats.items():
         o.append(f"| [{c['title']}]({c['slug']}.md) | {cell(use)} | {cell(re.split(r'(?<=[.!?]) ', wow)[0])} |")
     o.append('')
 wr('components/INDEX.md', '\n'.join(o))
+q = ['# Quick sheet: every component in one read\n', 'What to set and what goes wrong, for all 123. Read this once, then open a component\'s own page only for its code and picture. All imports are `@/components/ui/<name>`.\n',
+     '**Titles are plain divs** in Card, IndexCard, Item, StickyNote, Ticket, Napkin, LabelTag, Alert and Empty. For a real heading put one inside: `<CardTitle><h2>Orders</h2></CardTitle>`. `PageTitle` takes `as`. Dialog, Drawer and Sheet titles are headings already.\n',
+     '**Touch:** default controls are 36 px high. On phones aim for 44: `min-h-11` on buttons, `h-11` on fields.\n']
+for cat, cs in cats.items():
+    q += [f'## {cat}\n', '| Component | Set | Watch |', '|---|---|---|']
+    q += [f"| [{c['slug']}]({c['slug']}.md) | {MK[c['slug']][0]} | {'' if MK[c['slug']][1] == '-' else MK[c['slug']][1]} |" for c in cs] + ['']
+wr('components/QUICK.md', '\n'.join(q))
 bs = [b for b in D['blocks'] if b['slug'] != 'sidebar-shared']
 def uses(slug):
     t = (R/f'original/src/blocks').glob(f'{slug}*'); src = ''
     for f in t:
         for g in ([f] if f.is_file() else f.rglob('*.tsx')): src += g.read_text()
     return sorted({m for m in re.findall(r'@/components/ui/([a-z0-9-]+)"', src)} & byslug)
-o = ['# Whole screens: start from the nearest one\n', '60 finished screens. Copy the nearest, then change the words and data. Each page shows desktop and phone.\n', '| Screen | Use it for | Flourish to keep |', '|---|---|---|']
+o = ['# Whole screens: start from the nearest one\n', '60 finished screens. Copy the nearest, then change the words and data. Each page shows desktop and phone.\n',
+     '**Building a phone app? Start from the demos, not from these.** They are short, complete and use the phone parts in [extras](../extras/README.md).\n',
+     '| Demo | Use it for | Picture |', '|---|---|---|',
+     '| [phone](../demos/phone/index.tsx) | A phone app that becomes a sidebar app from `md` up: week strip, flagged cards, drawer form, tab bar | [phone](../screens/demos/phone.jpg), [desktop](../screens/demos/phone-desktop.jpg) |',
+     '| [dashboard](../demos/dashboard/index.tsx) | Figures, a chart, a receipt, a table | [see](../screens/demos/dashboard.jpg) |',
+     '| [website](../demos/website/index.tsx) | A landing page | [see](../screens/demos/website.jpg) |',
+     '| [slides](../demos/slides/index.tsx), [email](../demos/email.html) | A deck; an order email | [slides](../screens/demos/slides.jpg), [email](../screens/demos/email.jpg) |\n',
+     '| Screen | Use it for | Flourish to keep |', '|---|---|---|']
 for b in bs:
     s = b['slug']; use, adapt, wow = BN[s]
     src = next((str(p.relative_to(R)) for p in [R/f'original/src/blocks/{s}', R/f'original/src/blocks/{s}.tsx'] if p.exists()), None)
@@ -89,7 +103,7 @@ wr('blocks/INDEX.md', '\n'.join(o))
 print(len(D['components']), 'components,', len(bs), 'screens')
 
 # Hands-on pages that belong to no single component go to guide/hands-on/.
-SLUGS = {p.stem for p in (R/'components').glob('*.md')} - {'INDEX'}
+SLUGS = {p.stem for p in (R/'components').glob('*.md')} - {'INDEX', 'QUICK'}
 GENERAL = {'00-interaction-grammar', 'flourishes', 'blocks', 'sidebars', 'pages-one-by-one', 'foundations', 'site-shell', 'static-decoration'}
 out = R/'guide/hands-on'; out.mkdir(exist_ok=True)
 def _link(m):

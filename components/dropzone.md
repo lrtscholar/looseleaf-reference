@@ -4,7 +4,22 @@ A patch of paper, stitched round its edge, that files can be dropped on or picke
 
 ![Dropzone examples](../screens/components/dropzone.jpg)
 
-**Keep this detail.** A stitched patch of paper: the stitching tightens and the icon wiggles when a file is over it.
+## Must know
+
+- **Set:** `accept`, `maxSize`, `onDrop`; `file`, `progress`, `status` on items
+- **Keep:** A stitched patch of paper: the stitching tightens and the icon wiggles when a file is over it.
+
+```tsx
+import * as React from "react"
+import { Dropzone } from "@/components/ui/dropzone"
+
+export function Example() {
+  const [files, setFiles] = React.useState<File[]>([])
+  return <Dropzone accept="image/*" maxSize={5 * 1024 * 1024} maxFiles={4} files={files} onFilesChange={setFiles} />
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -26,18 +41,6 @@ A patch of paper, stitched round its edge, that files can be dropped on or picke
 ![Required error](../screens/interactions/dropzone-required.jpg)
 
 Drawn states: rest, hover, focus, open, invalid, disabled. They switch by CSS, so never rebuild them with background colors.
-
-## Code
-
-```tsx
-import * as React from "react"
-import { Dropzone } from "@/components/ui/dropzone"
-
-export function Example() {
-  const [files, setFiles] = React.useState<File[]>([])
-  return <Dropzone accept="image/*" maxSize={5 * 1024 * 1024} maxFiles={4} files={files} onFilesChange={setFiles} />
-}
-```
 
 Source: [`original/src/components/ui/dropzone.tsx`](../original/src/components/ui/dropzone.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/dropzone.json`
 

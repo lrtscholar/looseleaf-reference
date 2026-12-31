@@ -4,7 +4,26 @@ An instant photograph: a white frame with the thick foot, a recessed square wind
 
 ![Polaroid examples](../screens/components/polaroid.jpg)
 
-**Keep this detail.** A fresh photo develops from gray. The caption is script on the thick foot.
+## Must know
+
+- **Set:** `scene` or an `<img>` inside `PolaroidImage`; `develop`, `date`
+- **Watch:** Scenes are hills, sea, house, night
+- **Keep:** A fresh photo develops from gray. The caption is script on the thick foot.
+
+```tsx
+import { Polaroid, PolaroidCaption, PolaroidImage } from "@/components/ui/polaroid"
+
+<Polaroid tape="top">
+  <PolaroidImage date="'25 8 09">
+    <img src="/august.jpg" alt="A hill in August, with a tree" />
+  </PolaroidImage>
+  <PolaroidCaption>august, finally</PolaroidCaption>
+</Polaroid>
+
+<Polaroid fastener="pin"><PolaroidImage scene="sea" /><PolaroidCaption>the ferry home</PolaroidCaption></Polaroid>
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -21,21 +40,6 @@ An instant photograph: a white frame with the thick foot, a recessed square wind
 ![Developing](../screens/interactions/polaroid-develop.jpg)
 
 Timings used: soak 520 ms.
-
-## Code
-
-```tsx
-import { Polaroid, PolaroidCaption, PolaroidImage } from "@/components/ui/polaroid"
-
-<Polaroid tape="top">
-  <PolaroidImage date="'25 8 09">
-    <img src="/august.jpg" alt="A hill in August, with a tree" />
-  </PolaroidImage>
-  <PolaroidCaption>august, finally</PolaroidCaption>
-</Polaroid>
-
-<Polaroid fastener="pin"><PolaroidImage scene="sea" /><PolaroidCaption>the ferry home</PolaroidCaption></Polaroid>
-```
 
 Source: [`original/src/components/ui/polaroid.tsx`](../original/src/components/ui/polaroid.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/polaroid.json`
 

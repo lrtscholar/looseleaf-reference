@@ -4,25 +4,11 @@ The words around a control: a label, help text and an error, stacked or in a row
 
 ![Field examples](../screens/components/field.jpg)
 
-**Keep this detail.** The error is written under the control with a wavy red pencil line. A choice card fills with highlighter when picked.
+## Must know
 
-## In an app
-
-- **Use it for:** Every form control: label, help, error.
-- **Not for:** Loose labels with hand-made spacing.
-- **Goes with:** input, select, checkbox, radio-group, form
-
-## How it behaves
-
-- **Choice cards**: the whole card is the target. The chosen one gets a yellow wash and a heavier outline while its radio dot is scribbled in.
-- **Errors**: red pencil outline, a small exclamation mark and a red line of text. The message takes its own row, so the form grows.
-- Required marks are a hand-drawn red asterisk.
-
-![Choice cards](../screens/interactions/field-choice.jpg)
-
-Drawn states: rest, hover, checked. They switch by CSS, so never rebuild them with background colors.
-
-## Code
+- **Set:** `data-invalid` on `Field`, `orientation="horizontal"`; `errors` or children on `FieldError`
+- **Watch:** Also set `aria-invalid` on the control, and `noValidate` on the form
+- **Keep:** The error is written under the control with a wavy red pencil line. A choice card fills with highlighter when picked.
 
 ```tsx
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
@@ -41,6 +27,24 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Every form control: label, help, error.
+- **Not for:** Loose labels with hand-made spacing.
+- **Goes with:** input, select, checkbox, radio-group, form
+
+## How it behaves
+
+- **Choice cards**: the whole card is the target. The chosen one gets a yellow wash and a heavier outline while its radio dot is scribbled in.
+- **Errors**: red pencil outline, a small exclamation mark and a red line of text. The message takes its own row, so the form grows.
+- Required marks are a hand-drawn red asterisk.
+
+![Choice cards](../screens/interactions/field-choice.jpg)
+
+Drawn states: rest, hover, checked. They switch by CSS, so never rebuild them with background colors.
 
 Source: [`original/src/components/ui/field.tsx`](../original/src/components/ui/field.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/field.json`
 

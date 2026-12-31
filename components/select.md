@@ -8,30 +8,11 @@ Open:
 
 ![Select open](../screens/open/select.jpg)
 
-**Keep this detail.** A small tick mark stands before the chevron, like a ruler. The chosen row is bold with a blue tick.
+## Must know
 
-## In an app
-
-- **Use it for:** Choose one of about five to fifteen.
-- **Not for:** Two to four options (radio-group); long lists on phones (native-select).
-- **Goes with:** field, form
-
-## How it behaves
-
-- Opens on mouse down. The arrow is separated by its own pencil line and flips while open, and the closed field stays yellow.
-- The placeholder is gray pencil; the chosen value is **blue**.
-- The highlighted row is a flat yellow bar.
-- **Gotcha**: a required empty select inside a plain form triggers the browser's own gray bubble. Use `noValidate` and show your own error.
-
-![Open](../screens/interactions/select-open.jpg)
-
-![Chosen value in blue](../screens/interactions/select-keys.jpg)
-
-Drawn states: rest, hover, focus, open, invalid, disabled. They switch by CSS, so never rebuild them with background colors.
-
-Timings used: pop 180 ms.
-
-## Code
+- **Set:** `value`, `onValueChange`; `className="h-11"` on the trigger
+- **Watch:** On phones prefer `NativeSelect`
+- **Keep:** A small tick mark stands before the chevron, like a ruler. The chosen row is bold with a blue tick.
 
 ```tsx
 import { Label } from "@/components/ui/label"
@@ -55,6 +36,29 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Choose one of about five to fifteen.
+- **Not for:** Two to four options (radio-group); long lists on phones (native-select).
+- **Goes with:** field, form
+
+## How it behaves
+
+- Opens on mouse down. The arrow is separated by its own pencil line and flips while open, and the closed field stays yellow.
+- The placeholder is gray pencil; the chosen value is **blue**.
+- The highlighted row is a flat yellow bar.
+- **Gotcha**: a required empty select inside a plain form triggers the browser's own gray bubble. Use `noValidate` and show your own error.
+
+![Open](../screens/interactions/select-open.jpg)
+
+![Chosen value in blue](../screens/interactions/select-keys.jpg)
+
+Drawn states: rest, hover, focus, open, invalid, disabled. They switch by CSS, so never rebuild them with background colors.
+
+Timings used: pop 180 ms.
 
 Source: [`original/src/components/ui/select.tsx`](../original/src/components/ui/select.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/select.json`
 

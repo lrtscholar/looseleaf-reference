@@ -8,23 +8,11 @@ Open:
 
 ![Menubar open](../screens/open/menubar.jpg)
 
-**Keep this detail.** It sits on a pencil ruler with tick marks.
+## Must know
 
-## In an app
-
-- **Use it for:** Desktop editors and tools.
-- **Not for:** Phones; marketing sites (navigation-menu).
-- **Goes with:** dropdown-menu, kbd
-
-## How it behaves
-
-- The bar is a **ruler**: tick marks run along its bottom edge.
-- Opens on mouse down. While one menu is open, moving along the bar opens the others.
-- The open name is yellow.
-
-![Open](../screens/interactions/menubar-open.jpg)
-
-## Code
+- **Set:** `MenubarMenu` for each menu
+- **Watch:** Desktop only
+- **Keep:** It sits on a pencil ruler with tick marks.
 
 ```tsx
 import {
@@ -55,6 +43,22 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Desktop editors and tools.
+- **Not for:** Phones; marketing sites (navigation-menu).
+- **Goes with:** dropdown-menu, kbd
+
+## How it behaves
+
+- The bar is a **ruler**: tick marks run along its bottom edge.
+- Opens on mouse down. While one menu is open, moving along the bar opens the others.
+- The open name is yellow.
+
+![Open](../screens/interactions/menubar-open.jpg)
 
 Source: [`original/src/components/ui/menubar.tsx`](../original/src/components/ui/menubar.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/menubar.json`
 

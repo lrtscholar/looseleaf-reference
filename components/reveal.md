@@ -4,23 +4,11 @@ Holds its children back until they scroll into view, then draws them on: a wipe 
 
 ![Reveal examples](../screens/components/reveal.jpg)
 
-**Keep this detail.** Choose the arrival by material: ink soaks, sheets drop, notes toss, stamps thump. Stagger children.
+## Must know
 
-## In an app
-
-- **Use it for:** Marketing sections, first paint of a dashboard, a list arriving.
-- **Not for:** Content people wait for; every element on a page.
-- **Goes with:** lettering, card, list
-
-## How it behaves
-
-- Things arrive the first time they scroll into view: **wipe** (marker), **soak** (ink), **drop** (a sheet lands), **pop** (a stamp), **toss** (a note is thrown on the desk).
-- Several items follow each other 80 ms apart.
-- It never replays when you scroll back, and with reduced motion everything is simply there.
-
-![Arriving](../screens/interactions/reveal-steps.jpg)
-
-## Code
+- **Set:** `effect`: wipe, soak, drop, pop, toss; `stagger`
+- **Watch:** Hidden until scrolled to: scroll before a screenshot
+- **Keep:** Choose the arrival by material: ink soaks, sheets drop, notes toss, stamps thump. Stagger children.
 
 ```tsx
 import { Reveal } from "@/components/ui/reveal"
@@ -35,6 +23,22 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Marketing sections, first paint of a dashboard, a list arriving.
+- **Not for:** Content people wait for; every element on a page.
+- **Goes with:** lettering, card, list
+
+## How it behaves
+
+- Things arrive the first time they scroll into view: **wipe** (marker), **soak** (ink), **drop** (a sheet lands), **pop** (a stamp), **toss** (a note is thrown on the desk).
+- Several items follow each other 80 ms apart.
+- It never replays when you scroll back, and with reduced motion everything is simply there.
+
+![Arriving](../screens/interactions/reveal-steps.jpg)
 
 Source: [`original/src/components/ui/reveal.tsx`](../original/src/components/ui/reveal.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/reveal.json`
 

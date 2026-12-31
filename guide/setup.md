@@ -27,6 +27,7 @@ npx shadcn@latest registry add "@looseleaf=https://raw.githubusercontent.com/lrt
 ```css
 /* src/index.css, the whole file */
 @import "./styles/looseleaf.css";
+@import "./styles/looseleaf-fixes.css"; /* small repairs, from extras/ */
 ```
 
 ```tsx

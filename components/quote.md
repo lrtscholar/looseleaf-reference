@@ -4,17 +4,10 @@ A pull quote with big hand-drawn quotation marks and an attribution. A real figu
 
 ![Quote examples](../screens/components/quote.jpg)
 
-**Keep this detail.** The marks are big and drawn in marker or blue felt in the gutters. Finish with a Signature.
+## Must know
 
-## In an app
-
-- **Use it for:** Testimonials, article pull quotes, daily quote.
-- **Not for:** Quoting code or logs.
-- **Goes with:** page, signature, index-card
-
-## How it behaves
-
-## Code
+- **Set:** `size`, `rule` on `QuoteText`
+- **Keep:** The marks are big and drawn in marker or blue felt in the gutters. Finish with a Signature.
 
 ```tsx
 import { Quote, QuoteAttribution, QuoteText } from "@/components/ui/quote"
@@ -28,6 +21,16 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Testimonials, article pull quotes, daily quote.
+- **Not for:** Quoting code or logs.
+- **Goes with:** page, signature, index-card
+
+## How it behaves
 
 Source: [`original/src/components/ui/quote.tsx`](../original/src/components/ui/quote.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/quote.json`
 

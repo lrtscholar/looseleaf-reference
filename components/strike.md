@@ -4,7 +4,25 @@ A red pencil through real words: one line, two lines, or a cross-out. The text s
 
 ![Strike examples](../screens/components/strike.jpg)
 
-**Keep this detail.** Red pencil runs a little past the words. Draw it after the tick.
+## Must know
+
+- **Set:** `tone`, `kind`, `show`, `animate`
+- **Watch:** `show={done}` turns it on and off
+- **Keep:** Red pencil runs a little past the words. Draw it after the tick.
+
+```tsx
+import { Strike } from "@/components/ui/strike"
+
+export function Example() {
+  return (
+    <p>
+      Was <Strike>$49</Strike>, now $29.
+    </p>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -18,20 +36,6 @@ A red pencil through real words: one line, two lines, or a cross-out. The text s
 - Other kinds: a double line, a zigzag, and an old price crossed out.
 
 ![Drawing](../screens/interactions/strike-draw.jpg)
-
-## Code
-
-```tsx
-import { Strike } from "@/components/ui/strike"
-
-export function Example() {
-  return (
-    <p>
-      Was <Strike>$49</Strike>, now $29.
-    </p>
-  )
-}
-```
 
 Source: [`original/src/components/ui/strike.tsx`](../original/src/components/ui/strike.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/strike.json`
 

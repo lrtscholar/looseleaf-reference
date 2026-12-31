@@ -4,21 +4,11 @@ What a page says when there is nothing on it yet: media, a title in the script f
 
 ![Empty examples](../screens/components/empty.jpg)
 
-**Keep this detail.** Choose Stubby's pose by meaning: search, sleep, shrug, celebrate. The sketched dashed frame says "something goes here".
+## Must know
 
-## In an app
-
-- **Use it for:** No data yet, no search results, all done, offline. Always give one action.
-- **Not for:** Errors with a code (use the error blocks).
-- **Goes with:** mascot, doodle, button
-
-## How it behaves
-
-- One filled button, one outline button, one underlined link with an arrow. On hover the link's underline doubles in weight.
-
-![Actions](../screens/interactions/empty-actions.jpg)
-
-## Code
+- **Set:** `pose` or `doodle` on `EmptyMedia`
+- **Watch:** Title is a div. Always offer a way out
+- **Keep:** Choose Stubby's pose by meaning: search, sleep, shrug, celebrate. The sketched dashed frame says "something goes here".
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -39,6 +29,20 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** No data yet, no search results, all done, offline. Always give one action.
+- **Not for:** Errors with a code (use the error blocks).
+- **Goes with:** mascot, doodle, button
+
+## How it behaves
+
+- One filled button, one outline button, one underlined link with an arrow. On hover the link's underline doubles in weight.
+
+![Actions](../screens/interactions/empty-actions.jpg)
 
 Source: [`original/src/components/ui/empty.tsx`](../original/src/components/ui/empty.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/empty.json`
 

@@ -28,7 +28,7 @@ function Day({ date, today, selected, past, dots, onSelect, locale }: { date: Da
         {date.getDate()}
       </button>
       <span aria-hidden className="flex h-1.5 gap-1">
-        {dots.slice(0, 3).map((c, i) => <i key={i} className="size-1.5 rounded-full" style={{ background: `var(--color-${c})` }} />)}
+        {dots.slice(0, 3).map((c, i) => <i key={i} className="size-1.5 rounded-full" style={{ background: `var(--ll-${c})` }} />)}
       </span>
     </li>
   )

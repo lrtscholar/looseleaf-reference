@@ -4,15 +4,11 @@ Every glyph in Looseleaf is a hand-drawn felt-tip icon, redrawn at each size so 
 
 ![Icon examples](../screens/components/icon.jpg)
 
-**Keep this detail.** Drawn again at each size. The doodle tone adds one flat fill, slightly off register.
+## Must know
 
-## In an app
-
-- **Use it for:** Every interface glyph; it takes lucide names.
-- **Not for:** Mixing in other icon sets; scaling with CSS transforms.
-- **Goes with:** button, input-group, item, sidebar
-
-## Code
+- **Set:** `name` (lucide names), `size`, `label`
+- **Watch:** Only 160 names. TypeScript lists them
+- **Keep:** Drawn again at each size. The doodle tone adds one flat fill, slightly off register.
 
 ```tsx
 import { Icon } from "@/components/ui/icon"
@@ -26,6 +22,14 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Every interface glyph; it takes lucide names.
+- **Not for:** Mixing in other icon sets; scaling with CSS transforms.
+- **Goes with:** button, input-group, item, sidebar
 
 Source: [`original/src/components/ui/icon.tsx`](../original/src/components/ui/icon.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/icon.json`
 

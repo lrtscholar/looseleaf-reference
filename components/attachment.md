@@ -4,29 +4,11 @@ A file handed over in a conversation: a slip clipped to the message, or a print 
 
 ![Attachment examples](../screens/components/attachment.jpg)
 
-**Keep this detail.** The slip's outline carries the state: dashed while it is only a promise, traced in pencil as it uploads, red when it fails. A paper clip holds the first slip; photos hang from tape.
+## Must know
 
-## In an app
-
-- **Use it for:** Files in chat and mail, upload lists, receipts on an expense, photos on a note.
-- **Not for:** A file manager (use table or item).
-- **Goes with:** prompt-input, message, dropzone, progress
-
-## How it behaves
-
-- A file row wears a small **paper clip over its top edge**. A photo is a taped print.
-- **Hover a print**: the whole sheet, picture included, washes highlighter yellow while the tape stays put.
-- **Hover the remove button**: only the small x gets a yellow dab. The row itself gets a darker outline.
-- **Uploading**: the name pulses gently (2 s loop) and a marker-filled bar advances under it. When done, bar and pulse go and the line reads "Uploaded".
-- **Error**: red pencil outline and text.
-
-![Hover](../screens/interactions/attachment-hover.jpg)
-
-Drawn states: rest, hover, focus. They switch by CSS, so never rebuild them with background colors.
-
-Timings used: sheet 300 ms.
-
-## Code
+- **Set:** `state`: uploading, processing, error, done; `size`; `orientation`
+- **Watch:** `AttachmentProgress value` draws the bar
+- **Keep:** The slip's outline carries the state: dashed while it is only a promise, traced in pencil as it uploads, red when it fails. A paper clip holds the first slip; photos hang from tape.
 
 ```tsx
 import { Icon } from "@/components/ui/icon"
@@ -59,6 +41,28 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Files in chat and mail, upload lists, receipts on an expense, photos on a note.
+- **Not for:** A file manager (use table or item).
+- **Goes with:** prompt-input, message, dropzone, progress
+
+## How it behaves
+
+- A file row wears a small **paper clip over its top edge**. A photo is a taped print.
+- **Hover a print**: the whole sheet, picture included, washes highlighter yellow while the tape stays put.
+- **Hover the remove button**: only the small x gets a yellow dab. The row itself gets a darker outline.
+- **Uploading**: the name pulses gently (2 s loop) and a marker-filled bar advances under it. When done, bar and pulse go and the line reads "Uploaded".
+- **Error**: red pencil outline and text.
+
+![Hover](../screens/interactions/attachment-hover.jpg)
+
+Drawn states: rest, hover, focus. They switch by CSS, so never rebuild them with background colors.
+
+Timings used: sheet 300 ms.
 
 Source: [`original/src/components/ui/attachment.tsx`](../original/src/components/ui/attachment.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/attachment.json`
 

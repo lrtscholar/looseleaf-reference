@@ -1,4 +1,5 @@
 @import "../original/src/styles/looseleaf.css";
+@import "../extras/looseleaf-fixes.css";
 @source "../original/src";
 @source "../extras";
 @source "../demos";

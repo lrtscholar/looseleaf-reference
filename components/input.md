@@ -4,7 +4,28 @@ A one-line text field: a pencil box on paper around a real <input>, with blue fe
 
 ![Input examples](../screens/components/input.jpg)
 
-**Keep this detail.** What you type is blue felt, because blue is you. The placeholder is pencil. Read-only is printed, disabled is dashed.
+## Must know
+
+- **Set:** `aria-invalid`, `className="h-11"` for touch
+- **Watch:** 36 px high, 16 px text
+- **Keep:** What you type is blue felt, because blue is you. The placeholder is pencil. Read-only is printed, disabled is dashed.
+
+```tsx
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+
+export function Example() {
+  return (
+    <div className="grid w-full max-w-sm gap-2">
+      <Label htmlFor="email">Email</Label>
+      <Input id="email" type="email" placeholder="you@example.com" />
+      <Input className="pl-9" aria-label="Search" type="search" />
+    </div>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -21,23 +42,6 @@ A one-line text field: a pencil box on paper around a real <input>, with blue fe
 ![Focus](../screens/interactions/input-focus.jpg)
 
 Drawn states: rest, hover, focus, invalid, disabled. They switch by CSS, so never rebuild them with background colors.
-
-## Code
-
-```tsx
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-
-export function Example() {
-  return (
-    <div className="grid w-full max-w-sm gap-2">
-      <Label htmlFor="email">Email</Label>
-      <Input id="email" type="email" placeholder="you@example.com" />
-      <Input className="pl-9" aria-label="Search" type="search" />
-    </div>
-  )
-}
-```
 
 Source: [`original/src/components/ui/input.tsx`](../original/src/components/ui/input.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/input.json`
 

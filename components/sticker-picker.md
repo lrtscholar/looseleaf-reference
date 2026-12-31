@@ -8,24 +8,10 @@ Open:
 
 ![Sticker picker open](../screens/open/sticker-picker.jpg)
 
-**Keep this detail.** The highlighted sticker peels its corner before you take it.
+## Must know
 
-## In an app
-
-- **Use it for:** Reactions, comments, profile editor.
-- **Not for:** Choosing data values.
-- **Goes with:** bubble, prompt-input, message
-
-## How it behaves
-
-- Opens a sheet of real die-cut stickers in groups. The one you point at gets a yellow square, and its name is written at the bottom.
-- In the comment example, choosing "Stamp approved" prints a rubber stamp over the top edge of the comment.
-
-![Open](../screens/interactions/sticker-picker-open.jpg)
-
-Timings used: hover 120 ms.
-
-## Code
+- **Set:** `onSelect`, `recent`
+- **Keep:** The highlighted sticker peels its corner before you take it.
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -42,6 +28,23 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Reactions, comments, profile editor.
+- **Not for:** Choosing data values.
+- **Goes with:** bubble, prompt-input, message
+
+## How it behaves
+
+- Opens a sheet of real die-cut stickers in groups. The one you point at gets a yellow square, and its name is written at the bottom.
+- In the comment example, choosing "Stamp approved" prints a rubber stamp over the top edge of the comment.
+
+![Open](../screens/interactions/sticker-picker-open.jpg)
+
+Timings used: hover 120 ms.
 
 Source: [`original/src/components/ui/sticker-picker.tsx`](../original/src/components/ui/sticker-picker.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/sticker-picker.json`
 

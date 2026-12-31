@@ -4,7 +4,25 @@ A hang tag: cut card with clipped corners (or an arched top, or a luggage tag's 
 
 ![Label tag examples](../screens/components/label-tag.jpg)
 
-**Keep this detail.** It hangs from a loop of twine through a brass eyelet and swings when hovered.
+## Must know
+
+- **Set:** `shape`: price, round, luggage; `twine`, `string`
+- **Watch:** Title is a div. Twine sticks out above: leave room
+- **Keep:** It hangs from a loop of twine through a brass eyelet and swings when hovered.
+
+```tsx
+import { LabelTag, LabelTagDescription, LabelTagPrice, LabelTagTitle } from "@/components/ui/label-tag"
+
+<LabelTag twine="tomato">
+  <LabelTagTitle>Sale</LabelTagTitle>
+  <LabelTagDescription>while stocks last</LabelTagDescription>
+  <LabelTagPrice>12.00</LabelTagPrice>
+</LabelTag>
+
+<LabelTag asChild shape="round"><a href="/new"><LabelTagTitle>New</LabelTagTitle></a></LabelTag>
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -20,20 +38,6 @@ A hang tag: cut card with clipped corners (or an arched top, or a luggage tag's 
 ![Swing](../screens/interactions/label-tag-swing.jpg)
 
 Drawn states: rest, hover. They switch by CSS, so never rebuild them with background colors.
-
-## Code
-
-```tsx
-import { LabelTag, LabelTagDescription, LabelTagPrice, LabelTagTitle } from "@/components/ui/label-tag"
-
-<LabelTag twine="tomato">
-  <LabelTagTitle>Sale</LabelTagTitle>
-  <LabelTagDescription>while stocks last</LabelTagDescription>
-  <LabelTagPrice>12.00</LabelTagPrice>
-</LabelTag>
-
-<LabelTag asChild shape="round"><a href="/new"><LabelTagTitle>New</LabelTagTitle></a></LabelTag>
-```
 
 Source: [`original/src/components/ui/label-tag.tsx`](../original/src/components/ui/label-tag.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/label-tag.json`
 

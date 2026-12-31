@@ -8,25 +8,11 @@ Open:
 
 ![Alert Dialog open](../screens/open/alert-dialog.jpg)
 
-**Keep this detail.** Risky questions wear hazard-striped tape and a red patch behind the icon, so danger reads without the color.
+## Must know
 
-## In an app
-
-- **Use it for:** Delete, sign out, discard a draft, cancel a plan. One question, two buttons, focus on the safe one.
-- **Not for:** Forms, news, or anything that can be undone (use a toast with Undo).
-- **Goes with:** sonner, button (destructive), seal
-
-## How it behaves
-
-- Same sheet drop and gray wash as dialog. Clicking outside does not close it.
-- The confirm button repeats the trigger's words and color ("Delete notebook", red). Cancel is the plain white button.
-- The small version leads with a round yellow face badge above the title.
-
-![Opening](../screens/interactions/alert-dialog-open.jpg)
-
-Timings used: fade 150 ms, sheet 300 ms.
-
-## Code
+- **Set:** On the content: `tone="danger"`, `size="sm"`
+- **Watch:** The action button is terracotta unless you pass `variant="destructive"`
+- **Keep:** Risky questions wear hazard-striped tape and a red patch behind the icon, so danger reads without the color.
 
 ```tsx
 import {
@@ -57,6 +43,24 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Delete, sign out, discard a draft, cancel a plan. One question, two buttons, focus on the safe one.
+- **Not for:** Forms, news, or anything that can be undone (use a toast with Undo).
+- **Goes with:** sonner, button (destructive), seal
+
+## How it behaves
+
+- Same sheet drop and gray wash as dialog. Clicking outside does not close it.
+- The confirm button repeats the trigger's words and color ("Delete notebook", red). Cancel is the plain white button.
+- The small version leads with a round yellow face badge above the title.
+
+![Opening](../screens/interactions/alert-dialog-open.jpg)
+
+Timings used: fade 150 ms, sheet 300 ms.
 
 Source: [`original/src/components/ui/alert-dialog.tsx`](../original/src/components/ui/alert-dialog.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/alert-dialog.json`
 

@@ -8,26 +8,11 @@ Open:
 
 ![Dialog open](../screens/open/dialog.jpg)
 
-**Keep this detail.** The sheet drops with a small tilt that settles, held by washi tape at the top corners, and the close button is a doodled x. On a phone it rises from the bottom.
+## Must know
 
-## In an app
-
-- **Use it for:** Edit one thing, share, invite, confirm details.
-- **Not for:** Long flows (use a page) or side filters (sheet).
-- **Goes with:** field, button, tape, drawer on phones
-
-## How it behaves
-
-- **Open**: the page dims under a **warm gray wash** (not black, the page stays readable) over 300 ms while the sheet **drops onto the desk**: it starts 14 px high, turned -1.2deg and 2% large, passes its resting place by 1 px, then settles (300 ms, `ll-sheet-drop`).
-- The first field takes focus with its blue loop, and any text in it is selected in **highlighter yellow**.
-- **Close**: faster, a 150 ms fade with a slight shrink. Escape works.
-- On phones the sheet slides up from the bottom instead.
-
-![Opening](../screens/interactions/dialog-open.jpg)
-
-Timings used: fade 150 ms, sheet 300 ms.
-
-## Code
+- **Set:** `DialogTitle` is required; `tape`, `stock` on the content
+- **Watch:** On phones use `Drawer`
+- **Keep:** The sheet drops with a small tilt that settles, held by washi tape at the top corners, and the close button is a doodled x. On a phone it rises from the bottom.
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -58,6 +43,25 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Edit one thing, share, invite, confirm details.
+- **Not for:** Long flows (use a page) or side filters (sheet).
+- **Goes with:** field, button, tape, drawer on phones
+
+## How it behaves
+
+- **Open**: the page dims under a **warm gray wash** (not black, the page stays readable) over 300 ms while the sheet **drops onto the desk**: it starts 14 px high, turned -1.2deg and 2% large, passes its resting place by 1 px, then settles (300 ms, `ll-sheet-drop`).
+- The first field takes focus with its blue loop, and any text in it is selected in **highlighter yellow**.
+- **Close**: faster, a 150 ms fade with a slight shrink. Escape works.
+- On phones the sheet slides up from the bottom instead.
+
+![Opening](../screens/interactions/dialog-open.jpg)
+
+Timings used: fade 150 ms, sheet 300 ms.
 
 Source: [`original/src/components/ui/dialog.tsx`](../original/src/components/ui/dialog.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/dialog.json`
 

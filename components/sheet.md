@@ -8,25 +8,10 @@ Open:
 
 ![Sheet open](../screens/open/sheet.jpg)
 
-**Keep this detail.** It slides in as a bound page: spiral, holes, perforated or torn along the inner edge.
+## Must know
 
-## In an app
-
-- **Use it for:** Settings, filters, cart, phone navigation.
-- **Not for:** A quick yes or no.
-- **Goes with:** sidebar, field, button
-
-## How it behaves
-
-- A side panel is **a page from a notebook**. The edge facing the screen is bound: spiral wire, punched holes, a torn perforation, or nothing. The margin rule and ruled lines come with the paper.
-- It slides in from its side while the page behind gets the warm gray wash.
-- On phones, the site's own menu is this component on yellow pad paper.
-
-![Spiral binding](../screens/interactions/sheet-spiral.jpg)
-
-Timings used: sheet 300 ms.
-
-## Code
+- **Set:** `side`, `binding` on the content; `SheetTitle` is required
+- **Keep:** It slides in as a bound page: spiral, holes, perforated or torn along the inner edge.
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -55,6 +40,24 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Settings, filters, cart, phone navigation.
+- **Not for:** A quick yes or no.
+- **Goes with:** sidebar, field, button
+
+## How it behaves
+
+- A side panel is **a page from a notebook**. The edge facing the screen is bound: spiral wire, punched holes, a torn perforation, or nothing. The margin rule and ruled lines come with the paper.
+- It slides in from its side while the page behind gets the warm gray wash.
+- On phones, the site's own menu is this component on yellow pad paper.
+
+![Spiral binding](../screens/interactions/sheet-spiral.jpg)
+
+Timings used: sheet 300 ms.
 
 Source: [`original/src/components/ui/sheet.tsx`](../original/src/components/ui/sheet.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/sheet.json`
 

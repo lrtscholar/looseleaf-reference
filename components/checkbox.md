@@ -4,7 +4,27 @@ A hand-drawn box you tick. Checking fills it with solid marker and writes a heav
 
 ![Checkbox examples](../screens/components/checkbox.jpg)
 
-**Keep this detail.** The box fills with marker, then a heavy felt tick is written stroke by stroke and overshoots the box. Let the tick finish, then strike the text.
+## Must know
+
+- **Set:** `checked`, `onCheckedChange`
+- **Watch:** 16 px: `className="size-5"` on phones, no `size` prop. Let the label be the 44 px target, or use `CheckRow` from extras
+- **Keep:** The box fills with marker, then a heavy felt tick is written stroke by stroke and overshoots the box. Let the tick finish, then strike the text.
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox"
+import { Label } from "@/components/ui/label"
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-2">
+      <Checkbox id="terms" />
+      <Label htmlFor="terms">Accept the terms</Label>
+    </div>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -21,22 +41,6 @@ A hand-drawn box you tick. Checking fills it with solid marker and writes a heav
 ![Ticking](../screens/interactions/checkbox-tick.jpg)
 
 Drawn states: rest, hover, checked, indeterminate, focus. They switch by CSS, so never rebuild them with background colors.
-
-## Code
-
-```tsx
-import { Checkbox } from "@/components/ui/checkbox"
-import { Label } from "@/components/ui/label"
-
-export function Example() {
-  return (
-    <div className="flex items-center gap-2">
-      <Checkbox id="terms" />
-      <Label htmlFor="terms">Accept the terms</Label>
-    </div>
-  )
-}
-```
 
 Source: [`original/src/components/ui/checkbox.tsx`](../original/src/components/ui/checkbox.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/checkbox.json`
 

@@ -4,26 +4,11 @@ A two-state button that stays down: a whisper of pencil box at rest, and a highl
 
 ![Toggle examples](../screens/components/toggle.jpg)
 
-**Keep this detail.** The highlighter body snaps into register when it goes on. Change the word too: Watch, Watching.
+## Must know
 
-## In an app
-
-- **Use it for:** Mute, follow, bold, watch.
-- **Not for:** Settings with a label at the left (switch).
-- **Goes with:** toggle-group, tooltip
-
-## How it behaves
-
-- **On** is a yellow marker fill that pops in slightly turned (180 ms). **Off** fades in 90 ms.
-- Press nudges it down 90 ms like a button.
-
-![States](../screens/interactions/toggle-states.jpg)
-
-Drawn states: rest, hover, checked, focus. They switch by CSS, so never rebuild them with background colors.
-
-Timings used: press 90 ms.
-
-## Code
+- **Set:** `pressed`, `onPressedChange`, `variant`
+- **Watch:** Icon only needs `aria-label`
+- **Keep:** The highlighter body snaps into register when it goes on. Change the word too: Watch, Watching.
 
 ```tsx
 import { Toggle } from "@/components/ui/toggle"
@@ -43,6 +28,25 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Mute, follow, bold, watch.
+- **Not for:** Settings with a label at the left (switch).
+- **Goes with:** toggle-group, tooltip
+
+## How it behaves
+
+- **On** is a yellow marker fill that pops in slightly turned (180 ms). **Off** fades in 90 ms.
+- Press nudges it down 90 ms like a button.
+
+![States](../screens/interactions/toggle-states.jpg)
+
+Drawn states: rest, hover, checked, focus. They switch by CSS, so never rebuild them with background colors.
+
+Timings used: press 90 ms.
 
 Source: [`original/src/components/ui/toggle.tsx`](../original/src/components/ui/toggle.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/toggle.json`
 

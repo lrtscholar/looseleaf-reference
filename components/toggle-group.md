@@ -4,24 +4,11 @@ A row of toggles that belong together: pick one (alignment) or several (bold, it
 
 ![Toggle Group examples](../screens/components/toggle-group.jpg)
 
-**Keep this detail.** Joined items share one box with pencil seams; the chosen one is filled with highlighter.
+## Must know
 
-## In an app
-
-- **Use it for:** View switch, alignment, days of the week, filters.
-- **Not for:** Navigation (tabs); more than about seven.
-- **Goes with:** card, chart, table
-
-## How it behaves
-
-- One outline around all the options with pencil lines between them. The chosen one is filled with marker.
-- Pointing at the chosen one deepens its yellow.
-
-![Group](../screens/interactions/toggle-group-states.jpg)
-
-Drawn states: rest, disabled. They switch by CSS, so never rebuild them with background colors.
-
-## Code
+- **Set:** `type="single"`, `value`, `onValueChange`, `variant="outline"`
+- **Watch:** Single can be cleared: ignore an empty value. `size="lg"` for touch
+- **Keep:** Joined items share one box with pencil seams; the chosen one is filled with highlighter.
 
 ```tsx
 import { Icon } from "@/components/ui/icon"
@@ -43,6 +30,23 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** View switch, alignment, days of the week, filters.
+- **Not for:** Navigation (tabs); more than about seven.
+- **Goes with:** card, chart, table
+
+## How it behaves
+
+- One outline around all the options with pencil lines between them. The chosen one is filled with marker.
+- Pointing at the chosen one deepens its yellow.
+
+![Group](../screens/interactions/toggle-group-states.jpg)
+
+Drawn states: rest, disabled. They switch by CSS, so never rebuild them with background colors.
 
 Source: [`original/src/components/ui/toggle-group.tsx`](../original/src/components/ui/toggle-group.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/toggle-group.json`
 

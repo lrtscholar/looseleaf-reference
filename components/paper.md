@@ -4,17 +4,11 @@ A sheet of paper on the desk: a stock (paper, slip, index card, graph, kraft, st
 
 ![Paper examples](../screens/components/paper.jpg)
 
-**Keep this detail.** 19 stocks, 7 edges, 9 rulings. The sheet tilts; the text never does.
+## Must know
 
-## In an app
-
-- **Use it for:** Any custom surface; the base of the others.
-- **Not for:** Reaching for it when a named one exists (card, sticky-note, receipt).
-- **Goes with:** tape, desk, every content part
-
-## How it behaves
-
-## Code
+- **Set:** `stock`, `edge={{ top: "torn" }}`, `tape`, `fastener`, `tilt={false}`, `rules`
+- **Watch:** Pass `size={[w, h]}` for drawn edges on a server
+- **Keep:** 19 stocks, 7 edges, 9 rulings. The sheet tilts; the text never does.
 
 ```tsx
 import { Paper } from "@/components/ui/paper"
@@ -30,6 +24,16 @@ export function Note() {
 
 <Paper edge={{ bottom: "torn" }} fastener="pin" className="p-6">…</Paper>
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Any custom surface; the base of the others.
+- **Not for:** Reaching for it when a named one exists (card, sticky-note, receipt).
+- **Goes with:** tape, desk, every content part
+
+## How it behaves
 
 Source: [`original/src/components/ui/paper.tsx`](../original/src/components/ui/paper.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/paper.json`
 

@@ -7,7 +7,7 @@ import { Circled } from "@/components/ui/circled"
 import type { PaperProps } from "@/components/ui/paper"
 import { cn } from "@/lib/utils"
 
-/** One number on a slip: what it is, the figure, how it moved in words. `record` circles the figure in red.
+/** One number on a slip the color of graph paper (add `rules="graph"` to print the grid): what it is, the figure, how it moved in words. `record` circles the figure in red.
  * `trend` is the direction; `good` says whether that is welcome (up is, unless you say otherwise, and fewer refunds is too). */
 function StatSlip({ label, value, unit, note, trend, good = trend === "up", record, children, className, ...props }: Omit<PaperProps, "ref"> & { label: string; value: React.ReactNode; unit?: string; note?: React.ReactNode; trend?: "up" | "down" | "flat"; good?: boolean; record?: boolean }) {
   const figure = <span className="ll-num font-script text-[2.4rem] leading-none font-bold">{value}</span>

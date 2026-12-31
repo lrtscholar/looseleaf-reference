@@ -4,7 +4,26 @@ An index card with two sides. It turns over in 3D when you click it or press Spa
 
 ![Flip card examples](../screens/components/flip-card.jpg)
 
-**Keep this detail.** It lifts off the desk as it turns and lands with the tilt it had. The small curled arrow in the corner says it has a back.
+## Must know
+
+- **Set:** `flipped`, `onFlippedChange`, `label`
+- **Watch:** Both faces must be the same size
+- **Keep:** It lifts off the desk as it turns and lands with the tilt it had. The small curled arrow in the corner says it has a back.
+
+```tsx
+import { FlipCard, FlipCardBack, FlipCardFront } from "@/components/ui/flip-card"
+
+export function Example() {
+  return (
+    <FlipCard label="Show the answer">
+      <FlipCardFront>le chat</FlipCardFront>
+      <FlipCardBack>the cat</FlipCardBack>
+    </FlipCard>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -24,21 +43,6 @@ An index card with two sides. It turns over in 3D when you click it or press Spa
 Drawn states: rest, hover, focus. They switch by CSS, so never rebuild them with background colors.
 
 Timings used: sheet 300 ms.
-
-## Code
-
-```tsx
-import { FlipCard, FlipCardBack, FlipCardFront } from "@/components/ui/flip-card"
-
-export function Example() {
-  return (
-    <FlipCard label="Show the answer">
-      <FlipCardFront>le chat</FlipCardFront>
-      <FlipCardBack>the cat</FlipCardBack>
-    </FlipCard>
-  )
-}
-```
 
 Source: [`original/src/components/ui/flip-card.tsx`](../original/src/components/ui/flip-card.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/flip-card.json`
 

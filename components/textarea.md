@@ -4,7 +4,26 @@ A multi-line text field on paper: a pencil box around a real <textarea> that gro
 
 ![Textarea examples](../screens/components/textarea.jpg)
 
-**Keep this detail.** Turn on ruled lines and typing lands on them in blue.
+## Must know
+
+- **Set:** `ruled`, `showCount`
+- **Watch:** Does not grow by itself in Firefox: set `rows`
+- **Keep:** Turn on ruled lines and typing lands on them in blue.
+
+```tsx
+import { Textarea } from "@/components/ui/textarea"
+
+export function Example() {
+  return (
+    <>
+      <Textarea placeholder="Tell us what happened..." />
+      <Textarea ruled showCount maxLength={280} aria-label="Diary" />
+    </>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -22,21 +41,6 @@ A multi-line text field on paper: a pencil box around a real <textarea> that gro
 ![Focus](../screens/interactions/textarea-focus.jpg)
 
 Drawn states: rest, hover, focus, invalid, disabled. They switch by CSS, so never rebuild them with background colors.
-
-## Code
-
-```tsx
-import { Textarea } from "@/components/ui/textarea"
-
-export function Example() {
-  return (
-    <>
-      <Textarea placeholder="Tell us what happened..." />
-      <Textarea ruled showCount maxLength={280} aria-label="Diary" />
-    </>
-  )
-}
-```
 
 Source: [`original/src/components/ui/textarea.tsx`](../original/src/components/ui/textarea.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/textarea.json`
 

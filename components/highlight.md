@@ -4,20 +4,11 @@ A highlighter swipe behind real words. The phrase stays text you can select and 
 
 ![Highlight examples](../screens/components/highlight.jpg)
 
-**Keep this detail.** The swipe follows the words when they wrap and can draw on at scroll. The chisel ends stay visible.
+## Must know
 
-## In an app
-
-- **Use it for:** Search matches, key phrases, the current week, one word in a title.
-- **Not for:** Whole paragraphs; more than one tone without a legend.
-- **Goes with:** typography, annotate, table
-
-## How it behaves
-
-- Pass `animate` (off by default). The marker is then **wiped on from left to right** the first time it scrolls into view. On text that wraps, each line is its own swipe, 600 ms long, starting 380 ms after the one before.
-- The swipe starts before the first letter, ends after the last, and does not cover the full height of the letters.
-
-## Code
+- **Set:** `tone` (yellow, pink, green, blue...), `cover`, `animate`
+- **Watch:** Uses its own tone names, not the pen names. Nothing draws itself without `animate`
+- **Keep:** The swipe follows the words when they wrap and can draw on at scroll. The chisel ends stay visible.
 
 ```tsx
 import { Highlight } from "@/components/ui/highlight"
@@ -30,6 +21,19 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Search matches, key phrases, the current week, one word in a title.
+- **Not for:** Whole paragraphs; more than one tone without a legend.
+- **Goes with:** typography, annotate, table
+
+## How it behaves
+
+- Pass `animate` (off by default). The marker is then **wiped on from left to right** the first time it scrolls into view. On text that wraps, each line is its own swipe, 600 ms long, starting 380 ms after the one before.
+- The swipe starts before the first letter, ends after the last, and does not cover the full height of the letters.
 
 Source: [`original/src/components/ui/highlight.tsx`](../original/src/components/ui/highlight.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/highlight.json`
 

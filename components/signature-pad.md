@@ -4,7 +4,25 @@ Sign on the screen. One brush pen with real pressure, a pencil baseline with its
 
 ![Signature pad examples](../screens/components/signature-pad.jpg)
 
-**Keep this detail.** A pencil baseline with its x; the pen has real pressure.
+## Must know
+
+- **Set:** `value`, `onValueChange`, `penColor`, `required`
+- **Keep:** A pencil baseline with its x; the pen has real pressure.
+
+```tsx
+import { SignaturePad } from "@/components/ui/signature-pad"
+
+export function Example() {
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); console.log(new FormData(e.currentTarget).get("signature")) }}>
+      <SignaturePad name="signature" required />
+      <button type="submit">Sign</button>
+    </form>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -19,21 +37,6 @@ Sign on the screen. One brush pen with real pressure, a pencil baseline with its
 - **Lifted**: the prompt is gone and Clear turns from dashed to solid.
 
 ![Signing](../screens/interactions/signature-pad-sign.jpg)
-
-## Code
-
-```tsx
-import { SignaturePad } from "@/components/ui/signature-pad"
-
-export function Example() {
-  return (
-    <form onSubmit={(e) => { e.preventDefault(); console.log(new FormData(e.currentTarget).get("signature")) }}>
-      <SignaturePad name="signature" required />
-      <button type="submit">Sign</button>
-    </form>
-  )
-}
-```
 
 Source: [`original/src/components/ui/signature-pad.tsx`](../original/src/components/ui/signature-pad.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/signature-pad.json`
 

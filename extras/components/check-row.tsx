@@ -9,13 +9,15 @@ import { cn } from "@/lib/utils"
 /**
  * A to-do row for phones. The whole line is the target. The felt tick is written first, then the
  * red pencil goes through the words, and the row fades to graphite. A row that loads done does not replay.
+ * The second argument of `onCheckedChange` is the row itself, for `confetti({ origin: row })`.
  */
-function CheckRow({ checked, onCheckedChange, children, detail, trailing, className, ...props }: Omit<React.ComponentProps<"div">, "onChange"> & { checked: boolean; onCheckedChange?: (c: boolean) => void; detail?: React.ReactNode; trailing?: React.ReactNode }) {
+function CheckRow({ checked, onCheckedChange, children, detail, trailing, className, ...props }: Omit<React.ComponentProps<"div">, "onChange" | "ref"> & { checked: boolean; onCheckedChange?: (c: boolean, row: HTMLElement | null) => void; detail?: React.ReactNode; trailing?: React.ReactNode }) {
   const id = React.useId()
+  const row = React.useRef<HTMLDivElement>(null)
   const [touched, setTouched] = React.useState(false)
   return (
-    <div data-slot="check-row" data-done={checked || undefined} className={cn("relative flex min-h-12 items-center gap-3 py-1.5", className)} {...props}>
-      <Checkbox id={id} className="size-5" checked={checked} onCheckedChange={(c) => { setTouched(true); onCheckedChange?.(c === true) }} aria-describedby={detail ? `${id}-d` : undefined} />
+    <div ref={row} data-slot="check-row" data-done={checked || undefined} className={cn("relative flex min-h-12 items-center gap-3 py-1.5", className)} {...props}>
+      <Checkbox id={id} className="size-5" checked={checked} onCheckedChange={(c) => { setTouched(true); onCheckedChange?.(c === true, row.current) }} aria-describedby={detail ? `${id}-d` : undefined} />
       <label htmlFor={id} className="min-w-0 flex-1 cursor-pointer font-hand text-[17px] leading-snug after:absolute after:inset-0">
         <Strike asChild show={checked} animate={touched} delay={touched ? 260 : 0}>
           <span className={cn("transition-colors duration-(--ll-dur-sheet)", checked && "text-muted-foreground")}>{children}</span>

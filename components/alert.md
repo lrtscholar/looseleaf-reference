@@ -4,22 +4,11 @@ A message on a slip of paper, drawn in felt tip. Default and destructive as upst
 
 ![Alert examples](../screens/components/alert.jpg)
 
-**Keep this detail.** Each tone has its own pattern in the margin rail as well as its color, and the first icon is circled in the tone's marker. The sticky variant is taped on.
+## Must know
 
-## In an app
-
-- **Use it for:** A message that stays: payment failed, offline, trial ending, saved. Put it at the top of the card it concerns.
-- **Not for:** Temporary news (sonner) or field errors (field).
-- **Goes with:** card, field, button
-
-## How it behaves
-
-- Each tone has three marks, not only a color: a **thick marker bar** down the left edge, a **wax-seal style round badge** sitting over the bar, and an outline in the matching pencil. Body text in a danger alert is red pencil too.
-- An alert does not animate or react to the pointer. In the billing example, fixing the problem swaps the red alert for a shorter green one in place and the card shrinks around it.
-
-![Resolving an alert](../screens/interactions/alert-resolved.jpg)
-
-## Code
+- **Set:** `variant`: info, success, warning, note, destructive
+- **Watch:** Title is a div
+- **Keep:** Each tone has its own pattern in the margin rail as well as its color, and the first icon is circled in the tone's marker. The sticky variant is taped on.
 
 ```tsx
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -35,6 +24,21 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** A message that stays: payment failed, offline, trial ending, saved. Put it at the top of the card it concerns.
+- **Not for:** Temporary news (sonner) or field errors (field).
+- **Goes with:** card, field, button
+
+## How it behaves
+
+- Each tone has three marks, not only a color: a **thick marker bar** down the left edge, a **wax-seal style round badge** sitting over the bar, and an outline in the matching pencil. Body text in a danger alert is red pencil too.
+- An alert does not animate or react to the pointer. In the billing example, fixing the problem swaps the red alert for a shorter green one in place and the card shrinks around it.
+
+![Resolving an alert](../screens/interactions/alert-resolved.jpg)
 
 Source: [`original/src/components/ui/alert.tsx`](../original/src/components/ui/alert.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/alert.json`
 

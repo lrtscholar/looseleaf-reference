@@ -20,6 +20,7 @@ const copy = (from, to) => {
 }
 for (const d of ["components/ui", "hooks", "lib", "styles"]) copy(path.join(repo, "original/src", d), path.join(base, d))
 copy(path.join(repo, "extras/components"), path.join(base, "components/extras"))
+copy(path.join(repo, "extras/looseleaf-fixes.css"), path.join(base, "styles/looseleaf-fixes.css"))
 for (const b of blocks) copy(path.join(repo, "original/src/blocks", b), path.join(base, "blocks", b))
 copy(path.join(repo, "LICENSE"), path.join(base, "lib/ink/LICENSE"))
 const { dependencies } = JSON.parse(fs.readFileSync(path.join(repo, "original/package.json"), "utf8"))
@@ -30,7 +31,7 @@ console.log(`Copied ${n} files into ${path.relative(process.cwd(), base) || "."}
 if (kept.length) console.log(`Kept your own version of (use --force to replace):\n  ${kept.join("\n  ")}`)
 if (need.length) console.log(`\n1. npm install ${need.join(" ")}`)
 if (!have.tailwindcss) console.log(`   This app has no Tailwind yet. For Vite: npm install -D tailwindcss @tailwindcss/vite, then add tailwindcss() to plugins in vite.config.ts.`)
-console.log(`\n2. Make your global CSS one line:  @import "./styles/looseleaf.css";
+console.log(`\n2. Make your global CSS two lines:  @import "./styles/looseleaf.css";  @import "./styles/looseleaf-fixes.css";
 3. Point the "@/*" alias at ${path.relative(app, base) || "."}/* in tsconfig and the bundler.
 4. Wrap the app once:  <InkProvider><TooltipProvider>{app}</TooltipProvider><Toaster /></InkProvider>
    from "@/lib/ink/react", "@/components/ui/tooltip", "@/components/ui/sonner".

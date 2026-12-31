@@ -4,7 +4,20 @@ Stars, hearts or suns somebody drew, where you pick how many are filled. Hover p
 
 ![Rating examples](../screens/components/rating.jpg)
 
-**Keep this detail.** Stars, hearts or suns, each drawn a little differently, colored slightly past the line.
+## Must know
+
+- **Set:** `value`, `onValueChange`, `icon` (star, heart, sun), `readOnly`
+- **Keep:** Stars, hearts or suns, each drawn a little differently, colored slightly past the line.
+
+```tsx
+import { Rating } from "@/components/ui/rating"
+
+export function Example() {
+  return <Rating defaultValue={3} allowHalf aria-label="Rate this notebook" />
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -24,16 +37,6 @@ Stars, hearts or suns somebody drew, where you pick how many are filled. Hover p
 Drawn states: rest, checked, indeterminate, focus. They switch by CSS, so never rebuild them with background colors.
 
 Timings used: pop 180 ms.
-
-## Code
-
-```tsx
-import { Rating } from "@/components/ui/rating"
-
-export function Example() {
-  return <Rating defaultValue={3} allowHalf aria-label="Rate this notebook" />
-}
-```
 
 Source: [`original/src/components/ui/rating.tsx`](../original/src/components/ui/rating.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/rating.json`
 

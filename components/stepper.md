@@ -4,7 +4,23 @@ A number you can nudge: minus, the value, plus. One hand-drawn box with a tick b
 
 ![Stepper examples](../screens/components/stepper.jpg)
 
-**Keep this detail.** The number is script in blue felt and rolls up or down; the box rattles when it can go no further. A tally beside it counts along.
+## Must know
+
+- **Set:** `value`, `onValueChange`, `min`, `max`, `step`
+- **Watch:** Buttons are 30 px. For touch: `className="h-11 [&_button]:size-11"`. Draws its own buttons; no parts needed
+- **Keep:** The number is script in blue felt and rolls up or down; the box rattles when it can go no further. A tally beside it counts along.
+
+```tsx
+import * as React from "react"
+import { Stepper } from "@/components/ui/stepper"
+
+export function Example() {
+  const [qty, setQty] = React.useState<number | undefined>(1)
+  return <Stepper aria-label="Quantity" value={qty} onValueChange={setQty} min={1} max={10} name="qty" />
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -22,18 +38,6 @@ A number you can nudge: minus, the value, plus. One hand-drawn box with a tick b
 ![Stepping](../screens/interactions/stepper-limit.jpg)
 
 Drawn states: rest, hover, focus, invalid, disabled. They switch by CSS, so never rebuild them with background colors.
-
-## Code
-
-```tsx
-import * as React from "react"
-import { Stepper } from "@/components/ui/stepper"
-
-export function Example() {
-  const [qty, setQty] = React.useState<number | undefined>(1)
-  return <Stepper aria-label="Quantity" value={qty} onValueChange={setQty} min={1} max={10} name="qty" />
-}
-```
 
 Source: [`original/src/components/ui/stepper.tsx`](../original/src/components/ui/stepper.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/stepper.json`
 

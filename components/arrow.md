@@ -4,17 +4,11 @@ A hand-drawn arrow that points where you tell it: one of eight directions inside
 
 ![Arrow examples](../screens/components/arrow.jpg)
 
-**Keep this detail.** Give it `pointAt` (a ref or selector) and it finds that element. The loop-the-loop shaft is the friendly one; use it once per screen.
+## Must know
 
-## In an app
-
-- **Use it for:** Onboarding hints, "start here" on an empty screen, linking a note to a chart point.
-- **Not for:** Decoration that points at nothing; navigation arrows (use icon).
-- **Goes with:** callout, empty, chart, button
-
-## How it behaves
-
-## Code
+- **Set:** `direction`, `curve`, `tone`, `pointAt={ref}`
+- **Watch:** The prop is `pointAt`, not `to`
+- **Keep:** Give it `pointAt` (a ref or selector) and it finds that element. The loop-the-loop shaft is the friendly one; use it once per screen.
 
 ```tsx
 import { Arrow } from "@/components/ui/arrow"
@@ -28,6 +22,16 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Onboarding hints, "start here" on an empty screen, linking a note to a chart point.
+- **Not for:** Decoration that points at nothing; navigation arrows (use icon).
+- **Goes with:** callout, empty, chart, button
+
+## How it behaves
 
 Source: [`original/src/components/ui/arrow.tsx`](../original/src/components/ui/arrow.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/arrow.json`
 

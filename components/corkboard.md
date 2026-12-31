@@ -4,7 +4,26 @@ A wooden-framed corkboard with notes you can pick up. Drag them with a pointer, 
 
 ![Corkboard examples](../screens/components/corkboard.jpg)
 
-**Keep this detail.** Each note keeps its pin, tilt and shadow while you drag it, and R turns it. Mixed stocks look right here: index card, napkin, kraft, photo.
+## Must know
+
+- **Set:** `value`, `onValueChange`; `x`, `y`, `pinned` on each note
+- **Watch:** Needs a height. Give each note a `label`
+- **Keep:** Each note keeps its pin, tilt and shadow while you drag it, and R turns it. Mixed stocks look right here: index card, napkin, kraft, photo.
+
+```tsx
+import { Corkboard, CorkboardNote } from "@/components/ui/corkboard"
+
+export function Example() {
+  return (
+    <Corkboard className="h-96" onValueChange={(positions) => save(positions)}>
+      <CorkboardNote id="mum" x={24} y={28}>Call mum</CorkboardNote>
+      <CorkboardNote id="ink" x={220} y={90} stock="sticky-pink" pinned={false}>Buy ink</CorkboardNote>
+    </Corkboard>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -22,21 +41,6 @@ A wooden-framed corkboard with notes you can pick up. Drag them with a pointer, 
 ![Moving a note](../screens/interactions/corkboard-drag.jpg)
 
 Timings used: hover 120 ms.
-
-## Code
-
-```tsx
-import { Corkboard, CorkboardNote } from "@/components/ui/corkboard"
-
-export function Example() {
-  return (
-    <Corkboard className="h-96" onValueChange={(positions) => save(positions)}>
-      <CorkboardNote id="mum" x={24} y={28}>Call mum</CorkboardNote>
-      <CorkboardNote id="ink" x={220} y={90} stock="sticky-pink" pinned={false}>Buy ink</CorkboardNote>
-    </Corkboard>
-  )
-}
-```
 
 Source: [`original/src/components/ui/corkboard.tsx`](../original/src/components/ui/corkboard.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/corkboard.json`
 

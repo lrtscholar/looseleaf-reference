@@ -4,7 +4,23 @@ A paper napkin to write on: tissue with a pinked edge and a pressed border, fold
 
 ![Napkin examples](../screens/components/napkin.jpg)
 
-**Keep this detail.** Fold creases catch the light and a coffee ring overlaps one corner.
+## Must know
+
+- **Set:** `fold`, `stain`
+- **Watch:** Title is a div. Not `coffee`
+- **Keep:** Fold creases catch the light and a coffee ring overlaps one corner.
+
+```tsx
+import { Napkin, NapkinContent, NapkinFooter, NapkinTitle } from "@/components/ui/napkin"
+
+<Napkin fold="quarter" stain tape="top">
+  <NapkinTitle>Specials</NapkinTitle>
+  <NapkinContent>soup of the day, a very small pie</NapkinContent>
+  <NapkinFooter>until six</NapkinFooter>
+</Napkin>
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -18,18 +34,6 @@ A paper napkin to write on: tissue with a pinked edge and a pressed border, fold
 - Sending the form **writes the note on the napkin**, replacing the field and the button, under the heading "Sent!". The blue draft becomes black ink.
 
 ![Sending](../screens/interactions/napkin-send.jpg)
-
-## Code
-
-```tsx
-import { Napkin, NapkinContent, NapkinFooter, NapkinTitle } from "@/components/ui/napkin"
-
-<Napkin fold="quarter" stain tape="top">
-  <NapkinTitle>Specials</NapkinTitle>
-  <NapkinContent>soup of the day, a very small pie</NapkinContent>
-  <NapkinFooter>until six</NapkinFooter>
-</Napkin>
-```
 
 Source: [`original/src/components/ui/napkin.tsx`](../original/src/components/ui/napkin.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/napkin.json`
 

@@ -4,22 +4,10 @@ The row of a chat message: an avatar, a column with a header, the bubbles and a 
 
 ![Message examples](../screens/components/message.jpg)
 
-**Keep this detail.** Streaming words soak in like wet ink, one after the other.
+## Must know
 
-## In an app
-
-- **Use it for:** Rows of a conversation, support threads, AI chat.
-- **Not for:** Comments on a document (card or item).
-- **Goes with:** bubble, avatar, message-scroller
-
-## How it behaves
-
-- Streamed words **soak into the paper**: each fades in like wet ink (520 ms) while older words stay still.
-- Buttons on a message (download, copy) get the yellow wash only on hover.
-
-![Attachment button](../screens/interactions/message-scroll.jpg)
-
-## Code
+- **Set:** `align="end"` for you; `streaming` on `MessageText`
+- **Keep:** Streaming words soak in like wet ink, one after the other.
 
 ```tsx
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
@@ -41,6 +29,21 @@ export function Example({ reply, streaming }: { reply: string; streaming: boolea
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Rows of a conversation, support threads, AI chat.
+- **Not for:** Comments on a document (card or item).
+- **Goes with:** bubble, avatar, message-scroller
+
+## How it behaves
+
+- Streamed words **soak into the paper**: each fades in like wet ink (520 ms) while older words stay still.
+- Buttons on a message (download, copy) get the yellow wash only on hover.
+
+![Attachment button](../screens/interactions/message-scroll.jpg)
 
 Source: [`original/src/components/ui/message.tsx`](../original/src/components/ui/message.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/message.json`
 

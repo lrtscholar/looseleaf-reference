@@ -4,15 +4,11 @@ The type scale and a Prose wrapper for the notebook: script headings with a hand
 
 ![Typography examples](../screens/components/typography.jpg)
 
-**Keep this detail.** H1 and H2 carry a hand rule under them; bullets are red dots; links are blue felt.
+## Must know
 
-## In an app
-
-- **Use it for:** All headings and text; Prose for markdown.
-- **Not for:** Setting sizes by hand.
-- **Goes with:** page, card, separator
-
-## Code
+- **Set:** `H1` to `H4`, `Lead`, `P`, `List`
+- **Watch:** `H1` and `H2` draw a rule: `rule={false}` to drop it
+- **Keep:** H1 and H2 carry a hand rule under them; bullets are red dots; links are blue felt.
 
 ```tsx
 import { H1, Lead, P, InlineCode, Prose } from "@/components/ui/typography"
@@ -31,6 +27,14 @@ export function Markdown({ html }: { html: string }) {
   return <Prose dangerouslySetInnerHTML={{ __html: html }} />
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** All headings and text; Prose for markdown.
+- **Not for:** Setting sizes by hand.
+- **Goes with:** page, card, separator
 
 Source: [`original/src/components/ui/typography.tsx`](../original/src/components/ui/typography.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/typography.json`
 

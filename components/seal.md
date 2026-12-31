@@ -4,15 +4,11 @@ Rosettes, scalloped seals, medals, ringed seals with rim lettering and wax seals
 
 ![Seal examples](../screens/components/seal.jpg)
 
-**Keep this detail.** Hung off a card's corner. Rim lettering follows the circle, and wax seals carry an initial.
+## Must know
 
-## In an app
-
-- **Use it for:** Verified, awards, certificates, streak badges.
-- **Not for:** Plain status (badge).
-- **Goes with:** card, avatar, signature
-
-## Code
+- **Set:** `variant`, `text`, `tone`
+- **Watch:** One per page
+- **Keep:** Hung off a card's corner. Rim lettering follows the circle, and wax seals carry an initial.
 
 ```tsx
 import { Seal } from "@/components/ui/seal"
@@ -25,6 +21,14 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Verified, awards, certificates, streak badges.
+- **Not for:** Plain status (badge).
+- **Goes with:** card, avatar, signature
 
 Source: [`original/src/components/ui/seal.tsx`](../original/src/components/ui/seal.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/seal.json`
 

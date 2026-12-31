@@ -4,26 +4,11 @@ The scrolling transcript of a chat: it opens on the newest message, sticks to th
 
 ![Message scroller examples](../screens/components/message-scroller.jpg)
 
-**Keep this detail.** Lets go the moment you scroll up; the jump button is a small yellow button with the count of what you missed.
+## Must know
 
-## In an app
-
-- **Use it for:** Chat and AI transcripts.
-- **Not for:** Short static threads.
-- **Goes with:** message, bubble, prompt-input, marker
-
-## How it behaves
-
-- A sent message is added at the end and the list follows it, only if you were already at the end.
-- "Load 10 earlier" adds above **without moving what you are reading**.
-- "Jump to 20" scrolls there. A round button leads back to the end and is hidden when you are there.
-- Streamed text soaks into the paper word by word (520 ms each).
-
-![Send and jump](../screens/interactions/message-scroller-send.jpg)
-
-Timings used: sheet 300 ms.
-
-## Code
+- **Set:** `autoScroll`, `messageId` on items
+- **Watch:** Needs a height
+- **Keep:** Lets go the moment you scroll up; the jump button is a small yellow button with the count of what you missed.
 
 ```tsx
 import {
@@ -54,6 +39,25 @@ export function Transcript({ messages }: { messages: Array<{ id: string; mine: b
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Chat and AI transcripts.
+- **Not for:** Short static threads.
+- **Goes with:** message, bubble, prompt-input, marker
+
+## How it behaves
+
+- A sent message is added at the end and the list follows it, only if you were already at the end.
+- "Load 10 earlier" adds above **without moving what you are reading**.
+- "Jump to 20" scrolls there. A round button leads back to the end and is hidden when you are there.
+- Streamed text soaks into the paper word by word (520 ms each).
+
+![Send and jump](../screens/interactions/message-scroller-send.jpg)
+
+Timings used: sheet 300 ms.
 
 Source: [`original/src/components/ui/message-scroller.tsx`](../original/src/components/ui/message-scroller.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/message-scroller.json`
 

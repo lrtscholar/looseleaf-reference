@@ -8,24 +8,10 @@ Open:
 
 ![Dropdown Menu open](../screens/open/dropdown-menu.jpg)
 
-**Keep this detail.** While open, the trigger stays highlighted and the slip hangs from it. Ticked rows are a pencil box with a felt tick; shortcuts are drawn keycaps.
+## Must know
 
-## In an app
-
-- **Use it for:** Row actions, view options, account menu.
-- **Not for:** Choosing a form value (select); primary actions.
-- **Goes with:** button, item, table, kbd
-
-## How it behaves
-
-- Opens on **mouse down**, not on release (180 ms: fade, 95% to full size, 8 px travel from the trigger).
-- The menu can be a different paper. The "Quick actions" slip is a **yellow sheet hanging from the button by a strip of clear tape**.
-- While open, the trigger drops its yellow hover and rests plain.
-- Shortcuts are drawn key caps. Groups are separated by a ruled pencil line. The destructive row is red pencil with a red icon.
-
-![Slip and row menu](../screens/interactions/dropdown-menu-slip.jpg)
-
-## Code
+- **Set:** `align="end"`; `variant="destructive"` on an item
+- **Keep:** While open, the trigger stays highlighted and the slip hangs from it. Ticked rows are a pencil box with a felt tick; shortcuts are drawn keycaps.
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -58,6 +44,23 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Row actions, view options, account menu.
+- **Not for:** Choosing a form value (select); primary actions.
+- **Goes with:** button, item, table, kbd
+
+## How it behaves
+
+- Opens on **mouse down**, not on release (180 ms: fade, 95% to full size, 8 px travel from the trigger).
+- The menu can be a different paper. The "Quick actions" slip is a **yellow sheet hanging from the button by a strip of clear tape**.
+- While open, the trigger drops its yellow hover and rests plain.
+- Shortcuts are drawn key caps. Groups are separated by a ruled pencil line. The destructive row is red pencil with a red icon.
+
+![Slip and row menu](../screens/interactions/dropdown-menu-slip.jpg)
 
 Source: [`original/src/components/ui/dropdown-menu.tsx`](../original/src/components/ui/dropdown-menu.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/dropdown-menu.json`
 

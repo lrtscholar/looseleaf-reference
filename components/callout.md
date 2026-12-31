@@ -4,19 +4,11 @@ A note in the margin: a few handwritten words and a hand arrow pointing at the t
 
 ![Callout examples](../screens/components/callout.jpg)
 
-**Keep this detail.** A few words in blue handwriting and an arrow that points at the thing. "best day!" beside a circled bar is the signature move of this style.
+## Must know
 
-## In an app
-
-- **Use it for:** First-run hints, explaining a number, a note beside a form field, marketing margins.
-- **Not for:** Error text or anything a person must read to continue.
-- **Goes with:** arrow, chart, field, card
-
-## How it behaves
-
-Timings used: sheet 300 ms.
-
-## Code
+- **Set:** `direction="up-left"` (where the arrow points), `tone`
+- **Watch:** Not `from`
+- **Keep:** A few words in blue handwriting and an arrow that points at the thing. "best day!" beside a circled bar is the signature move of this style.
 
 ```tsx
 import { Callout } from "@/components/ui/callout"
@@ -30,6 +22,18 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** First-run hints, explaining a number, a note beside a form field, marketing margins.
+- **Not for:** Error text or anything a person must read to continue.
+- **Goes with:** arrow, chart, field, card
+
+## How it behaves
+
+Timings used: sheet 300 ms.
 
 Source: [`original/src/components/ui/callout.tsx`](../original/src/components/ui/callout.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/callout.json`
 

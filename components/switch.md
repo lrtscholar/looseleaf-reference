@@ -4,7 +4,27 @@ An on/off switch drawn as one clean felt pill: the terracotta marker fills the t
 
 ![Switch examples](../screens/components/switch.jpg)
 
-**Keep this detail.** A paper coin slides on a felt pill that fills with terracotta. Off and on also differ by the thumb's side.
+## Must know
+
+- **Set:** `checked`, `onCheckedChange`, `size`
+- **Watch:** 24 px high: let its row be the target
+- **Keep:** A paper coin slides on a felt pill that fills with terracotta. Off and on also differ by the thumb's side.
+
+```tsx
+import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <Switch id="airplane" />
+      <Label htmlFor="airplane">Airplane mode</Label>
+    </div>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -22,22 +42,6 @@ An on/off switch drawn as one clean felt pill: the terracotta marker fills the t
 Drawn states: rest, hover, checked, focus. They switch by CSS, so never rebuild them with background colors.
 
 Timings used: pop 180 ms.
-
-## Code
-
-```tsx
-import { Label } from "@/components/ui/label"
-import { Switch } from "@/components/ui/switch"
-
-export function Example() {
-  return (
-    <div className="flex items-center gap-3">
-      <Switch id="airplane" />
-      <Label htmlFor="airplane">Airplane mode</Label>
-    </div>
-  )
-}
-```
 
 Source: [`original/src/components/ui/switch.tsx`](../original/src/components/ui/switch.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/switch.json`
 

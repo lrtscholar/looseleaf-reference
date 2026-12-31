@@ -4,15 +4,11 @@ Die-cut vinyl stickers: the art with a white border, a cut line, a soft shadow a
 
 ![Sticker examples](../screens/components/sticker.jpg)
 
-**Keep this detail.** White die-cut border, a peeled corner option, slapped across a card's corner at a tilt.
+## Must know
 
-## In an app
-
-- **Use it for:** A finished badge, playful accents, category art, onboarding.
-- **Not for:** Interface icons; more than three per view.
-- **Goes with:** card, sticky-note, polaroid
-
-## Code
+- **Set:** `name`, `size`, `rotate`, `peel`
+- **Watch:** Cross an edge. Two per screen
+- **Keep:** White die-cut border, a peeled corner option, slapped across a card's corner at a tilt.
 
 ```tsx
 import { Sticker } from "@/components/ui/sticker"
@@ -21,6 +17,14 @@ export function Example() {
   return <Sticker name="done" size={96} peel />
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** A finished badge, playful accents, category art, onboarding.
+- **Not for:** Interface icons; more than three per view.
+- **Goes with:** card, sticky-note, polaroid
 
 Source: [`original/src/components/ui/sticker.tsx`](../original/src/components/ui/sticker.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/sticker.json`
 

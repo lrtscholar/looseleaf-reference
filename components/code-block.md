@@ -4,24 +4,10 @@ A typed slip taped to the page: the file name in a typewriter face, the code on 
 
 ![Code block examples](../screens/components/code-block.jpg)
 
-**Keep this detail.** A dark carbon slip taped at the top. In a diff, removed lines are struck in red pencil and added lines ticked in green.
+## Must know
 
-## In an app
-
-- **Use it for:** Docs, developer tools, AI replies with code, config export.
-- **Not for:** Plain text or logs of thousands of lines.
-- **Goes with:** message, tabs, prompt-input, badge
-
-## How it behaves
-
-- Code sits on a **dark card taped to the page**. It is the only dark surface in the system.
-- Copy gets the yellow swipe on hover, then says "copied" with a tick.
-- Removed lines are struck through in red pencil and added ones get a green tick in the margin.
-- **Gotcha**: on the yellow swipe the pale "copy" label is hard to read. Use dark ink there.
-
-![Copy](../screens/interactions/code-block-copy.jpg)
-
-## Code
+- **Set:** `code`, `language`, `filename`, `diff`, `lineNumbers`
+- **Keep:** A dark carbon slip taped at the top. In a diff, removed lines are struck in red pencil and added lines ticked in green.
 
 ```tsx
 import { CodeBlock } from "@/components/ui/code-block"
@@ -41,6 +27,23 @@ export function Example() {
 
 <CodeBlock diff filename="filter.ts" language="ts" code={patch} />
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Docs, developer tools, AI replies with code, config export.
+- **Not for:** Plain text or logs of thousands of lines.
+- **Goes with:** message, tabs, prompt-input, badge
+
+## How it behaves
+
+- Code sits on a **dark card taped to the page**. It is the only dark surface in the system.
+- Copy gets the yellow swipe on hover, then says "copied" with a tick.
+- Removed lines are struck through in red pencil and added ones get a green tick in the margin.
+- **Gotcha**: on the yellow swipe the pale "copy" label is hard to read. Use dark ink there.
+
+![Copy](../screens/interactions/code-block-copy.jpg)
 
 Source: [`original/src/components/ui/code-block.tsx`](../original/src/components/ui/code-block.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/code-block.json`
 

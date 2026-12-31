@@ -18,7 +18,7 @@ Better still, put one line in the project's own `CLAUDE.md` or `AGENTS.md`: `Des
 |---|---|
 | [AGENTS.md](AGENTS.md) | The one page to read whole: rules, where to look, a check before finishing |
 | [guide/](guide) | [Flourishes](guide/flourishes.md) ([40 more with pictures](guide/hands-on/flourishes.md)), interaction, look, paper, combining, apps, websites, other formats, setup, drawing new pieces, mistakes |
-| [components/](components/INDEX.md) | A page for each of the 123 components: picture, use in apps, the detail to keep, code, props |
+| [components/](components/INDEX.md) | [One quick sheet](components/QUICK.md), and a page for each of the 123 components: picture, use in apps, the detail to keep, code, props |
 | [blocks/](blocks/INDEX.md) | 60 finished screens to start from |
 | [extras/](extras/README.md) | 11 new pieces in the same hand, mainly for phone apps |
 | [demos/](demos) | A phone app, dashboard, website, slides and email built from the guide |

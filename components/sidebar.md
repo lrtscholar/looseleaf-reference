@@ -4,26 +4,11 @@ An order pad hung from the top of the screen: cream paper with a torn top edge a
 
 ![Sidebar examples](../screens/components/sidebar.jpg)
 
-**Keep this detail.** An order pad held by a binder clip, torn along the top. The current row has a highlighter swipe and a blue bracket in the margin.
+## Must know
 
-## In an app
-
-- **Use it for:** App navigation on desktop; becomes a sheet on phones.
-- **Not for:** Under five destinations on a phone (use the TabBar in extras).
-- **Goes with:** page, breadcrumb, avatar, tooltip
-
-## How it behaves
-
-- The sidebar is a **yellow pad under a black binder clip**. Its top edge is torn and its rows are ruled in blue. Counts are written in blue at the right.
-- The current row is a marker swipe with a small **blue bracket** at its left.
-- Collapsing takes 300 ms. The icons-only version keeps the swipe on the current icon and names icons with yellow slips.
-- Groups fold with a turning chevron, and a pencil line on the left ties the children together.
-
-![Collapse](../screens/interactions/sidebar-collapse.jpg)
-
-Timings used: sheet 300 ms.
-
-## Code
+- **Set:** `isActive`, `tooltip` on the button; `collapsible="icon"`
+- **Watch:** Needs `SidebarProvider` and `SidebarInset`. The main column needs `min-w-0`. Becomes a sheet on phones
+- **Keep:** An order pad held by a binder clip, torn along the top. The current row has a highlighter swipe and a blue bracket in the margin.
 
 ```tsx
 import { Icon } from "@/components/ui/icon"
@@ -71,6 +56,25 @@ export function Layout({ children }: { children: React.ReactNode }) {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** App navigation on desktop; becomes a sheet on phones.
+- **Not for:** Under five destinations on a phone (use the TabBar in extras).
+- **Goes with:** page, breadcrumb, avatar, tooltip
+
+## How it behaves
+
+- The sidebar is a **yellow pad under a black binder clip**. Its top edge is torn and its rows are ruled in blue. Counts are written in blue at the right.
+- The current row is a marker swipe with a small **blue bracket** at its left.
+- Collapsing takes 300 ms. The icons-only version keeps the swipe on the current icon and names icons with yellow slips.
+- Groups fold with a turning chevron, and a pencil line on the left ties the children together.
+
+![Collapse](../screens/interactions/sidebar-collapse.jpg)
+
+Timings used: sheet 300 ms.
 
 Source: [`original/src/components/ui/sidebar.tsx`](../original/src/components/ui/sidebar.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/sidebar.json`
 

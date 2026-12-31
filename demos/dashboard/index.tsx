@@ -48,7 +48,7 @@ export default function Dashboard() {
           <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[1.7fr_1fr]">
             <Card stock="graph" tape="corner">
               <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
-                <div><CardTitle>Saturday is the busy day</CardTitle><CardDescription>Orders {range === "week" ? "per day, this week" : "per week, this month"}</CardDescription></div>
+                <div><CardTitle><h2>Saturday is the busy day</h2></CardTitle><CardDescription>Orders {range === "week" ? "per day, this week" : "per week, this month"}</CardDescription></div>
                 <ToggleGroup type="single" variant="outline" value={range} onValueChange={(v) => v && setRange(v)} aria-label="Range"><ToggleGroupItem value="week">Week</ToggleGroupItem><ToggleGroupItem value="month">Month</ToggleGroupItem></ToggleGroup>
               </CardHeader>
               <CardContent><ChartContainer config={{ orders: { label: "Orders", color: "var(--chart-2)" } }} className="aspect-auto h-64 w-full"><BarChart data={range === "week" ? WEEK : MONTH} xKey="day" label="Orders" annotations={[{ at: "max", text: "a record!", pen: "blue" }]} /><ChartTooltip content={<ChartTooltipContent hideLabel={false} />} /></ChartContainer></CardContent>
@@ -61,7 +61,7 @@ export default function Dashboard() {
           </div>
           <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[1.7fr_1fr]">
             <Card tilt={false} data-density="compact">
-              <CardHeader><CardTitle>Latest orders</CardTitle></CardHeader>
+              <CardHeader><CardTitle><h2>Latest orders</h2></CardTitle></CardHeader>
               <CardContent><Table><TableHeader><TableRow><TableHead>No.</TableHead><TableHead>Customer</TableHead><TableHead className="hidden sm:table-cell">Item</TableHead><TableHead>Status</TableHead><TableHead className="text-end">Total</TableHead><TableHead><span className="sr-only">Actions</span></TableHead></TableRow></TableHeader>
                 <TableBody>{ORDERS.map(([no, who, item, status, total]) => <TableRow key={no}><TableCell className="ll-num">{no}</TableCell><TableCell>{who}</TableCell><TableCell className="hidden sm:table-cell">{item}</TableCell><TableCell><Badge variant={status === "Refunded" ? "destructive" : status === "Paid" ? "secondary" : "outline"}>{status}</Badge></TableCell><TableCell className="ll-num text-end">{total}</TableCell>
                   <TableCell><DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={`Actions for order ${no}`}><Icon name="ellipsis" /></Button></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuItem><Icon name="eye" />Open</DropdownMenuItem><DropdownMenuItem><Icon name="receipt" />Print receipt</DropdownMenuItem><DropdownMenuSeparator /><DropdownMenuItem variant="destructive"><Icon name="trash" />Delete</DropdownMenuItem></DropdownMenuContent></DropdownMenu></TableCell></TableRow>)}</TableBody></Table></CardContent>

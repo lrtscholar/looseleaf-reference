@@ -4,17 +4,11 @@ A board with a spring clip holding a sheet of paper. The board is one drawn shee
 
 ![Clipboard examples](../screens/components/clipboard.jpg)
 
-**Keep this detail.** The chrome clip is drawn over the sheet it holds, and board, sheet and clip turn together.
+## Must know
 
-## In an app
-
-- **Use it for:** Checklists, sign-in sheets, forms done on site, daily tasks, inspections.
-- **Not for:** A page's main column; more than one large one per view.
-- **Goes with:** checkbox, field, paper, page
-
-## How it behaves
-
-## Code
+- **Set:** `tone`; `stock`, `rules` on `ClipboardPaper`
+- **Watch:** At most 28rem wide
+- **Keep:** The chrome clip is drawn over the sheet it holds, and board, sheet and clip turn together.
 
 ```tsx
 import { Clipboard, ClipboardPaper } from "@/components/ui/clipboard"
@@ -26,6 +20,16 @@ import { Clipboard, ClipboardPaper } from "@/components/ui/clipboard"
   </ClipboardPaper>
 </Clipboard>
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Checklists, sign-in sheets, forms done on site, daily tasks, inspections.
+- **Not for:** A page's main column; more than one large one per view.
+- **Goes with:** checkbox, field, paper, page
+
+## How it behaves
 
 Source: [`original/src/components/ui/clipboard.tsx`](../original/src/components/ui/clipboard.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/clipboard.json`
 

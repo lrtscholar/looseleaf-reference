@@ -4,7 +4,23 @@ A month on planner paper. The grid is ruled by hand, the day you chose is circle
 
 ![Calendar examples](../screens/components/calendar.jpg)
 
-**Keep this detail.** Days you cannot pick are hatched out in pencil, so past days read as crossed off up to today; today carries only a blue felt underline; the chosen day is circled in marker; a range is one highlighter swipe per week. Four marks, no color fills.
+## Must know
+
+- **Set:** `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }}`
+- **Watch:** No hatching without `disabled`. No paper of its own: put it in a Card
+- **Keep:** Days you cannot pick are hatched out in pencil, so past days read as crossed off up to today; today carries only a blue felt underline; the chosen day is circled in marker; a range is one highlighter swipe per week. Four marks, no color fills.
+
+```tsx
+import * as React from "react"
+import { Calendar } from "@/components/ui/calendar"
+
+export function Example() {
+  const [date, setDate] = React.useState<Date | undefined>(new Date())
+  return <Calendar mode="single" selected={date} onSelect={setDate} sheet />
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -37,18 +53,6 @@ Use in apps: bookings, habit trackers, due dates, attendance (hatch what is over
 
 ![Day marks](../screens/interactions/calendar-past-days.jpg)
 ![States](../screens/interactions/calendar-states.jpg)
-
-## Code
-
-```tsx
-import * as React from "react"
-import { Calendar } from "@/components/ui/calendar"
-
-export function Example() {
-  const [date, setDate] = React.useState<Date | undefined>(new Date())
-  return <Calendar mode="single" selected={date} onSelect={setDate} sheet />
-}
-```
 
 Source: [`original/src/components/ui/calendar.tsx`](../original/src/components/ui/calendar.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/calendar.json`
 

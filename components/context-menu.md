@@ -8,23 +8,11 @@ Open:
 
 ![Context Menu open](../screens/open/context-menu.jpg)
 
-**Keep this detail.** It pops from the pointer, and a destructive row hatches in red pencil rather than turning red.
+## Must know
 
-## In an app
-
-- **Use it for:** Rows, files, canvas items, on desktop. Repeat each action somewhere visible.
-- **Not for:** The only home of an action; phones without a visible alternative.
-- **Goes with:** item, table, dropdown-menu
-
-## How it behaves
-
-- The menu is a slip of paper that **pops from the click point**: scale .7 and -6deg, up to 1.08, then flat (180 ms).
-- Rows highlight in yellow. Ticks inside the menu wipe in after it opens (300 ms). Destructive rows are red pencil, unavailable ones light gray.
-- Long press opens it on touch.
-
-![Open](../screens/interactions/context-menu-open.jpg)
-
-## Code
+- **Set:** Same parts as a dropdown menu; `variant="destructive"`
+- **Watch:** Always offer the same actions behind a visible button
+- **Keep:** It pops from the pointer, and a destructive row hatches in red pencil rather than turning red.
 
 ```tsx
 import {
@@ -52,6 +40,22 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Rows, files, canvas items, on desktop. Repeat each action somewhere visible.
+- **Not for:** The only home of an action; phones without a visible alternative.
+- **Goes with:** item, table, dropdown-menu
+
+## How it behaves
+
+- The menu is a slip of paper that **pops from the click point**: scale .7 and -6deg, up to 1.08, then flat (180 ms).
+- Rows highlight in yellow. Ticks inside the menu wipe in after it opens (300 ms). Destructive rows are red pencil, unavailable ones light gray.
+- Long press opens it on touch.
+
+![Open](../screens/interactions/context-menu-open.jpg)
 
 Source: [`original/src/components/ui/context-menu.tsx`](../original/src/components/ui/context-menu.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/context-menu.json`
 

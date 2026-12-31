@@ -4,7 +4,28 @@ A button that is a rubber stamp: a wooden knob on an inked die, in the color of 
 
 ![Stamp button examples](../screens/components/stamp-button.jpg)
 
-**Keep this detail.** A rubber stamp with a wooden knob; press it and the impression lands on the page with a thump.
+## Must know
+
+- **Set:** `text`, `ink`, `onStamp`, `place`
+- **Watch:** Works inside a `StampSurface`
+- **Keep:** A rubber stamp with a wooden knob; press it and the impression lands on the page with a thump.
+
+```tsx
+import { StampButton, StampSurface } from "@/components/ui/stamp-button"
+
+export function Example() {
+  return (
+    <StampSurface className="relative w-96 p-6">
+      <h3>Invoice 2026-031</h3>
+      <StampButton stamp="stamp-approved" onStamp={() => approve()}>
+        Approve
+      </StampButton>
+    </StampSurface>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -23,23 +44,6 @@ A button that is a rubber stamp: a wooden knob on an inked die, in the color of 
 Drawn states: rest, hover, pressed, focus, disabled. They switch by CSS, so never rebuild them with background colors.
 
 Timings used: press 90 ms, pop 180 ms.
-
-## Code
-
-```tsx
-import { StampButton, StampSurface } from "@/components/ui/stamp-button"
-
-export function Example() {
-  return (
-    <StampSurface className="relative w-96 p-6">
-      <h3>Invoice 2026-031</h3>
-      <StampButton stamp="stamp-approved" onStamp={() => approve()}>
-        Approve
-      </StampButton>
-    </StampSurface>
-  )
-}
-```
 
 Source: [`original/src/components/ui/stamp-button.tsx`](../original/src/components/ui/stamp-button.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/stamp-button.json`
 

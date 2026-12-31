@@ -4,24 +4,11 @@ A small mark that sits next to a word: a marker stamp, a highlighter swipe, a re
 
 ![Badge examples](../screens/components/badge.jpg)
 
-**Keep this detail.** A count can be written as tally marks. The warning badge is hatched, and the outline badge is a circled word.
+## Must know
 
-## In an app
-
-- **Use it for:** Status words, counts on tabs and rows, categories, "New".
-- **Not for:** Buttons or filters (toggle); long phrases.
-- **Goes with:** table, item, tabs, card
-
-## How it behaves
-
-- Badges that are links react like tiny buttons: a drop line below, or a yellow wash for the outlined one. Link badges get a **thicker pen underline**.
-- Badges that are not links do nothing.
-
-![Hover](../screens/interactions/badge-hover.jpg)
-
-Drawn states: rest, hover, focus. They switch by CSS, so never rebuild them with background colors.
-
-## Code
+- **Set:** `variant`, `tone`, `count`, `tally`
+- **Watch:** Status that changes; use `Stamp` for final ones
+- **Keep:** A count can be written as tally marks. The warning badge is hatched, and the outline badge is a circled word.
 
 ```tsx
 import { Badge } from "@/components/ui/badge"
@@ -46,6 +33,23 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Status words, counts on tabs and rows, categories, "New".
+- **Not for:** Buttons or filters (toggle); long phrases.
+- **Goes with:** table, item, tabs, card
+
+## How it behaves
+
+- Badges that are links react like tiny buttons: a drop line below, or a yellow wash for the outlined one. Link badges get a **thicker pen underline**.
+- Badges that are not links do nothing.
+
+![Hover](../screens/interactions/badge-hover.jpg)
+
+Drawn states: rest, hover, focus. They switch by CSS, so never rebuild them with background colors.
 
 Source: [`original/src/components/ui/badge.tsx`](../original/src/components/ui/badge.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/badge.json`
 

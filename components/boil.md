@@ -4,20 +4,11 @@ Makes drawn things shiver the way hand-animated line drawings do. About six time
 
 ![Boil examples](../screens/components/boil.jpg)
 
-**Keep this detail.** The drawing shivers about six times a second between redrawn frames, as hand animation does, while its words stay still.
+## Must know
 
-## In an app
-
-- **Use it for:** One live thing: the doodle on a waiting screen, a playful call to action, a mascot.
-- **Not for:** Text, tables, forms, or more than one or two things per view.
-- **Goes with:** doodle, mascot, sticker, empty
-
-## How it behaves
-
-- Doodles **tremble** between three drawings (480 ms, in 3 steps, no easing), like hand-drawn animation.
-- Use it on one or two decorations at a time. Reduced motion stops it.
-
-## Code
+- **Set:** `active`, `fps`
+- **Watch:** One per screen at most
+- **Keep:** The drawing shivers about six times a second between redrawn frames, as hand animation does, while its words stay still.
 
 ```tsx
 import { Boil } from "@/components/ui/boil"
@@ -31,6 +22,19 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** One live thing: the doodle on a waiting screen, a playful call to action, a mascot.
+- **Not for:** Text, tables, forms, or more than one or two things per view.
+- **Goes with:** doodle, mascot, sticker, empty
+
+## How it behaves
+
+- Doodles **tremble** between three drawings (480 ms, in 3 steps, no easing), like hand-drawn animation.
+- Use it on one or two decorations at a time. Reduced motion stops it.
 
 Source: [`original/src/components/ui/boil.tsx`](../original/src/components/ui/boil.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/boil.json`
 

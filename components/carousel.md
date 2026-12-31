@@ -4,27 +4,11 @@ Embla's smooth, swipeable scroller with paper furniture: hand-drawn arrows outsi
 
 ![Carousel examples](../screens/components/carousel.jpg)
 
-**Keep this detail.** The position indicator is a tally: a stroke per slide, every fifth struck across, the current one in blue felt. Arrows go dashed at the ends.
+## Must know
 
-## In an app
-
-- **Use it for:** Photos, onboarding slides, a deck of cards, featured items.
-- **Not for:** Anything a person must compare side by side; hiding key actions on slide 3.
-- **Goes with:** polaroid, card, aspect-ratio, sticky-note
-
-## How it behaves
-
-- **Pagination can be tally marks**: four strokes and a slash make five. The current slide's stroke is a bold blue pen mark, the rest thin pencil. Hovering a stroke puts a dab of yellow behind it.
-- Arrows are square white buttons (yellow on hover, dashed when there is no more).
-- The autoplay button swaps "Pause" and "Play", and its yellow swipe re-wipes when the label changes.
-
-**Bug in the original, worth fixing in a copy:** the arrows are centered with `-translate-y-1/2`, and the button's press state sets its own translate, so while the mouse is down the arrow **jumps about 17 px down** and springs back. Center them with `inset-y-0 my-auto` instead.
-
-![Tally pagination](../screens/interactions/carousel-tally.jpg)
-
-Drawn states: rest, hover, checked, focus. They switch by CSS, so never rebuild them with background colors.
-
-## Code
+- **Set:** `opts`, `orientation`
+- **Watch:** Arrows jump about 17 px when pressed (bug in the original). Slides are counted in tallies
+- **Keep:** The position indicator is a tally: a stroke per slide, every fifth struck across, the current one in blue felt. Arrows go dashed at the ends.
 
 ```tsx
 import { Card, CardContent } from "@/components/ui/card"
@@ -51,6 +35,26 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Photos, onboarding slides, a deck of cards, featured items.
+- **Not for:** Anything a person must compare side by side; hiding key actions on slide 3.
+- **Goes with:** polaroid, card, aspect-ratio, sticky-note
+
+## How it behaves
+
+- **Pagination can be tally marks**: four strokes and a slash make five. The current slide's stroke is a bold blue pen mark, the rest thin pencil. Hovering a stroke puts a dab of yellow behind it.
+- Arrows are square white buttons (yellow on hover, dashed when there is no more).
+- The autoplay button swaps "Pause" and "Play", and its yellow swipe re-wipes when the label changes.
+
+**Bug in the original, worth fixing in a copy:** the arrows are centered with `-translate-y-1/2`, and the button's press state sets its own translate, so while the mouse is down the arrow **jumps about 17 px down** and springs back. Center them with `inset-y-0 my-auto` instead.
+
+![Tally pagination](../screens/interactions/carousel-tally.jpg)
+
+Drawn states: rest, hover, checked, focus. They switch by CSS, so never rebuild them with background colors.
 
 Source: [`original/src/components/ui/carousel.tsx`](../original/src/components/ui/carousel.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/carousel.json`
 

@@ -4,7 +4,23 @@ A square of colored paper with a gum band, turned a little more than a page. Fiv
 
 ![Sticky note examples](../screens/components/sticky-note.jpg)
 
-**Keep this detail.** Color carries meaning by its first word. Done gets a green felt tick and a strike. Curl one corner; pin what is in progress.
+## Must know
+
+- **Set:** `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"`
+- **Watch:** Not `tone`. Title is a div. Fills its column: give it a width
+- **Keep:** Color carries meaning by its first word. Done gets a green felt tick and a strike. Curl one corner; pin what is in progress.
+
+```tsx
+import { StickyNote, StickyNoteContent, StickyNoteFooter, StickyNoteTitle } from "@/components/ui/sticky-note"
+
+<StickyNote color="pink" curl fastener="pin" done={done} onDoneChange={setDone}>
+  <StickyNoteTitle>urgent</StickyNoteTitle>
+  <StickyNoteContent>call mum before six</StickyNoteContent>
+  <StickyNoteFooter>from Ada</StickyNoteFooter>
+</StickyNote>
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -21,18 +37,6 @@ A square of colored paper with a gum band, turned a little more than a page. Fiv
 ![Notes](../screens/interactions/sticky-note-done.jpg)
 
 Drawn states: rest, checked. They switch by CSS, so never rebuild them with background colors.
-
-## Code
-
-```tsx
-import { StickyNote, StickyNoteContent, StickyNoteFooter, StickyNoteTitle } from "@/components/ui/sticky-note"
-
-<StickyNote color="pink" curl fastener="pin" done={done} onDoneChange={setDone}>
-  <StickyNoteTitle>urgent</StickyNoteTitle>
-  <StickyNoteContent>call mum before six</StickyNoteContent>
-  <StickyNoteFooter>from Ada</StickyNoteFooter>
-</StickyNote>
-```
 
 Source: [`original/src/components/ui/sticky-note.tsx`](../original/src/components/ui/sticky-note.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/sticky-note.json`
 

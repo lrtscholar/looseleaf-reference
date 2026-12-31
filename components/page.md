@@ -4,20 +4,11 @@ The app's main paper column: a sheet on the desk with a header, content and a fo
 
 ![Page examples](../screens/components/page.jpg)
 
-**Keep this detail.** Punched holes show the desk through them, with gummed rings. Pick one binding detail: holes, torn top, tape or a coffee ring.
+## Must know
 
-## In an app
-
-- **Use it for:** The main column of an app, article, settings, reports. One per screen.
-- **Not for:** Small widgets (card).
-- **Goes with:** desk, typography, separator, tape
-
-## How it behaves
-
-- Loose-leaf paper: punched holes on the left, optional margin rule, page number written at the bottom.
-- Its checklists behave like `checkbox`; unticking fades quickly, ticking draws.
-
-## Code
+- **Set:** `width`: sm (32rem), md, lg, xl, full; `holes="start"`, `tape`, `torn`, `stain`
+- **Watch:** `PageTitle as` sets the heading level, `h1` by default. Content stretches buttons: `className="w-fit"`
+- **Keep:** Punched holes show the desk through them, with gummed rings. Pick one binding detail: holes, torn top, tape or a coffee ring.
 
 ```tsx
 import { Page, PageContent, PageDescription, PageFooter, PageHeader, PageTitle } from "@/components/ui/page"
@@ -37,6 +28,19 @@ export function Example() {
 
 <Page torn stock="slip" width="sm"><PageTitle underline="highlight">Order pad</PageTitle>…</Page>
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** The main column of an app, article, settings, reports. One per screen.
+- **Not for:** Small widgets (card).
+- **Goes with:** desk, typography, separator, tape
+
+## How it behaves
+
+- Loose-leaf paper: punched holes on the left, optional margin rule, page number written at the bottom.
+- Its checklists behave like `checkbox`; unticking fades quickly, ticking draws.
 
 Source: [`original/src/components/ui/page.tsx`](../original/src/components/ui/page.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/page.json`
 

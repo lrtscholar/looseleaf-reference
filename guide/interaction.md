@@ -66,7 +66,7 @@ Ready classes: `animate-soak`, `animate-drop`, `animate-pop`, `animate-sheet-dro
 
 ## Sequences that feel right
 
-- **Tick a task:** box fills (90), tick draws (300), pencil strikes the words (about 300, after a 260 ms delay), text turns graphite, the count changes. If it was the last one, confetti leaves from that row.
+- **Tick a task:** box fills (90), tick draws (300), pencil strikes the words (about 300, after a 260 ms delay), text turns graphite, the count changes. If it was the last one, confetti leaves from that row: `onCheckedChange={(c, row) => c && isLast && confetti({ origin: row })}`.
 - **Save a form:** the button shows a scribbling spinner in place, a slip is tossed in from the corner, the page does not jump. On an error, focus goes to the first red field.
 - **Delete:** the dialog with hazard tape, then a toast with Undo. Prefer Undo to a question when it can be undone.
 - **Open a record on a phone:** the row is highlighted, the new sheet slides in, the back arrow returns to the same scroll position.

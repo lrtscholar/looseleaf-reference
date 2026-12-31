@@ -4,15 +4,11 @@ The surface everything else lies on: sage bookcloth under a lamp (linen weave, m
 
 ![Desk examples](../screens/components/desk.jpg)
 
-**Keep this detail.** Linen weave, a lamp at the upper left and a few things lying about: paper clip, pencil, ruler, pins. They hide on phones. Two objects are plenty.
+## Must know
 
-## In an app
-
-- **Use it for:** The app background, once, at the root.
-- **Not for:** Text blocks set straight on it (headings only); nesting desks.
-- **Goes with:** page, card, paper, sticky-note
-
-## Code
+- **Set:** `objects={["clips"]}`, `as="main"`
+- **Watch:** One, at the root. Only headings may stand on it
+- **Keep:** Linen weave, a lamp at the upper left and a few things lying about: paper clip, pencil, ruler, pins. They hide on phones. Two objects are plenty.
 
 ```tsx
 import { Desk } from "@/components/ui/desk"
@@ -28,6 +24,14 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** The app background, once, at the root.
+- **Not for:** Text blocks set straight on it (headings only); nesting desks.
+- **Goes with:** page, card, paper, sticky-note
 
 Source: [`original/src/components/ui/desk.tsx`](../original/src/components/ui/desk.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/desk.json`
 

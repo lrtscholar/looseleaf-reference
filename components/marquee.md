@@ -4,22 +4,11 @@ A ticker written on a strip of washi tape. The text runs along it, fades at the 
 
 ![Marquee examples](../screens/components/marquee.jpg)
 
-**Keep this detail.** The text runs on a strip of washi. Two strips in opposite directions are the logo-wall look.
+## Must know
 
-## In an app
-
-- **Use it for:** Customer names, announcements, a menu of the day.
-- **Not for:** Anything people must read or click fast.
-- **Goes with:** tape, ribbon, sticker
-
-## How it behaves
-
-- The strip is **washi tape** with words on it, and they fade out at both ends.
-- It stops while the pointer is on it, and there is always a visible pause button.
-
-![Tape](../screens/interactions/marquee-pause.jpg)
-
-## Code
+- **Set:** `speed`, `tape`, `controls`
+- **Watch:** One per page, and never for something people must read
+- **Keep:** The text runs on a strip of washi. Two strips in opposite directions are the logo-wall look.
 
 ```tsx
 import { Marquee, MarqueeItem } from "@/components/ui/marquee"
@@ -33,6 +22,21 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Customer names, announcements, a menu of the day.
+- **Not for:** Anything people must read or click fast.
+- **Goes with:** tape, ribbon, sticker
+
+## How it behaves
+
+- The strip is **washi tape** with words on it, and they fade out at both ends.
+- It stops while the pointer is on it, and there is always a visible pause button.
+
+![Tape](../screens/interactions/marquee-pause.jpg)
 
 Source: [`original/src/components/ui/marquee.tsx`](../original/src/components/ui/marquee.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/marquee.json`
 

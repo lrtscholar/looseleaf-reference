@@ -4,15 +4,11 @@ Stubby, the pencil stub who does the drawing. He waves in welcomes, thinks in em
 
 ![Mascot examples](../screens/components/mascot.jpg)
 
-**Keep this detail.** Stubby peeks over a sheet's top edge. His mood is his face and one doodle beside him.
+## Must know
 
-## In an app
-
-- **Use it for:** Welcome, empty, loading, error, success.
-- **Not for:** Data screens, every page, serious news.
-- **Goes with:** empty, bubble, boil, card
-
-## Code
+- **Set:** `pose`: wave, search, sleep, celebrate, shrug, unplug, peek...; `size`
+- **Watch:** One per screen
+- **Keep:** Stubby peeks over a sheet's top edge. His mood is his face and one doodle beside him.
 
 ```tsx
 import { Mascot } from "@/components/ui/mascot"
@@ -21,6 +17,14 @@ export function Example() {
   return <Mascot pose="wave" size={96} />
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Welcome, empty, loading, error, success.
+- **Not for:** Data screens, every page, serious news.
+- **Goes with:** empty, bubble, boil, card
 
 Source: [`original/src/components/ui/mascot.tsx`](../original/src/components/ui/mascot.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/mascot.json`
 

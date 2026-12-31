@@ -4,7 +4,21 @@ A bar somebody hatched in pencil and is coloring in with a marker. The marker is
 
 ![Progress examples](../screens/components/progress.jpg)
 
-**Keep this detail.** Pencil hatch being colored in by marker; with no value a scribble slides across. Change tone by meaning: marker, highlighter, green, red.
+## Must know
+
+- **Set:** `value`, `tone` (marker, hi, green, blue), `size`
+- **Watch:** Default is terracotta: pick another beside a terracotta button. Needs `aria-label`
+- **Keep:** Pencil hatch being colored in by marker; with no value a scribble slides across. Change tone by meaning: marker, highlighter, green, red.
+
+```tsx
+import { Progress } from "@/components/ui/progress"
+
+export function Example() {
+  return <Progress value={66} className="w-[60%]" aria-label="Chapter progress" />
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -21,16 +35,6 @@ A bar somebody hatched in pencil and is coloring in with a marker. The marker is
 ![Running](../screens/interactions/progress-run.jpg)
 
 Timings used: sheet 300 ms.
-
-## Code
-
-```tsx
-import { Progress } from "@/components/ui/progress"
-
-export function Example() {
-  return <Progress value={66} className="w-[60%]" aria-label="Chapter progress" />
-}
-```
 
 Source: [`original/src/components/ui/progress.tsx`](../original/src/components/ui/progress.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/progress.json`
 

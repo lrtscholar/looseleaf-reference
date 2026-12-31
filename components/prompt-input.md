@@ -4,26 +4,10 @@ The composer of a chat: a napkin strip with a writing line, an auto-growing text
 
 ![Prompt input examples](../screens/components/prompt-input.jpg)
 
-**Keep this detail.** The send button is a paper plane that flies off as the message goes, and turns to stop while a reply streams.
+## Must know
 
-## In an app
-
-- **Use it for:** AI chat, comments, quick capture.
-- **Not for:** Long documents.
-- **Goes with:** message-scroller, attachment, typing-indicator
-
-## How it behaves
-
-- The composer is a strip of **torn-edge paper**. There is no box around the text: a single pencil rule sits below it.
-- **Focus**: that rule becomes a thick blue line. The outer paper does not get a loop.
-- **Typing**: Send goes from dashed to solid terracotta.
-- **Send** (Enter): the drawn **paper plane flies off** up and to the right, its box stays empty and dashed for a moment, then the plane returns (900 ms, `ll-plane`). The text is cleared at once and focus stays.
-
-![Sending](../screens/interactions/prompt-input-send.jpg)
-
-Drawn states: rest, focus, disabled. They switch by CSS, so never rebuild them with background colors.
-
-## Code
+- **Set:** `onSubmit(value)`, `status`: ready, submitted, streaming, error; `onStop`
+- **Keep:** The send button is a paper plane that flies off as the message goes, and turns to stop while a reply streams.
 
 ```tsx
 import { Icon } from "@/components/ui/icon"
@@ -53,6 +37,25 @@ export function Composer({ send, stop, status }: { send: (text: string) => void;
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** AI chat, comments, quick capture.
+- **Not for:** Long documents.
+- **Goes with:** message-scroller, attachment, typing-indicator
+
+## How it behaves
+
+- The composer is a strip of **torn-edge paper**. There is no box around the text: a single pencil rule sits below it.
+- **Focus**: that rule becomes a thick blue line. The outer paper does not get a loop.
+- **Typing**: Send goes from dashed to solid terracotta.
+- **Send** (Enter): the drawn **paper plane flies off** up and to the right, its box stays empty and dashed for a moment, then the plane returns (900 ms, `ll-plane`). The text is cleared at once and focus stays.
+
+![Sending](../screens/interactions/prompt-input-send.jpg)
+
+Drawn states: rest, focus, disabled. They switch by CSS, so never rebuild them with background colors.
 
 Source: [`original/src/components/ui/prompt-input.tsx`](../original/src/components/ui/prompt-input.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/prompt-input.json`
 

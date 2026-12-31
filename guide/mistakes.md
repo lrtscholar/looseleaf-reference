@@ -22,7 +22,7 @@
 | Circle touches the word beside it | The loop bleeds about 8 px past its text | `ms-3 me-3` on `Circled` |
 | Fewer refunds shown in red | Down treated as bad | Color by welcome or unwelcome, not by direction |
 | Toast is painted over by the page | `Toaster` mounted inside a sheet; each sheet is its own stacking group | Mount it once at the app root, beside the desk |
-| Button stretches to the full width | `PageContent` and `Card` stack their children | `className="w-fit"`, or put it in a `flex` row |
+| Button stretches to the full width | `PageContent`, `Card` and `Notebook` stack their children | `className="w-fit"`, or put it in a `flex` row |
 | A mark never draws itself | `animate` is off by default | Add `animate` |
 | Search results run off the sheet | The original's Ctrl K dialog lets long text widen its list | `min-w-0` on the list and its rows |
 | Carousel arrows jump on press | Bug in the original, about 17 px | Keep the arrows' own position classes on a wrapper, or check yours by pressing them |
@@ -30,6 +30,10 @@
 | `sidebar-07` folded to icons does not mark the current page | Original behavior | Keep `isActive` visible on the icon with a highlighter swipe, and give every folded item an icon |
 | `cta-01` ticket button crosses the perforation on a phone | Two buttons side by side | Stack them below `sm` |
 | `landing-hero-01` header button leaves the sheet near 780 px | Too many items at tablet width | Move links into a `Sheet` below `lg` |
+| Words sit at the top of a `NativeSelect` | New Chromium lays selects out as flex | Import `looseleaf-fixes.css` |
+| A mark is missing in a screenshot | It was still drawing | Wait 2 seconds; leave `animate` off a count people need at once |
+| Confetti bursts from the wrong place | No origin given | `confetti({ origin: element })` |
+| A ticket sits to one side | It stops at 32rem | `mx-auto`, or `max-w-none` |
 | Stamp covers the words | Placed without looking | Give the sheet extra bottom padding and cross the edge, not the text |
 
 ## Common wrong guesses about props

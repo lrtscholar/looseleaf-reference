@@ -4,7 +4,30 @@ Index-divider tabs: the active one is lifted and filled with highlighter, and th
 
 ![Tabs examples](../screens/components/tabs.jpg)
 
-**Keep this detail.** The active divider is lifted and yellow, and the pencil baseline breaks under it. `line` gives a blue felt underline; vertical gives binder tabs.
+## Must know
+
+- **Set:** `defaultValue`; `variant="line"` on the list
+- **Watch:** Tab and page are one sheet: put the list right above a Card, or use `line` when the content is several cards on the desk
+- **Keep:** The active divider is lifted and yellow, and the pencil baseline breaks under it. `line` gives a blue felt underline; vertical gives binder tabs.
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+
+export function Example() {
+  return (
+    <Tabs defaultValue="account" className="w-[400px]">
+      <TabsList>
+        <TabsTrigger value="account">Account</TabsTrigger>
+        <TabsTrigger value="password">Password</TabsTrigger>
+      </TabsList>
+      <TabsContent value="account">Make changes to your account here.</TabsContent>
+      <TabsContent value="password">Change your password here.</TabsContent>
+    </Tabs>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -26,25 +49,6 @@ Checklist flourish on the home page: ticking an item fills the box with terracot
 Drawn states: rest, hover, checked, focus, disabled. They switch by CSS, so never rebuild them with background colors.
 
 Timings used: hover 120 ms, fade 150 ms, sheet 300 ms.
-
-## Code
-
-```tsx
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-
-export function Example() {
-  return (
-    <Tabs defaultValue="account" className="w-[400px]">
-      <TabsList>
-        <TabsTrigger value="account">Account</TabsTrigger>
-        <TabsTrigger value="password">Password</TabsTrigger>
-      </TabsList>
-      <TabsContent value="account">Make changes to your account here.</TabsContent>
-      <TabsContent value="password">Change your password here.</TabsContent>
-    </Tabs>
-  )
-}
-```
 
 Source: [`original/src/components/ui/tabs.tsx`](../original/src/components/ui/tabs.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/tabs.json`
 

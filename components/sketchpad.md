@@ -4,7 +4,20 @@ A real drawing surface. Pointer, touch, pen pressure or the keyboard put strokes
 
 ![Sketchpad examples](../screens/components/sketchpad.jpg)
 
-**Keep this detail.** What people draw comes from the same pen as the interface, so it belongs.
+## Must know
+
+- **Set:** `tools`, `width`, `height`; `paper` on the canvas
+- **Keep:** What people draw comes from the same pen as the interface, so it belongs.
+
+```tsx
+import { Sketchpad } from "@/components/ui/sketchpad"
+
+export function Example() {
+  return <Sketchpad className="max-w-2xl" onValueChange={(strokes) => save(JSON.stringify(strokes))} />
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -24,16 +37,6 @@ A real drawing surface. Pointer, touch, pen pressure or the keyboard put strokes
 Drawn states: rest, hover, checked, focus. They switch by CSS, so never rebuild them with background colors.
 
 Timings used: press 90 ms.
-
-## Code
-
-```tsx
-import { Sketchpad } from "@/components/ui/sketchpad"
-
-export function Example() {
-  return <Sketchpad className="max-w-2xl" onValueChange={(strokes) => save(JSON.stringify(strokes))} />
-}
-```
 
 Source: [`original/src/components/ui/sketchpad.tsx`](../original/src/components/ui/sketchpad.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/sketchpad.json`
 

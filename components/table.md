@@ -4,25 +4,11 @@ Rows and columns on a ruled page. Every rule is a pencil pull drawn once by the 
 
 ![Table examples](../screens/components/table.jpg)
 
-**Keep this detail.** Headings are blue over an accountant's double rule; a selected row is one highlighter swipe; numbers align right in tabular figures.
+## Must know
 
-## In an app
-
-- **Use it for:** Records to compare, invoices, admin lists.
-- **Not for:** Under four rows of simple facts (item); phones with many columns.
-- **Goes with:** badge, pagination, checkbox, dropdown-menu
-
-## How it behaves
-
-- Rows are divided by pencil lines; the header has a double line and blue names.
-- **Hover** lays a faint yellow over the row, slightly wider than the table. **Picking** a row makes it solid marker yellow.
-- Status is a colored word (green Paid, red Overdue), with no pill around it.
-- **Sorting** highlights that header and swaps its double chevron for one arrow. Picked rows keep their marker when they move.
-- "Select all" shows a drawn dash when only some rows are picked, and a tick when all are.
-
-![Rows](../screens/interactions/table-rows.jpg)
-
-## Code
+- **Set:** `sticky`; `data-state="selected"` on a row
+- **Watch:** Put it in `grid-cols-1` or `min-w-0` or it widens the page. `tilt={false}` on its sheet
+- **Keep:** Headings are blue over an accountant's double rule; a selected row is one highlighter swipe; numbers align right in tabular figures.
 
 ```tsx
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -47,6 +33,24 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Records to compare, invoices, admin lists.
+- **Not for:** Under four rows of simple facts (item); phones with many columns.
+- **Goes with:** badge, pagination, checkbox, dropdown-menu
+
+## How it behaves
+
+- Rows are divided by pencil lines; the header has a double line and blue names.
+- **Hover** lays a faint yellow over the row, slightly wider than the table. **Picking** a row makes it solid marker yellow.
+- Status is a colored word (green Paid, red Overdue), with no pill around it.
+- **Sorting** highlights that header and swaps its double chevron for one arrow. Picked rows keep their marker when they move.
+- "Select all" shows a drawn dash when only some rows are picked, and a tick when all are.
+
+![Rows](../screens/interactions/table-rows.jpg)
 
 Source: [`original/src/components/ui/table.tsx`](../original/src/components/ui/table.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/table.json`
 

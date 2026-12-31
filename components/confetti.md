@@ -4,24 +4,11 @@ Paper confetti for the small victories. Strips, punched dots, stars, triangles, 
 
 ![Confetti examples](../screens/components/confetti.jpg)
 
-**Keep this detail.** Scraps are punched dots, strips, stars and torn paper from the ink engine. Fire it from the thing that was finished.
+## Must know
 
-## In an app
-
-- **Use it for:** A finished list, first sale, goal reached, streak day.
-- **Not for:** Routine saves; more than one burst per event.
-- **Goes with:** checkbox, sonner, stamp, seal
-
-## How it behaves
-
-- Cut-paper scraps: rectangles, dots, triangles, curls and stars in the sticker colors, each with a shaded underside so it reads as paper.
-- **Burst** leaves the top of the button in a tight cone and fans out. **Ring** starts all around the edge and flies in every direction. One throw lasts 2.6 s and scraps fall with gravity over the whole page.
-- It never blocks clicks, and it does not run under reduced motion.
-- The best use on the site: it fires when the *last* box of a checklist is ticked, not on every tick.
-
-![Burst and ring](../screens/interactions/confetti-burst.jpg)
-
-## Code
+- **Set:** `ConfettiTrigger`, or call `confetti({ origin: element })`
+- **Watch:** Once per achievement. Pass the row or button as `origin`, or it bursts from the wrong place
+- **Keep:** Scraps are punched dots, strips, stars and torn paper from the ink engine. Fire it from the thing that was finished.
 
 ```tsx
 import { ConfettiTrigger, confetti } from "@/components/ui/confetti"
@@ -39,6 +26,23 @@ export function FromAHandler() {
   return <Button onClick={(event) => confetti({ origin: event.currentTarget, count: 120 })}>Celebrate</Button>
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** A finished list, first sale, goal reached, streak day.
+- **Not for:** Routine saves; more than one burst per event.
+- **Goes with:** checkbox, sonner, stamp, seal
+
+## How it behaves
+
+- Cut-paper scraps: rectangles, dots, triangles, curls and stars in the sticker colors, each with a shaded underside so it reads as paper.
+- **Burst** leaves the top of the button in a tight cone and fans out. **Ring** starts all around the edge and flies in every direction. One throw lasts 2.6 s and scraps fall with gravity over the whole page.
+- It never blocks clicks, and it does not run under reduced motion.
+- The best use on the site: it fires when the *last* box of a checklist is ticked, not on every tick.
+
+![Burst and ring](../screens/interactions/confetti-burst.jpg)
 
 Source: [`original/src/components/ui/confetti.tsx`](../original/src/components/ui/confetti.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/confetti.json`
 

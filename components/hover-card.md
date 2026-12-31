@@ -8,24 +8,11 @@ Open:
 
 ![Hover Card open](../screens/open/hover-card.jpg)
 
-**Keep this detail.** It is a small tilted polaroid with handwriting in the foot.
+## Must know
 
-## In an app
-
-- **Use it for:** A person, a link, a citation preview on desktop.
-- **Not for:** Anything only reachable by hover.
-- **Goes with:** avatar, polaroid, badge
-
-## How it behaves
-
-- The link's pen underline gets thicker while the card is open, so you can see what the card belongs to.
-- The card is a small sheet that drops in below after a short wait.
-
-![Open](../screens/interactions/hover-card-open.jpg)
-
-Timings used: pop 180 ms.
-
-## Code
+- **Set:** `HoverCardTrigger asChild`
+- **Watch:** Never the only way to reach something: touch has no hover
+- **Keep:** It is a small tilted polaroid with handwriting in the foot.
 
 ```tsx
 import { HoverCard, HoverCardCaption, HoverCardContent, HoverCardMedia, HoverCardTrigger } from "@/components/ui/hover-card"
@@ -51,6 +38,23 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** A person, a link, a citation preview on desktop.
+- **Not for:** Anything only reachable by hover.
+- **Goes with:** avatar, polaroid, badge
+
+## How it behaves
+
+- The link's pen underline gets thicker while the card is open, so you can see what the card belongs to.
+- The card is a small sheet that drops in below after a short wait.
+
+![Open](../screens/interactions/hover-card-open.jpg)
+
+Timings used: pop 180 ms.
 
 Source: [`original/src/components/ui/hover-card.tsx`](../original/src/components/ui/hover-card.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/hover-card.json`
 

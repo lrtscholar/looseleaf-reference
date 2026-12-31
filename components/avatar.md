@@ -4,17 +4,11 @@ A face, circled in felt tip. The picture is circled by a hand-drawn loop; withou
 
 ![Avatar examples](../screens/components/avatar.jpg)
 
-**Keep this detail.** The face is circled by hand. With no picture, initials sit on a marker disc whose color comes from the name, so one person always has the same color. A group ends in a sketched "+3".
+## Must know
 
-## In an app
-
-- **Use it for:** People in lists, headers, comments, assignees, chat.
-- **Not for:** Logos or product images (use aspect-ratio).
-- **Goes with:** item, message, badge, hover-card
-
-## How it behaves
-
-## Code
+- **Set:** `size`: sm to xl, `ring`; `tone` on the fallback; `status` on the badge
+- **Watch:** One tone per person, everywhere
+- **Keep:** The face is circled by hand. With no picture, initials sit on a marker disc whose color comes from the name, so one person always has the same color. A group ends in a sketched "+3".
 
 ```tsx
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "@/components/ui/avatar"
@@ -35,6 +29,16 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** People in lists, headers, comments, assignees, chat.
+- **Not for:** Logos or product images (use aspect-ratio).
+- **Goes with:** item, message, badge, hover-card
+
+## How it behaves
 
 Source: [`original/src/components/ui/avatar.tsx`](../original/src/components/ui/avatar.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/avatar.json`
 

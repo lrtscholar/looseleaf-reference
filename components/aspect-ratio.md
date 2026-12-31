@@ -4,15 +4,10 @@ A box that keeps its width-to-height ratio while its width changes. Exactly shad
 
 ![Aspect Ratio examples](../screens/components/aspect-ratio.jpg)
 
-**Keep this detail.** Colored paper mats around the picture and tape at the corners turn a plain image box into a print stuck on the desk.
+## Must know
 
-## In an app
-
-- **Use it for:** Thumbnails, covers, video frames, map previews.
-- **Not for:** Text boxes.
-- **Goes with:** polaroid, tape, card, carousel
-
-## Code
+- **Set:** `ratio={16 / 9}`
+- **Keep:** Colored paper mats around the picture and tape at the corners turn a plain image box into a print stuck on the desk.
 
 ```tsx
 import { AspectRatio } from "@/components/ui/aspect-ratio"
@@ -27,6 +22,14 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Thumbnails, covers, video frames, map previews.
+- **Not for:** Text boxes.
+- **Goes with:** polaroid, tape, card, carousel
 
 Source: [`original/src/components/ui/aspect-ratio.tsx`](../original/src/components/ui/aspect-ratio.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/aspect-ratio.json`
 

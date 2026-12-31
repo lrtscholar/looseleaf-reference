@@ -4,25 +4,11 @@ A page you can stick stickers on: drag them anywhere, turn them, size them, stac
 
 ![Sticker board examples](../screens/components/sticker-board.jpg)
 
-**Keep this detail.** Stickers lift with a bigger shadow while held; export as SVG.
+## Must know
 
-## In an app
-
-- **Use it for:** Scrapbooks, reward pages, profile decoration, avatars.
-- **Not for:** Work layouts.
-- **Goes with:** sticker-sheet, sticker
-
-## How it behaves
-
-- **Hover**: a thin dashed pencil box appears around the sticker.
-- **Selected**: the box turns blue and gains a rotate knob on a stem and a resize handle.
-- The toolbar (forward, back, remove) is dashed until a sticker is selected, then solid.
-
-![Editing](../screens/interactions/sticker-board-edit.jpg)
-
-Drawn states: rest, hover, focus. They switch by CSS, so never rebuild them with background colors.
-
-## Code
+- **Set:** `value`, `onValueChange`, `bounds`
+- **Watch:** Needs a height
+- **Keep:** Stickers lift with a bigger shadow while held; export as SVG.
 
 ```tsx
 import * as React from "react"
@@ -39,6 +25,24 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Scrapbooks, reward pages, profile decoration, avatars.
+- **Not for:** Work layouts.
+- **Goes with:** sticker-sheet, sticker
+
+## How it behaves
+
+- **Hover**: a thin dashed pencil box appears around the sticker.
+- **Selected**: the box turns blue and gains a rotate knob on a stem and a resize handle.
+- The toolbar (forward, back, remove) is dashed until a sticker is selected, then solid.
+
+![Editing](../screens/interactions/sticker-board-edit.jpg)
+
+Drawn states: rest, hover, focus. They switch by CSS, so never rebuild them with background colors.
 
 Source: [`original/src/components/ui/sticker-board.tsx`](../original/src/components/ui/sticker-board.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/sticker-board.json`
 

@@ -4,22 +4,11 @@ The pencil line between two days of a conversation, the red one where you stoppe
 
 ![Marker examples](../screens/components/marker.jpg)
 
-**Keep this detail.** The unread line is a red pencil rule with a highlighted label in the middle.
+## Must know
 
-## In an app
-
-- **Use it for:** Date breaks in chat, "New messages", someone joined.
-- **Not for:** Section headings in documents (separator).
-- **Goes with:** message-scroller, bubble
-
-## How it behaves
-
-- Chat dividers. "New messages" is written in **red with a red asterisk and highlighter**. Click it and it turns to plain gray "Read".
-- A working step shows the drawing spinner with its text slowly fading in and out. When a step is reverted, the new line is tossed in (440 ms).
-
-![Marking as read](../screens/interactions/marker-read.jpg)
-
-## Code
+- **Set:** `variant="separator"`, `tone="new"`
+- **Watch:** This is a divider in a chat, not a pen
+- **Keep:** The unread line is a red pencil rule with a highlighted label in the middle.
 
 ```tsx
 import { Icon } from "@/components/ui/icon"
@@ -39,6 +28,21 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Date breaks in chat, "New messages", someone joined.
+- **Not for:** Section headings in documents (separator).
+- **Goes with:** message-scroller, bubble
+
+## How it behaves
+
+- Chat dividers. "New messages" is written in **red with a red asterisk and highlighter**. Click it and it turns to plain gray "Read".
+- A working step shows the drawing spinner with its text slowly fading in and out. When a step is reverted, the new line is tossed in (440 ms).
+
+![Marking as read](../screens/interactions/marker-read.jpg)
 
 Source: [`original/src/components/ui/marker.tsx`](../original/src/components/ui/marker.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/marker.json`
 

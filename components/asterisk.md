@@ -4,21 +4,11 @@ Hand-drawn footnote marks: an asterisk, a star, a dagger or a double dagger, in 
 
 ![Asterisk examples](../screens/components/asterisk.jpg)
 
-**Keep this detail.** Red pencil, larger than type would set it. A big one beside a price is a deliberate accent.
+## Must know
 
-## In an app
-
-- **Use it for:** Prices with conditions, estimated figures, required legends, sources under a chart.
-- **Not for:** Required fields (Label draws its own star).
-- **Goes with:** typography, table, card
-
-## How it behaves
-
-- A drawn asterisk that grows on hover (120 ms) and leads to its footnote. The same mark, in red, means "required".
-
-Timings used: hover 120 ms.
-
-## Code
+- **Set:** `mark`, `tone`, `href`, `label`
+- **Watch:** Give `label` when it links to a note
+- **Keep:** Red pencil, larger than type would set it. A big one beside a price is a deliberate accent.
 
 ```tsx
 import { Asterisk } from "@/components/ui/asterisk"
@@ -31,6 +21,20 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Prices with conditions, estimated figures, required legends, sources under a chart.
+- **Not for:** Required fields (Label draws its own star).
+- **Goes with:** typography, table, card
+
+## How it behaves
+
+- A drawn asterisk that grows on hover (120 ms) and leads to its footnote. The same mark, in red, means "required".
+
+Timings used: hover 120 ms.
 
 Source: [`original/src/components/ui/asterisk.tsx`](../original/src/components/ui/asterisk.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/asterisk.json`
 

@@ -2,14 +2,14 @@
 
 A Looseleaf app is a desk with the current page on it. Navigation is a pad you keep to hand. Everything you make in the app is a piece of paper with a history: ticked, struck, stamped, filed.
 
-Working examples built only from this guide are in [demos/](../demos): [phone](../demos/phone/index.tsx), [desktop dashboard](../demos/dashboard/index.tsx). Pictures: [phone](../screens/demos/phone.jpg), [dashboard](../screens/demos/dashboard.jpg).
+Working examples built only from this guide are in [demos/](../demos): [phone](../demos/phone/index.tsx), [desktop dashboard](../demos/dashboard/index.tsx). Pictures: [phone](../screens/demos/phone.jpg), [the same app on a desktop](../screens/demos/phone-desktop.jpg), [dashboard](../screens/demos/dashboard.jpg).
 
 ## Phone shell
 
 ```tsx
 <div className="ll-desk min-h-dvh overflow-x-clip pb-28">
   <AppBar title="Today" subtitle="Thursday 17 September" actions={<Button variant="ghost" size="icon" aria-label="Search"><Icon name="search" /></Button>} />
-  <main className="grid gap-5 px-3.5 pt-5"> ...cards... </main>
+  <main className="grid gap-5 px-5 pt-5"> ...cards... </main>
   <AddButton label="Add a task" className="fixed end-4 bottom-24 z-40" />
   <TabBar>
     <TabBarItem asChild active icon={<Icon name="house" />}><Link to="/">Today</Link></TabBarItem>
@@ -19,11 +19,13 @@ Working examples built only from this guide are in [demos/](../demos): [phone](.
 ```
 
 - `AppBar`, `TabBar`, `AddButton`, `DayStrip`, `CheckRow`, `HabitGrid`, `StatSlip`, `Timeline`, `EdgeFlag`, `SyncNote` are in [extras](../extras/README.md). The original has no phone navigation, so use these rather than inventing one.
-- Desk shows as a 12 to 16 px gutter and between cards. A reading or form screen may be one full sheet instead (see `login-05`).
-- Flags stick out 15 px. Keep a gutter of at least 16 px on that side or the flag is cut off.
+- Desk shows as a 20 px gutter (`px-5`) and between cards. A reading or form screen may be one full sheet instead (see `login-05`).
+- Flags stick out 15 px. A 20 px gutter holds them; at 16 or less they are cut off.
 - Put `overflow-x-clip` on the root: torn bars bleed a few pixels past the edge.
 - Touch targets are 44 px. Buttons default to 36, so give the main ones `size="lg"` or `min-h-11`.
 - Inputs at 16 px or more, or iOS zooms.
+- `Stepper` buttons are 30 px: `className="h-11 [&_button]:size-11"`. Checkboxes and switches are small on purpose, so make the whole row the target (`CheckRow` does).
+- `<Toaster position="top-center" />`, once at the root. Bottom positions cover the tab bar.
 - One terracotta thing per screen: either the `AddButton` or a button, not both.
 
 ## Which part for which phone need
@@ -41,6 +43,20 @@ Working examples built only from this guide are in [demos/](../demos): [phone](.
 | Tell | `toast` at the top, so it does not cover the tab bar |
 | Offline | `SyncNote`, and Stubby `unplug` when there is nothing to show |
 | Pull to refresh, loading | `Skeleton` in the shape of the list |
+
+## One app, phone and desktop
+
+The [phone demo](../demos/phone/index.tsx) does this. Below `md` it is the phone shell; from `md` up:
+
+| On the phone | From `md` up |
+|---|---|
+| `TabBar` | `className="md:hidden"`; a `Sidebar` pad with the same places takes over |
+| `AppBar` | `className="md:hidden"`; the page starts with a script heading straight on the desk, with a hand rule |
+| `AddButton` | `className="md:hidden"`; an ordinary terracotta `Button` with the same words sits at the end of the heading row |
+| `Drawer` form | may stay a drawer, or become a `Dialog` |
+| One column of cards | two or three columns with `items-start`, so heights stay uneven |
+
+**Tabs on open desk.** A tab and its page are one sheet. If the tab shows a single card, put `TabsList` directly on that card's top edge. If it shows several cards, use `variant="line"` on one card, or a `ToggleGroup`: there is no sheet for a tab to join.
 
 ## Tablet and desktop shell
 

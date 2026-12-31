@@ -8,24 +8,10 @@ Open:
 
 ![Popover open](../screens/open/popover.jpg)
 
-**Keep this detail.** Held by a push-pin or a strip of tape, so it looks placed there.
+## Must know
 
-## In an app
-
-- **Use it for:** Small edits near their subject: share link, filter, pick a color.
-- **Not for:** Long forms; menus of commands.
-- **Goes with:** button, field, calendar
-
-## How it behaves
-
-- Opens in 180 ms (fade, 95% to full, 8 px travel).
-- The share version points back to its button with a **small inked arrow** and is held by tape. The link inside is selected in yellow, ready to copy.
-
-![Open](../screens/interactions/popover-pointer.jpg)
-
-Timings used: pop 180 ms.
-
-## Code
+- **Set:** `PopoverTrigger asChild`; `pin`, `tape` on the content
+- **Keep:** Held by a push-pin or a strip of tape, so it looks placed there.
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -51,6 +37,23 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Small edits near their subject: share link, filter, pick a color.
+- **Not for:** Long forms; menus of commands.
+- **Goes with:** button, field, calendar
+
+## How it behaves
+
+- Opens in 180 ms (fade, 95% to full, 8 px travel).
+- The share version points back to its button with a **small inked arrow** and is held by tape. The link inside is selected in yellow, ready to copy.
+
+![Open](../screens/interactions/popover-pointer.jpg)
+
+Timings used: pop 180 ms.
 
 Source: [`original/src/components/ui/popover.tsx`](../original/src/components/ui/popover.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/popover.json`
 

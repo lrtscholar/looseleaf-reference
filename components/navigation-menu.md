@@ -8,27 +8,11 @@ Open:
 
 ![Navigation Menu open](../screens/open/navigation-menu.jpg)
 
-**Keep this detail.** A strip of index dividers; a felt underline slides to the open tab.
+## Must know
 
-## In an app
-
-- **Use it for:** Website header with sections.
-- **Not for:** App navigation (sidebar or tab bar).
-- **Goes with:** button, menubar, sheet on phones
-
-## How it behaves
-
-- Opens on **hover**. A click just after hovering therefore closes it again.
-- Triggers look like file tabs. The open one is yellow and sits on a **blue baseline** that runs along the panel.
-- The panel can carry the pencil mascot, waving, next to its featured link.
-
-![Open](../screens/interactions/navigation-menu-open.jpg)
-
-Drawn states: rest, hover, open, checked, focus, disabled. They switch by CSS, so never rebuild them with background colors.
-
-Timings used: hover 120 ms, sheet 300 ms.
-
-## Code
+- **Set:** `viewport={false}` for simple menus; `active` on links
+- **Watch:** On phones use a `Sheet`
+- **Keep:** A strip of index dividers; a felt underline slides to the open tab.
 
 ```tsx
 import {
@@ -69,6 +53,26 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Website header with sections.
+- **Not for:** App navigation (sidebar or tab bar).
+- **Goes with:** button, menubar, sheet on phones
+
+## How it behaves
+
+- Opens on **hover**. A click just after hovering therefore closes it again.
+- Triggers look like file tabs. The open one is yellow and sits on a **blue baseline** that runs along the panel.
+- The panel can carry the pencil mascot, waving, next to its featured link.
+
+![Open](../screens/interactions/navigation-menu-open.jpg)
+
+Drawn states: rest, hover, open, checked, focus, disabled. They switch by CSS, so never rebuild them with background colors.
+
+Timings used: hover 120 ms, sheet 300 ms.
 
 Source: [`original/src/components/ui/navigation-menu.tsx`](../original/src/components/ui/navigation-menu.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/navigation-menu.json`
 

@@ -4,15 +4,11 @@ Margin doodles: a star, a sun, a flower, a mushroom. Line-led, with one flat fil
 
 ![Doodle examples](../screens/components/doodle.jpg)
 
-**Keep this detail.** Redrawn per size, never scaled, so a 24 px flower is a simpler drawing than a 128 px one.
+## Must know
 
-## In an app
-
-- **Use it for:** Empty states, card corners, category icons, celebration, headers.
-- **Not for:** Meaning-bearing icons (icon); more than two per view.
-- **Goes with:** empty, card, boil, sticker
-
-## Code
+- **Set:** `name`, `size`, `accent`
+- **Watch:** One or two per screen
+- **Keep:** Redrawn per size, never scaled, so a 24 px flower is a simpler drawing than a 128 px one.
 
 ```tsx
 import { Doodle } from "@/components/ui/doodle"
@@ -21,6 +17,14 @@ export function Example() {
   return <Doodle name="sun" size={96} />
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Empty states, card corners, category icons, celebration, headers.
+- **Not for:** Meaning-bearing icons (icon); more than two per view.
+- **Goes with:** empty, card, boil, sticker
 
 Source: [`original/src/components/ui/doodle.tsx`](../original/src/components/ui/doodle.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/doodle.json`
 

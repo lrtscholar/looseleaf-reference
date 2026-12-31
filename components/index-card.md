@@ -4,7 +4,23 @@ A 3 x 5 card of cream stock with a red header rule and blue lines every 30 px. H
 
 ![Index card examples](../screens/components/index-card.jpg)
 
-**Keep this detail.** A colored flag tab stuck over the right edge marks the category, a rod hole is punched at the foot, more cards peek out behind, and a serial number sits in the footer. Set `flag` by category, so color becomes a filing system.
+## Must know
+
+- **Set:** `flag="sky"`, `stack={2}`, `hole`
+- **Watch:** At most 28rem wide. Title is a div. Lines are 30 px apart: for rows with checkboxes use `<Card stock="index-card">`. A flag needs 16 px of room beside it
+- **Keep:** A colored flag tab stuck over the right edge marks the category, a rod hole is punched at the foot, more cards peek out behind, and a serial number sits in the footer. Set `flag` by category, so color becomes a filing system.
+
+```tsx
+import { IndexCard, IndexCardContent, IndexCardFooter, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card"
+
+<IndexCard hole flag="tomato" stack={2}>
+  <IndexCardHeader><IndexCardTitle>Sources</IndexCardTitle></IndexCardHeader>
+  <IndexCardContent>sketchbook, dip pen, ink</IndexCardContent>
+  <IndexCardFooter><span>filed under P</span><span>12</span></IndexCardFooter>
+</IndexCard>
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -25,18 +41,6 @@ A 3 x 5 card of cream stock with a red header rule and blue lines every 30 px. H
 Use in apps: settings groups, category cards, flashcards, contacts. Let flag color carry the category and always repeat it in text.
 
 ![Flags](../screens/interactions/index-card-flags.jpg)
-
-## Code
-
-```tsx
-import { IndexCard, IndexCardContent, IndexCardFooter, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card"
-
-<IndexCard hole flag="tomato" stack={2}>
-  <IndexCardHeader><IndexCardTitle>Sources</IndexCardTitle></IndexCardHeader>
-  <IndexCardContent>sketchbook, dip pen, ink</IndexCardContent>
-  <IndexCardFooter><span>filed under P</span><span>12</span></IndexCardFooter>
-</IndexCard>
-```
 
 Source: [`original/src/components/ui/index-card.tsx`](../original/src/components/ui/index-card.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/index-card.json`
 

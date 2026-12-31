@@ -4,22 +4,11 @@ react-hook-form wired to the drawn controls, exactly like shadcn's Form. FormCon
 
 ![Form examples](../screens/components/form.jpg)
 
-**Keep this detail.** One error turns the label, box and message to red pencil together, with an exclamation mark so color is not alone.
+## Must know
 
-## In an app
-
-- **Use it for:** Any form with validation through react-hook-form.
-- **Not for:** A single search field.
-- **Goes with:** field, button, alert, sonner
-
-## How it behaves
-
-- On a failed submit, the label turns red, the outline turns red, and a red sentence appears under a red wavy line. Focus goes to the first wrong field, whose blue loop surrounds the red outline.
-- The page pushes down to make room, so error text never covers anything.
-
-![Error](../screens/interactions/form-error.jpg)
-
-## Code
+- **Set:** React Hook Form's `control`, `name`, `render`
+- **Watch:** Add `noValidate`
+- **Keep:** One error turns the label, box and message to red pencil together, with an exclamation mark so color is not alone.
 
 ```tsx
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -56,6 +45,21 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Any form with validation through react-hook-form.
+- **Not for:** A single search field.
+- **Goes with:** field, button, alert, sonner
+
+## How it behaves
+
+- On a failed submit, the label turns red, the outline turns red, and a red sentence appears under a red wavy line. Focus goes to the first wrong field, whose blue loop surrounds the red outline.
+- The page pushes down to make room, so error text never covers anything.
+
+![Error](../screens/interactions/form-error.jpg)
 
 Source: [`original/src/components/ui/form.tsx`](../original/src/components/ui/form.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/form.json`
 

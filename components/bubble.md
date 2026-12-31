@@ -4,25 +4,11 @@ A chat bubble drawn like a person draws one: a single felt-tip stroke round a pi
 
 ![Bubble examples](../screens/components/bubble.jpg)
 
-**Keep this detail.** One pillowy felt stroke with a tail at the sender's side: blue for you, cream for them. Also comes as a folded note or a sticky with a curled corner. Reactions sit on the bubble's edge.
+## Must know
 
-## In an app
-
-- **Use it for:** Chat, comments, support, AI replies, testimonials as speech.
-- **Not for:** Long documents; use page or card.
-- **Goes with:** message, message-scroller, typing-indicator, avatar
-
-## How it behaves
-
-- No two bubbles share a shape: corners, tail and even line weight vary by seed, and the outline overshoots where the pen closed the loop.
-- Sent messages are filled blue felt with white text and a flicked tail. Received ones are beige paper.
-- **Suggestion bubbles are buttons**: hover adds the drop line along the bottom and right, press removes it. The fill does not turn yellow, unlike a button.
-
-![Suggestion](../screens/interactions/bubble-suggestion.jpg)
-
-Drawn states: rest, hover, focus. They switch by CSS, so never rebuild them with background colors.
-
-## Code
+- **Set:** `variant="default"` is you (blue), `secondary` is them; `align="end"` for you; `tail`
+- **Watch:** Keep blue for the person using the app
+- **Keep:** One pillowy felt stroke with a tail at the sender's side: blue for you, cream for them. Also comes as a folded note or a sticky with a curled corner. Reactions sit on the bubble's edge.
 
 ```tsx
 import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "@/components/ui/bubble"
@@ -43,6 +29,24 @@ export function Example() {
 
 <Bubble shape="note"><BubbleContent paper={{ tilt: -1.5 }}>meet me at four</BubbleContent></Bubble>
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Chat, comments, support, AI replies, testimonials as speech.
+- **Not for:** Long documents; use page or card.
+- **Goes with:** message, message-scroller, typing-indicator, avatar
+
+## How it behaves
+
+- No two bubbles share a shape: corners, tail and even line weight vary by seed, and the outline overshoots where the pen closed the loop.
+- Sent messages are filled blue felt with white text and a flicked tail. Received ones are beige paper.
+- **Suggestion bubbles are buttons**: hover adds the drop line along the bottom and right, press removes it. The fill does not turn yellow, unlike a button.
+
+![Suggestion](../screens/interactions/bubble-suggestion.jpg)
+
+Drawn states: rest, hover, focus. They switch by CSS, so never rebuild them with background colors.
 
 Source: [`original/src/components/ui/bubble.tsx`](../original/src/components/ui/bubble.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/bubble.json`
 

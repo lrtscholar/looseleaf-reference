@@ -4,7 +4,20 @@ A name signed in the script font with the pen's flourish under it: a swoosh with
 
 ![Signature examples](../screens/components/signature.jpg)
 
-**Keep this detail.** A swoosh with a loop flicks past the last letter and can write itself on.
+## Must know
+
+- **Set:** `flourish`, `size`
+- **Keep:** A swoosh with a loop flicks past the last letter and can write itself on.
+
+```tsx
+import { Signature } from "@/components/ui/signature"
+
+export function Example() {
+  return <Signature>Ada Lovelace</Signature>
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -20,16 +33,6 @@ A name signed in the script font with the pen's flourish under it: a swoosh with
 ![Ink](../screens/interactions/signature-ink.jpg)
 
 Timings used: draw 600 ms.
-
-## Code
-
-```tsx
-import { Signature } from "@/components/ui/signature"
-
-export function Example() {
-  return <Signature>Ada Lovelace</Signature>
-}
-```
 
 Source: [`original/src/components/ui/signature.tsx`](../original/src/components/ui/signature.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/signature.json`
 

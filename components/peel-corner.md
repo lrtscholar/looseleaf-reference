@@ -4,7 +4,25 @@ A page whose corner curls back to show the sheet underneath. Hover the corner to
 
 ![Peel corner examples](../screens/components/peel-corner.jpg)
 
-**Keep this detail.** The corner lifts on hover and follows your drag along a diagonal crease.
+## Must know
+
+- **Set:** `peeled`, `onPeeledChange`, `corner`
+- **Keep:** The corner lifts on hover and follows your drag along a diagonal crease.
+
+```tsx
+import { PeelCorner, PeelCornerPage, PeelCornerUnder } from "@/components/ui/peel-corner"
+
+export function Example() {
+  return (
+    <PeelCorner>
+      <PeelCornerPage>Spring sale. Peek under the corner for a code.</PeelCornerPage>
+      <PeelCornerUnder>SAVE10</PeelCornerUnder>
+    </PeelCorner>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -20,21 +38,6 @@ A page whose corner curls back to show the sheet underneath. Hover the corner to
 - **Release**: it springs to an **open resting fold**, not shut, so the reader can finish reading.
 
 ![Peeling](../screens/interactions/peel-corner-drag.jpg)
-
-## Code
-
-```tsx
-import { PeelCorner, PeelCornerPage, PeelCornerUnder } from "@/components/ui/peel-corner"
-
-export function Example() {
-  return (
-    <PeelCorner>
-      <PeelCornerPage>Spring sale. Peek under the corner for a code.</PeelCornerPage>
-      <PeelCornerUnder>SAVE10</PeelCornerUnder>
-    </PeelCorner>
-  )
-}
-```
 
 Source: [`original/src/components/ui/peel-corner.tsx`](../original/src/components/ui/peel-corner.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/peel-corner.json`
 

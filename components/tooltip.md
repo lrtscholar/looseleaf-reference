@@ -8,24 +8,11 @@ Open:
 
 ![Tooltip open](../screens/open/tooltip.jpg)
 
-**Keep this detail.** A tiny yellow sticky with a felt arrow.
+## Must know
 
-## In an app
-
-- **Use it for:** Names an icon button, adds a shortcut.
-- **Not for:** Information people need; touch.
-- **Goes with:** button, kbd
-
-## How it behaves
-
-- A small yellow (or plain) slip of paper, slightly turned, with a **hand-inked arrow** that points at the control. No speech-bubble triangle.
-- Appears after a short wait, then in 180 ms.
-
-![Slips](../screens/interactions/tooltip-slips.jpg)
-
-Timings used: pop 180 ms.
-
-## Code
+- **Set:** `TooltipTrigger asChild`
+- **Watch:** Needs `TooltipProvider` at the root. Not a name for an icon button
+- **Keep:** A tiny yellow sticky with a felt arrow.
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -47,6 +34,23 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Names an icon button, adds a shortcut.
+- **Not for:** Information people need; touch.
+- **Goes with:** button, kbd
+
+## How it behaves
+
+- A small yellow (or plain) slip of paper, slightly turned, with a **hand-inked arrow** that points at the control. No speech-bubble triangle.
+- Appears after a short wait, then in 180 ms.
+
+![Slips](../screens/interactions/tooltip-slips.jpg)
+
+Timings used: pop 180 ms.
 
 Source: [`original/src/components/ui/tooltip.tsx`](../original/src/components/ui/tooltip.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/tooltip.json`
 

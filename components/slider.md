@@ -4,7 +4,27 @@ Pick a number, or two, by dragging a paper knob along a hand-ruled groove. The r
 
 ![Slider examples](../screens/components/slider.jpg)
 
-**Keep this detail.** A paper knob on a hand-ruled groove. Ticks and tones available.
+## Must know
+
+- **Set:** `value={[40]}` (always an array), `min`, `max`, `step`, `ticks`
+- **Watch:** Needs `aria-label`
+- **Keep:** A paper knob on a hand-ruled groove. Ticks and tones available.
+
+```tsx
+import { Label } from "@/components/ui/label"
+import { Slider } from "@/components/ui/slider"
+
+export function Example() {
+  return (
+    <div className="grid w-full max-w-sm gap-3">
+      <Label id="pressure-label">Pencil pressure</Label>
+      <Slider defaultValue={[60]} max={100} step={1} aria-labelledby="pressure-label" />
+    </div>
+  )
+}
+```
+
+That is enough to use it. The rest of this page is for looking things up.
 
 ## In an app
 
@@ -22,22 +42,6 @@ Pick a number, or two, by dragging a paper knob along a hand-ruled groove. The r
 ![Holding](../screens/interactions/slider-hold.jpg)
 
 Timings used: press 90 ms.
-
-## Code
-
-```tsx
-import { Label } from "@/components/ui/label"
-import { Slider } from "@/components/ui/slider"
-
-export function Example() {
-  return (
-    <div className="grid w-full max-w-sm gap-3">
-      <Label id="pressure-label">Pencil pressure</Label>
-      <Slider defaultValue={[60]} max={100} step={1} aria-labelledby="pressure-label" />
-    </div>
-  )
-}
-```
 
 Source: [`original/src/components/ui/slider.tsx`](../original/src/components/ui/slider.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/slider.json`
 

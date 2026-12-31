@@ -6,11 +6,13 @@ import { Card } from "@/components/ui/card"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
-import { Icon } from "@/components/ui/icon"
+import { Icon, type IconName } from "@/components/ui/icon"
 import { Input } from "@/components/ui/input"
 import { Mascot } from "@/components/ui/mascot"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider } from "@/components/ui/sidebar"
 import { Toaster } from "@/components/ui/sonner"
+import { Underline } from "@/components/ui/underline"
 import { Tally } from "@/components/ui/tally"
 import { AddButton } from "@extras/components/add-button"
 import { AppBar } from "@extras/components/app-bar"
@@ -33,9 +35,11 @@ const START: Task[] = [
   { id: 4, day: 18, area: "Garden", text: "Water the ferns" },
   { id: 5, day: 16, area: "Home", text: "Fix the tap", done: true },
 ]
+const PLACES: { id: "today" | "habits" | "notes"; icon: IconName; name: string }[] = [{ id: "today", icon: "house", name: "Today" }, { id: "habits", icon: "calendar-check", name: "Habits" }, { id: "notes", icon: "book-open", name: "Notes" }]
 const HABIT = Array.from("ddmddddpdddmdddddtfff", (c) => ({ d: "done", m: "missed", p: "part", t: "today", f: "future" })[c] as HabitState)
 
-/** A planner built only from the guide: DayStrip, flagged cards, written ticks, tallies, a drawer form and a tab bar. */
+/** A planner built only from the guide: DayStrip, flagged cards, written ticks, tallies, a drawer form and a tab bar.
+ * From `md` up the tab bar, app bar and round button give way to a sidebar, a heading on the desk and an ordinary button. */
 export default function Phone() {
   const [tab, setTab] = useState<"today" | "habits">("today")
   const [day, setDay] = useState(TODAY)
@@ -55,21 +59,37 @@ export default function Phone() {
     toast.success("Task added", { description: `${area}, ${day.toLocaleDateString("en-US", { weekday: "long" })}` })
   }
 
+  const go = (id: (typeof PLACES)[number]["id"]) => (id === "notes" ? toast("Notes are not part of this demo") : setTab(id))
+  const title = tab === "today" ? (day.getDate() === 17 ? "Today" : day.toLocaleDateString("en-US", { weekday: "long" })) : "Habits"
+  const date = day.toLocaleDateString("en-US", { month: "long", day: "numeric" })
+
   return (
-    <div className="ll-desk min-h-dvh overflow-x-clip pb-28">
+    <SidebarProvider className="ll-desk min-h-dvh overflow-x-clip">
+      <Sidebar>
+        <SidebarHeader className="px-4 pt-6"><p className="font-script text-2xl font-bold">Daybook</p></SidebarHeader>
+        <SidebarContent><SidebarGroup><SidebarGroupContent><SidebarMenu>
+          {PLACES.map((p) => <SidebarMenuItem key={p.id}><SidebarMenuButton isActive={tab === p.id} onClick={() => go(p.id)}><Icon name={p.icon} />{p.name}</SidebarMenuButton></SidebarMenuItem>)}
+        </SidebarMenu></SidebarGroupContent></SidebarGroup></SidebarContent>
+      </Sidebar>
+    <div className="min-w-0 flex-1 pb-28 md:pb-12">
+      <header className="mx-auto hidden max-w-4xl items-end gap-4 px-8 pt-8 md:flex">
+        <div className="me-auto"><h1 className="font-script text-5xl font-bold"><Underline>{title}</Underline></h1><p className="mt-2 text-ink-soft">{date}</p></div>
+        {tab === "today" ? <Button onClick={() => setOpen(true)}><Icon name="plus" />Add a task</Button> : null}
+      </header>
       <AppBar
-        title={tab === "today" ? (day.getDate() === 17 ? "Today" : day.toLocaleDateString("en-US", { weekday: "long" })) : "Habits"}
-        subtitle={day.toLocaleDateString("en-US", { month: "long", day: "numeric" })}
+        className="md:hidden"
+        title={title}
+        subtitle={date}
         actions={<Button variant="ghost" size="icon" className="size-11" aria-label="Search"><Icon name="search" /></Button>}
       />
       {tab === "today" ? (
-        <main className="mx-auto grid max-w-lg gap-6 px-4 pt-5">
-          <Card className="px-2 py-3"><DayStrip from={new Date(2026, 8, 14)} today={TODAY} value={day} onChange={setDay} locale="en-US" events={(d) => [...new Set(tasks.filter((t) => t.day === d.getDate()).map((t) => AREAS[t.area]))]} /></Card>
+        <main className="mx-auto grid max-w-lg grid-cols-1 gap-6 px-5 pt-5 md:max-w-4xl md:grid-cols-2 md:items-start md:px-8">
+          <Card className="px-2 py-3 md:col-span-2"><DayStrip from={new Date(2026, 8, 14)} today={TODAY} value={day} onChange={setDay} locale="en-US" events={(d) => [...new Set(tasks.filter((t) => t.day === d.getDate()).map((t) => AREAS[t.area]))]} /></Card>
           {mine.length ? (
             <>
-              <p className="flex items-center gap-3 px-1 text-ink">Done so far {done ? <Tally count={done} label={`${done} of ${mine.length} tasks done`} /> : "none yet"} <span className="text-ink-muted">of {mine.length}</span></p>
+              <p className="flex items-center gap-3 px-1 text-ink md:col-span-2">Done so far {done ? <Tally count={done} label={`${done} of ${mine.length} tasks done`} /> : "none yet"} <span className="text-ink-muted">of {mine.length}</span></p>
               {(Object.keys(AREAS) as Area[]).filter((a) => mine.some((t) => t.area === a)).map((a) => (
-                <Card key={a} stock="index-card" seed={a} className="relative me-3 gap-1 px-4 py-4">
+                <Card key={a} stock="index-card" seed={a} className="relative gap-1 px-4 py-4">
                   <EdgeFlag tone={AREAS[a]} top={12} />
                   <h2 className="px-1 font-script text-2xl font-bold">{a}</h2>
                   <div className="px-1">
@@ -83,10 +103,10 @@ export default function Phone() {
           ) : (
             <Card><Empty><EmptyHeader><Mascot pose="sleep" size={110} /><EmptyTitle>Nothing planned</EmptyTitle><EmptyDescription>A quiet day. Add something with the round button.</EmptyDescription></EmptyHeader></Empty></Card>
           )}
-          <SyncNote state="saved" className="justify-self-center" />
+          <SyncNote state="saved" className="justify-self-center md:col-span-2" />
         </main>
       ) : (
-        <main className="mx-auto grid max-w-lg gap-6 px-4 pt-6">
+        <main className="mx-auto grid max-w-lg grid-cols-1 gap-6 px-5 pt-6 md:max-w-4xl md:grid-cols-2 md:items-start md:px-8">
           <Card className="gap-4 px-5 py-5">
             <div className="flex items-baseline justify-between"><h2 className="font-script text-2xl font-bold">Write 300 words</h2><Badge variant="secondary">3 weeks</Badge></div>
             <HabitGrid days={HABIT} cell={34} gap={8} />
@@ -95,11 +115,9 @@ export default function Phone() {
           <div className="grid grid-cols-2 gap-4"><StatSlip label="Best streak" value="23" unit="days" record note="Your record" /><StatSlip label="This week" value="4" unit="of 7" note="One more than last week" trend="up" /></div>
         </main>
       )}
-      {tab === "today" ? <AddButton label="Add a task" className="fixed end-4 bottom-24 z-40" onClick={() => setOpen(true)} /> : null}
-      <TabBar>
-        <TabBarItem asChild active={tab === "today"} icon={<Icon name="house" />}><button type="button" onClick={() => setTab("today")}>Today</button></TabBarItem>
-        <TabBarItem asChild active={tab === "habits"} icon={<Icon name="calendar-check" />}><button type="button" onClick={() => setTab("habits")}>Habits</button></TabBarItem>
-        <TabBarItem asChild icon={<Icon name="book-open" />}><button type="button" onClick={() => toast("Notes are not part of this demo")}>Notes</button></TabBarItem>
+      {tab === "today" ? <AddButton label="Add a task" className="fixed end-4 bottom-24 z-40 md:hidden" onClick={() => setOpen(true)} /> : null}
+      <TabBar className="md:hidden">
+        {PLACES.map((p) => <TabBarItem key={p.id} asChild active={tab === p.id} icon={<Icon name={p.icon} />}><button type="button" onClick={() => go(p.id)}>{p.name}</button></TabBarItem>)}
       </TabBar>
       <Drawer open={open} onOpenChange={setOpen}>
         <DrawerContent>
@@ -122,5 +140,6 @@ export default function Phone() {
       </Drawer>
       <Toaster position="top-center" />
     </div>
+    </SidebarProvider>
   )
 }

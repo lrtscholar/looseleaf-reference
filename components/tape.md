@@ -4,15 +4,11 @@ A strip of masking, washi, kraft or cellophane tape, drawn: translucent, with sl
 
 ![Tape examples](../screens/components/tape.jpg)
 
-**Keep this detail.** Translucent, wrinkled, with sawn, torn or pinked ends. Use one kind per screen.
+## Must know
 
-## In an app
-
-- **Use it for:** Holding a card or photo, labels on tape, a taped corner.
-- **Not for:** On every card; in calm density.
-- **Goes with:** card, polaroid, page
-
-## Code
+- **Set:** `kind`, `length`, `angle`
+- **Watch:** Usually you want `tape` on the paper
+- **Keep:** Translucent, wrinkled, with sawn, torn or pinked ends. Use one kind per screen.
 
 ```tsx
 import { Tape } from "@/components/ui/tape"
@@ -22,6 +18,14 @@ import { Tape } from "@/components/ui/tape"
   …content
 </div>
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Holding a card or photo, labels on tape, a taped corner.
+- **Not for:** On every card; in calm density.
+- **Goes with:** card, polaroid, page
 
 Source: [`original/src/components/ui/tape.tsx`](../original/src/components/ui/tape.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/tape.json`
 

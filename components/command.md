@@ -8,26 +8,11 @@ Open:
 
 ![Command open](../screens/open/command.jpg)
 
-**Keep this detail.** In a dialog it is written on a napkin. A blue rule sits under the search line, the current row wears the highlighter, and an empty search gets Stubby with a magnifier.
+## Must know
 
-## In an app
-
-- **Use it for:** Jump to anything, quick actions, search with keyboard.
-- **Not for:** The only way to reach a feature; phone-first apps.
-- **Goes with:** dialog, kbd, mascot
-
-## How it behaves
-
-- The search box has no frame: a magnifier, the text and a pencil rule. **On focus the rule becomes a thick blue pen line.**
-- The first result is already highlighted yellow, and the band jumps between rows with the arrow keys or pointer, without sliding.
-- Shortcut keys are drawn key caps at the row end.
-- As a dialog it drops in like any sheet.
-
-![States](../screens/interactions/command-states.jpg)
-
-Drawn states: rest, focus, disabled. They switch by CSS, so never rebuild them with background colors.
-
-## Code
+- **Set:** `CommandDialog` with `open`, `onOpenChange`, `title`
+- **Watch:** Give the list and its rows `min-w-0` so long text does not widen it
+- **Keep:** In a dialog it is written on a napkin. A blue rule sits under the search line, the current row wears the highlighter, and an empty search gets Stubby with a magnifier.
 
 ```tsx
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/components/ui/command"
@@ -50,6 +35,25 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Jump to anything, quick actions, search with keyboard.
+- **Not for:** The only way to reach a feature; phone-first apps.
+- **Goes with:** dialog, kbd, mascot
+
+## How it behaves
+
+- The search box has no frame: a magnifier, the text and a pencil rule. **On focus the rule becomes a thick blue pen line.**
+- The first result is already highlighted yellow, and the band jumps between rows with the arrow keys or pointer, without sliding.
+- Shortcut keys are drawn key caps at the row end.
+- As a dialog it drops in like any sheet.
+
+![States](../screens/interactions/command-states.jpg)
+
+Drawn states: rest, focus, disabled. They switch by CSS, so never rebuild them with background colors.
 
 Source: [`original/src/components/ui/command.tsx`](../original/src/components/ui/command.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/command.json`
 

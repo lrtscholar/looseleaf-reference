@@ -11,8 +11,9 @@ Looseleaf is the house style for every app, site and document here. It is an int
 1. This file, to the end.
 2. [guide/flourishes.md](guide/flourishes.md). The small details that make it look like Looseleaf and not like a beige theme. Skipping it is the most common failure.
 3. One of: [apps](guide/apps.md) (phone, desktop, dashboard), [websites](guide/websites.md), [other formats](guide/other-formats.md) (slides, documents, print, email, native, Figma).
-4. The nearest finished screen in [blocks/INDEX.md](blocks/INDEX.md). Start from it.
-5. For each component you use, its page in `components/<name>.md`. Never guess a prop: names differ from what you expect ([common wrong guesses](guide/mistakes.md)).
+4. [components/QUICK.md](components/QUICK.md), once: what to set and what goes wrong, for all 123 components in one page.
+5. The nearest finished screen in [blocks/INDEX.md](blocks/INDEX.md). Start from it. **For a phone app start from [demos/phone](demos/phone/index.tsx).**
+6. For a component you have not used yet, the "Must know" part at the top of `components/<name>.md`: one picture, the code and the traps. The rest of that page is for looking things up. Never guess a prop: names differ from what you expect ([common wrong guesses](guide/mistakes.md)).
 
 ## 2. The rules
 
@@ -36,7 +37,7 @@ Looseleaf is the house style for every app, site and document here. It is an int
 11. Things arrive the way their material would: sheets drop, notes toss, ink soaks in, ticks are written. 90 to 340 ms, one small overshoot, then still. Marks draw themselves only with the `animate` prop (off by default). Only one thing on a screen may keep moving. See [interaction](guide/interaction.md).
 
 **Charm has a budget**
-12. Per screen: one lettering or marked word in the title, one or two fasteners, at most one mascot, at most two stickers or doodles, and **at least three functional flourishes** from the flourish page (hatched past days, category flags, circled record, tally counts, strike on done).
+12. Per screen: one lettering or marked word in the title (and at most one highlighted phrase in the text), one or two fasteners, at most one mascot, at most two stickers or doodles, and **at least three functional flourishes** from the flourish page (hatched past days, category flags, circled record, tally counts, strike on done).
 13. Dense or serious screens use `data-density="calm"` or `compact`. Data stays level, aligned and in `ll-num` figures.
 14. Decoration never carries meaning alone and is hidden from screen readers. Meaning never rests on color alone.
 
@@ -49,6 +50,7 @@ Looseleaf is the house style for every app, site and document here. It is an int
 | A landing page, docs, blog or shop | [guide/websites.md](guide/websites.md) |
 | Slides, PDF, print, email, iOS, Android, Figma, plain HTML | [guide/other-formats.md](guide/other-formats.md), [kit/](kit/) |
 | Which component | [components/INDEX.md](components/INDEX.md) |
+| How to use a component, in one line | [components/QUICK.md](components/QUICK.md) |
 | Which whole screen to start from | [blocks/INDEX.md](blocks/INDEX.md) |
 | Colors, type, the ten laws | [guide/look.md](guide/look.md) |
 | Paper, edges, rulings, tape, shadows | [guide/paper.md](guide/paper.md) |
@@ -65,7 +67,7 @@ Looseleaf is the house style for every app, site and document here. It is an int
 ## 4. The shortest correct app
 
 ```tsx
-// main.tsx: once. styles/looseleaf.css is your only global stylesheet.
+// main.tsx: once. styles/looseleaf.css and looseleaf-fixes.css are your only global styles.
 <InkProvider>            {/* @/lib/ink/react */}
   <TooltipProvider>      {/* @/components/ui/tooltip */}
     <Desk className="min-h-dvh p-4 sm:p-10" objects={["clips"]}>
@@ -83,10 +85,11 @@ To get the files into a project: `node <this repo>/tools/add-to-app.mjs <app>`. 
 
 ## 5. Before you say it is done
 
-Look at a real screenshot at phone and desktop width, not only the code. Then answer each line. If one is "no", fix it.
+Look at a real screenshot at phone and desktop width, not only the code. Wait 2 seconds first, because marks draw themselves, and scroll to anything inside `Reveal`. Then answer each line. If one is "no", fix it.
 
 - [ ] **Desk and paper:** is there visible sage desk (or one full sheet on a phone), real paper grain, and sheets that differ?
-- [ ] **One terracotta button** per screen?
+- [ ] **One terracotta thing** per screen? A default `Progress` or chart is terracotta too: give it another tone.
+- [ ] **Headings:** card titles are plain divs, so is there a real `h2` or `h3` inside?
 - [ ] **Three functional flourishes** present, and can you name them?
 - [ ] **Unavailable is hatched or dashed, today is a blue underline, chosen is circled or highlighted, done is ticked and struck?** Check every list, calendar and form.
 - [ ] **Categories** have one accent each, used the same everywhere (flag, dot, avatar) and written in words?

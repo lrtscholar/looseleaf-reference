@@ -16,7 +16,7 @@ for d, dirs, files in os.walk("."):
             if not os.path.exists(os.path.normpath(os.path.join(d, u.split("#")[0]))): bad.append(f"{p}: missing {u}")
 for kind, src in (("components", "original/src/docs/examples"), ("blocks", "original/src/docs/content/blocks")):
     names = {n.removesuffix(".tsx") for n in os.listdir(src) if ".meta." not in n and n != "sidebar-shared.tsx"}
-    have = {n[:-3] for n in os.listdir(kind) if n != "INDEX.md"}
+    have = {n[:-3] for n in os.listdir(kind) if n not in ("INDEX.md", "QUICK.md")}
     if kind == "components": names &= {n[:-4] for n in os.listdir("original/src/components/ui")} | have
     bad += [f"{kind}/{n}.md missing" for n in sorted(names - have) if not n.startswith("_")]
 for f in os.listdir("r"):

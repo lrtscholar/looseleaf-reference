@@ -4,17 +4,10 @@ A hand-drawn divider: a wave, a zig-zag, a row of loops, scallops, dashes or dot
 
 ![Squiggle examples](../screens/components/squiggle.jpg)
 
-**Keep this detail.** Six waves: wavy, zigzag, loops, scallops, dashes, dots.
+## Must know
 
-## In an app
-
-- **Use it for:** A soft break in a letter, article or card.
-- **Not for:** Tables and forms (separator).
-- **Goes with:** page, card, typography
-
-## How it behaves
-
-## Code
+- **Set:** `kind`, `tone`
+- **Keep:** Six waves: wavy, zigzag, loops, scallops, dashes, dots.
 
 ```tsx
 import { Squiggle } from "@/components/ui/squiggle"
@@ -29,6 +22,16 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** A soft break in a letter, article or card.
+- **Not for:** Tables and forms (separator).
+- **Goes with:** page, card, typography
+
+## How it behaves
 
 Source: [`original/src/components/ui/squiggle.tsx`](../original/src/components/ui/squiggle.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/squiggle.json`
 

@@ -4,17 +4,11 @@ A hand loop around a word or phrase: a circle that overshoots where it started, 
 
 ![Circled examples](../screens/components/circled.jpg)
 
-**Keep this detail.** The loop overshoots where it started, like a real pen. In a headline, circle a single word ("Good to see you again").
+## Must know
 
-## In an app
-
-- **Use it for:** The answer, the total, the word in a headline, the date that matters.
-- **Not for:** Buttons; more than one per sentence.
-- **Goes with:** receipt, typography, chart, table
-
-## How it behaves
-
-## Code
+- **Set:** `tone`, `shape`, `animate`
+- **Watch:** Bleeds 8 px: add `ms-3 me-3`. Stretches as a direct child of a flex or grid box: wrap in a `<p>`
+- **Keep:** The loop overshoots where it started, like a real pen. In a headline, circle a single word ("Good to see you again").
 
 ```tsx
 import { Circled } from "@/components/ui/circled"
@@ -27,6 +21,16 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** The answer, the total, the word in a headline, the date that matters.
+- **Not for:** Buttons; more than one per sentence.
+- **Goes with:** receipt, typography, chart, table
+
+## How it behaves
 
 Source: [`original/src/components/ui/circled.tsx`](../original/src/components/ui/circled.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/circled.json`
 

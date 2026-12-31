@@ -8,6 +8,7 @@
 - [guide/websites.md](guide/websites.md)
 - [guide/other-formats.md](guide/other-formats.md): slides, print, email, native, Figma
 - [guide/setup.md](guide/setup.md)
+- [components/QUICK.md](components/QUICK.md): what to set and what goes wrong, all 123 in one page
 - [components/INDEX.md](components/INDEX.md): 123 components
 - [blocks/INDEX.md](blocks/INDEX.md): 60 screens
 - [extras/README.md](extras/README.md): 11 additions

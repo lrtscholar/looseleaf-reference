@@ -4,17 +4,10 @@ A rule that visually or semantically separates content, drawn by hand: pencil, l
 
 ![Separator examples](../screens/components/separator.jpg)
 
-**Keep this detail.** Pick the rule by meaning: pencil default, dashed for tear lines, stitched for joined, tape for a hard break, torn for another page.
+## Must know
 
-## In an app
-
-- **Use it for:** Between sections or groups.
-- **Not for:** Between every row (item and table draw their own).
-- **Goes with:** card, page, squiggle
-
-## How it behaves
-
-## Code
+- **Set:** `variant`: pencil, dashed, wavy, dotted, tape, stitched, torn
+- **Keep:** Pick the rule by meaning: pencil default, dashed for tear lines, stitched for joined, tape for a hard break, torn for another page.
 
 ```tsx
 import { Separator } from "@/components/ui/separator"
@@ -37,6 +30,16 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Between sections or groups.
+- **Not for:** Between every row (item and table draw their own).
+- **Goes with:** card, page, squiggle
+
+## How it behaves
 
 Source: [`original/src/components/ui/separator.tsx`](../original/src/components/ui/separator.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/separator.json`
 

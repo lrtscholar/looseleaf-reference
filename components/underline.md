@@ -4,17 +4,11 @@ A pen line under real words: single, double, wavy or scribbled, in felt, pencil 
 
 ![Underline examples](../screens/components/underline.jpg)
 
-**Keep this detail.** A thick blue brush line under a heading, bleeding a little past both ends.
+## Must know
 
-## In an app
-
-- **Use it for:** One word in a title, key terms, links in prose.
-- **Not for:** Whole sentences.
-- **Goes with:** typography, highlight
-
-## How it behaves
-
-## Code
+- **Set:** `kind`, `weight="brush"`, `tone`, `animate`
+- **Watch:** Not `bold`. Nothing draws itself without `animate`
+- **Keep:** A thick blue brush line under a heading, bleeding a little past both ends.
 
 ```tsx
 import { Underline } from "@/components/ui/underline"
@@ -27,6 +21,16 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** One word in a title, key terms, links in prose.
+- **Not for:** Whole sentences.
+- **Goes with:** typography, highlight
+
+## How it behaves
 
 Source: [`original/src/components/ui/underline.tsx`](../original/src/components/ui/underline.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/underline.json`
 

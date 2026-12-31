@@ -4,15 +4,11 @@ Display titles in the script font with a riso print look: ink with a second colo
 
 ![Lettering examples](../screens/components/lettering.jpg)
 
-**Keep this detail.** A second riso color sits a hair off register behind the ink. Pick the accent to fit the product.
+## Must know
 
-## In an app
-
-- **Use it for:** One hero title, a poster, an empty-state headline, a section opener.
-- **Not for:** Body text, buttons, more than one per view.
-- **Goes with:** ribbon, sticker, underline
-
-## Code
+- **Set:** `as="h1"`, `size`: sm to hero, `tone` (accents)
+- **Watch:** Not `accent`. One per screen
+- **Keep:** A second riso color sits a hair off register behind the ink. Pick the accent to fit the product.
 
 ```tsx
 import { Lettering } from "@/components/ui/lettering"
@@ -25,6 +21,14 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** One hero title, a poster, an empty-state headline, a section opener.
+- **Not for:** Body text, buttons, more than one per view.
+- **Goes with:** ribbon, sticker, underline
 
 Source: [`original/src/components/ui/lettering.tsx`](../original/src/components/ui/lettering.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/lettering.json`
 

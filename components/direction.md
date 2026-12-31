@@ -4,19 +4,11 @@ Tells every Radix part, every drawing and every logical property which way the p
 
 ![Direction examples](../screens/components/direction.jpg)
 
-**Keep this detail.** Arrows, tails, tab shoulders and pen strokes all turn round.
+## Must know
 
-## In an app
-
-- **Use it for:** Arabic, Hebrew and other right-to-left screens.
-- **Not for:** Mirroring single items by hand.
-- **Goes with:** every component
-
-## How it behaves
-
-- Switching to right to left flips the slider's filled side, the menu and its shortcut keys, the arrows in pagination, and the order of tabs and table columns.
-
-## Code
+- **Set:** `dir="rtl"`
+- **Watch:** Use `ps-`, `pe-`, `start-`, `end-` classes
+- **Keep:** Arrows, tails, tab shoulders and pen strokes all turn round.
 
 ```tsx
 import { DirectionProvider, useDirection } from "@/components/ui/direction"
@@ -30,6 +22,18 @@ function useForwardKey() {
   return dir === "rtl" ? "ArrowLeft" : "ArrowRight"
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Arabic, Hebrew and other right-to-left screens.
+- **Not for:** Mirroring single items by hand.
+- **Goes with:** every component
+
+## How it behaves
+
+- Switching to right to left flips the slider's filled side, the menu and its shortcut keys, the arrows in pagination, and the order of tabs and table columns.
 
 Source: [`original/src/components/ui/direction.tsx`](../original/src/components/ui/direction.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/direction.json`
 

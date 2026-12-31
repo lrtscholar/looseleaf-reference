@@ -8,27 +8,11 @@ Open:
 
 ![Sonner open](../screens/open/sonner.jpg)
 
-**Keep this detail.** Tossed onto the desk: guest check for success, pink sticky for error, yellow for warning, blue for news. Tape or pin holds it.
+## Must know
 
-## In an app
-
-- **Use it for:** Saved, sent, undo, failed with retry.
-- **Not for:** Errors people must act on (alert); anything over one line and a button.
-- **Goes with:** button, alert
-
-## How it behaves
-
-- Six papers, one per meaning: plain slip, **green guest check** for success, **pink sticky** for error, yellow for warning, blue for news, and a slip with the drawing spinner for loading. Each has its own drawn icon and a slightly different tilt.
-- New ones are tossed in and land on the pile; the ones below stay visible as colored edges, turned a little differently. Pointing at the pile spreads it.
-- The front toast hides the text of the ones behind, so the pile reads as colored paper, not as clutter.
-
-![Pile and spread](../screens/interactions/sonner-pile.jpg)
-
-- **Gotcha, seen on the original**: put `<Toaster />` once at the root of the app. Every sheet of paper is its own layer (`isolation: isolate`), so a toaster placed inside one is trapped there and later parts of that page are drawn **over** the toast.
-
-Timings used: press 90 ms, drop 340 ms, toss 440 ms.
-
-## Code
+- **Set:** `<Toaster position="top-center" />` once at the root; `toast.success("...", { description })`
+- **Watch:** Never inside a sheet. Bottom positions cover a tab bar
+- **Keep:** Tossed onto the desk: guest check for success, pink sticky for error, yellow for warning, blue for news. Tape or pin holds it.
 
 ```tsx
 // app/layout.tsx  (once)
@@ -53,6 +37,26 @@ toast.promise(saveNotebook(), {
   error: "Could not save",
 })
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Saved, sent, undo, failed with retry.
+- **Not for:** Errors people must act on (alert); anything over one line and a button.
+- **Goes with:** button, alert
+
+## How it behaves
+
+- Six papers, one per meaning: plain slip, **green guest check** for success, **pink sticky** for error, yellow for warning, blue for news, and a slip with the drawing spinner for loading. Each has its own drawn icon and a slightly different tilt.
+- New ones are tossed in and land on the pile; the ones below stay visible as colored edges, turned a little differently. Pointing at the pile spreads it.
+- The front toast hides the text of the ones behind, so the pile reads as colored paper, not as clutter.
+
+![Pile and spread](../screens/interactions/sonner-pile.jpg)
+
+- **Gotcha, seen on the original**: put `<Toaster />` once at the root of the app. Every sheet of paper is its own layer (`isolation: isolate`), so a toaster placed inside one is trapped there and later parts of that page are drawn **over** the toast.
+
+Timings used: press 90 ms, drop 340 ms, toss 440 ms.
 
 Source: [`original/src/components/ui/sonner.tsx`](../original/src/components/ui/sonner.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/sonner.json`
 

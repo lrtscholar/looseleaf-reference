@@ -4,23 +4,11 @@ Thermal till paper: pinked (or perforated, or torn) at both ends, printed in the
 
 ![Receipt examples](../screens/components/receipt.jpg)
 
-**Keep this detail.** The total is circled in red felt, both ends are pinked and a barcode is made from the number. A good way to show any computed summary.
+## Must know
 
-## In an app
-
-- **Use it for:** Order summary, expense, workout or day log, monthly statement, incident slip.
-- **Not for:** Editable tables.
-- **Goes with:** circled, stamp, stepper
-
-## How it behaves
-
-- Zigzag cut edge. Adding or removing a line makes the paper **longer or shorter**, and the total is recounted.
-- When the total passes ten, it gets circled by hand.
-- A minus button at zero turns to dashed pencil.
-
-![Changing lines](../screens/interactions/receipt-lines.jpg)
-
-## Code
+- **Set:** `ends`; `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>`
+- **Watch:** `price` is text, format it yourself. Not `label` and `amount` on a line
+- **Keep:** The total is circled in red felt, both ends are pinked and a barcode is made from the number. A good way to show any computed summary.
 
 ```tsx
 import { Receipt, ReceiptBarcode, ReceiptFooter, ReceiptHeader, ReceiptLine, ReceiptLines, ReceiptTotal } from "@/components/ui/receipt"
@@ -36,6 +24,22 @@ import { Receipt, ReceiptBarcode, ReceiptFooter, ReceiptHeader, ReceiptLine, Rec
   <ReceiptFooter>thank you - come again</ReceiptFooter>
 </Receipt>
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Order summary, expense, workout or day log, monthly statement, incident slip.
+- **Not for:** Editable tables.
+- **Goes with:** circled, stamp, stepper
+
+## How it behaves
+
+- Zigzag cut edge. Adding or removing a line makes the paper **longer or shorter**, and the total is recounted.
+- When the total passes ten, it gets circled by hand.
+- A minus button at zero turns to dashed pencil.
+
+![Changing lines](../screens/interactions/receipt-lines.jpg)
 
 Source: [`original/src/components/ui/receipt.tsx`](../original/src/components/ui/receipt.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/receipt.json`
 

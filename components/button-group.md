@@ -4,23 +4,11 @@ Buttons, fields and printed cells joined into one row (or column) that share the
 
 ![Button Group examples](../screens/components/button-group.jpg)
 
-**Keep this detail.** Neighbors share one drawn seam, so the group reads as one printed strip and not as boxes side by side.
+## Must know
 
-## In an app
-
-- **Use it for:** Split buttons, view switches, steppers beside a field, mail toolbars.
-- **Not for:** Unrelated actions; more than five buttons.
-- **Goes with:** button, input-group, dropdown-menu
-
-## How it behaves
-
-- Neighbors do not share one perfect divider. Each cell keeps its own hand-drawn edge, so a joined group shows **two slightly separate pen lines** between cells.
-- Hover, press and focus belong to the single cell. The drop line runs under that cell only.
-- In the message composer, turning on voice mode switches the text field to dashed "disabled" paper and the icon to solid yellow.
-
-![States](../screens/interactions/button-group-states.jpg)
-
-## Code
+- **Set:** `orientation`
+- **Watch:** Children are ordinary `Button`s, usually `variant="outline"`
+- **Keep:** Neighbors share one drawn seam, so the group reads as one printed strip and not as boxes side by side.
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -49,6 +37,22 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Split buttons, view switches, steppers beside a field, mail toolbars.
+- **Not for:** Unrelated actions; more than five buttons.
+- **Goes with:** button, input-group, dropdown-menu
+
+## How it behaves
+
+- Neighbors do not share one perfect divider. Each cell keeps its own hand-drawn edge, so a joined group shows **two slightly separate pen lines** between cells.
+- Hover, press and focus belong to the single cell. The drop line runs under that cell only.
+- In the message composer, turning on voice mode switches the text field to dashed "disabled" paper and the icon to solid yellow.
+
+![States](../screens/interactions/button-group-states.jpg)
 
 Source: [`original/src/components/ui/button-group.tsx`](../original/src/components/ui/button-group.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/button-group.json`
 

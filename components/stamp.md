@@ -4,15 +4,11 @@ A rubber stamp: solid ink pressed through a worn pad, double-rule border, typewr
 
 ![Stamp examples](../screens/components/stamp.jpg)
 
-**Keep this detail.** Uneven pad ink, a slight tilt, sometimes a ghost of a first impression. Overlap an edge or a line of text.
+## Must know
 
-## In an app
-
-- **Use it for:** Paid, approved, draft, void on a document or card.
-- **Not for:** Live status that changes often (badge).
-- **Goes with:** receipt, page, card, envelope
-
-## Code
+- **Set:** `text`, `ink`: red, ink-you, green, ink; `shape`, `sub`, `w`
+- **Watch:** `text` is a prop, not children. Cross the sheet's edge, not the words
+- **Keep:** Uneven pad ink, a slight tilt, sometimes a ghost of a first impression. Overlap an edge or a line of text.
 
 ```tsx
 import { Stamp } from "@/components/ui/stamp"
@@ -21,6 +17,14 @@ export function Example() {
   return <Stamp name="stamp-approved" />
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Paid, approved, draft, void on a document or card.
+- **Not for:** Live status that changes often (badge).
+- **Goes with:** receipt, page, card, envelope
 
 Source: [`original/src/components/ui/stamp.tsx`](../original/src/components/ui/stamp.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/stamp.json`
 

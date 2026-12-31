@@ -4,26 +4,11 @@ An open notebook on the desk: ruled paper with a red margin, bound with a wire s
 
 ![Notebook examples](../screens/components/notebook.jpg)
 
-**Keep this detail.** Wire spiral through punched holes, more pages peeking out below, a dog-ear that turns the page. The bindings differ: spiral, rings, stitched, reporter pad.
+## Must know
 
-## In an app
-
-- **Use it for:** Journals, reading, notes editor, lesson pages.
-- **Not for:** Dashboards; many short items.
-- **Goes with:** highlight, bookmark, page, tally
-
-## How it behaves
-
-- The bottom right corner is curled, and that curl is the button that turns the page.
-- The page turns in perspective over the spiral binding and the next page is already underneath.
-- The stack of page edges on the side shows that there is more to read.
-- In my captures, hovering the curl changed nothing visible.
-
-![Turning](../screens/interactions/notebook-turn.jpg)
-
-Timings used: soak 520 ms.
-
-## Code
+- **Set:** `binding`, `side`, `pages`, `tone`, `curl`
+- **Watch:** Buttons stretch: `className="w-fit"`. Leave 16 px beside the wire
+- **Keep:** Wire spiral through punched holes, more pages peeking out below, a dog-ear that turns the page. The bindings differ: spiral, rings, stitched, reporter pad.
 
 ```tsx
 import { Notebook, NotebookPage, NotebookTitle, NotebookTurn } from "@/components/ui/notebook"
@@ -43,6 +28,25 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Journals, reading, notes editor, lesson pages.
+- **Not for:** Dashboards; many short items.
+- **Goes with:** highlight, bookmark, page, tally
+
+## How it behaves
+
+- The bottom right corner is curled, and that curl is the button that turns the page.
+- The page turns in perspective over the spiral binding and the next page is already underneath.
+- The stack of page edges on the side shows that there is more to read.
+- In my captures, hovering the curl changed nothing visible.
+
+![Turning](../screens/interactions/notebook-turn.jpg)
+
+Timings used: soak 520 ms.
 
 Source: [`original/src/components/ui/notebook.tsx`](../original/src/components/ui/notebook.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/notebook.json`
 

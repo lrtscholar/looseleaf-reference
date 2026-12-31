@@ -4,25 +4,11 @@ A card is a sheet of paper: header, title, description, action, content and foot
 
 ![Card examples](../screens/components/card.jpg)
 
-**Keep this detail.** Change the stock before you add decoration: graph for numbers, check for money, index-card for lists, kraft for packaging. Then tape, pin or clip one of them.
+## Must know
 
-## In an app
-
-- **Use it for:** The default container for one subject: a stat, a form, a product, a setting group.
-- **Not for:** Wrapping every row in a card; cards inside cards inside cards.
-- **Goes with:** paper stocks, tape, badge, button, separator
-
-## How it behaves
-
-- The sheet itself never reacts to the pointer. No lift, no shadow change. Only the controls on it do.
-- **Link button** ("Reset"): on hover a second, **thicker blue pen stroke wipes in under** the first underline (300 ms).
-- **Underline field on colored stock**: no box, just a pencil line that turns to a blue pen line when focused.
-- Header and footer are separated by a hand-ruled pencil line, sometimes dashed.
-- Cards tilt a fraction of a degree but their text stays level.
-
-![States](../screens/interactions/card-link-switch.jpg)
-
-## Code
+- **Set:** `stock`, `tape`, `fastener`, `tilt={false}` for tables
+- **Watch:** Title is a div. `stock="graph"` prints no grid until you add `rules="graph"`. It is a flex column: wrap inline marks in a `<p>`
+- **Keep:** Change the stock before you add decoration: graph for numbers, check for money, index-card for lists, kraft for packaging. Then tape, pin or clip one of them.
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -44,6 +30,24 @@ export function Example() {
 
 <Card stock="index-card" edge="torn" tape="both">…</Card>
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** The default container for one subject: a stat, a form, a product, a setting group.
+- **Not for:** Wrapping every row in a card; cards inside cards inside cards.
+- **Goes with:** paper stocks, tape, badge, button, separator
+
+## How it behaves
+
+- The sheet itself never reacts to the pointer. No lift, no shadow change. Only the controls on it do.
+- **Link button** ("Reset"): on hover a second, **thicker blue pen stroke wipes in under** the first underline (300 ms).
+- **Underline field on colored stock**: no box, just a pencil line that turns to a blue pen line when focused.
+- Header and footer are separated by a hand-ruled pencil line, sometimes dashed.
+- Cards tilt a fraction of a degree but their text stays level.
+
+![States](../screens/interactions/card-link-switch.jpg)
 
 Source: [`original/src/components/ui/card.tsx`](../original/src/components/ui/card.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/card.json`
 

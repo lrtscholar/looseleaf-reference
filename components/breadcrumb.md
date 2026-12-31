@@ -4,22 +4,10 @@ The path to the page you are on, written in a notebook: names between pencil sla
 
 ![Breadcrumb examples](../screens/components/breadcrumb.jpg)
 
-**Keep this detail.** The current page is underlined twice in blue felt; separators are pencil slashes.
+## Must know
 
-## In an app
-
-- **Use it for:** Files, docs, nested settings, any screen three levels deep.
-- **Not for:** Flat apps, or phones where a back button does the job.
-- **Goes with:** sidebar, page, dropdown-menu
-
-## How it behaves
-
-- Hover puts highlighter behind the word. The current page has a double blue underline.
-- The "..." step opens a small menu of the hidden levels.
-
-![Hover](../screens/interactions/breadcrumb-hover.jpg)
-
-## Code
+- **Set:** `BreadcrumbPage` for the current page, `asChild` on links
+- **Keep:** The current page is underlined twice in blue felt; separators are pencil slashes.
 
 ```tsx
 import {
@@ -51,6 +39,21 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Files, docs, nested settings, any screen three levels deep.
+- **Not for:** Flat apps, or phones where a back button does the job.
+- **Goes with:** sidebar, page, dropdown-menu
+
+## How it behaves
+
+- Hover puts highlighter behind the word. The current page has a double blue underline.
+- The "..." step opens a small menu of the hidden levels.
+
+![Hover](../screens/interactions/breadcrumb-hover.jpg)
 
 Source: [`original/src/components/ui/breadcrumb.tsx`](../original/src/components/ui/breadcrumb.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/breadcrumb.json`
 

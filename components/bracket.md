@@ -4,17 +4,11 @@ A hand bracket down one side of a block: these paragraphs, this list, these thre
 
 ![Bracket examples](../screens/components/bracket.jpg)
 
-**Keep this detail.** A brace with a tiny handwritten note at its point ("the base") explains a group better than a heading.
+## Must know
 
-## In an app
-
-- **Use it for:** Grouping three rows that share a price, a set of steps, related settings, a quoted passage.
-- **Not for:** Around a whole page; as a border.
-- **Goes with:** callout, item, table, typography
-
-## How it behaves
-
-## Code
+- **Set:** `kind="curly"`, `side`, `tone`, `animate`
+- **Watch:** Nothing draws itself without `animate`
+- **Keep:** A brace with a tiny handwritten note at its point ("the base") explains a group better than a heading.
 
 ```tsx
 import { Bracket } from "@/components/ui/bracket"
@@ -28,6 +22,16 @@ export function Example() {
   )
 }
 ```
+
+That is enough to use it. The rest of this page is for looking things up.
+
+## In an app
+
+- **Use it for:** Grouping three rows that share a price, a set of steps, related settings, a quoted passage.
+- **Not for:** Around a whole page; as a border.
+- **Goes with:** callout, item, table, typography
+
+## How it behaves
 
 Source: [`original/src/components/ui/bracket.tsx`](../original/src/components/ui/bracket.tsx). Install: `npx shadcn@latest add https://raw.githubusercontent.com/lrtscholar/looseleaf-reference/main/r/bracket.json`
 
