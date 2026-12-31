@@ -7,6 +7,7 @@ import { BarChart, ChartContainer, ChartTooltip, ChartTooltipContent, Sparkline 
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Icon, type IconName } from "@/components/ui/icon"
 import { Receipt, ReceiptHeader, ReceiptLine, ReceiptLines, ReceiptTotal } from "@/components/ui/receipt"
+import { Reveal } from "@/components/ui/reveal"
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { Stamp } from "@/components/ui/stamp"
 import { StickyNote, StickyNoteContent, StickyNoteTitle } from "@/components/ui/sticky-note"
@@ -21,7 +22,8 @@ const MONTH = [["Aug 24", 310], ["Aug 31", 342], ["Sep 7", 398], ["Sep 14", 413]
 const ORDERS = [["1284", "Ada Moss", "Sticker sheet", "Paid", "18.00"], ["1283", "Ben Okafor", "Kraft folders", "Waiting", "42.50"], ["1282", "Cleo Hart", "Index cards", "Paid", "9.20"], ["1281", "Dev Rao", "Wall planner", "Refunded", "24.00"]]
 const TODAY = new Date(2026, 8, 17)
 
-/** A shop's morning page. Graph paper for numbers, a receipt for the sum, a sticky for what is due, plain paper for the table. */
+/** A shop's morning page. Graph paper for numbers, a receipt for the sum, a sticky for what is due, plain paper for the table.
+ * Motion: the title is underlined, the three figures drop in, the chart draws itself and its note pops on, the total is circled. */
 export default function Dashboard() {
   const [range, setRange] = useState("week")
   const [date, setDate] = useState<Date | undefined>(new Date(2026, 8, 22))
@@ -37,14 +39,14 @@ export default function Dashboard() {
         <main className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-7 px-4 py-6 sm:px-8">
           <header className="flex flex-wrap items-end gap-x-4 gap-y-3">
             <SidebarTrigger className="mb-1" />
-            <div className="me-auto"><h1 className="font-script text-4xl font-bold sm:text-5xl"><Underline weight="brush">Good morning</Underline></h1><p className="mt-2 text-ink-soft">Thursday 17 September. Six parcels go out today.</p></div>
+            <div className="me-auto"><h1 className="font-script text-4xl font-bold sm:text-5xl"><Underline weight="brush" animate>Good morning</Underline></h1><p className="mt-2 text-ink-soft">Thursday 17 September. Six parcels go out today.</p></div>
             <Button><Icon name="plus" />New order</Button>
           </header>
-          <div className="grid gap-5 sm:grid-cols-3">
+          <Reveal effect="drop" stagger={0.07} className="grid gap-5 sm:grid-cols-3">
             <StatSlip label="Orders this week" value="413" note="4% more than last week" trend="up"><Sparkline data={[31, 34, 33, 38, 40, 41]} label="Orders rising over six weeks" className="h-8 w-20" /></StatSlip>
             <StatSlip label="Best Saturday" value="96" record note="A new record" />
             <StatSlip label="Refunds" value="3" note="Two fewer than last week" trend="down" good />
-          </div>
+          </Reveal>
           <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[1.7fr_1fr]">
             <Card stock="graph" tape="corner">
               <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">

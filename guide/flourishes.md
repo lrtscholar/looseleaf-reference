@@ -47,20 +47,16 @@ Any agent can produce cream cards on green. What makes a screen stand out is tha
 
 ## D. In motion
 
-These are easy to miss in a screenshot. Timings are in [interaction](interaction.md).
+Half of the charm is here, and a screenshot does not show it. The six motions every app needs, with code, are in [animation](animation.md). The small ones people notice:
 
-- Hover draws a **second pen line** along the bottom and right. There is no glow.
-- On hover the color shifts slightly inside its outline, as if printed out of register.
-- A tick is **drawn along its path**, and its tail pokes out of the box.
-- With `animate`, marks on text write themselves when they scroll into view, one after another.
-- Streaming words arrive wet and dry darker to lighter.
-- The send button's paper plane flies off.
-- A dialog lands a little crooked and straightens.
-- A dragged sticker or note casts a longer shadow while it is held.
-- At its limit, a stepper rattles.
-- Loading sketches shimmer between three redrawn frames.
+- Hover draws a **second pen line** along the bottom and right, and the color shifts inside its outline as if printed out of register.
+- A tick is **drawn along its path**, and its tail pokes out of the box. Then the words are struck.
+- With `animate`, marks on text write themselves in reading order. `WriteOn` (extras) does it for any icon.
+- A dialog lands a little crooked and straightens. A toast is tossed on the pile.
+- Streaming words arrive wet and dry darker to lighter. The send button's paper plane flies off.
+- A held note loses its pin, straightens and casts a longer shadow. At its limit, a stepper rattles.
 
-Marks (`Underline`, `Circled`, `Highlight`, `Strike`, `Tally`, `Quote`, `Callout` and the rest) draw themselves **only with the `animate` prop**, which is off by default. Marks move, paper does not. Doing is slow and drawn; undoing is quick and plain.
+The same action looks different on different things: solid things grow a line, flat things take a highlighter, written things get a thicker line, paper stays still ([variations](variations.md)).
 
 ## More, each with a picture
 

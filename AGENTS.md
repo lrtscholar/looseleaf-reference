@@ -9,7 +9,7 @@ Looseleaf is the house style for every app, site and document here. It is an int
 ## 1. Read in this order
 
 1. This file, to the end.
-2. [guide/flourishes.md](guide/flourishes.md). The small details that make it look like Looseleaf and not like a beige theme. Skipping it is the most common failure.
+2. [guide/flourishes.md](guide/flourishes.md), the small details that make it Looseleaf and not a beige theme, and **part 1 of [guide/animation.md](guide/animation.md)**, the six motions every app needs. Skipping these two is the most common failure.
 3. One of: [apps](guide/apps.md) (phone, desktop, dashboard), [websites](guide/websites.md), [other formats](guide/other-formats.md) (slides, documents, print, email, native, Figma).
 4. [components/QUICK.md](components/QUICK.md), once: what to set and what goes wrong, for all 123 components in one page.
 5. The nearest finished screen in [blocks/INDEX.md](blocks/INDEX.md). Start from it. **For a phone app start from [demos/phone](demos/phone/index.tsx).**
@@ -34,7 +34,7 @@ Looseleaf is the house style for every app, site and document here. It is an int
 
 **States and motion**
 10. Every state is drawn and already built in: hover adds a second pen line, press sinks 1 px, focus is a blue loop, disabled is dashed, invalid is red pencil with an exclamation mark. Never override them with opacity or background colors.
-11. Things arrive the way their material would: sheets drop, notes toss, ink soaks in, ticks are written. 90 to 340 ms, one small overshoot, then still. Marks draw themselves only with the `animate` prop (off by default). Only one thing on a screen may keep moving. See [interaction](guide/interaction.md).
+11. **It moves like paper and ink.** Sheets drop, notes are tossed, words soak in, ticks and marks are written. Arriving is drawn, leaving is quick. Every screen has an entrance, a finish and a waiting state that move ([animation](guide/animation.md)). Marks draw themselves only with the `animate` prop (off by default). One thing at most keeps moving.
 
 **Charm has a budget**
 12. Per screen: one lettering or marked word in the title (and at most one highlighted phrase in the text), one or two fasteners, at most one mascot, at most two stickers or doodles, and **at least three functional flourishes** from the flourish page (hatched past days, category flags, circled record, tally counts, strike on done).
@@ -54,12 +54,15 @@ Looseleaf is the house style for every app, site and document here. It is an int
 | Which whole screen to start from | [blocks/INDEX.md](blocks/INDEX.md) |
 | Colors, type, the ten laws | [guide/look.md](guide/look.md) |
 | Paper, edges, rulings, tape, shadows | [guide/paper.md](guide/paper.md) |
-| Hover, press, focus, timings, what moves | [guide/interaction.md](guide/interaction.md) |
+| **Animation: what exists, when to use it, code to copy** | [guide/animation.md](guide/animation.md) |
+| What hover, press, focus and disabled look like | [guide/interaction.md](guide/interaction.md) |
+| How the same action differs by component, tone, size and density | [guide/variations.md](guide/variations.md) |
 | Exactly what each control does, seen by hand | [guide/hands-on/00-interaction-grammar.md](guide/hands-on/00-interaction-grammar.md), then the component's page |
 | 40 more flourishes, each with a picture | [guide/hands-on/flourishes.md](guide/hands-on/flourishes.md) |
 | Which things go together | [guide/combining.md](guide/combining.md) |
 | Installing in a project | [guide/setup.md](guide/setup.md) |
-| A new component in the same hand | [guide/draw-your-own.md](guide/draw-your-own.md) |
+| **A new icon, doodle, sticker or idea in the same hand** | [guide/draw-icons.md](guide/draw-icons.md) |
+| A new component with drawn states | [guide/draw-your-own.md](guide/draw-your-own.md) |
 | Density, accessibility, right-to-left | [guide/access-and-density.md](guide/access-and-density.md) |
 | Something looks wrong | [guide/mistakes.md](guide/mistakes.md) |
 | Everything the original site said | [guide/site-notes.md](guide/site-notes.md) |
@@ -96,9 +99,11 @@ Look at a real screenshot at phone and desktop width, not only the code. Wait 2 
 - [ ] **Counts and records:** small counts as tallies, the best or total value circled?
 - [ ] **Empty, loading, error, offline and success** states drawn, not left as defaults? (Stubby, Skeleton, FieldError, toast paper)
 - [ ] **Forms** use `noValidate` and `FieldError`, so no browser bubble appears?
+- [ ] **It moves:** the title mark draws, cards arrive, finishing something is written and celebrated, new things are tossed or soak in, waiting is drawn? Look with `tools/film.mjs`.
 - [ ] **Hover, focus and press** tried on every custom element? Keyboard loop visible?
+- [ ] **New icons and drawings** pass `tools/draw-check.mjs` and look like their neighbors?
 - [ ] **No** gray hairline boxes, pill buttons, blur shadows, gradients, emoji icons, other icon sets or system fonts?
 - [ ] **Phone:** no sideways scroll, targets at least 44 px, tab bar for main places?
 - [ ] **Reduced motion and calm density** still read well?
 
-In your summary, name the components used, the three or more flourishes, and what you checked by looking.
+In your summary, name the components used, the three or more flourishes, the motions, and what you checked by looking.

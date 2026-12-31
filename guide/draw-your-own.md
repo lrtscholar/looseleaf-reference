@@ -1,6 +1,6 @@
 # Drawing a new piece in the same hand
 
-First look for it: 123 components, 60 screens, 11 [extras](../extras/README.md). If it is missing, compose it from those. Draw only what composition cannot give you.
+First look for it: 123 components, 60 screens, 14 [extras](../extras/README.md). If it is missing, compose it from those. Draw only what composition cannot give you.
 
 ## How the ink works
 
@@ -53,4 +53,4 @@ For a mark repeated many times, draw it once and use it as a CSS mask, as `calen
 
 ## Fitting a new idea into the world
 
-Ask what the thing would be on a desk: a countdown is a tear-off calendar, a map pin is a push-pin, a filter is a set of index flags, a rating is stars someone colored in, a queue is a ticket roll, a version history is a stack of sheets with dates, a password is a strip with words scribbled out. Then ask how a person would mark its state with a pen. If there is no honest object, use plain paper and good type.
+How to turn an idea into a desk object, and how to draw icons, doodles and stickers: [draw-icons](draw-icons.md). How to make your drawing move: [animation, part 6](animation.md).

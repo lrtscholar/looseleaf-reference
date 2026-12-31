@@ -1,6 +1,6 @@
 # Extras: pieces the original does not have
 
-Eleven additions in the same hand, mostly for phone apps. They use the original's pens, tokens and state rules. Copy the whole [components](components) folder (the installer puts it at `components/extras`), since they share [ink.ts](components/ink.ts).
+Fourteen additions in the same hand, mostly for phone apps. They use the original's pens, tokens and state rules. Copy the whole [components](components) folder (the installer puts it at `components/extras`), since they share [ink.ts](components/ink.ts).
 
 ![All extras](../screens/extras/all.jpg)
 
@@ -17,5 +17,14 @@ Eleven additions in the same hand, mostly for phone apps. They use the original'
 | [EdgeFlag](components/edge-flag.tsx) | The index card's colored flag, for any sheet, with room for a word | Categories everywhere | `tone`, `top`, `side` |
 | [SyncNote](components/sync-note.tsx) | A quiet line: saving, saved, offline, failed | Any app that saves by itself | `state`, `onRetry` |
 | [SlideSheet](components/slide-sheet.tsx) | A 16:9 sheet on the desk, sized from its own width | Slides, social images, covers | `kicker`, `title`, `footer`, `page`, any paper prop |
+| [WriteOn](components/write-on.tsx) | Any icon or doodle, written stroke by stroke, then colored in | Empty states, goals reached, section icons | `name` or `def`, `size`, `tone`, `pace`, `delay` (seconds) |
+| [ProgressLoop](components/progress-loop.tsx) | A goal as a circle gone round with a marker. The pen carries on when the value changes, and it turns green when closed | Daily goals, budgets, course progress | `value` (0 to 1), `label`, `size`, `tone` |
+| [FreshNumber](components/fresh-number.tsx) | A figure that soaks in again when it changes | Counts, totals, scores | `value`, `live` |
+
+![WriteOn, a ticked row, marks, a signature and ProgressLoop, frame by frame](../screens/motion/pen.jpg)
+
+**New drawings** are in [components/art](components/art): 16 icons, 3 doodles, 2 stickers. `import "@/components/extras/art/register"` once and use them by name with `Icon`, `Doodle` and `Sticker`. How to draw more: [guide/draw-icons.md](../guide/draw-icons.md).
+
+![New icons](../screens/extras/icons.jpg)
 
 Code for all of them on one page: [examples/all.tsx](examples/all.tsx).

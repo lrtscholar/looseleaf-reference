@@ -5,6 +5,7 @@
 import { blobFill, hatch, highlight, solidFill, wash } from "@/lib/ink/fills"
 import { ellipsePoly, roundRectPoly } from "@/lib/ink/geom"
 import { defineRecipe } from "@/lib/ink/recipes"
+import { reveal } from "@/lib/ink/recipes/draw-on-ink"
 import { num, pathTag, tok } from "@/lib/ink/recipes/paper-set-ink"
 import { box, check, dashedBox, focusRing, line, loop, RULER, underline } from "@/lib/ink/shapes"
 import type { Accent, Pt } from "@/lib/ink/types"
@@ -177,5 +178,30 @@ export const edgeFlagRecipe = defineRecipe<{ tone: Accent; side: "end" | "start"
       ink.grow([-4, -4, w + 4, h + 6])
     })
     ink.layer("hover", () => ink.raw(pathTag(d, { fill: tok("photo"), op: 0.22 }), "top"))
+  },
+})
+
+/** A pencil track and a marker loop over it. The loop is uncovered along its own path (see ProgressLoop). */
+export const progressLoopRecipe = defineRecipe<{ tone: "marker" | "green" | "blue"; id: string }>({
+  id: "x-progress-loop",
+  kind: "progress",
+  layers: ["rest"],
+  pad: 12,
+  draw(ink, { w, h }, { tone, id }, ctx) {
+    const W = Math.max(5, Math.min(w, h) * 0.09)
+    const r = Math.min(w, h) / 2 - W * 0.7
+    const rng = ink.next("wobble")
+    const a = rng.range(0, 6), k = r * 0.014
+    const pts: Pt[] = Array.from({ length: 73 }, (_, i) => {
+      const t = (i / 72) * Math.PI * 2
+      const rr = r + (ctx.calm ? 0 : Math.sin(t * 2 + a) * k + Math.sin(t * 3 + a) * k * 0.6)
+      return [w / 2 + Math.sin(t) * rr, h / 2 - Math.cos(t) * rr]
+    })
+    ink.layer("rest", () => {
+      loop(ink, w / 2, h / 2, r - W / 2, r - W / 2, { pen: "pencil.fine", clean: true, opts: { alpha: 0.7 } })
+      loop(ink, w / 2, h / 2, r + W / 2, r + W / 2, { pen: "pencil.fine", clean: true, opts: { alpha: 0.7 } })
+      const pen = tone === "green" ? "greenfelt" : tone === "blue" ? "blue" : "terracotta"
+      reveal(ink, { id, lines: [{ pts, o: { start: "soft", end: "soft" } }], pen, box: { w, h }, width: W / (pen === "terracotta" ? 9 : 1.8), revealWidth: W * 2 })
+    })
   },
 })

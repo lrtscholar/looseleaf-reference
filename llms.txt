@@ -4,6 +4,9 @@
 
 - [AGENTS.md](AGENTS.md): rules, reading order, final check
 - [guide/flourishes.md](guide/flourishes.md): the small details that define the look
+- [guide/animation.md](guide/animation.md): every movement, when to use it, code
+- [guide/variations.md](guide/variations.md): how one action differs by component, tone, size, density
+- [guide/draw-icons.md](guide/draw-icons.md): new icons, doodles, stickers and ideas in the same hand
 - [guide/apps.md](guide/apps.md): phone, desktop, dashboard
 - [guide/websites.md](guide/websites.md)
 - [guide/other-formats.md](guide/other-formats.md): slides, print, email, native, Figma
@@ -11,5 +14,5 @@
 - [components/QUICK.md](components/QUICK.md): what to set and what goes wrong, all 123 in one page
 - [components/INDEX.md](components/INDEX.md): 123 components
 - [blocks/INDEX.md](blocks/INDEX.md): 60 screens
-- [extras/README.md](extras/README.md): 11 additions
+- [extras/README.md](extras/README.md): 14 pieces and 21 drawings
 - [guide/mistakes.md](guide/mistakes.md)

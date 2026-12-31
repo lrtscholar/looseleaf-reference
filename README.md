@@ -17,10 +17,10 @@ Better still, put one line in the project's own `CLAUDE.md` or `AGENTS.md`: `Des
 | Folder | What it holds |
 |---|---|
 | [AGENTS.md](AGENTS.md) | The one page to read whole: rules, where to look, a check before finishing |
-| [guide/](guide) | [Flourishes](guide/flourishes.md) ([40 more with pictures](guide/hands-on/flourishes.md)), interaction, look, paper, combining, apps, websites, other formats, setup, drawing new pieces, mistakes |
+| [guide/](guide) | [Flourishes](guide/flourishes.md) ([40 more with pictures](guide/hands-on/flourishes.md)), **[animation](guide/animation.md)**, [small variations](guide/variations.md), **[drawing new icons and elements](guide/draw-icons.md)**, interaction, look, paper, combining, apps, websites, other formats, setup, new components, mistakes |
 | [components/](components/INDEX.md) | [One quick sheet](components/QUICK.md), and a page for each of the 123 components: picture, use in apps, the detail to keep, code, props |
 | [blocks/](blocks/INDEX.md) | 60 finished screens to start from |
-| [extras/](extras/README.md) | 11 new pieces in the same hand, mainly for phone apps |
+| [extras/](extras/README.md) | 14 new pieces and 21 new drawings in the same hand |
 | [demos/](demos) | A phone app, dashboard, website, slides and email built from the guide |
 | [kit/](kit) | Icons, doodles, stickers, textures and fonts as files, and a plain HTML and CSS version |
 | [tokens/](tokens) | Colors, shadows, spacing and timing as CSS and JSON |
@@ -33,6 +33,8 @@ Better still, put one line in the project's own `CLAUDE.md` or `AGENTS.md`: `Des
 | ![Phone demo](screens/demos/phone.jpg) | ![Dashboard demo](screens/demos/dashboard.jpg) |
 
 ![The small details](screens/boards/flourishes.jpg)
+
+![Marks, icons and goals that draw themselves, frame by frame](screens/motion/pen.jpg)
 
 ## If the original disappears
 

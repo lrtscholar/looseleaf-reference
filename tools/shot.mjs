@@ -1,10 +1,10 @@
 // One or more lab routes to files:  node tools/shot.mjs WIDTHxHEIGHT out.jpg "#/x/all" [out2.jpg "#/d/phone"] ...
-import { chromium } from "playwright-core"
+import { launch } from "./browser.mjs"
 const BASE = process.env.LAB ?? "http://localhost:5181/"
 const [size, ...rest] = process.argv.slice(2)
 const [width, height] = size.split("x").map(Number)
 const scale = Number(process.env.SCALE ?? 1)
-const browser = await chromium.launch({ executablePath: process.env.CHROME ?? "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome" })
+const browser = await launch()
 for (let i = 0; i < rest.length; i += 2) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale, hasTouch: width < 500, isMobile: width < 500 })
   page.on("pageerror", (e) => console.log("ERR", rest[i + 1], e.message.slice(0, 300)))

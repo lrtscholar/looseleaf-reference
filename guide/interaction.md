@@ -1,4 +1,6 @@
-# Interaction and motion
+# Interaction: hover, press, focus and the states
+
+For movement, its code and film strips, see [animation](animation.md). For how one action differs between components, see [variations](variations.md).
 
 Found by operating the running site at a tenth of its speed, then checked against the source. Component pages carry their own notes under "How it behaves".
 
@@ -31,47 +33,6 @@ Easings: settle `cubic-bezier(.2,.9,.25,1.12)`, pop `cubic-bezier(.2,.9,.3,1.15)
 **Gotcha seen in the site's own examples:** submitting an empty required checkbox or radio shows the *browser's* native validation bubble, a white system popup that breaks the look. In apps, use `noValidate` on the form and show the Looseleaf field error instead.
 
 ![States](../screens/boards/states.jpg)
-
-## Timings
-
-| Token | ms | For |
-|---|---|---|
-| `--ll-dur-press` | 90 | press, and every exit |
-| `--ll-dur-hover` | 120 | hover |
-| `--ll-dur-fade` | 150 | fades, focus loop |
-| `--ll-dur-pop` | 180 | marks, menus, popovers |
-| `--ll-dur-sheet` | 300 | dialogs, accordions, sheets, ghost swipe |
-| `--ll-dur-drop` | 340 | paper landing |
-| `--ll-dur-toss` | 440 | toasts |
-| `--ll-dur-soak` | 520 | words drying |
-| `--ll-dur-boil` | 480 | one cycle of the three-frame shiver |
-| `--ll-dur-draw` | 600 | a line writing itself |
-
-Ready classes: `animate-soak`, `animate-drop`, `animate-pop`, `animate-sheet-drop`, `animate-toss`, `animate-peel`, `animate-wipe`, `animate-boil`. They follow `--ll-motion`, so reduced motion needs no extra work.
-
-## Choose motion by material
-
-| Material | Arrives by | Leaves by | Component |
-|---|---|---|---|
-| Sheet of paper | dropping, slightly crooked, then straight | fade, 95% size | `Dialog`, `Reveal` |
-| Bound page | sliding from its edge | sliding back | `Sheet`, `Drawer` |
-| Slip or menu | popping from its trigger | quick fade | `Popover`, `Select`, menus |
-| Loose note | being tossed on the desk | swept aside | `Sonner` |
-| Felt pen | drawing along its path | vanishing | `Checkbox`, `Annotate`, `Circled` |
-| Highlighter | a wipe from the left | fade | rows, `Highlight` |
-| Wet ink | soaking in, word by word | none | `MessageText` |
-| Rubber stamp | a thump: large to exact size | none | `StampButton` |
-| Card with a back | lifting and turning in 3-D | the same | `FlipCard` |
-| Paper scraps | a burst that falls | falling out | `Confetti` |
-
-## Sequences that feel right
-
-- **Tick a task:** box fills (90), tick draws (300), pencil strikes the words (about 300, after a 260 ms delay), text turns graphite, the count changes. If it was the last one, confetti leaves from that row: `onCheckedChange={(c, row) => c && isLast && confetti({ origin: row })}`.
-- **Save a form:** the button shows a scribbling spinner in place, a slip is tossed in from the corner, the page does not jump. On an error, focus goes to the first red field.
-- **Delete:** the dialog with hazard tape, then a toast with Undo. Prefer Undo to a question when it can be undone.
-- **Open a record on a phone:** the row is highlighted, the new sheet slides in, the back arrow returns to the same scroll position.
-- **Send a message:** the plane flies, your blue bubble pops in, the tiny pencil starts writing, words soak in.
-- **Arrive on a page:** the title draws its underline, then cards drop in with about 60 ms between them. Once only.
 
 ## Touch
 

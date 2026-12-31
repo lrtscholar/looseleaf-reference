@@ -13,7 +13,7 @@ All 202 pages were read. The 123 component pages are in [components/](../compone
 | [Paper](site-text/paper.txt) ([picture](../screens/pages/paper.jpg)) | Stocks, edges, rules, tape, fasteners, shadows, how light falls | [paper](paper.md) |
 | [Icons](site-text/icons.txt) ([picture](../screens/pages/icons.jpg)) | 160 icons, lucide names, tones, redrawn per size | [sheet of all icons](../screens/boards/icons.jpg), [SVGs](../kit/art/icons) |
 | [Stickers and doodles](site-text/stickers-doodles.txt) | 88 stickers, badges and stamps, 48 doodles, Stubby in 15 poses | [doodles](../screens/boards/doodles.jpg), [stickers](../screens/boards/stickers.jpg), [Stubby](../screens/boards/stubby.jpg) |
-| [Motion](site-text/motion.txt) ([picture](../screens/pages/motion.jpg)) | Ten durations, three easings, what may boil, what soaks | [interaction](interaction.md) |
+| [Motion](site-text/motion.txt) ([picture](../screens/pages/motion.jpg)) | Ten durations, three easings, what may boil, what soaks | [animation](animation.md) |
 | [Density](site-text/density.txt) ([picture](../screens/pages/density.jpg)) | Comfortable, compact, calm, side by side | [access and density](access-and-density.md) |
 | [Accessibility](site-text/accessibility.txt) ([picture](../screens/pages/accessibility.jpg)) | Contrast, focus, targets, forced colors, screen reader habits | [access and density](access-and-density.md) |
 | [Theming](site-text/theming.txt) ([picture](../screens/pages/theming.jpg)) | Token layers and a worked forest theme | Change `--ll-marker` first, the papers second, the pens last |
