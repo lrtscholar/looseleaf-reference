@@ -26,6 +26,10 @@
 | A mark never draws itself | `animate` is off by default | Add `animate` |
 | Search results run off the sheet | The original's Ctrl K dialog lets long text widen its list | `min-w-0` on the list and its rows |
 | Carousel arrows jump on press | Bug in the original, about 17 px | Keep the arrows' own position classes on a wrapper, or check yours by pressing them |
+| `dashboard-01` chart tooltip says "undefined NaN" | The original formats the date twice | Format it once, in the tooltip or in the data |
+| `sidebar-07` folded to icons does not mark the current page | Original behavior | Keep `isActive` visible on the icon with a highlighter swipe, and give every folded item an icon |
+| `cta-01` ticket button crosses the perforation on a phone | Two buttons side by side | Stack them below `sm` |
+| `landing-hero-01` header button leaves the sheet near 780 px | Too many items at tablet width | Move links into a `Sheet` below `lg` |
 | Stamp covers the words | Placed without looking | Give the sheet extra bottom padding and cross the edge, not the text |
 
 ## Common wrong guesses about props

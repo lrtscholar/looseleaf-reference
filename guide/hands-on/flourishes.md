@@ -67,6 +67,15 @@ The small things that make Looseleaf feel made by hand, in one list. Each links 
 | Moving tickers run on washi tape | [marquee](../../components/marquee.md) | [see](../../screens/interactions/marquee-pause.jpg) |
 | Table rows are picked with a highlighter | [table](../../components/table.md) | [see](../../screens/interactions/table-rows.jpg) |
 
+## Whole pages
+| Flourish | Where | Picture |
+|---|---|---|
+| Settings show the result on a card while you type, then seal it | [settings-profile](pages-one-by-one.md) | [see](../../screens/interactions/pages-data.jpg) |
+| No results: your own words are quoted back, with searches that work | [empty-search](pages-one-by-one.md) | [see](../../screens/interactions/pages-data.jpg) |
+| Sign-up comes with stickers you can peel while you fill it in | [signup-04](pages-one-by-one.md) | [see](../../screens/interactions/pages-accounts.jpg) |
+| The product picture on the landing page really works | [landing-hero-02](pages-one-by-one.md) | [see](../../screens/interactions/pages-marketing.jpg) |
+| Two pads on one page are held differently, one clipped and one taped | [sidebar-15](sidebars.md) | [see](../../screens/interactions/sidebars-all.jpg) |
+
 ## Five rules behind all of them
 1. **Marks move, paper does not.** Ink is drawn, wiped or soaked in. Sheets stay still until someone picks them up.
 2. **Doing is slow and drawn, undoing is quick and plain** (300 ms against 90 ms).
@@ -80,3 +89,6 @@ The small things that make Looseleaf feel made by hand, in one list. Each links 
 - Some forms show the browser's own gray error bubble; use `noValidate` ([textarea](../../components/textarea.md)).
 - Carousel arrows jump about 17 px when pressed ([carousel](../../components/carousel.md)).
 - Draw-on marks need the `animate` prop, which is off by default ([static-decoration](static-decoration.md)).
+- The dashboard chart tooltip says "undefined NaN" because the date is formatted twice ([pages-one-by-one](pages-one-by-one.md)).
+- A sidebar collapsed to icons does not show the current page, and icons that fold do nothing ([sidebars](sidebars.md)).
+- Two layouts need their own breakpoint: the ticket (second button crosses the perforation on a phone) and the split hero (last header button leaves the sheet on a tablet) ([pages-one-by-one](pages-one-by-one.md)).

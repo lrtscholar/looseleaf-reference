@@ -90,7 +90,7 @@ print(len(D['components']), 'components,', len(bs), 'screens')
 
 # Hands-on pages that belong to no single component go to guide/hands-on/.
 SLUGS = {p.stem for p in (R/'components').glob('*.md')} - {'INDEX'}
-GENERAL = {'00-interaction-grammar', 'flourishes', 'blocks', 'foundations', 'site-shell', 'static-decoration'}
+GENERAL = {'00-interaction-grammar', 'flourishes', 'blocks', 'sidebars', 'pages-one-by-one', 'foundations', 'site-shell', 'static-decoration'}
 out = R/'guide/hands-on'; out.mkdir(exist_ok=True)
 def _link(m):
     u = m.group(1)

@@ -1,6 +1,6 @@
 # blocks
 
-What the full-page blocks do beyond their parts. I drove 24 of them (sign-in, sign-up, codes, checkout, boards, planner, chat, notes, errors); the 16 sidebars, the heroes and the other marketing pages only reuse component behavior.
+What the full-page blocks do beyond their parts. This page holds the shared ideas. Every page has its own entry in [pages-one-by-one](pages-one-by-one.md), and the sixteen sidebars are in [sidebars](sidebars.md).
 
 **The object tells the state.** This is the strongest idea in the blocks:
 

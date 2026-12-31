@@ -18,6 +18,8 @@ A site is a desk you walk along: one large sheet or idea per screenful, each sec
 | Last call | `cta-01` | a ticket |
 | Foot | `footer-01` | torn kraft, one stamp |
 
+What each finished page does, one by one: [hands-on/pages-one-by-one](hands-on/pages-one-by-one.md).
+
 ## Rhythm
 
 - Content 72rem at most, text 42rem. Section gaps 96 to 144 px on desktop, 64 on phones.

@@ -44,7 +44,7 @@ Working examples built only from this guide are in [demos/](../demos): [phone](.
 
 ## Tablet and desktop shell
 
-- `SidebarProvider` + `Sidebar` + `SidebarInset`. Start from `sidebar-07` (collapses to icons) or `sidebar-08` (the page is a sheet beside the pad). It becomes a sheet on phones by itself; with a `TabBar`, hide the sidebar below `md`.
+- `SidebarProvider` + `Sidebar` + `SidebarInset`. Compare all 16 layouts in [hands-on/sidebars](hands-on/sidebars.md). Start from `sidebar-07` (collapses to icons) or `sidebar-08` (the page is a sheet beside the pad). It becomes a sheet on phones by itself; with a `TabBar`, hide the sidebar below `md`.
 - One main sheet, 960 to 1200 px wide at most, on the desk. Data tables may be full width with `tilt={false}`.
 - List and detail: `Resizable`, or `inbox` and `chat-app`.
 - `Command` on Ctrl or Cmd K, with a visible search button.
