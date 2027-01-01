@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { OnLines } from "@/components/extras/on-lines"
 import { CheckRow } from "@/components/extras/check-row"
 import { DayStrip } from "@/components/extras/day-strip"
 import { EdgeFlag } from "@/components/extras/edge-flag"
@@ -39,9 +40,10 @@ export function Today({ plants, date, onDate, onTick, onOpen }: { plants: Plant[
         </Card>
       ) : null}
       {jobs.map((j) => (
-        <Card key={`${day}-${j}`} id={`job-${j}`} stock="index-card" seed={j} className="relative gap-1 px-4 py-4">
+        <Card key={`${day}-${j}`} id={`job-${j}`} stock="index-card" rules="index" seed={j} className="relative px-5 pt-0 pb-4">
           <EdgeFlag tone={JOBS[j].tone} top={14} />
-          <h2 className="flex items-center gap-2.5 px-1 font-script text-2xl font-bold"><Icon name={JOBS[j].icon} tone="doodle" accent={JOBS[j].tone} size={32} />{JOBS[j].name}</h2>
+          <OnLines>
+          <h2 className="flex items-center gap-2.5 font-script text-[26px] font-bold"><Icon name={JOBS[j].icon} tone="doodle" accent={JOBS[j].tone} size={32} />{JOBS[j].name}</h2>
           {day === 0 ? (
             <div className="px-1">
               {rows.filter((r) => r.job === j).map((r) => {
@@ -63,6 +65,7 @@ export function Today({ plants, date, onDate, onTick, onOpen }: { plants: Plant[
               {rows.filter((r) => r.job === j).map((r) => <TimelineItem key={r.plant.id} state={day < 0 ? "done" : "next"} title={r.plant.name}>{r.plant.room}</TimelineItem>)}
             </Timeline>
           )}
+          </OnLines>
         </Card>
       ))}
       {!rows.length ? (

@@ -28,6 +28,7 @@ Any agent can produce cream cards on green. What makes a screen stand out is tha
 | 16 | **A stamp lands over the document's edge** | Decided, official | `Stamp`, `StampButton` | Paid, approved, void |
 | 17 | **Selected table rows are one swipe of highlighter** under an accountant's double rule | Chosen | `Table` with `data-state="selected"` | Admin lists |
 | 18 | **A sum is a till receipt** with pinked ends, a circled total and a barcode | Added up | `Receipt` | Orders, daily totals, error references |
+| 19 | **Words stand on the printed lines**, large and small, also when they wrap and when a row is a tick box | Somebody wrote this | `OnLines` (extras) inside any sheet with lines; `x-on-rule` for a row with its own line ([how](paper.md#words-on-the-lines)) | Notes, lists, recipes, menus, opening hours |
 
 ## B. Material: they make the paper believable
 

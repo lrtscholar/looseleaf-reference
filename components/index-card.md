@@ -7,7 +7,7 @@ A 3 x 5 card of cream stock with a red header rule and blue lines every 30 px. H
 ## Must know
 
 - **Set:** `flag="sky"`, `stack={2}`, `hole`
-- **Watch:** At most 28rem wide. Title is a div. Tall like a real card, so for rows in a list use `<Card stock="index-card">`. Lines are 30 px apart: for rows with checkboxes use `<Card stock="index-card">`. A flag needs 16 px of room beside it
+- **Watch:** At most 28rem wide. Title is a div. Tall like a real card, so for rows in a list use `<Card stock="index-card">`. Content and footer go in `OnLines`, so that words stand on the lines. A flag needs 16 px of room beside it
 - **Keep:** A colored flag tab stuck over the right edge marks the category, a rod hole is punched at the foot, more cards peek out behind, and a serial number sits in the footer. Set `flag` by category, so color becomes a filing system.
 
 ```tsx

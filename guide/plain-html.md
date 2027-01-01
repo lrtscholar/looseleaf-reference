@@ -17,7 +17,8 @@ Copy the whole [kit/](../kit) folder beside your page. It needs no build step an
 | You want | Write |
 |---|---|
 | The desk | `class="ll"` on `body` |
-| A sheet | `class="paper"`, plus one of `card`, `graph`, `ruled`, `index`, `kraft`, `sticky`, `receipt`, `ticket`, `bar`. Its tilt is automatic; `level` keeps it straight (tables), `style="--tilt:.4deg"` sets it |
+| A sheet | `class="paper"`, plus one of `card`, `graph`, `ruled`, `index`, `pad`, `kraft`, `sticky`, `receipt`, `ticket`, `bar`. Its tilt is automatic; `level` keeps it straight (tables), `style="--tilt:.4deg"` sets it |
+| Words on printed lines | `class="paper ruled"` (`index`, `pad`) and looseleaf-lite.js: every `p`, heading, `li` and `.check` row sits on them by itself. `LL.lines()` for sheets you add later. `class="rows on-rules"` for one-line rows (hours, contents) |
 | Tape, pin | `<img class="tape" src="kit/frames/tape-masking.svg" alt="">`, `class="tape right"`, `<img class="pin" src="kit/frames/pin.svg" alt="">` |
 | A category flag | `<span class="flag" style="--flag:var(--ll-sky)"></span>` |
 | Buttons | `btn`, and `main` (the one terracotta), `second`, `danger`. Works on links too |

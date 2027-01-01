@@ -15,7 +15,7 @@
 | Small gray text | 12 px meta | 14 px, `text-muted-foreground` |
 | A boxed question mark, or a `WriteOn` that draws nothing | A name that does not exist. It still compiles | [NAMES.md](../kit/art/NAMES.md); `node tools/names.mjs --check src` |
 | A `Doodle` or big `Icon` shrinks to 16 px inside a button or toggle | They set `size-4` on every svg without a size class | `className="size-auto"` or `className="size-10"` on the drawing |
-| Lines run through the words on `ruled` paper | Text is not on the 28 px grid | `leading-7` and a top padding of 16 px plus a multiple of 28 (`pt-4`, `pt-11`); every margin 28 px |
+| Lines run through the words on `ruled` paper | The words keep their own line height and size | [`OnLines`](paper.md#words-on-the-lines) around the content; remove your own top padding and `leading-*` |
 | Lines run through the words on `graph` paper | The grid prints under text too | Keep text on `graph` short and large, or leave `rules="none"` and only the green color |
 | The words in a button jump when an icon appears | The icon changes the padding | Always render it, `invisible` until needed |
 | A mark or a "checked" look never shows on your own piece | The state sits on an element that is not the svg's parent | [draw-your-own](draw-your-own.md), "The host is the switch" |

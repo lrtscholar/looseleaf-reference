@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { OnLines } from "@/components/extras/on-lines"
 import { IndexCard, IndexCardContent, IndexCardFooter, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card"
 import { Reveal } from "@/components/ui/reveal"
 import { Tally } from "@/components/ui/tally"
@@ -35,6 +36,7 @@ export function Decks({ known, current, streak, doneToday, onPick }: { known: Re
                 <div className={leave(d.id)} onAnimationEnd={(e) => { if (e.animationName === "x-lift-off") onPick(d) }}>
                   <IndexCard seed={d.id} flag={d.tone} stack={2} fastener={now ? "pin" : false}>
                     <IndexCardHeader><IndexCardTitle><h2>{d.name}</h2></IndexCardTitle></IndexCardHeader>
+                    <OnLines className="flex flex-1 flex-col">
                     <IndexCardContent>
                       <p>{d.language}, {d.words.length} words</p>
                       <p className="flex items-center gap-2">Known so far {n ? <Tally count={n} label={`${n} words`} size={20} /> : "none yet"}</p>
@@ -43,6 +45,7 @@ export function Decks({ known, current, streak, doneToday, onPick }: { known: Re
                       <Button variant={now ? "default" : "outline"} className="min-h-11 px-6" onClick={() => setPicked(d.id)} aria-label={`${now ? "Carry on with" : "Start"} ${d.name}`}>{now ? "Carry on" : "Start"}</Button>
                     </div>
                     <IndexCardFooter><span>box {i + 1} of {DECKS.length}</span><span>{d.words[0].word} to {d.words.at(-1)!.word}</span></IndexCardFooter>
+                    </OnLines>
                   </IndexCard>
                 </div>
               </div>

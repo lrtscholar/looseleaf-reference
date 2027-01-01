@@ -6,6 +6,7 @@
    LL.replay(el, "soak")                plays a class again, for a figure that changed
    LL.busy(button, "Saving")            words and a scribble, clicks ignored; LL.busy(button) puts it back
    LL.pen(el)                           a pen line under the words of el, drawn
+   LL.lines(root)                       words sit on the lines of every .ruled, .index and .pad sheet. Runs by itself; call it for sheets added later
    data-in="drop"                       on any element: arrives when it is scrolled into view. LL.watch(root) for elements added later */
 ;(() => {
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -53,10 +54,154 @@
       b.insertAdjacentHTML("beforeend", '<svg class="busy" viewBox="0 0 34 12" aria-hidden="true"><path pathLength="1" d="M3 7c3-5 5-5 6 0s3 4 6-1 5-3 6 1 4 3 9-2"/></svg>')
     },
     pen(el) { el.classList.add("pen"); el.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12C46 6 92 9 141 8s104-5 154 1"/></svg>') },
+    lines(root = document) { root.querySelectorAll(".ruled, .index, .pad").forEach((el) => { if (!el._lines) el._lines = keepOnLines(el) }) },
     watch(root = document) { root.querySelectorAll("[data-in]:not(.shown)").forEach((el) => seen.observe(el)) },
   }
+  // ---- words on printed lines; the same as extras/components/on-lines.tsx, which has the explanations ----
+  const GAP = 2.5
+  const OWN_SURFACE = "button,input,textarea,select,svg,img,canvas,video,[data-off-lines],.btn,.stamp,.flag,.flagged,.sr,.paper"
+  function linesOf(sheet) {
+    const cs = getComputedStyle(sheet), pitch = parseFloat(cs.getPropertyValue("--pitch")), first = parseFloat(cs.getPropertyValue("--first"))
+    return pitch ? { pitch, first: first - (sheet.matches(".index") ? pitch : 0) } : null
+  }
+  const pen = typeof document === "undefined" ? null : document.createElement("canvas").getContext("2d")
+  function baseline(el, sheet, back) {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const host = n.parentElement
+      if (!host || !n.textContent?.trim()) continue
+      const skip = host.closest(OWN_SURFACE)
+      if (skip && el.contains(skip)) continue
+      const range = document.createRange()
+      range.selectNodeContents(n)
+      const r = [...range.getClientRects()].find((q) => q.width > 1)
+      if (!r || getComputedStyle(host).position === "absolute") continue
+      const s = sheet.getBoundingClientRect(), cs = getComputedStyle(host)
+      const middle = back.transformPoint(new DOMPoint(r.left + r.width / 2 - s.left - s.width / 2, r.top + r.height / 2 - s.top - s.height / 2)).y + sheet.offsetHeight / 2
+      if (!pen) return null
+      pen.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+      const m = pen.measureText("x")
+      return middle + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2
+    }
+    return null
+  }
+  function flatten(sheet) {
+    let m = new DOMMatrix()
+    for (let el = sheet; el; el = el.parentElement) {
+      const cs = getComputedStyle(el)
+      if (cs.transform === "none" && cs.rotate === "none" && cs.scale === "none") continue
+      const own = new DOMMatrix(cs.transform === "none" ? "" : cs.transform), [sx, sy = sx] = cs.scale === "none" ? [1] : cs.scale.split(" ").map(Number)
+      m = new DOMMatrix().rotate(cs.rotate === "none" ? 0 : parseFloat(cs.rotate)).scale(sx, sy).multiply(own).multiply(m)
+    }
+    m.e = m.f = 0
+    return m.is2D && m.a * m.d - m.b * m.c ? m.inverse() : new DOMMatrix()
+  }
+  const flows = (el) => !/absolute|fixed/.test(getComputedStyle(el).position) && getComputedStyle(el).display !== "none"
+  function layOnLines(root) {
+    const sheet = root.closest(".paper"), lines = sheet && linesOf(sheet)
+    const undo = []
+    if (!sheet || !lines || !sheet.offsetHeight) return () => {
+    }
+    const { pitch, first } = lines, back = flatten(sheet)
+    const set = (el, key, v) => {
+      const was = el.style[key]
+      undo.push(() => {
+        el.style[key] = was
+      })
+      el.style[key] = v
+    }
+    const place = (el, push) => {
+      for (let turn = 0; turn < 3; turn++) {
+        const b = baseline(el, sheet, back)
+        if (b === null) return
+        const k = Math.max(0, Math.ceil((b + GAP - first) / pitch - 0.01)), down = first + k * pitch - GAP - b, near = down > pitch - 5 && k > 0 ? down - pitch : down
+        if (Math.abs(near) < 0.3) return
+        if (!push || Math.abs(near) <= 5 || turn === 2) {
+          const nearest = near > pitch / 2 && k > 0 ? near - pitch : near, cs = getComputedStyle(el)
+          if (cs.position === "static") set(el, "position", "relative")
+          return set(el, "top", `${(parseFloat(cs.top) || 0) + nearest}px`)
+        }
+        set(el, "paddingTop", `${parseFloat(getComputedStyle(el).paddingTop) + near}px`)
+      }
+    }
+    const beside = (el, middle) => {
+      const r = el.getBoundingClientRect(), s = sheet.getBoundingClientRect()
+      const now = back.transformPoint(new DOMPoint(r.left + r.width / 2 - s.left - s.width / 2, r.top + r.height / 2 - s.top - s.height / 2)).y + sheet.offsetHeight / 2
+      if (Math.abs(now - middle) < 1) return
+      const cs = getComputedStyle(el)
+      if (cs.position === "static") set(el, "position", "relative")
+      set(el, "top", `${(parseFloat(cs.top) || 0) + middle - now}px`)
+    }
+    const words = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim())
+    const visit = (el) => {
+      if (el.matches(OWN_SURFACE) || !flows(el) || !el.textContent?.trim()) return
+      const cs = getComputedStyle(el), kids = [...el.children].filter(flows)
+      const row = /flex/.test(cs.display) && !cs.flexDirection.startsWith("column") || /grid/.test(cs.display) && cs.gridTemplateColumns.split(" ").length > 1
+      const stack = !words(el) && !row && !/table|inline/.test(cs.display) && kids.some((k) => !/^inline/.test(getComputedStyle(k).display))
+      if (stack) return kids.forEach(visit)
+      if (row && /normal|center|stretch/.test(cs.alignItems)) set(el, "alignItems", "baseline")
+      place(el, true)
+      if (row) {
+        set(el, "minHeight", `${Math.ceil(el.offsetHeight / pitch - 0.02) * pitch}px`)
+        kids.forEach((k) => {
+          if (!k.matches(OWN_SURFACE)) place(k, false)
+        })
+        const b = baseline(el, sheet, back)
+        if (b !== null) kids.forEach((k) => {
+          if (k.getBoundingClientRect().height <= pitch + 8 && !k.textContent?.trim()) beside(k, b - 5.5)
+        })
+      }
+    }
+    let title = null
+    for (const el of [...root.querySelectorAll("*")]) {
+      if (!(el instanceof HTMLElement) || el !== root && el.closest(OWN_SURFACE) !== root) continue
+      const cs = getComputedStyle(el), rows = Math.max(1, Math.ceil(parseFloat(cs.fontSize) * 0.9 / pitch))
+      if (rows > 1 && !title?.contains(el) && !/^inline/.test(cs.display) && el.offsetHeight < parseFloat(cs.fontSize) * 2 + parseFloat(cs.paddingTop)) {
+        const opens = !title && baseline(root, sheet, back) === baseline(el, sheet, back) && parseFloat(cs.fontSize) * 0.75 + 12 <= first
+        title = el
+        set(el, "paddingTop", opens ? "0px" : `${(rows - 1) * pitch}px`)
+      }
+      const lh = (title?.contains(el) ? 1 : rows) * pitch
+      if (Math.abs(parseFloat(cs.lineHeight) - lh) > 0.1 || cs.lineHeight === "normal") set(el, "lineHeight", `${lh}px`)
+      if (cs.display === "table-cell") {
+        set(el, "paddingTop", "0px")
+        set(el, "paddingBottom", "0px")
+      }
+    }
+    for (const k of root.children) if (k instanceof HTMLElement) visit(k)
+    return () => undo.reverse().forEach((f) => f())
+  }
+  function keepOnLines(root) {
+    let undo = layOnLines(root), width = root.offsetWidth, live = true
+    const again = () => {
+      if (live) {
+        undo()
+        undo = layOnLines(root)
+      }
+    }
+    const words = new MutationObserver(again), size = new ResizeObserver(() => {
+      if (root.offsetWidth !== width) {
+        width = root.offsetWidth
+        again()
+      }
+    })
+    words.observe(root, { childList: true, characterData: true, subtree: true })
+    size.observe(root)
+    root.addEventListener("load", again, true)
+    document.fonts?.ready.then(again)
+    document.fonts?.addEventListener("loadingdone", again)
+    return () => {
+      live = false
+      words.disconnect()
+      size.disconnect()
+      root.removeEventListener("load", again, true)
+      document.fonts?.removeEventListener("loadingdone", again)
+      undo()
+    }
+  }
   const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("shown", e.target.dataset.in); seen.unobserve(e.target) } }), { rootMargin: "0px 0px -8% 0px" })
+  const start = () => { LL.watch(); LL.lines() }
   document.documentElement.classList.add("ll-js")
   window.LL = LL
-  document.readyState === "loading" ? addEventListener("DOMContentLoaded", () => LL.watch()) : LL.watch()
+  document.readyState === "loading" ? addEventListener("DOMContentLoaded", start) : start()
 })()

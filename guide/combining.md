@@ -36,7 +36,7 @@ A card may lie on a page. A card inside a card inside a page is one sheet too ma
 ## Pairs that fight
 
 - Graph paper under a dense table: two grids. Use plain or `calm`.
-- Ruled paper with controls that ignore the lines. For rows with checkboxes use `<Card stock="index-card">`, which has the color and tooth without the lines.
+- Printed lines with words or controls that ignore them. Use [`OnLines`](paper.md#words-on-the-lines), or `<Card stock="index-card">`, which has the color and tooth without the lines.
 - `Lettering` next to `Marquee` next to `Boil`: three things asking to be looked at.
 - Washi of two patterns on one screen.
 - A pinned card with a clip and tape. One fastener each.

@@ -7,7 +7,7 @@ A board with a spring clip holding a sheet of paper. The board is one drawn shee
 ## Must know
 
 - **Set:** `tone`; `stock`, `rules` on `ClipboardPaper`
-- **Watch:** At most 28rem wide
+- **Watch:** At most 28rem wide. `ClipboardPaper` has lines: content in `OnLines`
 - **Keep:** The chrome clip is drawn over the sheet it holds, and board, sheet and clip turn together.
 
 ```tsx
