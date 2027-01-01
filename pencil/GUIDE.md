@@ -112,7 +112,7 @@ Why not in buttons: on terracotta or yellow the picture's own colors fight the b
 
 **Movement:** tabs color themselves in, links lift when pointed at (built in), a new picture uses `drop`, an exercise in use has `play`. Only one thing plays at a time: the current exercise, not the list. Where the list is the content, play the one that is due or pointed at, and give it a Stop button. Reduced motion shows the first pose.
 
-Finished examples: [workout](../demos/workout/index.tsx) (tabs, link cards, exercises), [house](../demos/house/index.tsx) (a drawing that is the menu: on is colored, off is lines), [norsk](../demos/norsk/index.tsx) (a trail, pictures as answers), [checkin](../demos/checkin/index.tsx) (big choices on a tablet). Pictures of them: [navigation](../guide/navigation.md#six-apps-six-ways). And what an agent made with this page alone, in `blend`:
+Finished examples: [workout](../demos/workout/index.tsx) (tabs, link cards, exercises), [house](../demos/house/index.tsx) and [garden](../demos/garden/index.tsx) (a drawing that is the menu: on is colored, off is lines), [norsk](../demos/norsk/index.tsx) (a trail, pictures as answers), [checkin](../demos/checkin/index.tsx) (big choices on a tablet). Pictures of them: [navigation](../guide/navigation.md#six-apps-six-ways). And what an agent made with this page alone, in `blend`:
 
 ![A planner for a thesis, phone and desktop](../screens/pencil/thesis.jpg)
 

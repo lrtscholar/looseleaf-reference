@@ -23,18 +23,21 @@ Twenty-four additions and a set of charts in the same hand, mostly for phone app
 | [ProgressLoop](components/progress-loop.tsx) | A goal as a circle gone round with a marker. The pen carries on when the value changes, and it turns green when closed | Daily goals, budgets, course progress | `value` (0 to 1), `label`, `size`, `tone` |
 | [TallyUp](components/tally-up.tsx) | A tally that grows: only the new stroke is drawn | Streaks, right answers, sets done | as `Tally` |
 | [FreshNumber](components/fresh-number.tsx) | A figure that soaks in again when it changes | Counts, totals, scores | `value`, `live` |
-| [ScreenStack, useScreens](components/screen-stack.tsx) | Screens as a pile of sheets; drag from the left edge, Escape or Back takes one off | Opening a thing, and something inside it | `useScreens(first, { history })` gives `push`, `swap`, `back`, `home`; children `(screen, nav)` |
+| [ScreenStack, useScreens](components/screen-stack.tsx) | Screens as a pile of sheets; drag from the left edge, Escape or Back takes one off | Opening a thing, and something inside it | `useScreens(first, { history, tab })` gives `push`, `swap`, `open`, `back`, `home`, `tab`, `setTab`, `hold`; children `(screen, nav)` |
 | [DividerTabs](components/divider-tabs.tsx) | Colored dividers at the edge of a page; the leaf turns | Days, chapters, parts of one thing | `items` (`value`, `label`, `tone`), `value`, `onValueChange`, `side`; children `(value)` |
 | [PullSheet](components/pull-sheet.tsx) | A torn sheet over a map, at three heights | A list about a picture that stays usable | `height` (`peek`, `half`, `full`), `onHeightChange`, `peek`, `header` |
-| [Hotspot](components/hotspot.tsx) | A place in a drawing: yellow when pointed at, ringed when chosen | Maps, floor plans, diagrams | `at` in percent, `label`, `chosen`, `shape` |
+| [Hotspot](components/hotspot.tsx) | A place in a drawing: yellow when pointed at, framed in yellow when chosen | Maps, floor plans, diagrams | `at` in percent, `label`, `chosen`, `shape` |
 | [SwipeRow](components/swipe-row.tsx) | A row that slides off colored notes | Shortcuts in a list; repeat them behind "..." | `start`, `end`: `label`, `icon`, `tone`, `onAct` |
 | [FanButton](components/fan-button.tsx) | `AddButton` that tosses up two to four sticky notes | More than one thing to add | `label`, `choices` |
-| [Trail](components/trail.tsx) | A way with stops; the pen walks on when one is done | Courses, programmes | `stops`, `done`, `open`, `onOpen(stop, state, el)` |
+| [Trail](components/trail.tsx) | A way with stops; the pen walks on when one is done | Courses, programmes | `stops` (`id`, `label`, `detail`, `picture`), `done`, `open`, `onOpen(stop, state, el)` |
 | [StepStrip](components/step-strip.tsx) | Boxes gone over in yellow, the current one underlined | One question per screen | `count`, `at`, `label` |
+| [NextPrev](components/next-prev.tsx) | Two buttons that name the neighbours, "3 of 6" between them | From one bed, letter or day straight to the next | `items`, `value`, `onChange`, `around`; children: the page |
+| [WalkIn](components/walk-in.tsx) | A camera in front of a square drawing | A house, a garden, a floor plan as the menu | `to` in percent, `strip` |
+| [useOpenSheets, SheetTabs](components/open-sheets.tsx) | Tabs for what lies open, one sheet or two, the browser's Back for both | Desktop tools | `go(doc, { beside })`, `back`, `beside`, `close`, `side("left")`, `scroll(doc)` |
 
-![Eight ways to move around an app](../screens/extras/navigation.jpg)
+![Ways to move around an app](../screens/extras/navigation.jpg)
 
-The last eight are for moving around an app: when to use which, and frame by frame, in [guide/navigation.md](../guide/navigation.md).
+The last eleven are for moving around an app: when to use which, and frame by frame, in [guide/navigation.md](../guide/navigation.md).
 
 ![WriteOn, a ticked row, marks, a signature and ProgressLoop, frame by frame](../screens/motion/pen.jpg)
 

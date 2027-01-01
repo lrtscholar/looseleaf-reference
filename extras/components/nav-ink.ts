@@ -106,7 +106,14 @@ export const hotspotRecipe = defineRecipe<{ shape: "box" | "round" }>({
     if (ctx.lazyOnly) return
     ink.layer("rest", () => ink.raw(HOLD))
     ink.layer("hover", () => wash(ink, body, "hi", { alpha: 0.5 }))
-    ink.layer("checked", () => round ? loop(ink, w / 2, h / 2, w / 2 + 2, h / 2 + 1, { pen: "terracotta", opts: { width: 0.4 } }) : box(ink, 0, 0, w, h, { pen: "terracotta", corner: 5, opts: { width: 0.4 } }))
+    // cream under yellow under ink, so that it shows on paper and on a coloured picture
+    ink.layer("checked", () => {
+      const ring = round ? ellipsePoly(w / 2, h / 2, w / 2 + 2, h / 2 + 2, 36) : roundRectPoly(-2, -2, w + 4, h + 4, 6)
+      const d = `M${ring.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L")}z`
+      ink.raw(pathTag(d, { stroke: tok("slip"), sw: 9 }) + pathTag(d, { stroke: tok("hi"), sw: 6 }))
+      if (round) loop(ink, w / 2, h / 2, w / 2 + 5, h / 2 + 5, { pen: "ink", opts: { width: 0.5 } })
+      else box(ink, -5, -5, w + 10, h + 10, { pen: "ink", corner: 7, opts: { width: 0.5 } })
+    })
   },
 })
 

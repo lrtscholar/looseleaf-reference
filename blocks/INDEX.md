@@ -1,6 +1,6 @@
 # Whole screens: start from the nearest one
 
-19 demos and 60 finished screens. Copy the nearest, then change the words and data.
+20 demos and 60 finished screens. Copy the nearest, then change the words and data.
 
 **Look at the demos first.** They were built from this guide, are complete, move, and can be copied as they are. Pick the nearest one, read its code, then use the screens further down for single parts.
 
@@ -14,6 +14,7 @@
 | [listen](../demos/listen/index.tsx) | A **player that opens from a bar**, a shelf, stacked sheets, swipes, search, a queue to reorder | [see](../screens/demos/listen.jpg) |
 | [fieldwork](../demos/fieldwork/index.tsx) | A **desktop tool with many things open**: tree, tabs, back and forward, Ctrl K, keys, two sheets side by side, marking text | [see](../screens/demos/fieldwork.jpg) |
 | [house](../demos/house/index.tsx) | Colored pencil: **a drawing that is the menu**, walking in and out, switches and sliders, the whole house set at once | [see](../screens/demos/house.jpg) |
+| [garden](../demos/garden/index.tsx) | Blend: **a drawing that shows what needs doing**, walking in, next and previous, **a job in seven steps**, writing things down, a diary kept in the browser | [see](../screens/demos/garden.jpg) |
 | [norsk](../demos/norsk/index.tsx) | Colored pencil: **a course as a trail**, full-screen lessons with three kinds of question, words collected | [see](../screens/demos/norsk.jpg) |
 | [checkin](../demos/checkin/index.tsx) | Colored pencil, tablet: **one question per screen**, branching, answers to go back to, signature, clears itself | [see](../screens/demos/checkin.jpg) |
 | [writing](../demos/writing/index.tsx) | Desktop and phone: **long reading, margin comments that are answered and resolved, suggested changes accepted or refused**, a list with search and tags | [see](../screens/demos/writing.jpg) |

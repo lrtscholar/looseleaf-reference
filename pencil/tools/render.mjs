@@ -27,8 +27,8 @@ const res = await page.evaluate(async ({ px, only }) => {
       const notes = []
       if (d.move) { const e = document.createElement("canvas"); e.width = e.height = 128; P.pen.drawPencil(e.getContext("2d"), { ...d, parts: d.move }, 128, { seed: n, mode: "felt" }); const b = e.getContext("2d").getImageData(0, 0, 128, 128).data; for (let i = 0; i < 128; i++) if (b[i * 4 + 3] > 60 || b[(127 * 128 + i) * 4 + 3] > 60 || b[i * 512 + 3] > 60 || b[i * 512 + 511] > 60) { notes.push("the second pose runs off the edge"); break } }
       const s = 64 / px, big = Math.max(x1 - x0, y1 - y0) * s, mx = ((x0 + x1) / 2) * s, my = ((y0 + y1) / 2) * s
-      if (edge) notes.push("runs off the edge"); if (big < 46) notes.push(`small: fills ${big.toFixed(0)} of 64, aim for 50 to 60`); if (Math.abs(mx - 32) > 4) notes.push(`off centre by ${(mx - 32).toFixed(0)} sideways`)
-      if (!d.tags?.length) notes.push("no tags"); if (d.parts.length > 26) notes.push(`${d.parts.length} parts: will be mud at 32 px`)
+      const scene = d.tags?.includes("scene"); if (edge && !scene) notes.push("runs off the edge"); if (big < 46) notes.push(`small: fills ${big.toFixed(0)} of 64, aim for 50 to 60`); if (Math.abs(mx - 32) > 4) notes.push(`off centre by ${(mx - 32).toFixed(0)} sideways`)
+      if (!d.tags?.length) notes.push("no tags"); if (d.parts.length > 26 && !scene) notes.push(`${d.parts.length} parts: will be mud at 32 px`)
       const more = (def, o) => { const e = document.createElement("canvas"); e.width = e.height = px; P.pen.drawPencil(e.getContext("2d"), def, px, { seed: n, ...o }); return e.toDataURL("image/webp", 0.9) }
       good.push({ n, url: c.toDataURL("image/webp", 0.9), line: more(d, { mode: "line" }), felt: more(d, { mode: "felt" }), move: d.move && more({ ...d, parts: d.move }), feltMove: d.move && more({ ...d, parts: d.move }, { mode: "felt" }), tags: d.tags ?? [], notes })
     } catch (e) { bad.push([n, e.message]) } }

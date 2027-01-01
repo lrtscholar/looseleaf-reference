@@ -6,7 +6,7 @@ const floor = (color, x, x2, y) => ["p", color, `M${x} ${y} L${x2} ${y + 0.1} L$
 const tiles = []
 for (let r = 0; r < 4; r++) { const y = 6.6 + r * 4.4, half = (y - 1.6) * 1.27; for (const s of [-1, 1]) tiles.push(["s", `M${(32 + s * (half + 1.2)).toFixed(1)} ${y} L${(32 + s * (half - 3.6)).toFixed(1)} ${(y + 0.3).toFixed(1)}`, 0.35]) }
 export const house = {
-  cutaway: { weight: 0.42, tags: ["topic", "house", "rooms"], parts: [
+  cutaway: { weight: 0.42, tags: ["scene", "topic", "house", "rooms"], parts: [
     ["p", "red", "M44.6 3.4 L49.4 3.3 L49.6 17 L44.7 13 Z", { shade: 0.7 }], ["p", "brown", "M43.8 2 L50.2 1.9 L50.3 4 L43.9 4.1 Z", { shade: 0.6 }],
     ["p", "red", "M32 1.4 L62 24.6 L2 24.7 Z", { shade: 0.5 }],
     ["p", "brown", "M4.6 24 L59.5 23.9 L59.7 61.4 L4.4 61.5 Z", { shade: 0.5 }],
