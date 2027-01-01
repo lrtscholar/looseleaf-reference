@@ -21,7 +21,7 @@ Better still, put one line in the project's own `CLAUDE.md` or `AGENTS.md`: `Des
 | [components/](components/INDEX.md) | [One quick sheet](components/QUICK.md), and a page for each of the 123 components: picture, use in apps, the detail to keep, code, props |
 | [blocks/](blocks/INDEX.md) | 60 finished screens to start from |
 | [extras/](extras/README.md) | 14 new pieces and 21 new drawings in the same hand |
-| [pencil/](pencil/GUIDE.md) | The icons new apps start with (Blend), and the same in felt and colored pencil: 277 icons, topics and [moving exercises with their steps](pencil/EXERCISES.md), and 1,000 pictures findable by purpose, each also as line and in felt colors, with the switch |
+| [pencil/](pencil/GUIDE.md) | The icons new apps start with (Blend), and the same in felt and colored pencil: 277 icons, topics and [moving exercises with their steps](pencil/EXERCISES.md) (the people in them are not an example of the style), and 1,000 pictures findable by purpose, each also as line and in felt colors, with the switch |
 | [demos/](demos) | Twenty finished examples built from the guide: phone, a trip notebook, a listening app, a desktop studio, a house whose drawing is the menu, a language course, a check-in tablet, plants, training, exercises by equipment, flashcards, bakery back office, writing and review, pottery website, street party without React, landing page, dashboard, charts in a survey app, slides, email |
 | [kit/](kit) | Icons, doodles, stickers, textures and fonts as files, and a plain HTML and CSS version |
 | [tokens/](tokens) | Colors, shadows, spacing and timing as CSS and JSON |

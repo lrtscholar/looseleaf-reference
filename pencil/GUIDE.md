@@ -21,6 +21,8 @@
 | **Exercises and sports**: squat, plank, tennis, yoga-tree ... lifts with every kind of equipment ... 129 of them move | 139 | [board](../screens/pencil/exercises.jpg), **[how to do each](EXERCISES.md)** | 60 px |
 | **The 1,000** single pictures | 1,000 | [animals](../screens/pencil/pictures-animals.jpg), [food and kitchen](../screens/pencil/pictures-food.jpg), [nature](../screens/pencil/pictures-nature.jpg), [home, clothes, play](../screens/pencil/pictures-life.jpg), [work, school, tools](../screens/pencil/pictures-work.jpg), [places and stories](../screens/pencil/pictures-places-stories.jpg) | 44 px, up to 110 (215 for the 40 large ones) |
 
+> **These people are not an example of the style.** They show the movement correctly, but their hand is too smooth: an even thin line, real body proportions, exact machines, clean fills. Use them when an app needs the exercise shown. Never copy their look, never show them to an image model as the model, and judge no other drawing by them. The style is in [style-felt.jpg](../screens/pencil/style-felt.jpg) and [style-pen.jpg](../screens/pencil/style-pen.jpg).
+
 **Find one by what it is for**, not only by what it is:
 
 ```sh
@@ -191,7 +193,7 @@ python3 <this repo>/pencil/tools/from_image.py things.png --names rake,oil-can,c
 python3 <this repo>/pencil/tools/from_image.py plot.png --scene plot.json --out public/pencil/drawn --list src/art/plot.ts --size 1600
 ```
 
-**People and movements.** The set's own exercises were made this way, and [sources/people](sources/people) holds the sheets. To add one, show the model a sheet from there and say "same hand, same line, same flat colors".
+**People and movements.** The set's exercises were made this way, and [sources/people](sources/people) holds the sheets: good for the poses, **not for the style**. Show the model a style board instead ([felt](../screens/pencil/style-felt.jpg), [pen](../screens/pencil/style-pen.jpg)) and say "this hand, this line, this color".
 
 - Ask for both poses of an exercise in one picture, start on the left and end on the right. Standing people: 2 rows of 4 figures. Lying people and machines: 3 rows of 2. Pure white, wide empty space between them, nothing touching or cut off. What to watch with machines, cables and bands: [EXERCISES.md](EXERCISES.md#add-one).
 - Say what stays: "Within a pair the same size, same place, same supporting hand and foot, same bench drawn complete and identical."

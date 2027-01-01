@@ -2,6 +2,8 @@
 
 139 exercises and sports are drawn, and 129 of them move. 107 also have their steps in words: every large compound lift with bodyweight, barbell, dumbbell, bands, cable and machine, then each muscle group, then arms, shoulders and the other small ones. The rest are sports, stretches and warm-ups: a picture and a name ([board](../screens/pencil/exercises.jpg)).
 
+> **These people are not an example of the style.** They show the movement correctly, but their hand is too smooth: an even thin line, real body proportions, exact machines, clean fills. Use them when an app needs the exercise shown. Never copy their look, never show them to an image model as the model, and judge no other drawing by them. The style is in [style-felt.jpg](../screens/pencil/style-felt.jpg) and [style-pen.jpg](../screens/pencil/style-pen.jpg).
+
 Finished example: [moves](../demos/moves/index.tsx), where you pick a movement, then your equipment ([picture](../screens/demos/moves.jpg)).
 
 ## Use them
@@ -76,7 +78,7 @@ exercises.filter((x) => x.muscles[0] === "chest") // `muscles`: the main one fir
 
 ## Add one
 
-1. Have both poses drawn: [GUIDE.md, "Have it generated"](GUIDE.md#have-it-generated), with a sheet from [sources/people](sources/people) as the model. Three exercises to a sheet, 3 rows of 2.
+1. Have both poses drawn: [GUIDE.md, "Have it generated"](GUIDE.md#have-it-generated), with the two style boards as the model, not a sheet from `sources/people`. Three exercises to a sheet, 3 rows of 2.
 2. Save the sheet there, add a row with its pairs to `people.json`, and run `python3 pencil/tools/people.py --cut <sheet>`.
 3. Add a line to [exercises.ts](components/exercises.ts), then run `npm run pencil`, which makes the boards and the tables on this page.
 
