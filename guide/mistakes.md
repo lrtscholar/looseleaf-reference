@@ -17,7 +17,7 @@
 | A `Doodle` or big `Icon` shrinks to 16 px inside a button or toggle | They set `size-4` on every svg without a size class | `className="size-auto"` or `className="size-10"` on the drawing |
 | Lines run through the words on `ruled` paper | The words keep their own line height and size | [`OnLines`](paper.md#words-on-the-lines) around the content; remove your own top padding and `leading-*` |
 | Lines run through the words on `graph` paper | The grid prints under text too | Keep text on `graph` short and large, or leave `rules="none"` and only the green color |
-| The words in a button jump when an icon appears | The icon changes the padding | Always render it, `invisible` until needed |
+| The words in a button jump when an icon appears | The icon changes the padding | Always render it, `invisible` until needed. That hides an icon, not a whole `Button`: its drawn frame stays. To keep a button's place, leave an empty `<span className="size-11" />` |
 | A mark or a "checked" look never shows on your own piece | The state sits on an element that is not the svg's parent | [draw-your-own](draw-your-own.md), "The host is the switch" |
 | Playwright cannot click a checkbox | A label covers it | Click the row's words: `getByText("Water the fern")`. On `CheckRow` use `click:role=checkbox >> nth=0` in the tools here |
 | A drawing stays soft after it popped in | The finished animation kept it on its own layer | `looseleaf-fixes.css` ends arrivals cleanly. In your own: `animation-fill-mode: backwards`, not `both` |

@@ -115,7 +115,7 @@ tape | `kind`, `length`, `angle` | Usually you want `tape` on the paper
 tear-off | `onTear`, `orientation`, `tornMessage` | -
 textarea | `ruled`, `showCount` | Does not grow by itself in Firefox: set `rows`
 ticket | `stub`, `stock`, `punched` | At most 32rem wide: `mx-auto`, or `max-w-none`. Title is a div
-toggle-group | `type="single"`, `value`, `onValueChange`, `variant="outline"` | Single can be cleared: ignore an empty value. Parts not chosen are see-through: on the desk put it on a slip. `size="lg"` for touch
+toggle-group | `type="single"`, `value`, `onValueChange`, `variant="outline"` | Single can be cleared: ignore an empty value. Parts not chosen are see-through: on the desk put it on a slip. `size="lg"` for touch. It must fit on one line: when it wraps, one outline runs around both rows. For many choices use `Badge` buttons or several groups
 toggle | `pressed`, `onPressedChange`, `variant` | Icon only needs `aria-label`
 tooltip | `TooltipTrigger asChild` | Needs `TooltipProvider` at the root. Not a name for an icon button
 typewriter | `text`, `mode`, `speed`, `loop` | -

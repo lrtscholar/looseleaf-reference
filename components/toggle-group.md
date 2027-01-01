@@ -7,7 +7,7 @@ A row of toggles that belong together: pick one (alignment) or several (bold, it
 ## Must know
 
 - **Set:** `type="single"`, `value`, `onValueChange`, `variant="outline"`
-- **Watch:** Single can be cleared: ignore an empty value. Parts not chosen are see-through: on the desk put it on a slip. `size="lg"` for touch
+- **Watch:** Single can be cleared: ignore an empty value. Parts not chosen are see-through: on the desk put it on a slip. `size="lg"` for touch. It must fit on one line: when it wraps, one outline runs around both rows. For many choices use `Badge` buttons or several groups
 - **Keep:** Joined items share one box with pencil seams; the chosen one is filled with highlighter.
 
 ```tsx

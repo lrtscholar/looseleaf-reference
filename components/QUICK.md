@@ -142,7 +142,7 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 | [button-group](button-group.md) | `orientation` | Children are ordinary `Button`s, usually `variant="outline"` |
 | [button](button.md) | `variant`: default (terracotta, one per screen), outline, secondary, ghost, destructive, link; `size`: sm, lg, icon | 36 px high, `lg` 40. For touch add `min-h-11`. Stretches in a Card or Page: `className="w-fit"` |
 | [stamp-button](stamp-button.md) | `text`, `ink`, `onStamp`, `place` | Works inside a `StampSurface` |
-| [toggle-group](toggle-group.md) | `type="single"`, `value`, `onValueChange`, `variant="outline"` | Single can be cleared: ignore an empty value. Parts not chosen are see-through: on the desk put it on a slip. `size="lg"` for touch |
+| [toggle-group](toggle-group.md) | `type="single"`, `value`, `onValueChange`, `variant="outline"` | Single can be cleared: ignore an empty value. Parts not chosen are see-through: on the desk put it on a slip. `size="lg"` for touch. It must fit on one line: when it wraps, one outline runs around both rows. For many choices use `Badge` buttons or several groups |
 | [toggle](toggle.md) | `pressed`, `onPressedChange`, `variant` | Icon only needs `aria-label` |
 
 ## Forms

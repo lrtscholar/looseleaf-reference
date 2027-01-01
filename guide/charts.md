@@ -146,7 +146,7 @@ All share one scale, and pointing at Tuesday in one shows Tuesday in all.
 ```tsx
 <TapeTimeline label="Study plan" today="2027-01-20" data={[{ name: "Interviews", start: "2027-01-13", end: "2027-02-05", kind: "washi-dots", tone: "teal" }, { name: "Halfway talk", start: "2027-01-29" }]} onMove={(i, start, end) => {}} />
 ```
-One washi pattern for each kind of work, so the color is not the only key. Past days are hatched and today is the blue line, as in the calendar.
+One washi pattern for each kind of work, so the color is not the only key: `washi-dots` and the other `washi-` kinds take `tone`; `masking` keeps its own cream and hardly shows on paper, so leave it out. Dates are written for `locale` ("en" gives Mar 9, `en-GB` 9 Mar). Past days are hatched and today is the blue line, as in the calendar.
 
 ### WaffleChart
 ![](../screens/charts/wafflechart.jpg)

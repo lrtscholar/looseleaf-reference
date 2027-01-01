@@ -12,7 +12,7 @@ Read this file whole, then the pages in section 1, in that order. That reading d
 
 1. This file, to the end.
 2. [guide/flourishes.md](guide/flourishes.md), the small details that make it Looseleaf and not a beige theme, and **part 1 of [guide/animation.md](guide/animation.md)**, the seven motions every app needs (and part 4 if things can be removed, filed or resolved). Skipping these two is the most common failure.
-3. One of: [apps](guide/apps.md) (phone, desktop, dashboard), [websites](guide/websites.md), [other formats](guide/other-formats.md) (slides, documents, print, email, native, Figma).
+3. One of: [apps](guide/apps.md) (phone, desktop, dashboard) **together with [navigation](guide/navigation.md)**, how people get around, [websites](guide/websites.md), [other formats](guide/other-formats.md) (slides, documents, print, email, native, Figma).
 4. [components/QUICK.md](components/QUICK.md): its first part, then only the groups you will use. What to set and what goes wrong, one line for each component.
 5. The nearest finished thing: **one demo** from the table at the top of [blocks/INDEX.md](blocks/INDEX.md) (phone apps with each kind of navigation, detail page, workout with timer, back office with every state, reading and review, game, website with booking, plain HTML page, slides). Start from its code.
 6. For a component you have not used yet, the "Must know" part at the top of `components/<name>.md`: one picture, the code and the traps. The rest of that page is for looking things up. A real product touches 15 to 25 components; that is fine. Never guess a prop: names differ from what you expect ([common wrong guesses](guide/mistakes.md)).
@@ -121,7 +121,7 @@ Look at a real screenshot at phone and desktop width, not only the code: `node <
 - [ ] **Icons:** every place in the navigation a `Picture`, colored only where you are; felt inside buttons; the switch in the settings?
 - [ ] **Desk and paper:** is there visible sage desk (or one full sheet on a phone), real paper grain, and sheets that differ?
 - [ ] **Words on the lines:** on every sheet with lines, do letters stand on them and never under or through them? `node <this repo>/tools/lines-check.mjs <address>` measures it.
-- [ ] **One terracotta thing** per screen? A default `Progress` or chart is terracotta too: give it another tone.
+- [ ] **One terracotta thing** per screen? Ticks in checkboxes do not count. A default `Progress` or chart is terracotta too: give it another tone.
 - [ ] **Headings:** card titles are plain divs, so is there a real `h2` or `h3` inside?
 - [ ] **Three functional flourishes** present, and can you name them?
 - [ ] **Unavailable is hatched or dashed, today is a blue underline (and its row is yellow when it is also the current one), chosen is circled or highlighted, done is ticked and struck?** Check every list, calendar and form.

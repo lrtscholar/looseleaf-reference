@@ -4,7 +4,7 @@ Needs React 19, Tailwind CSS v4 and the `@/*` import alias. A browser from the l
 
 ## A. Copy from a clone (works offline and with a private repo)
 
-No app yet? `npm create vite@latest my-app -- --template react-ts` first, then put `plugins: [react(), tailwindcss()]` and the alias in `vite.config.ts`.
+No app yet? The installer needs a `package.json`, so make one first: `npm create vite@latest my-app -- --template react-ts`. Empty `App.tsx`, delete `App.css`, and replace `index.css` with the two lines below. Then put `plugins: [react(), tailwindcss()]` and the alias in `vite.config.ts`.
 
 ```bash
 git clone --depth 1 https://github.com/lrtscholar/looseleaf-reference
