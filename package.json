@@ -9,7 +9,7 @@
     "lab:build": "vite build --config lab/vite.config.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "check": "python3 tools/check_docs.py",
-    "pencil": "cd pencil/components/draw && node ../../tools/render.mjs app-icons.js app-icons-more.js topics.js exercises.js exercises-more.js more.js --out ../../drawn --names ../drawn.ts && cd ../../.. && python3 pencil/tools/boards.py && node tools/names.mjs --write"
+    "pencil": "cd pencil/components/draw && node ../../tools/render.mjs app-icons.js app-icons-more.js topics.js more.js --out ../../drawn --names ../drawn.ts && cd ../../.. && python3 pencil/tools/people.py && python3 pencil/tools/boards.py && node tools/names.mjs --write"
   },
   "dependencies": {
     "@fontsource/caveat": "^5.3.0",

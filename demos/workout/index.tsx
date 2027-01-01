@@ -47,7 +47,7 @@ export default function Workout() {
               </Card>
               <Card stock="index-card" className="p-5">
                 <div className="flex items-center justify-between"><h2 className="font-script text-2xl">Strength day</h2><ProgressLoop value={done.length / SETS.length} size={52} label={`${done.length} of ${SETS.length} done`} /></div>
-                {SETS.map((s) => <CheckRow key={s.id} checked={done.includes(s.id)} detail={s.detail} onCheckedChange={(c) => setDone(c ? [...done, s.id] : done.filter((d) => d !== s.id))} trailing={<Picture name={s.id} size={44} coloured={done.includes(s.id)} />}>{s.name}</CheckRow>)}
+                {SETS.map((s) => <CheckRow key={s.id} checked={done.includes(s.id)} detail={s.detail} onCheckedChange={(c) => setDone(c ? [...done, s.id] : done.filter((d) => d !== s.id))} trailing={<Picture name={s.id} size={64} coloured={done.includes(s.id)} />}>{s.name}</CheckRow>)}
               </Card>
               <section aria-labelledby="more"><h2 id="more" className="mb-3 font-script text-2xl">Something else</h2>
                 <div className="grid grid-cols-2 gap-4">{LINKS.map(([id, name, n], i) => <a key={id} href={`#/d/workout`} className="text-ink no-underline"><Card tilt={i % 2 ? 0.6 : -0.5} className="items-center gap-1 p-4 text-center"><Picture name={id} size={80} /><span className="font-bold">{name}</span><span className="text-sm text-ink-soft">{n}</span></Card></a>)}</div>

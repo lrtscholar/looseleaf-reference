@@ -18,7 +18,7 @@
 |---|---|---|---|
 | **App icons**: home, search, calendar, chart, lock, truck, wallet ... | 101 | [board](../screens/pencil/app-icons.jpg) | 24 px |
 | **Topics and results**: sleep, budget, exam, streak, empty-inbox, all-done ... | 37 | [board](../screens/pencil/topics.jpg) | 40 px |
-| **Exercises and sports**: squat, plank, tennis, yoga-tree ... 42 of them move | 53 | [board](../screens/pencil/exercises.jpg) | 40 px |
+| **Exercises and sports**: squat, plank, tennis, yoga-tree ... 43 of them move | 53 | [board](../screens/pencil/exercises.jpg) | 60 px |
 | **The 1,000** single pictures | 1,000 | [animals](../screens/pencil/pictures-animals.jpg), [food and kitchen](../screens/pencil/pictures-food.jpg), [nature](../screens/pencil/pictures-nature.jpg), [home, clothes, play](../screens/pencil/pictures-life.jpg), [work, school, tools](../screens/pencil/pictures-work.jpg), [places and stories](../screens/pencil/pictures-places-stories.jpg) | 44 px, up to 110 (215 for the 40 large ones) |
 
 **Find one by what it is for**, not only by what it is:
@@ -30,7 +30,7 @@ node <this repo>/tools/names.mjs insurance     # finds the umbrella
 
 It knows words, not sentences: search one noun at a time. For an idea, ask what you could photograph for it: the place, the tool, the moment before or after.
 
-Each of the 1,000 has been looked at one by one, and what it shows and can stand for is written in [pictures.tsv](pictures.tsv) (name, purposes, look out). **Read the "look out" note, then look at the picture** before you use it: the plate is broken, the sock has a hole, the credit card is being cut up. Every picture has three files: `snail.webp`, `snail.line.webp`, `snail.felt.webp`. Boards show line, pencil, felt; the exercise board shows first pose, second pose, felt.
+Each of the 1,000 has been looked at one by one, and what it shows and can stand for is written in [pictures.tsv](pictures.tsv) (name, purposes, look out). **Read the "look out" note, then look at the picture** before you use it: the plate is broken, the sock has a hole, the credit card is being cut up. Every picture has three files: `snail.webp`, `snail.line.webp`, `snail.felt.webp`. Boards show line, pencil, felt; the exercise board shows the second pose, the one a still picture shows, line, pencil.
 
 ## 2. Put it in an app
 
@@ -110,7 +110,7 @@ Why not in buttons: on terracotta or yellow the picture's own colors fight the b
 5. They are drawn for paper. On a dark surface add `className="pp-cut"` for the cream edge of a cut-out.
 6. With pictures on a screen leave out doodles and stickers; Stubby may stay. They count in the charm budget of [AGENTS.md](../AGENTS.md), but navigation and content pictures do not.
 
-**Movement:** tabs color themselves in, links lift when pointed at (built in), a new picture uses `drop`, an exercise in use has `play`. Only one thing plays at a time: the current exercise, not the list. Where the list is the content, play the one that is due or pointed at, and give it a Stop button. Reduced motion shows the first pose.
+**Movement:** tabs color themselves in, links lift when pointed at (built in), a new picture uses `drop`, an exercise in use has `play`. Only one thing plays at a time: the current exercise, not the list. Where the list is the content, play the one that is due or pointed at, and give it a Stop button. With reduced motion the picture stands still in its most telling pose.
 
 Finished examples: [workout](../demos/workout/index.tsx) (tabs, link cards, exercises), [house](../demos/house/index.tsx) and [garden](../demos/garden/index.tsx) (a drawing that is the menu: on is colored, off is lines), [norsk](../demos/norsk/index.tsx) (a trail, pictures as answers), [checkin](../demos/checkin/index.tsx) (big choices on a tablet). Pictures of them: [navigation](../guide/navigation.md#six-apps-six-ways). And what an agent made with this page alone, in `blend`:
 
@@ -122,7 +122,6 @@ Look first: 1,191 exist, and they are also your models. Find the nearest thing b
 
 ```js
 // src/art/my-drawings.js
-import { figure, ground } from "pencil/figure"          // only for people
 export const mine = {
   thermos: { weight: 1.25, tags: ["drink", "flask"], parts: [
     ["p", "red", "M20.4 20 L43.6 19.6 L44.2 57 L20 57.6 Z"],        // the body
@@ -173,20 +172,11 @@ Later parts cover earlier ones. Paths: `M L l Q C Z`, `O cx cy rx [ry]` a circle
 9. Front or side view, flat. A box or a stack may be seen from above. No letters or words; ticks, plus signs and quote marks are fine.
 10. Use lucide's name when it has one, so the felt style finds its icon. Tag a picture that is no icon `topic`: it then stays a picture in felt.
 
-**People** come from joints, so they are always the same small family. Copy the nearest in [exercises.js](components/draw/exercises.js) or [exercises-more.js](components/draw/exercises-more.js) and move the joints:
-
-```js
-squat: { weight: 0.84, pad: 2.5, tags: ["exercise", "workout", "legs"],
-  parts: [ground(), ...figure(down)], move: [ground(), ...figure({ ...down, ...up })] }
-// down = { look: "a" | "b" | "c", face: 1 right | -1 left | 0 front, head: [x,y], neck, hip,
-//          arms: [[elbow, hand], [elbow, hand]], legs: [[knee, foot], [knee, foot]], toes: [dx,dy], back: [parts], mid: [parts], front: [parts] }
-```
-
-Feet stand at y 55. Lengths to keep: head center to neck 8, neck to hip 15 to 16, thigh and shin 10 to 12, upper and lower arm 8 to 10. Arms count from the shoulder, a sixth of the way from neck to hip. Too long or too short shows at once. **The pose must be the exercise**: in a straight leg raise hip, knee and foot lie on one line. Look up a photo or description first, then view the figure at 400 px and ask whether someone could copy it. `pad: 5` gives air to a figure that reaches past the 64. The first arm and leg are the far ones; the near arm is drawn over the face, so keep it clear. Lying on the back with the head on the left is `face: 1`. Kneeling: knee at y 55, foot behind it. `sleeve: 0.2` helps a folded arm. Backs do not bend, and nobody is seen from behind. `move` is the other end of the movement; choose a pose whose outline really differs (a runner with legs together, not with legs swapped). Between the two poses keep everything still that stays still, or the whole body jumps. Keep the tag `exercise`, so that all of them stay figures in felt.
+**People: have them generated** (next part). The 53 exercises in the set are, and a figure drawn in code looks stiff beside them. Without an image model, `figure` in [figure.js](components/draw/figure.js) draws one from its joints; [exercises.js](components/draw/exercises.js) has examples to copy. Then draw all people of that app this way, and never put both kinds in one list.
 
 ### Have it generated
 
-For a whole scene, or for objects richer than the pen engine manages, ask an image model (Nano Banana in Gemini, GPT Image) and cut the result into `Picture` files. [garden](../demos/garden/index.tsx) was made this way: [the plot](../demos/garden/art/source/plot.webp) and [its tools](../demos/garden/art/source/things.webp) are two generated pictures. If you cannot reach an image model, ask the person for access or use the pen engine, and say which of the two it was.
+For a whole scene, or for objects richer than the pen engine manages, and for **people**, ask an image model (Nano Banana in Gemini, GPT Image) and cut the result into `Picture` files. [garden](../demos/garden/index.tsx) was made this way: [the plot](../demos/garden/art/source/plot.webp) and [its tools](../demos/garden/art/source/things.webp) are two generated pictures. If you cannot reach an image model, ask the person for access or use the pen engine, and say which of the two it was.
 
 1. **Ask for the scene first**, square, on pure white. Say what stands where, row by row, from one viewpoint. Keep a plain area on each place for its name. Then add the style:
 
@@ -201,11 +191,21 @@ python3 <this repo>/pencil/tools/from_image.py things.png --names rake,oil-can,c
 python3 <this repo>/pencil/tools/from_image.py plot.png --scene plot.json --out public/pencil/drawn --list src/art/plot.ts --size 1600
 ```
 
-**People and movements.** Ask for both poses of one exercise in the same picture, start on the left and end on the right, one exercise per row, and say: "Within a row, head, body, arms, mat or chair are identical in size, position and shape; only the moving leg changes." Describe each pose by its joints ("completely straight from hip to heel, no bend in the knee", "foot flat on the mat"), and the person once, with clothes and colors. Then `--pairs` lays the two on each other and writes the second pose too, so `play` works. [Three knee exercises](sources/people/knee.webp) were made this way.
+**People and movements.** The set's own exercises were made this way, and [sources/people](sources/people) holds the sheets. To add one, show the model a sheet from there and say "same hand, same line, same flat colors".
+
+- Ask for both poses of an exercise in one picture, start on the left and end on the right. Standing people: 2 rows of 4 figures. Lying people and machines: 3 rows of 2. Pure white, wide empty space between them, nothing touching or cut off.
+- Say what stays: "Within a pair the same size, same place, same supporting hand and foot, same bench drawn complete and identical."
+- Describe each pose by its joints: "hips low just above the floor, knees bent, feet flat", "one level line from shoulders to knees, shins upright". The name of the exercise alone gives a wrong pose.
+- The cast, so that new people fit in: a young man (skin #e8b48c, short brown hair, tomato red T-shirt, navy trousers, butter yellow shoes), a young woman (skin #7a4a30, dark brown hair in a high bun, teal T-shirt, purple leggings, orange shoes), a woman of about fifty (skin #a8693f, short curly dark hair, butter yellow T-shirt, blue jogging trousers, tomato red shoes). Give the skin as a hex color, or it turns orange.
+- **Check every pose before you cut**: could someone copy it safely? Count arms, hands and feet. What came out wrong here: a head lying on the bench in a hip thrust, two poses that were the same, a stair missing in one of them. Ask for those again.
+
+`--pairs` then lays the two poses on each other and writes the second one too, so `play` works:
 
 ```sh
-python3 <this repo>/pencil/tools/from_image.py people.png --pairs heel-slide,straight-leg-raise,knee-straighten --out public/pencil/drawn --list src/art/people.ts --size 640
+python3 <this repo>/pencil/tools/from_image.py people.png --pairs squat,pull-up:top,leg-raise:left,running:air:first --out public/pencil/drawn --list src/art/people.ts
 ```
+
+After the name comes what lies still: the feet (when you say nothing), `top` (a bar), `left` or `right` (a head, a machine), `air` (nothing). `first` shows the left pose when the picture stands still, and `-` skips a pair. View both poses on a colored ground: white that should be see-through shows there, and `--keep x,y,radius` holds on to a white ball.
 
 `plot.json` names the places and runs roughly round each ([example](../demos/garden/art/source/plot.json)); the top of the script explains it. Use `addDrawings` as above, and check the line version of every place on the colored ground.
 
@@ -215,4 +215,4 @@ python3 <this repo>/pencil/tools/from_image.py people.png --pairs heel-slide,str
 
 ## 6. Where it comes from
 
-Both projects are MIT licensed: [Inkloop](LICENSES/inkloop.txt), [Undoodle](LICENSES/undoodle.txt). Keep those files with the pictures (the installer does). `pictures/` was cut from Undoodle's 20 sheets by [tools/cut_sheets.py](tools/cut_sheets.py), which removed the paper. The line and felt versions of the 1,000 come from [tools/versions.py](tools/versions.py). The app icons, topics, exercises and engine are new, and follow Inkloop's pen. `sources/` holds both skills as they were on 2026-12-31. After changing our own drawings: run `npm run pencil`, which draws them all, the boards and the list of names.
+Both projects are MIT licensed: [Inkloop](LICENSES/inkloop.txt), [Undoodle](LICENSES/undoodle.txt). Keep those files with the pictures (the installer does). `pictures/` was cut from Undoodle's 20 sheets by [tools/cut_sheets.py](tools/cut_sheets.py), which removed the paper. The line and felt versions of the 1,000 come from [tools/versions.py](tools/versions.py). The app icons, topics and engine are new, and follow Inkloop's pen. The exercises were generated with Nano Banana in January 2027 for this repository; [sources/people/people.json](sources/people/people.json) says what is on each sheet, and `python3 pencil/tools/people.py --cut` cuts them again. `sources/` holds both skills as they were on 2026-12-31. After changing our own drawings: run `npm run pencil`, which draws them all, the boards and the list of names.

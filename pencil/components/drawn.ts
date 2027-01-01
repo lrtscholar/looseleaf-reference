@@ -159,7 +159,7 @@ export const drawn: Record<string, { m?: 1; t: string }> = {
   "jump-rope": { m: 1, t: "exercise, workout, cardio, skipping" },
   "jumping-jack": { m: 1, t: "exercise, workout, cardio, warm up, star jump" },
   "boxing": { m: 1, t: "exercise, workout, cardio, punch, fight" },
-  "step-up": { t: "exercise, workout, legs, stairs, box" },
+  "step-up": { m: 1, t: "exercise, workout, legs, stairs, box" },
   "yoga-tree": { t: "exercise, workout, balance, yoga, flexibility" },
   "downward-dog": { t: "exercise, workout, yoga, stretch, flexibility" },
   "forward-fold": { t: "exercise, workout, stretch, hamstrings, cool down" },

@@ -1,4 +1,5 @@
-// People doing exercises, from joints (see figure.js). Copy the nearest one and move the joints.
+// Examples of people drawn in code, from joints (see figure.js), for when no image model is at hand. The set itself uses generated people:
+// sources/people. Nothing here is part of the set; copy the nearest one and move the joints.
 import { figure, ground } from "./figure.js"
 export const plate = (x, y, r, c = "red") => [["p", "black", `O${x} ${y} ${r}`], ["p", c, `O${x} ${y} ${r * 0.58}`, { shade: 0.6, line: 0.8 }], ["d", x, y, 1.1]]
 export const bell = (x, y, w = 9) => [["t", "grey", `M${x - w / 2} ${y} L${x + w / 2} ${y}`, 2.4], ["p", "black", `O${x - w / 2} ${y} 2.5 3.9`], ["p", "black", `O${x + w / 2} ${y} 2.5 3.9`]]
