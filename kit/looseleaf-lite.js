@@ -18,7 +18,7 @@
         strokes.push(`<path pathLength="1" ${i >= old ? `class="new" style="--n:${i - old}"` : ""} d="${k < 4 ? `M${g + 5 + k * 7 + o} ${3 + o}q${1.2 - o} 10 -.8 20` : `M${g} 19.5Q${g + 15} 13 ${g + 32} 5.5`}"/>`)
       }
       el.dataset.count = count
-      el.innerHTML = `<svg class="tally" viewBox="0 0 ${w} 26" width="${w}" height="26" aria-hidden="true">${strokes.join("")}</svg><span class="sr">${count}</span>`
+      el.innerHTML = `<svg class="tally" viewBox="0 0 ${w} 26" width="${w}" height="26" aria-hidden="true">${strokes.join("")}</svg>` + (el.closest("[aria-hidden]") ? "" : `<span class="sr">${count}</span>`)
     },
     toast(text, { undo, ms = 6000 } = {}) {
       let box = document.querySelector(".toasts")

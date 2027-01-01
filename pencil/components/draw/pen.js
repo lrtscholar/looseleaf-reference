@@ -16,7 +16,7 @@ export const COLORS = {
   skin1: ["#fbdcc0", "#f0bd98", "#cf8f6d", "#a0664b"], skin2: ["#dfab7e", "#c4875a", "#98603d", "#6e4229"], skin3: ["#a8714d", "#82502f", "#5d3722", "#3e2417"],
 }
 /** Looseleaf's own accents, for the felt-tip version of the same drawing. */
-const FELT = { red: "#e8483a", orange: "#f08c3a", yellow: "#f6c945", green: "#6db56a", moss: "#b9c77a", teal: "#3aa6a0", sky: "#b5daf2", blue: "#4aa8e8", navy: "#5b6c94", purple: "#9a7bd0", pink: "#f28ab2", brown: "#b98a5e", tan: "#dcb88a", cream: "#fbeecb", white: "#ffffff", grey: "#b4bac2", black: "#5d5a57", skin1: "#f8d5b8", skin2: "#d6a273", skin3: "#9c6a48" }
+export const FELT = { red: "#e8483a", orange: "#f08c3a", yellow: "#f6c945", green: "#6db56a", moss: "#b9c77a", teal: "#3aa6a0", sky: "#b5daf2", blue: "#4aa8e8", navy: "#5b6c94", purple: "#9a7bd0", pink: "#f28ab2", brown: "#b98a5e", tan: "#dcb88a", cream: "#fbeecb", white: "#ffffff", grey: "#b4bac2", black: "#5d5a57", skin1: "#f8d5b8", skin2: "#d6a273", skin3: "#9c6a48" }
 const TAU = Math.PI * 2
 const hash = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0 }
 const rng = (seed) => { let s = hash(seed); return (a = 0, b = 1) => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return a + ((b - a) * s) / 4294967296 } }
@@ -130,3 +130,6 @@ export function drawPencil(ctx, def, px, { seed = "a", weight = def.weight ?? 1,
   }
   ctx.restore()
 }
+
+/** Moves, turns (degrees) and scales a path of M L Q C Z, so a pair can share one shape: put("M-5 0 L5 0", 32, 40, 15, 1.2). */
+export const put = (d, x, y, turn = 0, s = 1) => { const r = (turn * Math.PI) / 180, c = Math.cos(r) * s, n = Math.sin(r) * s; return d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, a, b) => `${(x + a * c - b * n).toFixed(1)} ${(y + a * n + b * c).toFixed(1)}`) }

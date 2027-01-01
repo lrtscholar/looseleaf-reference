@@ -79,4 +79,4 @@ The same action looks different on different things: solid things grow a line, f
 
 ## When it is too much
 
-If data is hard to scan, remove from section C first, then B. Keep A. If everything is tilted, taped and stamped, nothing is. Money, health and legal screens use A only, in calm density.
+If data is hard to scan, remove from section C first, then B. Keep A. If everything is tilted, taped and stamped, nothing is. Money, health and legal screens keep to A, with the **figures** calm and level: `data-density="calm"` or `tilt={false}` on the table or list, not on the whole app. They still have an entrance, ticks that are written, and one celebration when something real is reached (a goal saved, a debt paid).

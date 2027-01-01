@@ -36,7 +36,7 @@ export default function Workout() {
         <AppBar title={<Underline animate>{TABS.find((t) => t[0] === tab)![1]}</Underline>} actions={<Button variant="ghost" size="icon-lg" aria-label="Search"><Icon name="search" /></Button>} />
         <main className="mx-auto flex max-w-xl flex-col gap-6 px-4 pt-5">
           {tab === "user" ? (
-            <Card className="gap-4 p-5"><h2 className="font-script text-3xl">Pictures</h2><p>How pictures are drawn in the whole app. Change it back whenever you like.</p><PictureStyleSwitch sample="squat" /></Card>
+            <Card className="gap-4 p-5"><h2 className="font-script text-3xl">Pictures</h2><p>How pictures are drawn in the whole app. Change it back whenever you like.</p><PictureStyleSwitch /></Card>
           ) : tab !== "home" ? (
             <Card className="items-center gap-2 p-8 text-center"><Picture name={tab === "chart" ? "trophy" : "calendar"} size={96} drop /><h2 className="font-script text-3xl">Nothing here yet</h2><p>Finish a workout and it shows up.</p></Card>
           ) : (

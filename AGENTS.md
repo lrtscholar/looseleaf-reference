@@ -40,7 +40,7 @@ Read this file whole, then the pages in section 1, in that order: about 15 minut
 
 **Charm has a budget**
 12. Per screen: one lettering or marked word in the title (and at most one highlighted phrase in the text), one or two fasteners, at most one mascot, at most two stickers or doodles, and **at least three functional flourishes** from the flourish page (hatched past days, category flags, circled record, tally counts, strike on done).
-13. Dense or serious screens use `data-density="calm"` or `compact`. Data stays level, aligned and in `ll-num` figures.
+13. Dense or serious **parts** (the table, the ledger, the long form) use `data-density="calm"` or `compact`; the page around them stays alive. Data stays level, aligned and in `ll-num` figures.
 14. Decoration never carries meaning alone and is hidden from screen readers. Meaning never rests on color alone.
 
 ## 3. Where to look
@@ -68,7 +68,7 @@ Read this file whole, then the pages in section 1, in that order: about 15 minut
 | Which things go together | [guide/combining.md](guide/combining.md) |
 | Installing in a project | [guide/setup.md](guide/setup.md) |
 | **A new icon, doodle, sticker or idea in the same hand** | [guide/draw-icons.md](guide/draw-icons.md) |
-| **Pictures for navigation, link cards, exercises, food, things**, in a second hand: colored pencil, with a switch back | [pencil/GUIDE.md](pencil/GUIDE.md) |
+| **Pictures for navigation, link cards, exercises, food, things**: 1,182 in a second hand, colored pencil, findable by purpose, with a switch back | [pencil/GUIDE.md](pencil/GUIDE.md) |
 | A new component with drawn states, something to drag, parts that come and go | [guide/draw-your-own.md](guide/draw-your-own.md) |
 | Density, accessibility, right-to-left | [guide/access-and-density.md](guide/access-and-density.md) |
 | Something looks wrong | [guide/mistakes.md](guide/mistakes.md) |
@@ -101,7 +101,7 @@ Look at a real screenshot at phone and desktop width, not only the code: `node <
 - [ ] **One terracotta thing** per screen? A default `Progress` or chart is terracotta too: give it another tone.
 - [ ] **Headings:** card titles are plain divs, so is there a real `h2` or `h3` inside?
 - [ ] **Three functional flourishes** present, and can you name them?
-- [ ] **Unavailable is hatched or dashed, today is a blue underline, chosen is circled or highlighted, done is ticked and struck?** Check every list, calendar and form.
+- [ ] **Unavailable is hatched or dashed, today is a blue underline (and its row is yellow when it is also the current one), chosen is circled or highlighted, done is ticked and struck?** Check every list, calendar and form.
 - [ ] **Categories** have one accent each, used the same everywhere (flag, dot, avatar) and written in words?
 - [ ] **Counts and records:** small counts as tallies, the best or total value circled?
 - [ ] **Empty, loading, error, offline and success** states drawn, not left as defaults? (Stubby, Skeleton, FieldError, toast paper)

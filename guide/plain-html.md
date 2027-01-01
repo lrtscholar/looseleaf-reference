@@ -8,7 +8,7 @@ Copy the whole [kit/](../kit) folder beside your page. It needs no build step an
 <body class="ll"> <main> <section class="paper drop"> … </section> </main> </body>
 ```
 
-**What to read if you have no React:** AGENTS.md, [flourishes](flourishes.md), part 1 of [animation](animation.md), this page, then the page for your kind of thing ([websites](websites.md)). Skip components/QUICK.md and everything with props.
+**What to read if you have no React:** AGENTS.md, [flourishes](flourishes.md), part 1 of [animation](animation.md), this page, then the page for your kind of thing ([websites](websites.md)), and [draw-icons](draw-icons.md) if you draw. Before the tools: `npm install` once in this repo. Skip components/QUICK.md and everything with props.
 
 **Start from the [street party](../demos/street-party/index.html)** ([css](../demos/street-party/party.css), [js](../demos/street-party/party.js)): a whole page with programme, list to tick and add to, prices, form with errors and confirmation, phone layout and its own drawings. [kit/demo.html](../kit/demo.html) shows every single class. Rule 2 of AGENTS.md ("use the real components") means this file and the drawings in the kit. All the other rules hold as they are: one desk, papers by meaning, one terracotta button, three functional flourishes, everything moves.
 
@@ -21,7 +21,7 @@ Copy the whole [kit/](../kit) folder beside your page. It needs no build step an
 | Tape, pin | `<img class="tape" src="kit/frames/tape-masking.svg" alt="">`, `class="tape right"`, `<img class="pin" src="kit/frames/pin.svg" alt="">` |
 | A category flag | `<span class="flag" style="--flag:var(--ll-sky)"></span>` |
 | Buttons | `btn`, and `main` (the one terracotta), `second`, `danger`. Works on links too |
-| A field | `<div class="field"><label for="x">Name</label><span class="box"><input id="x"></span></div>`. Wrong: add `bad` to `.field` and a `<span class="error">`. The `!` comes with the frame |
+| A field | `<div class="field"><label for="x">Name</label><span class="box"><input id="x"></span></div>`. Several choices: `<fieldset class="choices">`, and `choices bad` when none is picked. Wrong: add `bad` to `.field` and a `<span class="error">`. The `!` comes with the frame |
 | A checkbox, a radio | `<label class="check"><input type="checkbox"><i></i><span>Words</span></label>`; `check todo` strikes the words when ticked |
 | Rows: a programme, a price list | `<ul class="rows"><li class="over">`: `over` is hatched, `now` is highlighted, `end` on the thing at the far side |
 | A flag with a word | `<span class="flagged" style="--flag:var(--ll-grass)">Games</span>` |
@@ -33,6 +33,7 @@ Copy the whole [kit/](../kit) folder beside your page. It needs no build step an
 | Marks | `<mark>`, `circled`, `strike`, `today`, `hatched`, `stamp` (color: `--stamp`), and `pen` with its small svg for a line that draws itself |
 | Tabs | `tab-row` with `aria-current` or `aria-selected` |
 | Big hero words | `class="riso"`, color with `--riso` |
+| Pictures for navigation, exercises, food, things | The optional colored-pencil set works here too, with its switch: [pencil/GUIDE.md](../pencil/GUIDE.md), "No React?" |
 | Icons, doodles, stickers | `<img src="kit/art/icons/calendar.svg" width="24" alt="">`. Names: [NAMES.md](../kit/art/NAMES.md) |
 
 ## Motion
@@ -59,7 +60,7 @@ To play something when it scrolls into view: `<section class="paper" data-in="dr
 
 | Call | Does |
 |---|---|
-| `LL.tally(el, n)` | writes a count, adds only the new strokes |
+| `LL.tally(el, n)` | writes a count, adds only the new strokes. It also says the number to screen readers; if words beside it already do ("4 of 7 here"), put `aria-hidden="true"` on `el` |
 | `LL.toast("Saved")`, `LL.toast("Trifle is off the list", { undo: putBack })` | a slip is tossed in |
 | `LL.leave(li, () => li.remove())` | drops off the desk, then calls back. At once with reduced motion |
 | `LL.confetti(row)` | a real finish, once |

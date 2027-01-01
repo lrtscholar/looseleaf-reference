@@ -1,5 +1,7 @@
 // A person doing something, from the joints. Every exercise uses it, so they are one person in different positions.
 // Ground is y 56. Standing: head [32,11], neck [32,19], hip [32,35], foot [32,55]. Thigh 10 long, shin 10, upper arm 8, forearm 8.
+// A joint line of the arm starts at the shoulder, 16% of the way from neck to hip. `sleeve` (0.42) is how far the shirt goes; 0.2 helps folded arms.
+// A leg may have its own toes: [knee, foot, [dx,dy]]. Lying on the back with the head on the left: face 1, toes [0,-1].
 //   figure({ head, neck, hip, arms: [[elbow, hand], [elbow, hand]], legs: [[knee, foot], ...], face: 1 | -1 | 0, toes: [dx,dy] })
 // The first arm and leg are the far ones: drawn behind the body, in the darker tone. `mid` goes between the far limbs and the body, `front` on top.
 const P = (...pts) => "M" + pts.map((p) => p.join(" ")).join(" L")

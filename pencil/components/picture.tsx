@@ -3,20 +3,19 @@
 import * as React from "react"
 import { Icon } from "@/components/ui/icon"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { Doodle } from "@/components/ui/doodle"
-import { doodles } from "@/lib/ink/art/doodles"
 import { icons, resolveIconName } from "@/lib/ink/art/icons"
 import { cn } from "@/lib/utils"
 import { drawn } from "./drawn"
 
-export type PictureStyleName = "felt" | "pencil"
+export type PictureStyleName = "felt" | "blend" | "pencil"
+const STYLES: PictureStyleName[] = ["felt", "blend", "pencil"]
 type Base = string | ((file: string) => string)
 const drawings: Record<string, { m?: 1; t?: string }> = { ...drawn }
 
 /** Other names for the same drawing, so lucide names keep working. */
-const SAME: Record<string, string> = { house: "home", "message-circle": "message", "message-square": "message", "book-open": "book", "chart-column": "chart", "circle-help": "help", "circle-question-mark": "help", gear: "settings", edit: "pencil", "clipboard-list": "list-todo", "circle-user": "user", close: "x", envelope: "mail" }
+const SAME: Record<string, string> = { house: "home", "message-circle": "message", "message-square": "message", "book-open": "book", "chart-column": "chart", "circle-help": "help", "circle-question-mark": "help", gear: "settings", edit: "pencil", "clipboard-list": "list-todo", "circle-user": "user", close: "x", envelope: "mail", filter: "funnel", sliders: "sliders-horizontal", microphone: "mic", box: "package", "shopping-bag": "grocery-list", books: "library", "map-pinned": "map", "calendar-days": "calendar", "credit-card-2": "credit-card", quote: "citation", "pull-up-bar": "pull-up", kettlebell: "kettlebell-swing" }
 /** The felt icon to go back to when its name differs. */
-const FELT: Record<string, string> = { message: "message-circle", chart: "chart-column", help: "circle-help", book: "book-open", "list-todo": "clipboard-list", envelope: "mail", padlock: "lock", "trash-can": "trash", "film-camera": "camera", "gift-box": "gift", magnifier: "search" }
+const FELT: Record<string, string> = { message: "message-circle", chart: "chart-column", help: "circle-help", book: "book-open", "list-todo": "clipboard-list" }
 
 const Ctx = React.createContext<{ style: PictureStyleName; setStyle: (s: PictureStyleName) => void; base: Base }>({ style: "felt", setStyle: () => {}, base: "/pencil/" })
 
@@ -27,7 +26,7 @@ const Ctx = React.createContext<{ style: PictureStyleName; setStyle: (s: Picture
 export function PictureStyle({ initial = "felt", fixed, storageKey = "picture-style", base, children }: { initial?: PictureStyleName; fixed?: PictureStyleName; storageKey?: string; base?: Base; children: React.ReactNode }) {
   const outer = React.useContext(Ctx)
   const [chosen, setChosen] = React.useState<PictureStyleName>(initial)
-  React.useEffect(() => { try { const s = localStorage.getItem(storageKey); if (s === "felt" || s === "pencil") setChosen(s) } catch { /* private window */ } }, [storageKey])
+  React.useEffect(() => { try { const s = localStorage.getItem(storageKey); if (STYLES.includes(s as PictureStyleName)) setChosen(s as PictureStyleName) } catch { /* private window */ } }, [storageKey])
   const setStyle = React.useCallback((s: PictureStyleName) => { setChosen(s); try { localStorage.setItem(storageKey, s) } catch { /* private window */ } }, [storageKey])
   const value = React.useMemo(() => ({ style: fixed ?? chosen, setStyle: fixed ? outer.setStyle : setStyle, base: base ?? outer.base }), [fixed, chosen, setStyle, base, outer])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
@@ -50,7 +49,7 @@ export type PictureProps = Omit<React.ComponentProps<"span">, "children"> & {
   label?: string
   /** The detailed picture from the 1,000, when one of ours has the same name (bell, dumbbell, pencil, sun). */
   detailed?: boolean
-  /** Felt icon to use after switching back, when no felt drawing has this name. */
+  /** One of the 1,000 stays a picture in the felt style, in flat Looseleaf colors. Name a Looseleaf icon here to show that instead. */
   felt?: string
 }
 
@@ -62,32 +61,32 @@ export function Picture({ name, size = 32, coloured, play, beat, drop, delay, la
   const shared = { role: label ? "img" : undefined, "aria-label": label, "aria-hidden": label ? undefined : true, "data-slot": "picture", "data-play": play && def?.m ? "" : undefined, "data-drop": drop ? "" : undefined, ...props }
   const vars = { width: size, height: size, ...(beat ? { "--pp-beat": `${beat}s` } : {}), ...(delay ? { "--pp-delay": `${delay}ms` } : {}), ...css } as React.CSSProperties
 
-  // Back to felt: Looseleaf's own icon or doodle where it has one, else our drawing in felt. Only a picture from the 1,000 with no `felt` name stays as it is.
-  const feltName = resolveIconName(felt ?? FELT[name] ?? FELT[id] ?? id), plain = style === "felt"
-  const own = plain && feltName in icons && (def ? size < 56 && !/\bexercise\b/.test(def.t ?? "") : true), toy = plain && !own && !def && id in doodles
-  if (own || toy) return (
+  // felt: Looseleaf's own icon for an app icon (or for the `felt` name), everything else in flat felt colors. blend: everything in flat felt colors.
+  const feltName = resolveIconName(felt ?? FELT[name] ?? FELT[id] ?? id), flat = style !== "pencil"
+  const own = style === "felt" && feltName in icons && (felt !== undefined || (!!def && size < 56 && !/\b(exercise|topic)\b/.test(def.t ?? "")))
+  if (own) return (
     <span {...shared} className={cn("pp place-items-center", className)} style={vars}>
-      {own ? <Icon name={feltName} size={Math.round(size * 0.8)} tone={coloured === false || size < 28 ? "ui" : "doodle"} /> : <Doodle name={id} size={size} />}
+      <Icon name={feltName} size={Math.round(size * 0.8)} tone={coloured === false || size < 28 ? "ui" : "doodle"} />
     </span>
   )
   const img = (f: string, c?: string) => <img src={url(f)} alt="" draggable={false} decoding="async" className={c} />
-  const k = plain && def ? ".felt" : ""
+  const k = flat ? ".felt" : ""
   return (
     <span {...shared} data-coloured={coloured} className={cn("pp", className)} style={vars}>
-      {coloured !== undefined ? (def ? img(`${id}.line`) : img(id, "pp-faded")) : null}
+      {coloured !== undefined ? img(`${id}.line`) : null}
       {img(id + k, coloured !== undefined ? "pp-colour" : undefined)}
       {play && def?.m ? img(`${id}${k || "."}${k ? "-move" : "move"}`, "pp-move") : null}
     </span>
   )
 }
 
-/** The switch for a settings page: two pictures of the same thing, one in each hand. */
-export function PictureStyleSwitch({ sample = "home", className }: { sample?: string; className?: string }) {
+/** The switch for a settings page: the same thing in each hand. `styles` leaves one out. */
+export function PictureStyleSwitch({ sample = "home", styles = STYLES, className }: { sample?: string; styles?: PictureStyleName[]; className?: string }) {
   const [style, setStyle] = usePictureStyle()
   return (
     <ToggleGroup type="single" variant="outline" size="lg" value={style} onValueChange={(v) => v && setStyle(v as PictureStyleName)} aria-label="Picture style" className={className}>
-      {([["felt", "Felt tip"], ["pencil", "Colored pencil"]] as const).map(([v, text]) => (
-        <ToggleGroupItem key={v} value={v} className="h-12 gap-2 px-3"><PictureStyle fixed={v}><Picture name={sample} size={28} /></PictureStyle>{text}</ToggleGroupItem>
+      {styles.map((v) => (
+        <ToggleGroupItem key={v} value={v} className="h-12 gap-1.5 px-2.5"><PictureStyle fixed={v}><Picture name={sample} size={28} /></PictureStyle>{{ felt: "Felt", blend: "Blend", pencil: "Pencil" }[v]}</ToggleGroupItem>
       ))}
     </ToggleGroup>
   )

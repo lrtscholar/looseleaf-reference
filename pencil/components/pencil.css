@@ -1,16 +1,15 @@
 /* Coloured-pencil pictures: what they do when touched. Import after looseleaf.css. */
-.pp { position: relative; display: inline-grid; flex: none; vertical-align: middle; pointer-events: none; }
+.pp { position: relative; display: inline-grid; grid-template: 100% / 100%; flex: none; vertical-align: middle; pointer-events: none; }
 .pp > img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
 /* coloured in when you are here: the colour is scribbled over the line drawing from the upper left */
 .pp-colour { --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H190L168 12L184 20L158 32L174 42L146 54L162 64L134 76L150 86L122 100H0Z'/%3E%3C/svg%3E"); -webkit-mask: var(--edge) 0 0 / 300% 100% no-repeat; mask: var(--edge) 0 0 / 300% 100% no-repeat; transition: mask-position 420ms steps(9), -webkit-mask-position 420ms steps(9); }
 .pp[data-coloured="false"] > .pp-colour { -webkit-mask-position: 100% 0; mask-position: 100% 0; transition-duration: 160ms; }
-/* one of the 1,000 pictures has no line drawing: its colour is taken out instead */
-.pp-faded { filter: grayscale(1) contrast(1.5) brightness(1.35); }
 /* pointed at: picked up and put down in four hand-made steps */
 @media (hover: hover) { :is(a, button, [role="tab"], [data-pp-hover]):hover .pp:not([data-play]) { animation: pp-lift 380ms steps(1) both; } }
 @keyframes pp-lift { 0% { transform: rotate(0) } 20% { transform: translateY(-1px) rotate(-4deg) } 45% { transform: translateY(-2px) rotate(3deg) } 70% { transform: translateY(-1px) rotate(-1.5deg) } 100% { transform: none } }
 /* a movement, shown in its two drawings like a flip book */
 .pp[data-play] > img { animation: pp-a var(--pp-beat, 1.6s) steps(1) infinite; }
+.pp:not([data-play]) > .pp-move { display: none; }
 .pp[data-play] > .pp-move { animation-name: pp-b; }
 @keyframes pp-a { 0%, 100% { opacity: 1 } 50% { opacity: 0 } }
 @keyframes pp-b { 0%, 100% { opacity: 0 } 50% { opacity: 1 } }
@@ -19,4 +18,5 @@
 @keyframes pp-drop { from { opacity: 0; transform: translateY(-14px) rotate(-9deg) scale(1.12) } }
 /* on a dark surface: the cream edge of a cut-out. `<Picture className="pp-cut">` */
 .pp-cut > img { filter: drop-shadow(0 0 .5px #f4ecd8) drop-shadow(0 0 .7px #f4ecd8) drop-shadow(0 0 1px #f4ecd8); }
-@media (prefers-reduced-motion: reduce) { .pp, .pp * { animation: none !important; transition: none !important; } .pp[data-play] > .pp-move { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pp, .pp * { animation: none !important; transition: none !important; } .pp:not([data-play]) > .pp-move { display: none; }
+.pp[data-play] > .pp-move { opacity: 0; } }

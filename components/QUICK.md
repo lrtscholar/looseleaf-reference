@@ -119,7 +119,7 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 | [page](page.md) | `width`: sm (32rem), md, lg, xl, full; `holes="start"`, `tape`, `torn`, `stain` | `PageTitle as` sets the heading level, `h1` by default. Content stretches buttons: `className="w-fit"`. No underline: `underline="none"`, not `false` |
 | [paper](paper.md) | `stock`, `edge={{ top: "torn" }}`, `tape`, `fastener`, `tilt={false}`, `rules` | Pass `size={[w, h]}` for drawn edges on a server. `ruled`: `leading-7`, top padding 16 px plus a multiple of 28 |
 | [polaroid](polaroid.md) | `scene` or an `<img>` inside `PolaroidImage`; `develop`, `date` | Scenes are hills, sea, house, night. For a drawing instead of a photo put it inside `PolaroidImage`: `<div className="grid size-full place-items-center bg-index-card"><Doodle … /></div>` |
-| [receipt](receipt.md) | `ends`; `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>` | `price` is text, format it yourself. `circled` is there at once; to draw it: `<ReceiptTotal><Circled animate>10.70</Circled></ReceiptTotal>`. Not `label` and `amount` on a line |
+| [receipt](receipt.md) | `ends`; `className="text-[15px]"` (lines are 13 px otherwise); `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>` | `price` is text, format it yourself. `circled` is there at once; to draw it: `<ReceiptTotal><Circled animate>10.70</Circled></ReceiptTotal>`. Not `label` and `amount` on a line |
 | [sticky-note](sticky-note.md) | `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"` | Not `tone`. `done` strikes at once in black; to see it written, put `<Strike tone="red" animate show={done}>` around the words. Title is a div. Fills its column: give it a width |
 | [tape](tape.md) | `kind`, `length`, `angle` | Usually you want `tape` on the paper |
 | [ticket](ticket.md) | `stub`, `stock`, `punched` | At most 32rem wide: `mx-auto`, or `max-w-none`. Title is a div |
@@ -160,7 +160,7 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 | [input-otp](input-otp.md) | `maxLength={6}`; `index` on slots |  |
 | [input](input.md) | `aria-invalid`, `className="h-11"` for touch | 36 px high, 16 px text |
 | [label](label.md) | `htmlFor`, `required` |  |
-| [native-select](native-select.md) | `value`, `onChange`, `className="h-11"` | Words sit at the top in new Chromium without `styles/looseleaf-fixes.css` |
+| [native-select](native-select.md) | `value`, `onChange`, `className="h-11 w-full"` (as wide as its words otherwise) | Words sit at the top in new Chromium without `styles/looseleaf-fixes.css` |
 | [radio-group](radio-group.md) | `value`, `onValueChange` | 16 px circles. As a card people can tap: `<FieldLabel card><Field orientation="horizontal"><FieldContent><FieldTitle className="w-full">…</FieldTitle></FieldContent><RadioGroupItem /></Field></FieldLabel>` |
 | [rating](rating.md) | `value`, `onValueChange`, `icon` (star, heart, sun), `readOnly` |  |
 | [select](select.md) | `value`, `onValueChange`; `className="h-11"` on the trigger | On phones prefer `NativeSelect` |
@@ -202,4 +202,4 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 
 | Component | Set | Watch |
 |---|---|---|
-| [icon](icon.md) | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color | 160 names and 21 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class |
+| [icon](icon.md) | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color, if the icon has an accent (house, utensils and some others have none) | 160 names and 21 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class |

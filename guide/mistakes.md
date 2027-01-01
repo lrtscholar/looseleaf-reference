@@ -19,7 +19,8 @@
 | Lines run through the words on `graph` paper | The grid prints under text too | Keep text on `graph` short and large, or leave `rules="none"` and only the green color |
 | The words in a button jump when an icon appears | The icon changes the padding | Always render it, `invisible` until needed |
 | A mark or a "checked" look never shows on your own piece | The state sits on an element that is not the svg's parent | [draw-your-own](draw-your-own.md), "The host is the switch" |
-| Playwright cannot click a checkbox | A label covers it | Click the label's text, as people do |
+| Playwright cannot click a checkbox | A label covers it | Click the row's words: `getByText("Water the fern")`. On `CheckRow` use `click:role=checkbox >> nth=0` in the tools here |
+| A drawing stays soft after it popped in | The finished animation kept it on its own layer | `looseleaf-fixes.css` ends arrivals cleanly. In your own: `animation-fill-mode: backwards`, not `both` |
 | Emoji or lucide icons | Habit | `<Icon name="...">`, same names as lucide |
 | Browser's own error bubble | Native validation | `noValidate` and `FieldError` |
 | Circle stretched across the card | `Circled` is a direct child of a flex or grid box (every `Card` is one) | Wrap the line in a `<p>` or `<span>` |

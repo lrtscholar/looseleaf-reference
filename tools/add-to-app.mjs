@@ -13,8 +13,9 @@ const force = args.includes("--force") && args.splice(args.indexOf("--force"), 1
 const src = opt("src"), blocks = opt("blocks")?.split(",") ?? [], pictures = opt("pictures")?.split(",") ?? []
 const pencil = pictures.length > 0 || (args.includes("--pencil") && args.splice(args.indexOf("--pencil"), 1).length > 0)
 const app = path.resolve(args[0] ?? ".")
-const base = path.join(app, src ?? (fs.existsSync(path.join(app, "src")) ? "src" : "."))
+const base = path.join(app, src ?? "src")
 if (!fs.existsSync(path.join(app, "package.json"))) { console.error(`No package.json in ${app}`); process.exit(1) }
+if (!src && !fs.existsSync(path.join(app, "src"))) fs.mkdirSync(path.join(app, "src")) // the guide and the demos expect src/
 let n = 0; const kept = []
 const copy = (from, to) => {
   if (fs.statSync(from).isDirectory()) return fs.readdirSync(from).forEach((f) => copy(path.join(from, f), path.join(to, f)))
@@ -34,13 +35,13 @@ if (pencil) {
   const from = path.join(repo, "pencil"), pub = path.join(app, "public/pencil")
   for (const f of ["picture.tsx", "pencil.css", "drawn.ts"]) copy(path.join(from, "components", f), path.join(base, "components/pencil", f))
   copy(path.join(from, "drawn"), path.join(pub, "drawn")); copy(path.join(from, "LICENSES"), path.join(pub, "LICENSES"))
-  for (const f of pictures) fs.existsSync(path.join(from, "pictures", `${f}.webp`)) ? copy(path.join(from, "pictures", `${f}.webp`), path.join(pub, "pictures", `${f}.webp`)) : console.error(`No picture "${f}". Search: node ${path.relative(process.cwd(), path.join(repo, "tools/names.mjs"))} ${f.split("-").at(-1)}`)
+  for (const f of pictures) fs.existsSync(path.join(from, "pictures", `${f}.webp`)) ? ["", ".line", ".felt"].forEach((k) => copy(path.join(from, "pictures", `${f}${k}.webp`), path.join(pub, "pictures", `${f}${k}.webp`))) : console.error(`No picture "${f}". Search: node ${path.relative(process.cwd(), path.join(repo, "tools/names.mjs"))} ${f.split("-").at(-1)}`)
 }
 const { dependencies } = JSON.parse(fs.readFileSync(path.join(repo, "original/package.json"), "utf8"))
 const mine = JSON.parse(fs.readFileSync(path.join(app, "package.json"), "utf8"))
 const have = { ...mine.dependencies, ...mine.devDependencies }
 const need = Object.entries(dependencies).filter(([k]) => !have[k]).map(([k, v]) => `"${k}@${v}"`)
-console.log(`Copied ${n} files into ${path.relative(process.cwd(), base) || "."}.`)
+console.log(`Copied ${n} files into ${path.relative(process.cwd(), base) || "."}${pencil ? " and public/pencil" : ""}.`)
 if (kept.length) console.log(`Kept your own version of (use --force to replace):\n  ${kept.join("\n  ")}`)
 if (need.length) console.log(`\n1. npm install ${need.join(" ")}`)
 const dev = ["vite", "@vitejs/plugin-react", "typescript", "@types/react", "@types/react-dom", "@types/node", "tailwindcss", "@tailwindcss/vite"].filter((d) => !have[d])
@@ -51,4 +52,4 @@ console.log(`\n2. Make your global CSS two lines:  @import "./styles/looseleaf.c
 4. Wrap the app once:  <InkProvider textures={["linen"]}><TooltipProvider>{app}</TooltipProvider><Toaster /></InkProvider>
    from "@/lib/ink/react", "@/components/ui/tooltip", "@/components/ui/sonner".
 5. Put a <Desk> at the root. On it one <Page> or a few cards (on phones: AppBar, cards, TabBar). Then read AGENTS.md, "Before you say it is done".`)
-if (pencil) console.log(`6. Pictures: @import "./components/pencil/pencil.css" after looseleaf.css, wrap the app in <PictureStyle initial="pencil"> from "@/components/pencil/picture", then <Picture name="home" />. Guide: pencil/GUIDE.md`)
+if (pencil) console.log(`6. Pictures: a third line of CSS,  @import "./components/pencil/pencil.css" after looseleaf.css, wrap the app in <PictureStyle initial="pencil"> from "@/components/pencil/picture", then <Picture name="home" />. Guide: pencil/GUIDE.md`)

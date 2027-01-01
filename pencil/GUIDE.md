@@ -1,18 +1,34 @@
 # Colored-pencil pictures: the optional second style
 
-Looseleaf's felt-tip icons are the default. This is the other hand: dark wobbly outline, crayon color, light from the upper left. It comes from two projects by Looseleaf's own author, [Inkloop](https://github.com/kevintngo/inkloop) (the pen) and [Undoodle](https://github.com/kevintngo/undoodle) (1,000 finished pictures). Use it when an app should feel like a picture book, or when the pictures are the content: exercises, recipes, places, collections, rewards. One switch turns every picture back to felt tip.
+Looseleaf's felt-tip icons are the default. This is the other hand: dark wobbly outline, crayon color, light from the upper left. It comes from two projects by Looseleaf's own author, [Inkloop](https://github.com/kevintngo/inkloop) (the pen) and [Undoodle](https://github.com/kevintngo/undoodle) (1,000 finished pictures). Use it when an app should feel like a picture book, or when the pictures are the content: exercises, recipes, places, collections, rewards. One switch changes every picture between three hands, and back:
 
-![A workout app, in both styles](../screens/pencil/workout.jpg)
+| Style | App icons | Exercises, topics, the 1,000 |
+|---|---|---|
+| `felt` (Looseleaf) | Looseleaf's own icons | flat, in Looseleaf's felt colors |
+| `blend` | colored: our outline, Looseleaf's felt colors | the same |
+| `pencil` | crayon | crayon |
+
+![Each picture as line, pencil and felt](../screens/pencil/three-ways.jpg)
+
+![A workout app, in pencil and in felt](../screens/pencil/workout.jpg)
 
 ## 1. What there is
 
 | Set | How many | Look at | Good from |
 |---|---|---|---|
-| **App icons**: home, search, calendar, chart, lock, trash ... | 55 | [board](../screens/pencil/app-icons.jpg) | 24 px |
-| **Exercises**: squat, plank, running, yoga-tree ... 19 of them move | 26 | [board](../screens/pencil/exercises.jpg) | 40 px |
-| **The 1,000**: animals, food, tools, places, clothes | 1,000 | boards [1](../screens/pencil/pictures-1.jpg) [2](../screens/pencil/pictures-2.jpg) [3](../screens/pencil/pictures-3.jpg) [4](../screens/pencil/pictures-4.jpg) [5](../screens/pencil/pictures-5.jpg), A to Z | 48 px, up to 110 (215 for the 40 large ones) |
+| **App icons**: home, search, calendar, chart, lock, truck, wallet ... | 97 | [board](../screens/pencil/app-icons.jpg) | 24 px |
+| **Topics and results**: sleep, budget, exam, streak, empty-inbox, all-done ... | 35 | [board](../screens/pencil/topics.jpg) | 40 px |
+| **Exercises and sports**: squat, plank, tennis, yoga-tree ... 39 of them move | 50 | [board](../screens/pencil/exercises.jpg) | 40 px |
+| **The 1,000** single pictures | 1,000 | [animals](../screens/pencil/pictures-animals.jpg), [food and kitchen](../screens/pencil/pictures-food.jpg), [nature](../screens/pencil/pictures-nature.jpg), [home, clothes, play](../screens/pencil/pictures-life.jpg), [work, school, tools](../screens/pencil/pictures-work.jpg), [places and stories](../screens/pencil/pictures-places-stories.jpg) | 44 px, up to 110 (215 for the 40 large ones) |
 
-Find one: `node <this repo>/tools/names.mjs bottle`. In the app-icon board each has three versions: line, pencil, felt. In the exercise board: first pose, second pose, felt.
+**Find one by what it is for**, not only by what it is:
+
+```sh
+node <this repo>/tools/names.mjs deadline      # hourglass, pocket-watch, stopwatch
+node <this repo>/tools/names.mjs insurance     # finds the umbrella
+```
+
+Each of the 1,000 has been looked at one by one, and what it shows and can stand for is written in [pictures.tsv](pictures.tsv) (name, purposes, look out). **Read the "look out" note, then look at the picture** before you use it: the plate is broken, the sock has a hole, the credit card is being cut up. Every picture has three files: `snail.webp`, `snail.line.webp`, `snail.felt.webp`. Boards show line, pencil, felt; the exercise board shows first pose, second pose, felt.
 
 ## 2. Put it in an app
 
@@ -24,36 +40,51 @@ node <this repo>/tools/add-to-app.mjs . --pencil --pictures lunch-box,thermos   
 @import "./styles/looseleaf.css"; @import "./styles/looseleaf-fixes.css"; @import "./components/pencil/pencil.css";
 ```
 
+This is a third line beside the usual two. In the repo run `npm install` once before its drawing tool.
+
 ```tsx
 import { Picture, PictureStyle, PictureStyleSwitch } from "@/components/pencil/picture"
 
 <PictureStyle initial="pencil"> {/* once, around the app */}
   <TabBarItem active={tab === "home"} icon={<Picture name="home" size={30} coloured={tab === "home"} />}>Today</TabBarItem>
   <Picture name="squat" size={128} play label="Squat, shown moving" />
-  <Picture name="lunch-box" size={96} felt="utensils" />
+  <Picture name="lunch-box" size={96} />
 </PictureStyle>
 ```
 
 | Prop | Does |
 |---|---|
 | `name` | One of ours, a lucide name for it (`house`, `message-circle`), or one of the 1,000 |
-| `size` | Pixels, square. 28 to 32 in a tab bar, 40 to 48 in a row, 80 to 128 on a card |
+| `size` | Pixels, square. 28 to 32 in a tab bar or sidebar (rows of 48), 40 to 48 in a list row, 80 to 128 on a card |
 | `coloured` | `false` is the line drawing, `true` colors it in, scribbled from the upper left. Leave it out for a plain picture |
 | `play`, `beat` | Shows the two poses in turn; `beat` is seconds there and back (1.6; running 0.6, a slow squat 2.4) |
 | `drop`, `delay` | Falls onto the sheet when it appears |
 | `label` | Only when no words beside it say the same |
 | `detailed` | The picture from the 1,000 when ours has the same name: bell, dumbbell, pencil, sun |
-| `felt` | Which felt icon to show after switching back. Needed only for the 1,000, when no felt drawing has that name |
+| `felt` | In the felt style, show this Looseleaf icon instead of the flat picture: `felt="utensils"`. Only for small pictures beside other icons. Only icon names work; `names.mjs --check src` finds wrong ones |
 
-**No React?** `<img src="pencil/drawn/home.webp" width="32" alt="">`. Files per drawing: `home.webp`, `home.line.webp`, `home.felt.webp`, and `squat.move.webp`, `squat.felt-move.webp`. With [pencil.css](components/pencil.css): `<span class="pp" data-play style="width:96px;height:96px"><img src="…/squat.webp" alt=""><img class="pp-move" src="…/squat.move.webp" alt=""></span>`.
+**No React?** Copy [drawn/](drawn), the files you want from `pictures/`, [pencil.css](components/pencil.css), [pencil-lite.js](components/pencil-lite.js) and LICENSES into one folder `pencil/` beside your page. The script does the same as the component, switch included:
+
+```html
+<link rel="stylesheet" href="pencil/pencil.css">
+<script src="pencil/pencil-lite.js" data-base="pencil/" data-initial="pencil" defer></script>
+
+<a href="#plan" aria-current="page"><span class="pp" data-picture="calendar" data-coloured="true" data-felt="kit/art/icons/calendar.svg" style="width:32px;height:32px"></span> Plan</a>
+<span class="pp" data-picture="squat" data-play style="width:112px;height:112px"></span>
+<button class="btn" data-picture-style="blend" aria-pressed="false">Blend</button>   <!-- felt, blend, pencil -->
+```
+
+Change `data-picture`, `data-coloured` or `data-play` at any time and the picture follows. `data-felt` is the file for the felt style; leave it out and the flat version shows.
 
 ## 3. Changing it, and changing it back
 
 - **The person decides:** put `<PictureStyleSwitch />` on the settings page. The choice is remembered.
 - **You decide:** `<PictureStyle initial="felt">`, or `const [style, setStyle] = usePictureStyle()`. `initial` is only for someone who has never chosen; while building, clear `localStorage["picture-style"]`.
 - **One area only:** wrap it in `<PictureStyle fixed="pencil">`.
-- **What happens in felt:** app icons become Looseleaf's own icons, exercises are the same figures in felt tip, and a picture from the 1,000 becomes its `felt` icon. One without a felt name stays as it is, so give each a `felt`.
-- Nothing else in the app changes. Look at both styles before you say it is done.
+- **Only two choices?** `<PictureStyleSwitch styles={["felt", "pencil"]} />`.
+- **Your own drawings** follow the switch too: flat in `felt` and `blend`, crayon in `pencil`.
+- Line drawings (`coloured={false}`) look the same in `blend` and `pencil`.
+- Nothing else in the app changes. Look at all the styles you offer before you say it is done.
 
 ## 4. Where pencil goes, and where it does not
 
@@ -61,23 +92,23 @@ import { Picture, PictureStyle, PictureStyleSwitch } from "@/components/pencil/p
 |---|---|
 | Tab bar and sidebar places | Inside buttons, inputs, menus, table cells |
 | Link cards, category tiles | Anything under 24 px |
-| Exercises, food, places, things people own | Arrows, chevrons, sort, drag, more |
-| Empty states, rewards, the top of a page | Status and errors: they need the red pencil |
+| Exercises, food, places, things people own | Bare interface arrows, chevrons, sort, drag, more |
+| Empty states, rewards, the top of a page | Status words and form errors: they need the red pencil |
 
 1. **One style in one row.** All five tabs, or none. All the link cards, or none.
-2. **One size in one group**, and at most one large picture on a screen.
-3. **Color means "here" or "done".** In tabs, steps and collections show the rest as line drawings (`coloured={false}`). In a list of choices, color them all.
+2. **One size in one group.** One picture of 120 px or more on a screen; a group of cards at 80 is fine beside it.
+3. **Color means "here" or "done".** In tabs, steps and collections show the rest as line drawings (`coloured={false}`). Food, goods and people's own things stay colored even in such a list. In a list of choices, color them all.
 4. **The picture never speaks alone.** A word stands beside it, and the tab keeps its highlighter and blue bar.
 5. They are drawn for paper. On a dark surface add `className="pp-cut"` for the cream edge of a cut-out.
 6. With pencil pictures on a screen leave out doodles and stickers; Stubby may stay. They count in the charm budget of [AGENTS.md](../AGENTS.md), but navigation and content pictures do not.
 
-**Movement:** tabs color themselves in, links lift when pointed at (built in), a new picture uses `drop`, an exercise in use has `play`. Only one thing plays at a time: the current exercise, not the list. Reduced motion shows the first pose.
+**Movement:** tabs color themselves in, links lift when pointed at (built in), a new picture uses `drop`, an exercise in use has `play`. Only one thing plays at a time: the current exercise, not the list. Where the list is the content, play the one that is due or pointed at, and give it a Stop button. Reduced motion shows the first pose.
 
 Finished example: [demos/workout](../demos/workout/index.tsx).
 
 ## 5. Draw a new one
 
-Look first: 1,081 exist. Then write where the pen goes; the engine adds wobble, crayon, shading and the felt version.
+Look first: 1,182 exist, and they are also your models. Find the nearest thing by purpose, open it large, and ask what it does: which two planes are dark, where the one glint sits, what small surprise it has. Then write where the pen goes; the engine adds wobble, crayon, shading and the felt version.
 
 ```js
 // src/art/my-drawings.js
@@ -101,7 +132,7 @@ import { addDrawings } from "@/components/pencil/picture"; import { drawn } from
 addDrawings(drawn)   // once, before the first render; then <Picture name="thermos" />
 ```
 
-Open `look.png` and compare with the originals in its first row. Fix what the tool reports.
+Open `look.png`. Its first row is from the set, and yours should look at home beside it in pencil, felt and line, at 32 and 24 px, and on green and dark. Fix what the tool reports. Then ask: **what else could this be?** Coins turned out as balls, a dashed map as a face, QR squares as letters. Expect three rounds.
 
 | Part | Means |
 |---|---|
@@ -113,22 +144,26 @@ Open `look.png` and compare with the originals in its first row. Fix what the to
 | `["g", path, width?]` | The white glint |
 | `["d", x, y, radius?]` | A dot: an eye, a keyhole |
 | `["ground", x, y, half-width]` | The scribbled shadow under things that stand. Put it first |
+| `put(path, x, y, turn, scale)` | Not a part: moves and turns a path, so a pair shares one shape. `import { put } from "pencil/pen"` |
+
+**In the line version** pieces become paper with an outline, `c` turns to ink, `f` and `g` vanish, and a thin `t` becomes two lines that clot: for rods under 3 wide use a thick `s`.
 
 Later parts cover earlier ones. Paths: `M L l Q C Z`, `O cx cy rx [ry]` a circle, `E cx cy rx ry from to` an arc in degrees. Colors: red orange yellow green moss teal sky blue navy purple pink brown tan cream white grey black skin1 skin2 skin3.
 
 **What makes it look right**
 
-1. A 64 grid. Fill 50 to 60 of it, centered.
+1. A 64 grid. Fill 50 to 60 of it, centered. Lying people are wide and low: that is right, and a mat helps.
 2. One object, recognizable by its outline alone. Three to eight parts for an icon, up to 15 for a picture.
 3. Big pieces of color that touch, each with its own outline. Not outlines with color inside one.
-4. Two or three colors, one of them dark or neutral. Put a light piece next to a dark one.
+4. Two or three colors, one of them dark or neutral. Put a light piece next to a dark one. Navy, blue and red get much darker in pencil: `{ shade: 0.5 }` on small pieces.
 5. Nothing exact: one decimal, sides that lean by 0.3 to 0.8, no two halves alike. Never by more, or it looks broken.
-6. `weight: 1.25` for icons used under 40 px, 0.9 to 1 for larger pictures.
+6. `weight: 1.25` for icons used under 40 px, 1.05 for topics at 40 to 60, 0.9 to 1 for larger pictures.
 7. One glint, upper left, on something smooth. Shading is automatic: never draw your own shadow.
-8. Few inner lines, 1 to 1.5 thick in an icon. If it is mud at 24 px, take one away.
-9. Front or side view, flat. No letters or words in the picture.
+8. Few inner lines, 1 to 1.5 thick in an icon, with 5 units of air between them. Circles under radius 4 go angular. If it is mud at 24 px, take one away.
+9. Front or side view, flat. A box or a stack may be seen from above. No letters or words; ticks, plus signs and quote marks are fine.
+10. Use lucide's name when it has one, so the felt style finds its icon.
 
-**People** come from joints, so they are always the same small family. Copy the nearest in [exercises.js](components/draw/exercises.js) and move the joints:
+**People** come from joints, so they are always the same small family. Copy the nearest in [exercises.js](components/draw/exercises.js) or [exercises-more.js](components/draw/exercises-more.js) and move the joints:
 
 ```js
 squat: { weight: 0.92, tags: ["exercise", "workout", "legs"],
@@ -137,7 +172,7 @@ squat: { weight: 0.92, tags: ["exercise", "workout", "legs"],
 //          arms: [[elbow, hand], [elbow, hand]], legs: [[knee, foot], [knee, foot]], toes: [dx,dy], back: [parts], mid: [parts], front: [parts] }
 ```
 
-Feet stand at y 55. Lengths to keep: head center to neck 8, neck to hip 15 to 16, thigh and shin 10 to 12, upper and lower arm 8 to 10. Too long or too short shows at once. The first arm and leg are the far ones. `move` is the other end of the movement; choose a pose whose outline really differs (a runner with legs together, not with legs swapped). Keep the tag `exercise`, so that all of them stay figures in felt.
+Feet stand at y 55. Lengths to keep: head center to neck 8, neck to hip 15 to 16, thigh and shin 10 to 12, upper and lower arm 8 to 10. Arms count from the shoulder, a sixth of the way from neck to hip. Too long or too short shows at once. The first arm and leg are the far ones; the near arm is drawn over the face, so keep it clear. Lying on the back with the head on the left is `face: 1`. Kneeling: knee at y 55, foot behind it. `sleeve: 0.2` helps a folded arm. Backs do not bend, and nobody is seen from behind. `move` is the other end of the movement; choose a pose whose outline really differs (a runner with legs together, not with legs swapped). Between the two poses keep everything still that stays still, or the whole body jumps. Keep the tag `exercise`, so that all of them stay figures in felt.
 
 **What to draw when nobody says.** [Undoodle](sources/undoodle/SKILL.md) lists what an AI always reaches for: lighthouses, mushrooms, moons, sleepy cats, tiny crowns. Take the object from the app's own world instead, in the middle of being used. Its rule against wobbly dark outlines and cream paper does not apply here, since that is the style asked for.
 
@@ -145,4 +180,4 @@ Feet stand at y 55. Lengths to keep: head center to neck 8, neck to hip 15 to 16
 
 ## 6. Where it comes from
 
-Both projects are MIT licensed: [Inkloop](LICENSES/inkloop.txt), [Undoodle](LICENSES/undoodle.txt). Keep those files with the pictures (the installer does). `pictures/` was cut from Undoodle's 20 sheets by [tools/cut_sheets.py](tools/cut_sheets.py), which removed the paper. The app icons, exercises and engine are new, and follow Inkloop's pen. `sources/` holds both skills as they were on 2026-12-31. After changing our own drawings: run `render.mjs` on the three files in `components/draw` with `--out pencil/drawn --names pencil/components/drawn.ts`, then `python3 pencil/tools/boards.py`.
+Both projects are MIT licensed: [Inkloop](LICENSES/inkloop.txt), [Undoodle](LICENSES/undoodle.txt). Keep those files with the pictures (the installer does). `pictures/` was cut from Undoodle's 20 sheets by [tools/cut_sheets.py](tools/cut_sheets.py), which removed the paper. The line and felt versions of the 1,000 come from [tools/versions.py](tools/versions.py). The app icons, topics, exercises and engine are new, and follow Inkloop's pen. `sources/` holds both skills as they were on 2026-12-31. After changing our own drawings: run `npm run pencil`, which draws them all, the boards and the list of names.
