@@ -8,11 +8,13 @@ Read this file whole, then the pages in section 1, in that order: about 15 minut
 
 ## 1. Read in this order
 
+**No React?** Read this file, the two pages in step 2, [guide/plain-html.md](guide/plain-html.md) and the page for your product in step 3. Skip 4 and 6.
+
 1. This file, to the end.
-2. [guide/flourishes.md](guide/flourishes.md), the small details that make it Looseleaf and not a beige theme, and **part 1 of [guide/animation.md](guide/animation.md)**, the seven motions every app needs. Skipping these two is the most common failure.
+2. [guide/flourishes.md](guide/flourishes.md), the small details that make it Looseleaf and not a beige theme, and **part 1 of [guide/animation.md](guide/animation.md)**, the seven motions every app needs (and part 4 if things can be removed, filed or resolved). Skipping these two is the most common failure.
 3. One of: [apps](guide/apps.md) (phone, desktop, dashboard), [websites](guide/websites.md), [other formats](guide/other-formats.md) (slides, documents, print, email, native, Figma).
 4. [components/QUICK.md](components/QUICK.md): its first part, then only the groups you will use. What to set and what goes wrong, one line for each component.
-5. The nearest finished thing: **one demo** from the table at the top of [blocks/INDEX.md](blocks/INDEX.md) (phone app, detail page, dashboard with every state, game, website with booking, slides). Start from its code.
+5. The nearest finished thing: **one demo** from the table at the top of [blocks/INDEX.md](blocks/INDEX.md) (phone app, detail page, workout with timer, back office with every state, reading and review, game, website with booking, plain HTML page, slides). Start from its code.
 6. For a component you have not used yet, the "Must know" part at the top of `components/<name>.md`: one picture, the code and the traps. The rest of that page is for looking things up. A real product touches 15 to 25 components; that is fine. Never guess a prop: names differ from what you expect ([common wrong guesses](guide/mistakes.md)).
 
 ## 2. The rules
@@ -30,7 +32,7 @@ Read this file whole, then the pages in section 1, in that order: about 15 minut
 8. The eight bright accents (tomato to bubblegum) are for flags, stickers, avatars and chart series, never for text or buttons.
 
 **Type**
-9. `font-script` for titles and big numbers, `font-hand` for everything else, `font-type` for stamps and serials, `font-mono` for code only. No other fonts. The [fixes file](guide/setup.md) adds £ € ¥ ° ½ and accented letters the font lacks; without it they fall back to a serif. Labels are at least 14 px, phone inputs at least 16 px.
+9. `font-script` for titles and big numbers, `font-hand` for everything else, `font-type` for stamps and serials, `font-mono` for code only. No other fonts, with one exception: the paragraphs of long reading may offer a plain serif ([reading-and-review](guide/reading-and-review.md)). The [fixes file](guide/setup.md) adds £ € ¥ ° ½ and accented letters the font lacks; without it they fall back to a serif. Labels are at least 14 px, phone inputs at least 16 px.
 
 **States and motion**
 10. Every state is drawn and already built in: hover adds a second pen line, press sinks 1 px, focus is a blue loop, disabled is dashed, invalid is red pencil with an exclamation mark. Never override them with opacity or background colors.
@@ -47,16 +49,17 @@ Read this file whole, then the pages in section 1, in that order: about 15 minut
 |---|---|
 | The details that make it stand out | [guide/flourishes.md](guide/flourishes.md) |
 | A phone app, desktop app or dashboard | [guide/apps.md](guide/apps.md), [extras](extras/README.md) |
-| A landing page, docs, blog or shop | [guide/websites.md](guide/websites.md) |
+| **Long reading, margin comments, suggested changes, an assistant that edits** | [guide/reading-and-review.md](guide/reading-and-review.md) |
+| A landing page, docs, blog, shop or event | [guide/websites.md](guide/websites.md) |
 | Slides, PDF, social image, print, email, iOS, Android, Figma | [guide/other-formats.md](guide/other-formats.md), [kit/](kit/) |
 | **A page with no React** (plain HTML, Vue, a server template) | [guide/plain-html.md](guide/plain-html.md) |
-| Is there an icon, doodle or sticker of a ...? | [kit/art/NAMES.md](kit/art/NAMES.md), or `node tools/names.mjs plant` |
+| Is there an icon, doodle or sticker of a ...? | [kit/art/NAMES.md](kit/art/NAMES.md), or `node tools/names.mjs plant` (finds by meaning too) |
 | Which component | [components/INDEX.md](components/INDEX.md) |
 | How to use a component, in one line | [components/QUICK.md](components/QUICK.md) |
 | Which whole screen to start from | [blocks/INDEX.md](blocks/INDEX.md) |
 | Colors, type, the ten laws | [guide/look.md](guide/look.md) |
 | Paper, edges, rulings, tape, shadows | [guide/paper.md](guide/paper.md) |
-| Finished examples: detail page, table with every state, game, booking form | [demos in blocks/INDEX.md](blocks/INDEX.md) |
+| Finished examples: detail page, timer, table with every state, review, game, booking form | [demos in blocks/INDEX.md](blocks/INDEX.md) |
 | **Animation: what exists, when to use it, code to copy** | [guide/animation.md](guide/animation.md) |
 | What hover, press, focus and disabled look like | [guide/interaction.md](guide/interaction.md) |
 | How the same action differs by component, tone, size and density | [guide/variations.md](guide/variations.md) |
@@ -65,7 +68,7 @@ Read this file whole, then the pages in section 1, in that order: about 15 minut
 | Which things go together | [guide/combining.md](guide/combining.md) |
 | Installing in a project | [guide/setup.md](guide/setup.md) |
 | **A new icon, doodle, sticker or idea in the same hand** | [guide/draw-icons.md](guide/draw-icons.md) |
-| A new component with drawn states | [guide/draw-your-own.md](guide/draw-your-own.md) |
+| A new component with drawn states, something to drag, parts that come and go | [guide/draw-your-own.md](guide/draw-your-own.md) |
 | Density, accessibility, right-to-left | [guide/access-and-density.md](guide/access-and-density.md) |
 | Something looks wrong | [guide/mistakes.md](guide/mistakes.md) |
 | Everything the original site said | [guide/site-notes.md](guide/site-notes.md) |
@@ -106,7 +109,7 @@ Look at a real screenshot at phone and desktop width, not only the code: `node <
 - [ ] **Hover, focus and press** tried on every custom element? Keyboard loop visible?
 - [ ] **Names exist:** `node <this repo>/tools/names.mjs --check src`? A wrong icon name compiles and draws a boxed question mark.
 - [ ] **New icons and drawings** pass `tools/draw-check.mjs` and look like their neighbors?
-- [ ] **No** gray hairline boxes, pill buttons, blur shadows, gradients, emoji icons, other icon sets or system fonts?
+- [ ] **No** gray hairline boxes, pill buttons, blur shadows, gradients, emoji icons, other icon sets or system fonts (but for long reading)?
 - [ ] **Phone:** no sideways scroll, targets at least 44 px, tab bar for main places?
 - [ ] **Reduced motion and calm density** still read well?
 

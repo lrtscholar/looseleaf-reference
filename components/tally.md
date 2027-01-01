@@ -7,7 +7,7 @@ A count as tally marks, 1 to 99: bundles of four struck through by a fifth. The 
 ## Must know
 
 - **Set:** `count`, `size`, `tone`, `label`
-- **Watch:** Avoid `animate` for a count people need at once. Leave `animate` off a count people need at once. For one that grows: `TallyUp` in extras
+- **Watch:** Leave `animate` off a count people need at once. For one that grows: `TallyUp` in extras
 - **Keep:** Four strokes and a fifth through them. Written in marker for the current period and pencil for the past.
 
 ```tsx

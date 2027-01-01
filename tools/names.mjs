@@ -1,6 +1,8 @@
 // Which drawings exist, and are yours spelled right?
 //   node tools/names.mjs cactus           every icon, doodle, sticker and pose whose name or tag has that word
-//   node tools/names.mjs --check src      finds <Icon name="...">, icon: "..." and the like in your app that no drawing answers to
+//   node tools/names.mjs quote            finds by meaning too: "quote", "reply", "delete" lead to the nearest drawing
+//   node tools/names.mjs --check page     in a folder of plain HTML it checks that every <img src="kit/art/..."> exists
+//   node tools/names.mjs --check src      (the whole src: your own drawings are read there too) finds <Icon name="...">, icon: "..." and the like in your app that no drawing answers to
 // `name` accepts any string, so a wrong one compiles and draws a boxed question mark.
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -16,16 +18,29 @@ const kit = (dir, k) => { const t = k ? tags(k) : {}; return Object.fromEntries(
 const aliases = Object.fromEntries([...readFileSync(path.join(art, "icons/aliases.ts"), "utf8").matchAll(/^ +["']?([a-z][a-z0-9-]*)["']?: \[([^\]]*)\]/gm)].flatMap((m) => [...m[2].matchAll(/["']([^"']+)["']/g)].map((a) => [a[1], m[1]])))
 const all = { Icon: { ...kit("icons", "icons"), ...read(path.join(mine, "icons.ts")) }, Doodle: kit("doodles", "doodles"), Sticker: kit("stickers", "stickers"), Mascot: kit("stubby") }
 for (const [n, t] of Object.entries(read(path.join(mine, "doodles.ts")))) (["party-cake", "gold-medal"].includes(n) ? all.Sticker : all.Doodle)[n] = t
+// what people ask for, and what is nearest in the set
+const NEAR = { quote: "quote-marks bookmark book-open", reply: "message-circle undo", comment: "message-circle", delete: "trash", bin: "trash", remove: "trash x", close: "x", add: "plus", new: "plus", edit: "pencil", write: "pencil pen", save: "bookmark check", home: "house", settings: "settings", gear: "settings", like: "heart thumbs-up", money: "wallet credit-card", pay: "credit-card wallet", time: "clock", timer: "clock alarm-clock", stop: "pause square", ai: "sparkles", magic: "sparkles", email: "mail", people: "users", person: "user", photo: "image camera", picture: "image", place: "map-pin", location: "map-pin", archive: "archive folder", tag: "tag tags", workout: "dumbbell", fitness: "dumbbell", food: "utensils", plant: "leaf potted-plant", source: "book-open link", history: "clock", resolve: "check circle-check", suggest: "lightbulb sparkles", warning: "triangle-alert" }
 const [a, b] = process.argv.slice(2)
 if (a === "--write") {
   const line = (k) => Object.keys(all[k]).sort().map((n) => `\`${n}\``).join(", ")
   const added = new Set([...Object.keys(read(path.join(mine, "icons.ts"))), ...Object.keys(read(path.join(mine, "doodles.ts")))])
-  writeFileSync(path.join(root, "kit/art/NAMES.md"), `# Every drawing, by name\n\nWritten by \`node tools/names.mjs --write\`. Search in here before you draw: \`node tools/names.mjs plant\`. Check your spelling: \`node tools/names.mjs --check src\`, because a wrong name compiles and draws a boxed question mark.\n\nThe ${added.size} from extras need \`import "@/components/extras/art/register"\` once: ${[...added].sort().map((n) => `\`${n}\``).join(", ")}.\n\n**Want it small, in a line of text or a button?** \`Icon\`. **A colored picture on paper, 48 px and up?** \`Doodle\`. **Stuck on, with a white border, a little loud?** \`Sticker\`.\n\n## Icons: \`<Icon name="">\` (${Object.keys(all.Icon).length})\n\n![](../../screens/boards/icons.jpg)\n\n${line("Icon")}\n\n## Doodles: \`<Doodle name="">\` (${Object.keys(all.Doodle).length})\n\n${line("Doodle")}\n\n## Stickers: \`<Sticker name="">\` (${Object.keys(all.Sticker).length})\n\n${line("Sticker")}\n\n## Stubby: \`<Mascot pose="">\` (${Object.keys(all.Mascot).length})\n\n${line("Mascot")}\n`)
+  writeFileSync(path.join(root, "kit/art/NAMES.md"), `# Every drawing, by name\n\nEach is also a file: \`kit/art/icons/bell.svg\`, \`kit/art/doodles/cup.svg\`, \`kit/art/stickers/rocket.svg\`, \`kit/art/stubby/wave.svg\`.\n\nWritten by \`node tools/names.mjs --write\`. Search in here before you draw: \`node tools/names.mjs plant\`. Check your spelling: \`node tools/names.mjs --check src\`, because a wrong name compiles and draws a boxed question mark.\n\nIn React, the ${added.size} from extras need \`import "@/components/extras/art/register"\` once (in plain HTML they are ordinary files like the rest): ${[...added].sort().map((n) => `\`${n}\``).join(", ")}.\n\n**Want it small, in a line of text or a button?** \`Icon\`. **A colored picture on paper, 48 px and up?** \`Doodle\`. **Stuck on, with a white border, a little loud?** \`Sticker\`.\n\n## Icons: \`<Icon name="">\` (${Object.keys(all.Icon).length})\n\n![](../../screens/boards/icons.jpg)\n\n${line("Icon")}\n\n## Doodles: \`<Doodle name="">\` (${Object.keys(all.Doodle).length})\n\n${line("Doodle")}\n\n## Stickers: \`<Sticker name="">\` (${Object.keys(all.Sticker).length})\n\n${line("Sticker")}\n\n## Stubby: \`<Mascot pose="">\` (${Object.keys(all.Mascot).length})\n\n${line("Mascot")}\n`)
 } else if (a === "--check") {
-  const files = []; const walk = (d) => readdirSync(d).forEach((f) => { const p = path.join(d, f); if (statSync(p).isDirectory()) { if (!/node_modules|dist|components\/ui$|components\/extras$|lib\/ink$/.test(p)) walk(p) } else if (/\.[jt]sx?$/.test(f)) files.push(p) }); walk(b ?? "src")
+  const files = []; const walk = (d) => readdirSync(d).forEach((f) => { const p = path.join(d, f); if (statSync(p).isDirectory()) { if (!/node_modules|dist|components\/ui$|components\/extras$|\/kit$|lib\/ink$/.test(p)) walk(p) } else if (/\.([jt]sx?|html|css)$/.test(f)) files.push(p) }); walk(b ?? "src")
   // names the app draws itself: any object key with parts
   const own = new Set(files.flatMap((f) => [...readFileSync(f, "utf8").matchAll(/["']?([a-z][a-z0-9-]*)["']?: \{(?:[^{}]|\{[^{}]*\})*?\bparts:/g)].map((m) => m[1])))
   let bad = 0
+  for (const f of files) for (const m of readFileSync(f, "utf8").matchAll(/["'(`]((?:[\w./-]*\/)?kit\/(?:art|frames|textures)\/[\w./-]+\.(?:svg|png))/g)) if (!statSync(path.resolve(path.dirname(f), m[1]), { throwIfNoEntry: false })) { bad++; console.log(`${f}  no file ${m[1]}`) }
   for (const f of files) readFileSync(f, "utf8").split("\n").forEach((l, i) => { for (const m of l.matchAll(/<(Icon|Doodle|Sticker|WriteOn|Mascot|EmptyMedia)\b[^>]*?\b(name|pose|doodle)="([^"]+)"|\bicon: ["']([a-z][a-z0-9-]*)["']/g)) { const kind = m[1] ?? "Icon", n = m[3] ?? m[4]; const ok = own.has(n) || (kind === "WriteOn" ? all.Icon[n] ?? all.Doodle[n] : kind === "EmptyMedia" ? all[m[2] === "pose" ? "Mascot" : "Doodle"][n] : all[kind][n]) !== undefined || (n in aliases && kind !== "Mascot"); if (!ok) { bad++; console.log(`${f}:${i + 1}  no ${kind} called "${n}"`) } } })
   console.log(bad ? `${bad} wrong names` : "All names exist"); process.exitCode = bad ? 1 : 0
-} else for (const [k, set] of Object.entries(all)) { const hit = Object.entries(set).filter(([n, t]) => !a || `${n} ${t}`.includes(a)).map(([n]) => n); if (hit.length) console.log(`${k}: ${hit.join(", ")}`) }
+} else {
+  // whole words first ("tag" is not octAGon), then beginnings, then what is near in meaning
+  const words = (n, t) => `${n} ${t}`.toLowerCase().split(/[^a-z0-9]+/), q = a?.toLowerCase()
+  const find = (ok) => Object.entries(all).map(([k, set]) => [k, Object.entries(set).filter(([n, t]) => ok(n, words(n, t))).map(([n]) => n)]).filter(([, hit]) => hit.length)
+  let hits = !q ? find(() => true) : find((n, w) => n === q || q.split(/[\s-]+/).every((x) => w.some((y) => y === x || (x.length > 2 && y.startsWith(x)))))
+  const near = q && NEAR[q] ? find((n) => NEAR[q].split(" ").includes(n)) : []
+  for (const [k, hit] of hits) console.log(`${k}: ${hit.join(", ")}`)
+  if (q && aliases[q] && !hits.some(([, h]) => h.includes(aliases[q]))) console.log(`Icon: ${q} works too, it draws ${aliases[q]}`)
+  if (near.length) console.log(`Near in meaning: ${near.map(([k, h]) => `${k} ${h.join(", ")}`).join("; ")}`)
+  if (q && !hits.length && !near.length && !aliases[q]) console.log(`Nothing for "${a}". Try the object instead of the action (delete: trash), read kit/art/NAMES.md, or draw it: guide/draw-icons.md`)
+}

@@ -10,7 +10,7 @@ Fifteen additions in the same hand, mostly for phone apps. They use the original
 | [AppBar](components/app-bar.tsx) | Script title, actions, one pencil rule | Top of every phone screen; `md:hidden` when a sidebar takes over | `leading`, `title`, `subtitle`, `actions`, `sticky` |
 | [AddButton](components/add-button.tsx) | A round of terracotta marker | The one main action | `label` |
 | [DayStrip](components/day-strip.tsx) | A week in the calendar's language: hatched, underlined, circled, with event dots | Planners, bookings, trackers. Past days stay pressable here, so people can look back | `from`, `days`, `today`, `value`, `onChange`, `events`, `closed` (hatches days that cannot be chosen) |
-| [HabitGrid](components/habit-grid.tsx) | Weeks of done, partly, missed, today and to come, in one drawing. A day that becomes done is stamped on | Habits, attendance, practice | `days`, `cols`, `cell`, `tone` |
+| [HabitGrid](components/habit-grid.tsx) | Weeks of done, partly, missed, today and to come, in one drawing. A day that becomes done is stamped on | Habits, attendance, practice | `days` (`done`, `part`, `missed`, `today`, `future`, `rest`), `cols`, `cell`, `tone` |
 | [CheckRow](components/check-row.tsx) | A to-do line. The tick is written, then the words are struck | Tasks, packing, steps | `checked`, `onCheckedChange(checked, row)`, `detail`, `trailing`, `disabled` for a list that is only read |
 | [StatSlip](components/stat-slip.tsx) | One figure on a graph-colored slip (add `rules="graph"` for the printed grid); `record` circles it | Dashboards | `label`, `value`, `unit`, `note`, `trend`, `good` (is that direction welcome), `record` |
 | [Timeline, TimelineItem](components/timeline.tsx) | Steps down a pencil line: done ticked, now filled, next dashed | Delivery, programs, history | `state`, `title`, `time`, `icon`. A mark whose state changes is wiped on |
@@ -24,9 +24,11 @@ Fifteen additions in the same hand, mostly for phone apps. They use the original
 
 ![WriteOn, a ticked row, marks, a signature and ProgressLoop, frame by frame](../screens/motion/pen.jpg)
 
-**Also with the installer:** [looseleaf-fixes.css](looseleaf-fixes.css) (small repairs, and five movements for [paper that leaves](../guide/animation.md)) and [kevin-sans-extra.css](kevin-sans-extra.css): 111 letters and signs the font lacks (£ € ¥ ° ½ ø æ ß ł š ¿), drawn with the same pen by [build_font_extra.py](../tools/build_font_extra.py).
+**Also with the installer:** [looseleaf-fixes.css](looseleaf-fixes.css) (small repairs, five movements for [paper that leaves](../guide/animation.md)) and [kevin-sans-extra.css](kevin-sans-extra.css): 111 letters and signs the font lacks (£ € ¥ ° ½ ø æ ß ł š ¿), drawn with the same pen by [build_font_extra.py](../tools/build_font_extra.py).
 
-**New drawings** are in [components/art](components/art): 16 icons, 3 doodles, 2 stickers. `import "@/components/extras/art/register"` once and use them by name with `Icon`, `Doodle` and `Sticker`. How to draw more: [guide/draw-icons.md](../guide/draw-icons.md).
+**A repaired hook:** [use-mark-ink.tsx](hooks/use-mark-ink.tsx) stands in for the original. Without it, marks inside a sheet that is still dropping land up to 60 px beside their words. The installer and the registry already use it; if you copy `hooks/` by hand, take this one.
+
+**New drawings** are in [components/art](components/art): 21 icons (five of them exercises), 3 doodles, 2 stickers. `import "@/components/extras/art/register"` once and use them by name with `Icon`, `Doodle` and `Sticker`. How to draw more: [guide/draw-icons.md](../guide/draw-icons.md).
 
 ![New icons](../screens/extras/icons.jpg)
 

@@ -6,7 +6,7 @@ Stubby, the pencil stub who does the drawing. He waves in welcomes, thinks in em
 
 ## Must know
 
-- **Set:** `pose`: wave, search, sleep, celebrate, shrug, unplug, peek...; `size`
+- **Set:** `pose`, one of: wave, point, peek, idle, think, search, write, sketch, carry, sleep, celebrate, shrug, oops, halt, unplug; `size`
 - **Watch:** One per screen
 - **Keep:** Stubby peeks over a sheet's top edge. His mood is his face and one doodle beside him.
 

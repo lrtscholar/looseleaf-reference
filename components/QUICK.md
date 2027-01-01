@@ -62,7 +62,7 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 | [signature](signature.md) | `flourish`, `size` |  |
 | [squiggle](squiggle.md) | `kind`, `tone` |  |
 | [strike](strike.md) | `tone`, `kind`, `show`, `animate` | `show={done}` turns it on and off |
-| [tally](tally.md) | `count`, `size`, `tone`, `label` | Avoid `animate` for a count people need at once. Leave `animate` off a count people need at once. For one that grows: `TallyUp` in extras |
+| [tally](tally.md) | `count`, `size`, `tone`, `label` | Leave `animate` off a count people need at once. For one that grows: `TallyUp` in extras |
 | [underline](underline.md) | `kind`, `weight="brush"`, `tone`, `animate` | Not `bold`. Nothing draws itself without `animate` |
 
 ## Chat
@@ -70,7 +70,7 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 | Component | Set | Watch |
 |---|---|---|
 | [attachment](attachment.md) | `state`: uploading, processing, error, done; `size`; `orientation` | `AttachmentProgress value` draws the bar |
-| [bubble](bubble.md) | `variant="default"` is you (blue), `secondary` is them; `align="end"` for you; `tail` | Keep blue for the person using the app |
+| [bubble](bubble.md) | `variant="default"` is you (blue), `muted` is them; `align="end"` for you; `tail` | Keep blue for the person using the app |
 | [code-block](code-block.md) | `code`, `language`, `filename`, `diff`, `lineNumbers` |  |
 | [marker](marker.md) | `variant="separator"`, `tone="new"` | This is a divider in a chat, not a pen |
 | [message-scroller](message-scroller.md) | `autoScroll`, `messageId` on items | Needs a height |
@@ -112,15 +112,15 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 | [desk](desk.md) | `objects={["clips"]}`, `as="main"` | One, at the root. Headings and one short line may stand on it; longer text needs paper |
 | [envelope](envelope.md) | `open`, `onOpenChange`, `stamp`, `airmail` | At most 24rem wide |
 | [folder](folder.md) | `defaultValue`; `value` on tabs and contents | Three to five tabs |
-| [index-card](index-card.md) | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a div. Lines are 30 px apart: for rows with checkboxes use `<Card stock="index-card">`. A flag needs 16 px of room beside it |
+| [index-card](index-card.md) | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a div. Tall like a real card, so for rows in a list use `<Card stock="index-card">`. Lines are 30 px apart: for rows with checkboxes use `<Card stock="index-card">`. A flag needs 16 px of room beside it |
 | [label-tag](label-tag.md) | `shape`: price, round, luggage; `twine`, `string` | Title is a div. Twine sticks out above: leave room |
 | [napkin](napkin.md) | `fold`, `stain` | Title is a div. Not `coffee` |
 | [notebook](notebook.md) | `binding`, `side`, `pages`, `tone`, `curl` | Buttons stretch: `className="w-fit"`. Leave 16 px beside the wire |
 | [page](page.md) | `width`: sm (32rem), md, lg, xl, full; `holes="start"`, `tape`, `torn`, `stain` | `PageTitle as` sets the heading level, `h1` by default. Content stretches buttons: `className="w-fit"`. No underline: `underline="none"`, not `false` |
 | [paper](paper.md) | `stock`, `edge={{ top: "torn" }}`, `tape`, `fastener`, `tilt={false}`, `rules` | Pass `size={[w, h]}` for drawn edges on a server. `ruled`: `leading-7`, top padding 16 px plus a multiple of 28 |
 | [polaroid](polaroid.md) | `scene` or an `<img>` inside `PolaroidImage`; `develop`, `date` | Scenes are hills, sea, house, night. For a drawing instead of a photo put it inside `PolaroidImage`: `<div className="grid size-full place-items-center bg-index-card"><Doodle … /></div>` |
-| [receipt](receipt.md) | `ends`; `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>` | `price` is text, format it yourself. Not `label` and `amount` on a line |
-| [sticky-note](sticky-note.md) | `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"` | Not `tone`. Title is a div. Fills its column: give it a width |
+| [receipt](receipt.md) | `ends`; `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>` | `price` is text, format it yourself. `circled` is there at once; to draw it: `<ReceiptTotal><Circled animate>10.70</Circled></ReceiptTotal>`. Not `label` and `amount` on a line |
+| [sticky-note](sticky-note.md) | `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"` | Not `tone`. `done` strikes at once in black; to see it written, put `<Strike tone="red" animate show={done}>` around the words. Title is a div. Fills its column: give it a width |
 | [tape](tape.md) | `kind`, `length`, `angle` | Usually you want `tape` on the paper |
 | [ticket](ticket.md) | `stub`, `stock`, `punched` | At most 32rem wide: `mx-auto`, or `max-w-none`. Title is a div |
 
@@ -142,7 +142,7 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 | [button-group](button-group.md) | `orientation` | Children are ordinary `Button`s, usually `variant="outline"` |
 | [button](button.md) | `variant`: default (terracotta, one per screen), outline, secondary, ghost, destructive, link; `size`: sm, lg, icon | 36 px high, `lg` 40. For touch add `min-h-11`. Stretches in a Card or Page: `className="w-fit"` |
 | [stamp-button](stamp-button.md) | `text`, `ink`, `onStamp`, `place` | Works inside a `StampSurface` |
-| [toggle-group](toggle-group.md) | `type="single"`, `value`, `onValueChange`, `variant="outline"` | Single can be cleared: ignore an empty value. `size="lg"` for touch |
+| [toggle-group](toggle-group.md) | `type="single"`, `value`, `onValueChange`, `variant="outline"` | Single can be cleared: ignore an empty value. Parts not chosen are see-through: on the desk put it on a slip. `size="lg"` for touch |
 | [toggle](toggle.md) | `pressed`, `onPressedChange`, `variant` | Icon only needs `aria-label` |
 
 ## Forms
@@ -175,14 +175,14 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 
 | Component | Set | Watch |
 |---|---|---|
-| [chart](chart.md) | `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart | The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button. A note can be moved with `dx`, `dy` (px, right and down) when it covers an axis |
+| [chart](chart.md) | `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart | The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button. A note can be moved with `dx`, `dy` (px, right and down) when it covers an axis. `showValues` prints figures on bars: only with up to five on a phone |
 
 ## Stickers & doodles
 
 | Component | Set | Watch |
 |---|---|---|
 | [doodle](doodle.md) | `name`, `size`, `accent` | One or two per screen. 48 names: [NAMES](../kit/art/NAMES.md). In a toggle or button add `className="size-auto"` |
-| [mascot](mascot.md) | `pose`: wave, search, sleep, celebrate, shrug, unplug, peek...; `size` | One per screen |
+| [mascot](mascot.md) | `pose`, one of: wave, point, peek, idle, think, search, write, sketch, carry, sleep, celebrate, shrug, oops, halt, unplug; `size` | One per screen |
 | [seal](seal.md) | `variant`, `text`, `tone` | One per page |
 | [stamp](stamp.md) | `text` (or a preset: `name="stamp-paid"`), `ink`: red, ink-you, green, ink; `shape`, `sub`, `w` | `text` is a prop, not children. Cross the sheet's edge, not the words |
 | [sticker-sheet](sticker-sheet.md) | `stickers`, `columns`, `onPeel` |  |
@@ -202,4 +202,4 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 
 | Component | Set | Watch |
 |---|---|---|
-| [icon](icon.md) | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color | 160 names and 16 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class |
+| [icon](icon.md) | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color | 160 names and 21 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class |

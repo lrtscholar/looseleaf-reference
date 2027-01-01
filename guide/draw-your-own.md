@@ -39,6 +39,19 @@ return <button ref={hostRef} {...hostProps} aria-pressed={on} className="relativ
 - **The host is the switch.** Layers change only when the state attribute sits on the svg's **direct parent**, the element that gets `ref={hostRef}` and `{...hostProps}`. One extra `<span>` between the button and its svg, and "checked" never shows.
 - **State switches:** `aria-pressed`, `aria-selected`, `data-state="active|on|checked|open"`, `data-selected`, `aria-invalid`, `disabled`, `aria-busy`. To force one for a picture: `data-hover`, `data-pressed`, `data-focus-visible`.
 
+## Signatures you will need
+
+```ts
+line(ink, x1, y1, x2, y2, { pen })                 box(ink, x, y, w, h, { pen, corner })
+loop(ink, cx, cy, rx, ry, { pen, clean: true })    dashedBox(ink, x, y, w, h, { r, pen, dash, gap })
+solidFill(ink, polygon, "tomato", { alpha })       wash(ink, polygon, "marker", { alpha })
+hatch(ink, [x, y, w, h], { angle: -59, gap: 4.4, pen: "pencil", alpha: 0.7, over: 0, under: 0 })
+check(ink, x, y, size, { pen })                    ink.next("name").range(-1.6, 1.6)   // chance, the same each time
+reveal(ink, { id: revealId(ctx.seed, "a"), lines: [{ pts, o: { start: "pool", end: "flick" } }], pen: "blue", box: { w, h }, revealWidth: 9 })
+```
+
+`kind` decides how much the hand shakes, not what it looks like. Use the nearest of: `button`, `card`, `chip`, `field`, `checkbox`, `slider`, `mark`, `chart`. Params are compared by value, so pass plain strings, numbers and booleans.
+
 ## Whole examples to copy
 
 | You are making | Copy |
@@ -47,6 +60,8 @@ return <button ref={hostRef} {...hostProps} aria-pressed={on} className="relativ
 | A link with an active state | [tab-bar.tsx](../extras/components/tab-bar.tsx) |
 | A value | [progress-loop.tsx](../extras/components/progress-loop.tsx) |
 | Many small marks in one svg | [habit-grid.tsx](../extras/components/habit-grid.tsx) |
+| **A thing people drag or slide over** (a count, a rating, a ruler), with keyboard and screen reader | `RepStrokes` in [bar-loader.tsx](../demos/training/bar-loader.tsx): `role="slider"`, `setPointerCapture`, arrow keys, `touch-pan-y` |
+| **Parts that are put on and taken off**, each with its own movement | `BarLoader` in the same file: each plate is an element with `data-state="in\|still\|out"`, removed on `animationend` |
 | Something drawn from parts that grows | [growing-plant.tsx](../demos/plants/growing-plant.tsx) |
 
 ## Rules for a new recipe

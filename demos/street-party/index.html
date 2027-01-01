@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juniper Row street party, Saturday 12 June</title>
+<meta name="description" content="One long table down the middle of Juniper Row. Saturday 12 June 2027, 11:00 to 21:00.">
+<link rel="icon" href="art/flag-tomato.svg">
+<link rel="stylesheet" href="../../kit/looseleaf-lite.css">
+<link rel="stylesheet" href="party.css">
+</head>
+<body class="ll">
+<a class="skip" href="#main">Skip to the party</a>
+
+<nav class="paper bar" aria-label="On this page">
+  <a class="home" href="#top"><img src="art/flag-tomato.svg" width="26" height="26" alt="">Juniper Row</a>
+  <div class="links"><a href="#day">The day</a><a href="#table">The table</a><a href="#cake">Cake</a><a href="#help">Lend a hand</a></div>
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
+  <div class="say">
+    <h1 class="riso">Bring a chair, we have the <span class="pen">street<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12C46 6 92 9 141 8s104-5 154 1"/></svg></span></h1>
+    <p class="lead">One long table, 34 front doors, no cars.</p>
+    <div class="row"><a class="btn main" href="#help">Lend a hand</a><a class="btn" href="#table">See who brings what</a></div>
+  </div>
+
+  <div class="scene">
+    <figure class="paper picture drop" style="--wait:.15s;--tilt:.7deg">
+      <img class="tape" src="../../kit/frames/tape-washi-stripes.svg" alt="">
+      <img class="houses" src="art/terrace.svg" alt="A drawing of three front doors in a row, behind a long table with cake and lemonade">
+      <img class="spread" src="art/long-table.svg" alt="">
+    </figure>
+    <div class="paper ticket facts drop" style="--wait:.22s;--tilt:-.8deg">
+      <dl>
+        <div><dt>What</dt><dd>Juniper Row street party</dd></div>
+        <div><dt>When</dt><dd>Saturday 12 June 2027<br>11:00 to 21:00</dd></div>
+        <div><dt>Where</dt><dd>Juniper Row, from the postbox to the plane tree</dd></div>
+      </dl>
+      <div class="type">Admit<br>all</div>
+    </div>
+  </div>
+</header>
+
+<section id="day" aria-labelledby="day-h">
+  <div class="paper level sheet" data-in="drop">
+    <img class="tape right" src="../../kit/frames/tape-washi-stripes.svg" alt="">
+    <div class="head"><h2 id="day-h">The day</h2><p class="clock">It is <strong class="today" id="clock">14:50</strong></p></div>
+    <ol class="programme" id="programme"></ol>
+    <p class="muted">Hatched is over. If it rains we move under the arches, same times.</p>
+  </div>
+</section>
+
+<section id="table" aria-labelledby="table-h">
+  <h2 id="table-h">Who brings <mark data-in="wipe">what</mark></h2>
+  <div class="bunting" id="bunting" aria-hidden="true"></div>
+  <div class="pair">
+    <div class="paper card level list" data-in="drop">
+      <div class="head"><h3>On the table</h3><p class="count" id="count" role="status"><span class="strokes" aria-hidden="true"></span><span class="words"></span></p></div>
+      <p class="muted">Tick it when it is there. Each tick hangs a flag.</p>
+      <ul id="items"></ul>
+      <p class="undo" id="undo" role="status"></p>
+      <span class="stamp full" id="full" hidden>Table is full</span>
+    </div>
+    <form class="paper sticky add" id="add" novalidate data-in="toss">
+      <img class="pin" src="../../kit/frames/pin.svg" alt="">
+      <h3>I can bring</h3>
+      <div class="field"><label for="what">Something to share</label><span class="box"><input id="what" name="what" maxlength="40" autocomplete="off" placeholder="plum crumble"></span><span class="error" id="what-e" hidden></span></div>
+      <div class="field"><label for="who">Your name</label><span class="box"><input id="who" name="who" maxlength="30" autocomplete="given-name"></span><span class="error" id="who-e" hidden></span></div>
+      <button class="btn second">Put it on the list</button>
+    </form>
+  </div>
+</section>
+
+<section id="cake" aria-labelledby="cake-h">
+  <div class="stall">
+    <div class="paper kraft note" data-in="drop">
+      <h2 id="cake-h">The cake stall</h2>
+      <p>Number 9's front garden, noon until it is gone. Cash or card. Every penny goes to the new bench by the plane tree.</p>
+      <p>Pick a plate here to see what it comes to, then pay at the stall.</p>
+      <img class="cupcake" src="../../kit/art/stickers/cupcake.svg" width="104" alt="">
+    </div>
+    <div class="paper receipt level" data-in="drop" style="--wait:.07s">
+      <h3>Your plate</h3>
+      <ul class="prices" id="prices"></ul>
+      <div class="line total"><span>Total</span><span class="circled" id="total" role="status">£0.00</span></div>
+      <p class="muted">nothing to pay here</p>
+    </div>
+  </div>
+</section>
+
+<section id="help" aria-labelledby="help-h">
+  <div class="paper level sheet narrow" id="sheet" data-in="drop">
+    <img class="tape" src="../../kit/frames/tape-washi-stripes.svg" alt="">
+    <div id="helpbody">
+      <h2 id="help-h">Lend a <span class="pen">hand<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 9C60 13 92 6 150 9s96 4 146-1"/></svg></span></h2>
+      <p>An hour is plenty. We will find you by the postbox.</p>
+      <form id="volunteer" novalidate>
+        <fieldset id="jobs" aria-describedby="job-e"><legend>Which hour?</legend></fieldset>
+        <span class="error" id="job-e" hidden></span>
+        <div class="field"><label for="name">Name</label><span class="box"><input id="name" name="name" autocomplete="name"></span><span class="error" id="name-e" hidden></span></div>
+        <div class="field"><label for="mail">Email</label><span class="box"><input id="mail" name="mail" type="email" autocomplete="email" inputmode="email"></span><span class="error" id="mail-e" hidden></span></div>
+        <div class="row"><button class="btn main" id="send">Put me down</button><span class="sr" role="status" id="sending"></span></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="paper kraft level foot torn">
+  <p><strong>Juniper Row residents</strong><br>The street is closed to cars from 09:00 to 22:00.</p>
+  <p class="muted">A made-up street. Ticks are kept on this device, and nothing you type here is sent.</p>
+</footer>
+<script src="../../kit/looseleaf-lite.js"></script>
+<script src="party.js"></script>
+</body>
+</html>

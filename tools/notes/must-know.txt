@@ -13,14 +13,14 @@ boil | `active`, `fps` | One per screen at most
 bookmark | `pressed`, `onPressedChange`, `tone` | Needs an `aria-label`
 bracket | `kind="curly"`, `side`, `tone`, `animate` | Nothing draws itself without `animate`
 breadcrumb | `BreadcrumbPage` for the current page, `asChild` on links | -
-bubble | `variant="default"` is you (blue), `secondary` is them; `align="end"` for you; `tail` | Keep blue for the person using the app
+bubble | `variant="default"` is you (blue), `muted` is them; `align="end"` for you; `tail` | Keep blue for the person using the app
 button-group | `orientation` | Children are ordinary `Button`s, usually `variant="outline"`
 button | `variant`: default (terracotta, one per screen), outline, secondary, ghost, destructive, link; `size`: sm, lg, icon | 36 px high, `lg` 40. For touch add `min-h-11`. Stretches in a Card or Page: `className="w-fit"`
 calendar | `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }}` | No hatching without `disabled`. No paper of its own: put it in a Card. Cells 40 px, arrows 32: on phones `className="[--cell:2.75rem]"` and `min-h-11` arrows, or use `DayStrip`
 callout | `direction="up-left"` (where the arrow points), `tone` | Not `from`
 card | `stock`, `tape`, `fastener`, `tilt={false}` for tables | Title is a div. `stock="graph"` prints no grid until you add `rules="graph"`. It is a flex column: wrap inline marks in a `<p>`
 carousel | `opts`, `orientation` | Arrows jump about 17 px when pressed (bug in the original). Slides are counted in tallies
-chart | `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart | The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button. A note can be moved with `dx`, `dy` (px, right and down) when it covers an axis
+chart | `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart | The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button. A note can be moved with `dx`, `dy` (px, right and down) when it covers an axis. `showValues` prints figures on bars: only with up to five on a phone
 checkbox | `checked`, `onCheckedChange` | 16 px: `className="size-5"` on phones, no `size` prop. Let the label be the 44 px target, or use `CheckRow` from extras
 circled | `tone`, `shape`, `animate` | Bleeds 8 px: add `ms-3 me-3`. Stretches as a direct child of a flex or grid box: wrap in a `<p>`
 clipboard | `tone`; `stock`, `rules` on `ClipboardPaper` | At most 28rem wide
@@ -48,8 +48,8 @@ form | React Hook Form's `control`, `name`, `render` | Add `noValidate`
 handwritten | `as`, `strength` | A few words only
 highlight | `tone` (yellow, pink, green, blue...), `cover`, `animate` | Uses its own tone names, not the pen names. Nothing draws itself without `animate`
 hover-card | `HoverCardTrigger asChild` | Never the only way to reach something: touch has no hover
-icon | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color | 160 names and 16 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class
-index-card | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a div. Lines are 30 px apart: for rows with checkboxes use `<Card stock="index-card">`. A flag needs 16 px of room beside it
+icon | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color | 160 names and 21 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class
+index-card | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a div. Tall like a real card, so for rows in a list use `<Card stock="index-card">`. Lines are 30 px apart: for rows with checkboxes use `<Card stock="index-card">`. A flag needs 16 px of room beside it
 input-group | `align="inline-start"` on the addon | Button sizes start at `xs`
 input-otp | `maxLength={6}`; `index` on slots | -
 input | `aria-invalid`, `className="h-11"` for touch | 36 px high, 16 px text
@@ -60,7 +60,7 @@ label | `htmlFor`, `required` | -
 lettering | `as="h1"`, `size`: sm to hero, `tone` (accents) | Not `accent`. One per screen
 marker | `variant="separator"`, `tone="new"` | This is a divider in a chat, not a pen
 marquee | `speed`, `tape`, `controls` | One per page, and never for something people must read
-mascot | `pose`: wave, search, sleep, celebrate, shrug, unplug, peek...; `size` | One per screen
+mascot | `pose`, one of: wave, point, peek, idle, think, search, write, sketch, carry, sleep, celebrate, shrug, oops, halt, unplug; `size` | One per screen
 menubar | `MenubarMenu` for each menu | Desktop only
 message-scroller | `autoScroll`, `messageId` on items | Needs a height
 message | `align="end"` for you; `streaming` on `MessageText` | -
@@ -79,7 +79,7 @@ prompt-input | `onSubmit(value)`, `status`: ready, submitted, streaming, error; 
 quote | `size`, `rule` on `QuoteText` | -
 radio-group | `value`, `onValueChange` | 16 px circles. As a card people can tap: `<FieldLabel card><Field orientation="horizontal"><FieldContent><FieldTitle className="w-full">…</FieldTitle></FieldContent><RadioGroupItem /></Field></FieldLabel>`
 rating | `value`, `onValueChange`, `icon` (star, heart, sun), `readOnly` | -
-receipt | `ends`; `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>` | `price` is text, format it yourself. Not `label` and `amount` on a line
+receipt | `ends`; `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>` | `price` is text, format it yourself. `circled` is there at once; to draw it: `<ReceiptTotal><Circled animate>10.70</Circled></ReceiptTotal>`. Not `label` and `amount` on a line
 resizable | `defaultSize`, `minSize`; `withHandle` | Needs a height. Stack on phones
 reveal | `effect`: wipe, soak, drop, pop, toss; `stagger` | Hidden until scrolled to: scroll before a screenshot
 ribbon | `variant`, `tone` | One per screen
@@ -105,17 +105,17 @@ sticker-board | `value`, `onValueChange`, `bounds` | Needs a height
 sticker-picker | `onSelect`, `recent` | -
 sticker-sheet | `stickers`, `columns`, `onPeel` | -
 sticker | `name`, `size`, `rotate`, `peel` | Cross an edge. Two per screen. 96 names: [NAMES](../kit/art/NAMES.md)
-sticky-note | `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"` | Not `tone`. Title is a div. Fills its column: give it a width
+sticky-note | `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"` | Not `tone`. `done` strikes at once in black; to see it written, put `<Strike tone="red" animate show={done}>` around the words. Title is a div. Fills its column: give it a width
 strike | `tone`, `kind`, `show`, `animate` | `show={done}` turns it on and off
 switch | `checked`, `onCheckedChange`, `size` | 24 px high: let its row be the target
 table | `sticky`; `data-state="selected"` on a row | Put it in `grid-cols-1` or `min-w-0` or it widens the page. `tilt={false}` on its sheet. On phones turn rows into a list: guide/apps.md, "Patterns people ask for"
 tabs | `defaultValue`; `variant="line"` on the list | Tab and page are one sheet: put the list right above a Card, or use `line` when the content is several cards on the desk
-tally | `count`, `size`, `tone`, `label` | Avoid `animate` for a count people need at once. Leave `animate` off a count people need at once. For one that grows: `TallyUp` in extras
+tally | `count`, `size`, `tone`, `label` | Leave `animate` off a count people need at once. For one that grows: `TallyUp` in extras
 tape | `kind`, `length`, `angle` | Usually you want `tape` on the paper
 tear-off | `onTear`, `orientation`, `tornMessage` | -
 textarea | `ruled`, `showCount` | Does not grow by itself in Firefox: set `rows`
 ticket | `stub`, `stock`, `punched` | At most 32rem wide: `mx-auto`, or `max-w-none`. Title is a div
-toggle-group | `type="single"`, `value`, `onValueChange`, `variant="outline"` | Single can be cleared: ignore an empty value. `size="lg"` for touch
+toggle-group | `type="single"`, `value`, `onValueChange`, `variant="outline"` | Single can be cleared: ignore an empty value. Parts not chosen are see-through: on the desk put it on a slip. `size="lg"` for touch
 toggle | `pressed`, `onPressedChange`, `variant` | Icon only needs `aria-label`
 tooltip | `TooltipTrigger asChild` | Needs `TooltipProvider` at the root. Not a name for an icon button
 typewriter | `text`, `mode`, `speed`, `loop` | -

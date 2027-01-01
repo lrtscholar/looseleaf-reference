@@ -10,6 +10,8 @@ Working examples, all built from this guide. Start from the nearest one:
 | [plants](../demos/plants/app.tsx) ([picture](../screens/demos/plants.jpg)) | list, **detail page with history**, add form, its own icons, a drawing that grows with each job |
 | [bakery](../demos/bakery/App.tsx) ([picture](../screens/demos/bakery.jpg)) | desktop back office: **table with filter, sort and selection, one order with a changing status, low stock, and every loading, empty, error, saving and failed state** |
 | [flashcards](../demos/flashcards/App.tsx) ([picture](../screens/demos/flashcards.jpg)) | a game where every action has its own movement, quiz, score, streak |
+| [training](../demos/training/index.tsx) ([picture](../screens/demos/training.jpg)) | phone: a session with a **rest timer**, an invented control to drag and load, a receipt at the end, records, one exercise with its chart |
+| [writing](../demos/writing/index.tsx) ([picture](../screens/demos/writing.jpg)) | desktop and phone: long reading, **margin comments, suggested changes**, sources with search and tags |
 | [dashboard](../demos/dashboard/index.tsx) ([picture](../screens/demos/dashboard.jpg)) | one page of figures |
 
 ## Phone shell
@@ -44,6 +46,7 @@ Working examples, all built from this guide. Start from the nearest one:
 | Need | Use |
 |---|---|
 | Main places | `TabBar` |
+| Tools of one page (comments, share, assistant) | icon buttons in `AppBar actions`, with their count; each opens a `Drawer`. Not more tabs |
 | Page title and actions | `AppBar` |
 | List | `Item` in an `ItemGroup` on one card; `IndexCard` with flags when each is a thing with content |
 | Details | a page of its own (below); `Drawer` for a quick look |
@@ -105,7 +108,11 @@ Set `data-density="compact"` on the table area, `calm` on admin pages. Never til
 |---|---|
 | **Low, late, over the limit** | a red `Badge` with an icon and the word next to the name, the figure circled in red, and the limit in the next column. The `Progress` gets `tone="hi"` (yellow); it has no red. Collect them on a pinned sticky ("Running low") with one action |
 | **Doing something to several rows** | when rows are chosen, a line at the foot of the same card: "3 chosen, £127.40", a ghost Clear, one terracotta button that says the number ("Mark 3 ready"). Not a floating bar |
-| **A table on a phone** | below `md` the table becomes a list on the same card: name and status on the first line, two facts in graphite below, the figure at the end. Same data, `md:hidden` and `hidden md:table`. Sorting becomes a `NativeSelect` |
+| **A table on a phone** | below `md` the table becomes a list on the same card: name and status on the first line, two facts in graphite below, the figure at the end. Same data twice: put `hidden md:block` on a `div` **around** the `Table` (on the table itself its empty frame stays as a gap) and `md:hidden` on the list. Sorting becomes a `NativeSelect` |
+| **A session with a timer** (workout, cooking, focus) | the current step is one pinned card; the others are a `Timeline` below. Between steps the card shows `ProgressLoop` with the time left in it, "Skip" and "+ 30 s". Keep the **end time** and compute what is left from it, never count down a variable. On other pages a small chip in the `AppBar` leads back. The end is a `Receipt` with the total circled and a stamp ([today.tsx](../demos/training/today.tsx)) |
+| **Comments, review, suggested changes** | [reading-and-review](reading-and-review.md) |
+| **Two terracotta things meet** (a send button beside Accept) | only one is terracotta at a time: while something is typed, the other becomes `outline` |
+| **A switch on the bare desk** | `ToggleGroup` parts that are not chosen are see-through. On the desk, or sticky over cards, put it on a `Paper stock="slip"` |
 | **Saving in a button** | swap the icon for `<Spinner />`, keep the words close ("Saving"), set `aria-busy` and ignore clicks. Do not set `disabled`: that turns it dashed, which says "not available" |
 | **A list that loads** | `Skeleton` in the shape of the rows, then the rows. Cards drop in on the first visit only |
 | **An icon that appears in a button** | reserve its place, or the words jump 8 px: always render it, `className="invisible"` until needed |
@@ -130,8 +137,9 @@ Set `data-density="compact"` on the table area, `calm` on admin pages. Never til
 | App | Paper and parts | Flourishes to use |
 |---|---|---|
 | Tasks, planner | index cards, `DayStrip`, `CheckRow`, `kanban-board` | hatched past, written ticks, tally of done, pins on what is active |
-| Habits, health | graph, `HabitGrid`, `Rating` suns for mood | streak in tallies, circled record, hatch for a missed day (no red) |
-| Notes, writing, research | `Notebook`, `notes-app`, `Annotate`, `Asterisk` for sources | marks as tools, ribbon bookmarks, margin callouts |
+| Habits, health | graph, `HabitGrid`, `Rating` suns for mood | streak in tallies, circled record, hatch for a missed day (no red), a dot (`rest`) for a day off on purpose |
+| Fitness, sport, practice | `ProgressLoop` as rest timer, `Receipt` for a session, graph, the exercise icons, the [training demo](../demos/training/index.tsx) | records circled, tallies for sets, done sets struck, a stamp at the end, things with weight that dip |
+| Notes, writing, research | the [writing demo](../demos/writing/index.tsx), `Notebook`, `notes-app`, `Annotate`, `Asterisk` for sources | marks as tools, ribbon bookmarks, margin callouts |
 | Money | ledger, receipt, `dashboard-finance` | totals circled, budgets as pencil bars, PAID stamp; calm density |
 | Chat, AI assistant | `chat-app`, `PromptInput`, `Attachment`, `CodeBlock` | blue is you, writing pencil, soaking words, tool notes in graphite |
 | Shop, booking | label tags, tickets, `checkout-01` | struck price, circled total, ticket as confirmation |

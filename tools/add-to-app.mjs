@@ -18,7 +18,9 @@ const copy = (from, to) => {
   if (fs.existsSync(to) && !force) { if (!fs.readFileSync(to).equals(fs.readFileSync(from))) kept.push(path.relative(app, to)); return }
   fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to); n++
 }
-for (const d of ["components/ui", "hooks", "lib", "styles"]) copy(path.join(repo, "original/src", d), path.join(base, d))
+const repaired = path.join(repo, "extras/hooks") // these stand in for the original file of the same name
+for (const d of ["components/ui", "lib", "styles"]) copy(path.join(repo, "original/src", d), path.join(base, d))
+for (const f of fs.readdirSync(path.join(repo, "original/src/hooks"))) copy(fs.existsSync(path.join(repaired, f)) ? path.join(repaired, f) : path.join(repo, "original/src/hooks", f), path.join(base, "hooks", f))
 copy(path.join(repo, "extras/components"), path.join(base, "components/extras"))
 copy(path.join(repo, "extras/looseleaf-fixes.css"), path.join(base, "styles/looseleaf-fixes.css"))
 copy(path.join(repo, "extras/kevin-sans-extra.css"), path.join(base, "styles/kevin-sans-extra.css"))
@@ -32,9 +34,11 @@ const need = Object.entries(dependencies).filter(([k]) => !have[k]).map(([k, v])
 console.log(`Copied ${n} files into ${path.relative(process.cwd(), base) || "."}.`)
 if (kept.length) console.log(`Kept your own version of (use --force to replace):\n  ${kept.join("\n  ")}`)
 if (need.length) console.log(`\n1. npm install ${need.join(" ")}`)
-if (!have.tailwindcss) console.log(`   This app has no Tailwind yet. For Vite: npm install -D tailwindcss @tailwindcss/vite, then add tailwindcss() to plugins in vite.config.ts.`)
+const dev = ["vite", "@vitejs/plugin-react", "typescript", "@types/react", "@types/react-dom", "@types/node", "tailwindcss", "@tailwindcss/vite"].filter((d) => !have[d])
+if (fs.existsSync(path.join(app, "next.config.js")) || have.next) { if (!have.tailwindcss) console.log("   npm install -D tailwindcss @tailwindcss/postcss") }
+else if (dev.length) console.log(`   npm install -D ${dev.join(" ")}   (for Vite; plugins: [react(), tailwindcss()] in vite.config.ts)`)
 console.log(`\n2. Make your global CSS two lines:  @import "./styles/looseleaf.css";  @import "./styles/looseleaf-fixes.css";
 3. Point the "@/*" alias at ${path.relative(app, base) || "."}/* in tsconfig and the bundler.
-4. Wrap the app once:  <InkProvider><TooltipProvider>{app}</TooltipProvider><Toaster /></InkProvider>
+4. Wrap the app once:  <InkProvider textures={["linen"]}><TooltipProvider>{app}</TooltipProvider><Toaster /></InkProvider>
    from "@/lib/ink/react", "@/components/ui/tooltip", "@/components/ui/sonner".
 5. Put a <Desk> at the root. On it one <Page> or a few cards (on phones: AppBar, cards, TabBar). Then read AGENTS.md, "Before you say it is done".`)

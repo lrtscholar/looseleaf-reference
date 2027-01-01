@@ -3,6 +3,7 @@
 //        [--click|--hover|--press "<selector>"] [--at 0,60,120,200,300] [--size 900x700] [--pad 24] [--cols 6] [--scale 1.5] [--width 1600]
 // Time is slowed ten times and stopped for each picture. CSS, setTimeout, setInterval, requestAnimationFrame and the clock
 // all slow down together, so confetti and a "Saving" of 900 ms show at their true moment. --at is in milliseconds as a person sees them.
+// One film takes 10 to 40 seconds (time is slowed), so run several in the background or one at a time.
 // Without an action the film starts at page load. --before gets you to the screen first, at normal speed.
 import { act, launch } from "./browser.mjs"
 import { writeFileSync } from "node:fs"
@@ -30,7 +31,8 @@ await page.addInitScript(() => {
   window.clearTimeout = window.clearInterval = (k) => void jobs.delete(k)
   window.requestAnimationFrame = (fn) => rRAF(() => fn(now()))
   performance.now = now
-  Date.now = () => Math.round(epoch + now() - r0)
+  const start = r0
+  Date.now = () => Math.round(epoch + now() - start)
   window.__film = (r) => { v0 = now(); r0 = real(); rate = r }
 })
 const speed = async (r) => { await cdp.send("Animation.setPlaybackRate", { playbackRate: r }); await page.evaluate((r) => window.__film(r), r) }
@@ -53,6 +55,11 @@ if (action) {
   await speed(RATE)
   if (o.click) await page.mouse.up()
 } else await page.evaluate((r) => window.__film(r), RATE)
+// a strip of the wrong place is worse than none: bring what is filmed into the window, and say so if it does not fit
+if (o.clip) {
+  const b = await clip.boundingBox().catch(() => null)
+  if (b && (b.y < 0 || b.y + b.height > height)) console.log(`NOTE ${o.clip} is ${Math.round(b.height)} px high and reaches outside the ${height} px window: only the visible part is filmed. Use --size ${width}x${Math.ceil(b.height + 2 * pad + 40)}, or clip a smaller part.`)
+}
 let shown = 0, left = 0, since = Date.now()
 const shots = []
 for (const ms of at) {

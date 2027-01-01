@@ -36,7 +36,7 @@ What each finished page does, one by one: [hands-on/pages-one-by-one](hands-on/p
 - **Blog:** one `Page` with `ruled` or plain paper, `Quote`, `Asterisk` notes in the margin, `Signature` at the end.
 - **Portfolio:** `Corkboard` or a photo wall, `profile-page`.
 - **Shop:** `LabelTag` prices, `Polaroid` products, `Receipt` basket.
-- **Event:** `Ticket`, `Envelope` invitation, `Stamp`.
+- **Event:** facts on a `Ticket` laid over the picture; the programme as rows, over ones hatched, the one now highlighted, a flag for each kind; who brings what as a list to tick; the form becomes a ticket with a stamp. `Envelope` for a private invitation. The [street party](../demos/street-party/index.html) ([picture](../screens/demos/street-party.jpg)) has all of it, without React.
 
 ## Practical
 

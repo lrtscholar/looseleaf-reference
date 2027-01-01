@@ -91,7 +91,7 @@ export const dayCellRecipe = defineRecipe<{ past: boolean; today: boolean }>({
   },
 })
 
-export type HabitState = "done" | "part" | "missed" | "today" | "future"
+export type HabitState = "done" | "part" | "missed" | "today" | "future" | "rest"
 
 /** A whole habit grid as one drawing: marker for done, half for partly, pencil hatch for missed, dashes for today. */
 export const habitGridRecipe = defineRecipe<{ cells: string; cols: number; cell: number; gap: number; tone: Accent | "marker" }>({
@@ -116,6 +116,10 @@ export const habitGridRecipe = defineRecipe<{ cells: string; cols: number; cell:
           box(ink, x, y, cell, cell, { pen: "pencil.fine", corner: 2.5, opts: { simple: true, alpha: 0.6 } })
         } else if (c === "t") {
           dashedBox(ink, x, y, cell, cell, { r: 2.5, pen: "blue.fine", dash: 4, gap: 3, opts: { width: 1.4 } })
+        } else if (c === "r") {
+          // a day off on purpose: a pencil dot, neither done nor missed
+          loop(ink, x + cell / 2, y + cell / 2, Math.max(1.2, cell * 0.07), Math.max(1.2, cell * 0.07), { pen: "pencil" })
+          box(ink, x, y, cell, cell, { pen: "pencil.fine", corner: 2.5, opts: { simple: true, alpha: 0.32 } })
         } else if (c === "f") {
           box(ink, x, y, cell, cell, { pen: "pencil.fine", corner: 2.5, opts: { simple: true, alpha: 0.32 } })
         }

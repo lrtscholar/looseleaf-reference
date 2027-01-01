@@ -7,7 +7,7 @@ Every glyph in Looseleaf is a hand-drawn felt-tip icon, redrawn at each size so 
 ## Must know
 
 - **Set:** `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color
-- **Watch:** 160 names and 16 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class
+- **Watch:** 160 names and 21 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class
 - **Keep:** Drawn again at each size. The doodle tone adds one flat fill, slightly off register.
 
 ```tsx

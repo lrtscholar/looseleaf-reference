@@ -46,7 +46,7 @@ The [phone demo](../demos/phone/index.tsx) does most of them, the [plant demo](.
 - They start when they scroll into view and play once. To play again, change `key`.
 - `show={false}` hides a mark; turning it on draws it. That is how you mark something in answer to a click: `<Circled animate show={answered}>B</Circled>`.
 - `delay` on marks is in **milliseconds**. `delay` and `stagger` on `Reveal`, and `delay` on `WriteOn`, are in **seconds**.
-- Several marks in one view: put 200 ms between them, in reading order. A mark over several lines adds 380 ms per line by itself.
+- Several marks in one view: put 200 ms between them, in reading order. A mark over several lines takes 600 ms and 380 more for each further line by itself: **wait that long before you change or remove its words** ([how](reading-and-review.md)).
 
 **Any icon or doodle can be written.** `WriteOn` (extras) draws the strokes in the order a hand would, then colors them in:
 
@@ -94,13 +94,15 @@ The original only has arrivals. These come with `looseleaf-fixes.css`. Put the c
 
 | Class | What it does | For |
 |---|---|---|
-| `x-file` | lifted, then laid on a pile elsewhere. `--dx`, `--dy`, `--s` point at the pile (measure both boxes) | known cards, archive, add to basket |
+| `x-file` | lifted, then laid on a pile elsewhere. `--dx`, `--dy`, `--s` point at the pile (measure both boxes). **The pile must be on the screen**, so make it sticky, or the thing flies away to nowhere | known cards, archive, add to basket |
 | `x-tuck` | drawn out sideways, pushed in under the pile | later, not yet, skip |
 | `x-turn-up` | the page turns up over the pad. The next one already lies below | next question, next day |
 | `x-lift-off`, with `x-away` on the others | taken from the desk towards you | opening one of several |
 | `x-bin` | drops off the desk, turning | delete, with Undo in the toast |
 
 `--wait: calc(var(--ll-dur-draw) * 0.9)` lets a mark be drawn on it first: circle in green, then file. Lock the buttons with `inert` while it goes. One screen to the next needs nothing more: the new cards drop in.
+
+**Changing data when a movement ends.** `animationend` bubbles up from children, so compare first: `e.target === e.currentTarget && e.animationName === "x-file"`. Guard against running twice with a ref. With reduced motion the time is 0 and the event still comes, so the same code works. For a movement you start with a timer instead, use 0 when `useReducedMotion()` is true. `delay` for a class such as `animate-pop`: `style={{ animationDelay: "calc(var(--ll-motion) * 300ms)" }}`.
 
 ## 5. Overlays and waiting (built in)
 
@@ -144,12 +146,18 @@ Each is a small event. Use one where its meaning is true.
 
 ## 7. Sequences worth copying
 
+![A plate slides on, and the bar dips](../screens/motion/bar-loader.jpg)
+
 - **Today screen:** title underline (0 ms), cards drop (from 150 ms, 70 ms apart), the day's hatching is simply there. Total under 700 ms.
 - **Finish the list:** tick (300), strike (from 260), count soaks in, `confetti({ origin: row })`, then Stubby `celebrate` replaces the list with `animate-pop`.
 - **A drawing that grows:** a pot plant puts out a leaf for each job done and flowers at the last ([growing-plant.tsx](../demos/plants/growing-plant.tsx), 40 lines). Cut one doodle into a base and parts, stack a `WriteOn def={part}` for each one done in the same box, and give the base `animate={false}`. Also: a house with a window per chapter, candles on a cake, a rope of flags.
 - **Know it, or not yet:** known: the word is circled in green, the card is filed on the pile, `TallyUp` adds a stroke. Not yet: a wavy red line, the card is tucked under the deck. The next card straightens as it becomes the top one ([study.tsx](../demos/flashcards/study.tsx)).
 - **A status moves on:** spinner in the button, the `Timeline` mark is wiped on, a stamp pops over the sheet's edge if it was the last step, toast with Undo ([OrderPage.tsx](../demos/bakery/OrderPage.tsx)).
 - **A streak grows:** today's cell in `HabitGrid` is stamped on, the number soaks in, `TallyUp` adds its stroke.
+- **Load the bar:** a plate slides along the sleeve, hits the others, and the bar dips under it (320 ms). "Log" lifts the bar and puts it back, and the plates rattle. The same for anything with weight: coins in a jar, books on a shelf ([bar-loader.tsx](../demos/training/bar-loader.tsx)).
+- **Rest between two things:** `ProgressLoop` is wiped back slowly while the figure inside counts down; at the end it turns green and the word changes to "Rested". Only the figure changes each second, and it does not soak.
+- **A change is accepted:** old words struck in the text, then the new ones soak in with a green line, the card is filed on the tally ([pictures](reading-and-review.md)).
+- **A rope of flags:** each thing ticked hangs its flag, which swings in from its top edge; flags still to come are dashed ([street-party](../demos/street-party/party.js)).
 - **Log a glass of water:** button sinks, `ProgressLoop` carries on, `FreshNumber` soaks in. At 100% the loop turns green and closes, and a "Done" stamp gets `animate-pop`.
 - **Save a form:** spinner in the button, dialog fades, the new row is tossed into the list, toast with Undo.
 - **Answer a quiz:** the choice is circled by the pen (`Circled animate show`), then a green tick is written beside it; if it was wrong, red pencil strikes it and the right answer is underlined in **green**.
@@ -190,6 +198,6 @@ Curves: `ease-settle` for paper, `ease-pop` for marks, `ease-dialog` for sheets,
 
 - All tokens multiply by `--ll-motion`, which is 0 when the person asks for less motion, so every movement jumps to its end. Marks with `animate` still wait until they are scrolled into view and for their `delay`; they then appear at once. For JavaScript timers use `useReducedMotion()` from `@/hooks/use-live-motion`.
 - In `data-density="calm"` keep part 5 and the tick. Drop confetti, `Boil`, `WriteOn` and staggered arrivals.
-- **Look at it.** `node <this repo>/tools/film.mjs http://localhost:5173 strip.jpg --clip "#list" --click "#list [role=checkbox]" --at 0,100,200,300,500` saves a film strip like the ones above. It films your own app, slows CSS, timers and confetti ten times, and gets to a later screen with `--before "click:text=Start; wait:800"`. Run `npm install` in this repo once first.
+- **Look at it.** `node <this repo>/tools/film.mjs http://localhost:5173 strip.jpg --clip "#list" --click "#list [role=checkbox]" --at 0,100,200,300,500` saves a film strip like the ones above. One film takes 10 to 40 seconds, so run them one at a time or in the background. It films your own app, slows CSS, timers and confetti ten times, and gets to a later screen with `--before "click:text=Start; wait:800"`. Run `npm install` in this repo once first.
 - The live board of every movement is `#/s/motion` in the lab: `npm run lab`.
 - No React? The same motions as plain CSS classes: [plain-html](plain-html.md).

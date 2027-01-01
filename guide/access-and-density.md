@@ -27,7 +27,7 @@ Yours to do:
 - Doodles, stickers and Stubby have no alt text unless they are the only content.
 - Headings in order, one `h1`.
 - Every drag has a button or key.
-- Do not use script or hand under 14 px. Offer a plain font for long reading if your readers need it: set `--font-hand` on the reading area.
+- Do not use script or hand under 14 px. Offer a plain face for long reading: which one, where and how is in [reading-and-review](reading-and-review.md).
 - Announce results: `role="status"` for saved, `role="alert"` for failure.
 
 ## Right to left

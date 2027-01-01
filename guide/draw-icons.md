@@ -1,6 +1,6 @@
 # Drawing new icons, doodles and stickers in the same hand
 
-There are 160 icons, 48 doodles, 96 stickers and 15 Stubby poses. **Look there first**: `node <this repo>/tools/names.mjs plant` searches names and tags of all kinds, [NAMES.md](../kit/art/NAMES.md) lists them, and `screens/boards` has [the icons as one picture](../screens/boards/icons.jpg). A cactus may exist as a sticker and not as an icon: then copy its shapes and redraw them simpler. Icons take lucide names. Twenty-one more are in [extras/components/art](../extras/components/art), all drawn with this page: flame, droplet, leaf, dumbbell, utensils, pill, bed, bike, car, plane, paw, thermometer, graduation-cap, sofa, watering-can, ticket; backpack, potted-plant, alarm-clock; party-cake, gold-medal. Never bring in another icon set or an emoji: one foreign icon breaks the page.
+There are 160 icons, 48 doodles, 96 stickers and 15 Stubby poses. **Look there first**: `node <this repo>/tools/names.mjs plant` searches names and tags of all kinds, [NAMES.md](../kit/art/NAMES.md) lists them, and `screens/boards` has [the icons as one picture](../screens/boards/icons.jpg). A cactus may exist as a sticker and not as an icon: then copy its shapes and redraw them simpler. Icons take lucide names. Twenty-six more are in [extras/components/art](../extras/components/art), all drawn with this page: flame, droplet, leaf, dumbbell, utensils, pill, bed, bike, car, plane, paw, thermometer, graduation-cap, sofa, watering-can, ticket, squat, bench-press, deadlift, kettlebell, pull-up-bar; backpack, potted-plant, alarm-clock; party-cake, gold-medal. Never bring in another icon set or an emoji: one foreign icon breaks the page.
 
 ![The new icons at real sizes, beside three originals](../screens/extras/icons.jpg)
 
@@ -36,7 +36,7 @@ import { icons } from "@/lib/ink/art/icons"
 Object.assign(icons, myIcons)
 ```
 
-Do the same with `doodles` and `stickers`. For the 21 above: `import "@/components/extras/art/register"`.
+Do the same with `doodles` and `stickers`. For the 26 above: `import "@/components/extras/art/register"`.
 
 | Part | Means |
 |---|---|
@@ -47,6 +47,10 @@ Do the same with `doodles` and `stickers`. For the 21 above: `import "@/componen
 | `["t", text, x, y, size]` | hand lettering |
 
 Path commands: `M L l Q C Z`, plus `O cx cy rx [ry]` for a circle drawn by hand (it overlaps where it closes) and `E cx cy rx ry from to` for an arc. No `A`, `H`, `V` or `S`. Colors are token names (`tomato`, `sky`, `photo`, `kraft`), never hex. `acc` is the icon's own accent: it shows only in the `doodle` tone, so an icon must read without it. To see the wash: `<Icon name="mist" tone="doodle" size={40} />`.
+
+**Wide or tall?** `grid: [120, 64]` draws a street, a long table, a skyline. Everything stays as thick as in a 64 doodle, so keep 4 units free at each edge and use about 14 strokes for every 64 units of width. `size` is the longest side: `<Doodle>` thickens with it, so give a wide drawing `nibK: 0.05 * 64 / 120` (the longest side below the line). [party-art.ts](../demos/street-party/party-art.ts) has two.
+
+**No React?** `node <this repo>/tools/draw-check.mjs my-drawings.ts --svg kit/art` saves each one as a finished `.svg` next to the others, for `<img src="kit/art/doodles/terrace.svg">`.
 
 ## The rules that make it look right
 
@@ -69,6 +73,21 @@ Path commands: `M L l Q C Z`, plus `O cx cy rx [ry]` for a circle drawn by hand 
 8. **Front or side view, flat.** No perspective, no shading, no shadow, no gradient, no outline in color.
 9. **A little life, no more.** Steam, a drip, two rays, a tilt of 3 degrees. Faces belong to Stubby and to stickers. **People without photos:** draw what each of them makes or uses (a teapot, a brush jar) in a `Polaroid`, with the name below. Not a generic face.
 
+## People and bodies
+
+`draw-check` cannot see that a deadlift looks like a wheelchair. Bodies go wrong more often than things, so:
+
+1. **Draw the object first and the person around it.** The bar, the bicycle, the book tells the story; the person is a head and two or three lines.
+2. **Front or side, whichever shows the bend.** Squat: front, knees out. Bench press: side, lying. Deadlift: front, bar below the knees, arms straight down. Walking, running, cycling: side.
+3. **Head** is a circle of 2 units radius (on 24), not touching the body. No face, no hands, no fingers. A foot is a short flick.
+4. **The joint is the pose.** One clear corner at hip, knee or elbow. Limbs are one stroke from joint to joint to end.
+5. **Keep limbs 2 units from straight lines** of the object, or they become part of it. A wheel near bent legs reads as a wheelchair; a line under a lying body as a bed.
+6. **Name it from three meters.** Look at the 32 px picture and say the first word that comes. If it is not the right one, change the pose, not the detail.
+
+Copy the lines of `squat`, `bench-press`, `deadlift` and `pull-up-bar` in [icons.ts](../extras/components/art/icons.ts).
+
+![The five exercise icons and the others, at real sizes](../screens/extras/icons.jpg)
+
 ## Steps
 
 1. Find the nearest existing drawing and copy its data. A round thing from `clock`, a box from `gift`, an animal from `cat-face`.
@@ -76,7 +95,7 @@ Path commands: `M L l Q C Z`, plus `O cx cy rx [ry]` for a circle drawn by hand 
 3. Check and look:
    `node <this repo>/tools/draw-check.mjs src/art/my-icons.ts look.jpg` (run `npm install` in this repo once first)
    It lists broken rules, then draws every size next to originals. Fix all errors. Then answer by looking: is the weight the same as its neighbors, can you name it at 16 px, would it pass for one of the set?
-   Names in your code: `node <this repo>/tools/names.mjs --check src`.
+   Names in your code: `node <this repo>/tools/names.mjs --check src` (the whole `src`, so that it finds your drawings too).
 4. If it does not read at 16 px, take a stroke away. Do not make it finer.
 
 ![New doodles and stickers beside originals](../screens/extras/doodles.jpg)

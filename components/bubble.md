@@ -6,7 +6,7 @@ A chat bubble drawn like a person draws one: a single felt-tip stroke round a pi
 
 ## Must know
 
-- **Set:** `variant="default"` is you (blue), `secondary` is them; `align="end"` for you; `tail`
+- **Set:** `variant="default"` is you (blue), `muted` is them; `align="end"` for you; `tail`
 - **Watch:** Keep blue for the person using the app
 - **Keep:** One pillowy felt stroke with a tail at the sender's side: blue for you, cream for them. Also comes as a folded note or a sticky with a curled corner. Reactions sit on the bubble's edge.
 

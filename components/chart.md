@@ -7,7 +7,7 @@ Charts drawn by hand: bars colored in with a marker, felt lines, pencil-shaded a
 ## Must know
 
 - **Set:** `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart
-- **Watch:** The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button. A note can be moved with `dx`, `dy` (px, right and down) when it covers an axis
+- **Watch:** The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button. A note can be moved with `dx`, `dy` (px, right and down) when it covers an axis. `showValues` prints figures on bars: only with up to five on a phone
 - **Keep:** Each series has its own pencil pattern, so color is never the only key. Pass `annotations={[{ at: "max", text: "best day!", pen: "blue" }]}` and the best bar gets circled with a note and an arrow. Bars are colored in with a marker, leaving stroke ends visible.
 
 ```tsx

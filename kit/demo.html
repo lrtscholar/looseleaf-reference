@@ -28,16 +28,24 @@ header,.wide{grid-column:1/-1}.row{display:flex;gap:18px;flex-wrap:wrap;align-it
 <section class="paper ticket"><div><h3>Late evening</h3>Thursday, 10 to 8</div><div class="type">no. 7</div></section>
 <section class="paper graph"><p class="muted">Best streak</p><h2><span class="circled">23</span> days</h2><div class="tab-row"><a href="#" aria-current="page">Week</a><a href="#">Month</a></div><p class="loading" aria-label="Loading"></p><span class="stamp pop" style="--stamp:var(--ll-green);--wait:.9s">Done</span></section>
 <section class="paper kraft"><h3>In kraft</h3><div class="row"><img src="art/doodles/sun.svg" width="56" alt=""><img src="art/stickers/rocket.svg" width="70" alt=""><img src="art/stubby/wave.svg" width="70" alt=""><img src="art/icons/calendar.svg" width="26" alt=""></div><p><button class="btn second">Copy</button></p></section>
+<section class="paper card wide level" data-in="drop"><h3>Saturday</h3><ul class="rows"><li class="over"><time>11:00</time><b>Tables out</b><span class="flagged end" style="--flag:var(--ll-sky)">Setting up</span></li><li class="now"><time>14:30</time><span><b>The band</b>, <span class="today">now</span></span><span class="flagged end" style="--flag:var(--ll-grape)">Music</span></li><li><time>15:30</time><b>Cake judging</b><span class="flagged end" style="--flag:var(--ll-tomato)">Food</span></li></ul>
+<div class="row"><span id="t"></span><div class="stepper"><button class="tool" type="button" id="less" aria-label="One less"><img src="art/icons/minus.svg" width="20" alt=""></button><output id="o">4</output><button class="tool" type="button" id="more" aria-label="One more"><img src="art/icons/plus.svg" width="20" alt=""></button></div><button class="link" type="button" id="undo">Take one off the list</button><button class="btn" type="button" id="party">Done!</button></div></section>
 <section class="paper ruled"><p style="margin:0">Ruled paper has a line every 28 px, so set the text at 28 px too and keep every margin a multiple of it.</p></section>
 </main>
+<script src="looseleaf-lite.js"></script>
 <script>
+let n = 4
+const $ = (id) => document.getElementById(id), count = (to) => { n = Math.max(0, to); $("o").textContent = n; LL.tally($("t"), n); $("less").disabled = !n }
+count(4)
+$("less").onclick = () => count(n - 1); $("more").onclick = () => count(n + 1)
+$("undo").onclick = () => { count(n - 1); LL.toast("One is off the list", { undo: () => count(n + 1) }) }
+$("party").onclick = (e) => LL.confetti(e.currentTarget)
 document.querySelector("form").addEventListener("submit", (ev) => {
   ev.preventDefault()
   const e = document.getElementById("e"), bad = !e.value.includes("@"), b = ev.submitter
   e.closest(".field").classList.toggle("bad", bad); document.getElementById("m").hidden = !bad
   if (bad) { e.setAttribute("aria-invalid", "true"); e.setAttribute("aria-describedby", "m"); return e.focus() }
-  e.removeAttribute("aria-invalid"); b.setAttribute("aria-disabled", "true")
-  b.innerHTML = 'Signing<svg class="busy" viewBox="0 0 34 12" aria-hidden="true"><path pathLength="1" d="M3 7c3-5 5-5 6 0s3 4 6-1 5-3 6 1 4 3 9-2"/></svg>'
+  e.removeAttribute("aria-invalid"); LL.busy(b, "Signing")
   setTimeout(() => { ev.target.outerHTML = '<div class="toss"><p>Your name is in the book.</p><span class="stamp" style="--stamp:var(--ll-green)">Signed</span></div>' }, 1200)
 })
 </script>
