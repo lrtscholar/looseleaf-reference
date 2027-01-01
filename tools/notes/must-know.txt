@@ -48,7 +48,7 @@ form | React Hook Form's `control`, `name`, `render` | Add `noValidate`
 handwritten | `as`, `strength` | A few words only
 highlight | `tone` (yellow, pink, green, blue...), `cover`, `animate` | Uses its own tone names, not the pen names. Nothing draws itself without `animate`
 hover-card | `HoverCardTrigger asChild` | Never the only way to reach something: touch has no hover
-icon | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color, if the icon has an accent (house, utensils and some others have none) | 160 names and 21 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class
+icon | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color, if the icon has an accent (house, utensils and some others have none) | 160 names and 21 in extras (those are not in the type `IconName`: type your own lists as `string`): [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class
 index-card | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a div. Tall like a real card, so for rows in a list use `<Card stock="index-card">`. Content and footer go in `OnLines`, so that words stand on the lines. A flag needs 16 px of room beside it
 input-group | `align="inline-start"` on the addon | Button sizes start at `xs`
 input-otp | `maxLength={6}`; `index` on slots | -

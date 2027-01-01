@@ -33,6 +33,8 @@ for (let i = 0; i < rest.length; i += 2) {
   // on a page that clips, nothing scrolls but things can still be cut off: words, buttons and fields that reach past the edge
   const cut = await page.evaluate(() => [...document.querySelectorAll("h1,h2,h3,p,button,input,select,textarea,a,li,td,label")].filter((e) => { const b = e.getBoundingClientRect(); if (!b.width || b.right <= innerWidth + 2 || !e.checkVisibility()) return false; for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX) || /fixed|absolute/.test(getComputedStyle(p).position)) return false; return true }).slice(0, 3).map((e) => `${e.tagName.toLowerCase()} "${(e.textContent || e.name || "").trim().slice(0, 40)}"`))
   if (cut.length) console.log("CUT OFF at the right edge:", rest[i + 1], cut.join(", "))
+  // taking a tall picture resizes the page, and marks that measure themselves would start to draw again: let everything arrive at once
+  if (process.env.FULL) { await page.addStyleTag({ content: "*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}" }); await page.waitForTimeout(200) }
   await page.screenshot({ path: rest[i], type: "jpeg", quality: 80, ...(process.env.FULL ? { fullPage: true, clip: { x: 0, y: 0, width: width + Math.max(over, 0), height: await page.evaluate(() => document.documentElement.scrollHeight) } } : {}) })
   await page.close()
 }

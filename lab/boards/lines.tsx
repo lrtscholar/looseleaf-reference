@@ -4,12 +4,14 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { ClipboardPaper } from "@/components/ui/clipboard"
 import { Highlight } from "@/components/ui/highlight"
+import { Icon } from "@/components/ui/icon"
 import { IndexCard } from "@/components/ui/index-card"
 import { Notebook } from "@/components/ui/notebook"
 import { Paper } from "@/components/ui/paper"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Underline } from "@/components/ui/underline"
 import { InkProvider } from "@/lib/ink/react"
+import { CheckRow } from "@/components/extras/check-row"
 import { OnLines } from "@/components/extras/on-lines"
 
 const Letter = () => (
@@ -42,6 +44,10 @@ export default function Lines() {
         {[["Monday", "closed"], ["Tuesday", "10:00 to 17:00"], ["Saturday, in summer", "09:30 to 13:00"]].map(([a, b]) => <div key={a} className="x-on-rule"><span>{a}</span><span className="text-sm">{b}</span></div>)}
         <Table className="x-on-rules mt-4"><TableHeader><TableRow><TableHead>Invoice</TableHead><TableHead>Sum</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Paper, 200 sheets</TableCell><TableCell>24.00</TableCell></TableRow><TableRow><TableCell>Ink</TableCell><TableCell>8.50</TableCell></TableRow></TableBody></Table>
       </Paper>
+      <Paper rules="ruled" className="ps-14 pe-5 pb-5"><OnLines><h2 className="font-script text-3xl font-bold">Shopping</h2>
+        {["Lemons", "Feta"].map((t) => <CheckRow key={t} checked={false} detail="two, the good ones" trailing={<Button variant="ghost" size="icon" className="size-11" aria-label="Delete"><Icon name="trash-2" /></Button>}>{t}</CheckRow>)}
+        <ol>{["Cook the onion slowly, in two spoons of oil, until it is sweet.", "Eat at once."].map((t, i) => <li key={t} className="grid grid-cols-[2rem_1fr]"><b>{i + 1}</b><p>{t}</p></li>)}</ol>
+      </OnLines></Paper>
       <div className="rotate-6"><Paper rules="ruled" className="ps-14 pe-5 pb-5"><OnLines><Letter /></OnLines></Paper></div>
     </div>
   )

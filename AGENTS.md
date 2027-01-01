@@ -2,7 +2,7 @@
 
 Looseleaf is the house style for every app, site and document here. It is an interface drawn by hand on real paper: cream sheets on a sage desk, felt-tip lines, one terracotta marker, a yellow highlighter. It looks playful and works like a serious product.
 
-Read this file whole, then the pages in section 1, in that order: about 15 minutes of reading that decides whether the result looks right. Everything else is for looking up while you build. Do not open the whole library, and do not stop after this page.
+Read this file whole, then the pages in section 1, in that order. That reading decides whether the result looks right. Everything else is for looking up while you build. Do not open the whole library, and do not stop after this page.
 
 ![What it looks like](screens/pages/home.jpg)
 

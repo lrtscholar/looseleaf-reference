@@ -32,9 +32,11 @@
 /* printed lines: 28 px apart (30 on an index card). looseleaf-lite.js puts the words on them, whatever their size; without it, 17 px text still sits right.
    pad: an order pad, lines only. Put words in a p, li or heading, not loose in the sheet. data-off-lines leaves an element out */
 :where(.ruled, .index, .pad) { --pitch: 28px; --first: 37px; --auto-tilt: -.15deg; --print: color-mix(in srgb, var(--ll-rule-blue) 82%, transparent); line-height: var(--pitch); padding-top: calc(var(--first) - var(--pitch) + 7px);
-  --rules: var(--red, linear-gradient(transparent, transparent)), repeating-linear-gradient(var(--print) 0 1.3px, transparent 1.3px var(--pitch)) 0 var(--first) no-repeat; }
+  --rules: var(--red, linear-gradient(transparent, transparent)), repeating-linear-gradient(var(--print) 0 1.3px, transparent 1.3px var(--pitch)) 0 calc(var(--first) + var(--lift, 0px)) no-repeat; }
+/* ruled margin: the red line down the left, as in an exercise book */
+:where(.ruled.margin) { --red: linear-gradient(90deg, var(--ll-rule-red), var(--ll-rule-red)) 44px 0/1.2px 100% no-repeat; padding-left: 58px; }
 :where(.ruled, .index, .pad):where(:nth-of-type(2n)) { --auto-tilt: .15deg; } :where(.ruled, .index, .pad) > :where(p, ul, ol) { margin-block: 0; }
-:where(.index) { --stock: var(--ll-card); --pitch: 30px; --first: 72px; --red: linear-gradient(var(--ll-rule-red), var(--ll-rule-red)) 0 42px/100% 1.2px no-repeat; padding-top: 10px; }
+:where(.index) { --stock: var(--ll-card); --pitch: 30px; --first: 72px; --red: linear-gradient(var(--ll-rule-red), var(--ll-rule-red)) 0 calc(42px + var(--lift, 0px))/100% 1.2px no-repeat; padding-top: 10px; }
 :where(.pad) { --stock: var(--ll-pad); --pitch: 30px; --print: var(--ll-pad-rule); }
 :where(.index) > :where(h2, h3):first-of-type { font-size: 26px; line-height: 40px; }
 .kraft::before { background: url(textures/kraft.png) 0 0/256px, var(--ll-kraft); }
@@ -113,7 +115,7 @@
 /* a quantity: <div class="stepper"><button class="tool">minus</button><output>2</output><button class="tool">plus</button></div> */
 :where(.stepper) { display: inline-flex; align-items: center; } :where(.stepper output) { width: 26px; text-align: center; color: var(--ll-ink-you); font-weight: 700; }
 /* torn along the top: a footer, a bar */
-.torn::before { inset-block-start: -6px; clip-path: polygon(0% 2px, 1.9% 3.6px, 4.5% .6px, 7.4% 8.3px, 10.4% 6.9px, 14.7% 1.6px, 16.9% 1.9px, 20.6% 7.5px, 24.6% 2.8px, 27.7% 6.6px, 30.5% 7.9px, 35.2% 4.6px, 39.4% 8.4px, 43% 4.9px, 44.7% 8.2px, 50.5% 4.6px, 54.9% 1.5px, 57.2% 7.3px, 59.4% .4px, 65% 4.2px, 67.3% 9px, 72.1% 5.7px, 77.8% 2.9px, 80.1% 8.1px, 81.9% .6px, 84.6% 6.9px, 89.8% 1.6px, 92.4% .4px, 95.3% 8.1px, 100% 6.6px, 100% 100%, 0 100%); }
+:where(.ruled, .index, .pad):where(.torn) { --lift: 6px; } .torn::before { inset-block-start: -6px; clip-path: polygon(0% 2px, 1.9% 3.6px, 4.5% .6px, 7.4% 8.3px, 10.4% 6.9px, 14.7% 1.6px, 16.9% 1.9px, 20.6% 7.5px, 24.6% 2.8px, 27.7% 6.6px, 30.5% 7.9px, 35.2% 4.6px, 39.4% 8.4px, 43% 4.9px, 44.7% 8.2px, 50.5% 4.6px, 54.9% 1.5px, 57.2% 7.3px, 59.4% .4px, 65% 4.2px, 67.3% 9px, 72.1% 5.7px, 77.8% 2.9px, 80.1% 8.1px, 81.9% .6px, 84.6% 6.9px, 89.8% 1.6px, 92.4% .4px, 95.3% 8.1px, 100% 6.6px, 100% 100%, 0 100%); }
 /* what LL.toast() puts up: a slip with an optional way back */
 .toasts { position: fixed; z-index: 50; right: 24px; bottom: 24px; display: grid; gap: 10px; justify-items: end; } @media (max-width: 600px) { .toasts { inset: 12px 12px auto; justify-items: center; } } .toasts > .paper { --stock: var(--ll-slip); padding: 8px 18px; display: flex; align-items: center; gap: 10px; min-height: 44px; }
 

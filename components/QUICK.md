@@ -202,4 +202,4 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 
 | Component | Set | Watch |
 |---|---|---|
-| [icon](icon.md) | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color, if the icon has an accent (house, utensils and some others have none) | 160 names and 21 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class |
+| [icon](icon.md) | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color, if the icon has an accent (house, utensils and some others have none) | 160 names and 21 in extras (those are not in the type `IconName`: type your own lists as `string`): [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class |

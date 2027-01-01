@@ -17,7 +17,7 @@ export function measureLines() {
       return { pitch, at: top + parseFloat(pos[i].split(" ")[1]) + pitch - 0.45, from: top + parseFloat(cs.paddingTop) - 2 }
     }
     const p = getComputedStyle(sheet).getPropertyValue("--pitch"), f = getComputedStyle(sheet).getPropertyValue("--first")
-    if (sheet.matches(".ruled,.index,.pad") && p) return { pitch: parseFloat(p), at: sheet.getBoundingClientRect().top + parseFloat(f) + 0.5, from: 0 }
+    if (sheet.matches(".ruled,.index,.pad") && p) return { pitch: parseFloat(p), at: sheet.getBoundingClientRect().top + (parseFloat(getComputedStyle(sheet, "::before").top) || 0) + (parseFloat(getComputedStyle(sheet).getPropertyValue("--lift")) || 0) + parseFloat(f) + 0.5, from: 0 }
     return null
   }
   for (const sheet of document.querySelectorAll(".ll-paper,.paper")) {

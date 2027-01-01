@@ -80,6 +80,9 @@ Letters stand 2.5 px above the line, whatever their size, and tails cross it. Th
 | `Notebook` | the same, and `className="pt-0"` on the notebook |
 | `IndexCard` | keep `IndexCardHeader` (its title stands on the red line), then `OnLines` around the content **and** the footer. Or all of it in `OnLines`: the first heading takes the red line |
 | A filled height, a footer at the bottom | `<OnLines className="flex flex-1 flex-col">` |
+| Numbered steps | `<ol>` of `<li className="grid grid-cols-[2rem_1fr]"><b>1</b><p>…</p></li>`; the number stands on the first line of its step |
+| A label with a field, a form | plain paper is better. One field at the end of a list: put the row in `data-off-lines` |
+| A heading that may wrap | up to `text-3xl`; larger ones take two lines each |
 | Buttons, pictures, charts, badges | nothing: they keep their size, and the words after them find the next line |
 | Something laid on top (a note, a flag) | `data-off-lines`, or position it absolutely |
 | `Textarea ruled` | already right |
@@ -89,7 +92,7 @@ Letters stand 2.5 px above the line, whatever their size, and tails cross it. Th
 
 - It follows the words: a longer text, another width, a font that loads late or a row that appears are laid again at once.
 - Put words in an element (`p`, `li`, `span`), not loose beside a heading.
-- Spacing between blocks is rounded to whole lines, so `mt-3` is one free line. A row with `min-h-11` takes two lines, which is a good touch target.
+- Spacing between blocks is rounded to whole lines, so `mt-3` is one free line. A `CheckRow` or a row with `min-h-11` takes two lines, which is a good touch target, also with a small button at its end.
 - `FlipCard` faces and centered words: give them `rules="none"`, or `OnLines` too.
 - Look, then measure: `node tools/lines-check.mjs http://localhost:5173 [--before "click:text=Notes"]` names every row of words that is off, and by how much. `WIDTH=390` for a phone.
 
