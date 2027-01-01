@@ -114,6 +114,7 @@ Set `data-density="compact"` on the table area, `calm` on admin pages. Never til
 | **Two terracotta things meet** (a send button beside Accept) | only one is terracotta at a time: while something is typed, the other becomes `outline` |
 | **A switch on the bare desk** | `ToggleGroup` parts that are not chosen are see-through. On the desk, or sticky over cards, put it on a `Paper stock="slip"` |
 | **Saving in a button** | swap the icon for `<Spinner />`, keep the words close ("Saving"), set `aria-busy` and ignore clicks. Do not set `disabled`: that turns it dashed, which says "not available" |
+| **Deleting a row** of a list on one sheet | `x-strip` on the row: it turns into a strip of paper, slides out and the gap closes. `x-bin` is for things that lie loose on the desk. Toast with Undo, the total soaks in |
 | **A list that loads** | `Skeleton` in the shape of the rows, then the rows. Cards drop in on the first visit only |
 | **An icon that appears in a button** | reserve its place, or the words jump 8 px: always render it, `className="invisible"` until needed |
 | **A search or filter in the address** | keep it in the URL so Back works; the current choice is yellow in a `ToggleGroup` |
@@ -140,7 +141,7 @@ Set `data-density="compact"` on the table area, `calm` on admin pages. Never til
 | Habits, health | graph, `HabitGrid`, `Rating` suns for mood | streak in tallies, circled record, hatch for a missed day (no red), a dot (`rest`) for a day off on purpose |
 | Fitness, sport, practice | `ProgressLoop` as rest timer, `Receipt` for a session, graph, the exercise icons, the [training demo](../demos/training/index.tsx) | records circled, tallies for sets, done sets struck, a stamp at the end, things with weight that dip |
 | Notes, writing, research | the [writing demo](../demos/writing/index.tsx), `Notebook`, `notes-app`, `Annotate`, `Asterisk` for sources | marks as tools, ribbon bookmarks, margin callouts |
-| Money | ledger, receipt, `dashboard-finance` | totals circled, budgets as pencil bars, PAID stamp; calm density |
+| Money | ledger, receipt, `dashboard-finance` | totals circled, budgets as pencil bars, PAID stamp, savings as stamps stuck in a book; calm on the lists, an entrance on the page, one celebration when a goal is reached |
 | Chat, AI assistant | `chat-app`, `PromptInput`, `Attachment`, `CodeBlock` | blue is you, writing pencil, soaking words, tool notes in graphite |
 | Shop, booking | label tags, tickets, `checkout-01` | struck price, circled total, ticket as confirmation |
 | Learning, flashcards | `FlipCard`, `IndexCard`, sticker rewards | flag per subject, tally of right answers, rosette at the end |

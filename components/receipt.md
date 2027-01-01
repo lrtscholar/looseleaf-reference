@@ -6,7 +6,7 @@ Thermal till paper: pinked (or perforated, or torn) at both ends, printed in the
 
 ## Must know
 
-- **Set:** `ends`; `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>`
+- **Set:** `ends`; `className="text-[15px]"` (lines are 13 px otherwise); `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>`
 - **Watch:** `price` is text, format it yourself. `circled` is there at once; to draw it: `<ReceiptTotal><Circled animate>10.70</Circled></ReceiptTotal>`. Not `label` and `amount` on a line
 - **Keep:** The total is circled in red felt, both ends are pinked and a barcode is made from the number. A good way to show any computed summary.
 

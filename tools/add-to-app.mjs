@@ -10,8 +10,9 @@ const opt = (n) => { const i = args.indexOf(`--${n}`); return i < 0 ? undefined 
 const force = args.includes("--force") && args.splice(args.indexOf("--force"), 1).length > 0
 const src = opt("src"), blocks = opt("blocks")?.split(",") ?? []
 const app = path.resolve(args[0] ?? ".")
-const base = path.join(app, src ?? (fs.existsSync(path.join(app, "src")) ? "src" : "."))
+const base = path.join(app, src ?? "src")
 if (!fs.existsSync(path.join(app, "package.json"))) { console.error(`No package.json in ${app}`); process.exit(1) }
+if (!src && !fs.existsSync(path.join(app, "src"))) fs.mkdirSync(path.join(app, "src")) // the guide and the demos expect src/
 let n = 0; const kept = []
 const copy = (from, to) => {
   if (fs.statSync(from).isDirectory()) return fs.readdirSync(from).forEach((f) => copy(path.join(from, f), path.join(to, f)))

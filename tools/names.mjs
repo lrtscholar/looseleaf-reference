@@ -19,7 +19,7 @@ const aliases = Object.fromEntries([...readFileSync(path.join(art, "icons/aliase
 const all = { Icon: { ...kit("icons", "icons"), ...read(path.join(mine, "icons.ts")) }, Doodle: kit("doodles", "doodles"), Sticker: kit("stickers", "stickers"), Mascot: kit("stubby") }
 for (const [n, t] of Object.entries(read(path.join(mine, "doodles.ts")))) (["party-cake", "gold-medal"].includes(n) ? all.Sticker : all.Doodle)[n] = t
 // what people ask for, and what is nearest in the set
-const NEAR = { quote: "quote-marks bookmark book-open", reply: "message-circle undo", comment: "message-circle", delete: "trash", bin: "trash", remove: "trash x", close: "x", add: "plus", new: "plus", edit: "pencil", write: "pencil pen", save: "bookmark check", home: "house", settings: "settings", gear: "settings", like: "heart thumbs-up", money: "wallet credit-card", pay: "credit-card wallet", time: "clock", timer: "clock alarm-clock", stop: "pause square", ai: "sparkles", magic: "sparkles", email: "mail", people: "users", person: "user", photo: "image camera", picture: "image", place: "map-pin", location: "map-pin", archive: "archive folder", tag: "tag tags", workout: "dumbbell", fitness: "dumbbell", food: "utensils", plant: "leaf potted-plant", source: "book-open link", history: "clock", resolve: "check circle-check", suggest: "lightbulb sparkles", warning: "triangle-alert" }
+const NEAR = { quote: "quote-marks bookmark book-open", reply: "message-circle undo", comment: "message-circle", delete: "trash", bin: "trash", remove: "trash x", close: "x", add: "plus", new: "plus", edit: "pencil", write: "pencil pen", save: "bookmark check", home: "house", settings: "settings", gear: "settings", like: "heart thumbs-up", money: "wallet credit-card", pay: "credit-card wallet", time: "clock", timer: "clock alarm-clock", stop: "pause square", ai: "sparkles", magic: "sparkles", email: "mail", people: "users", person: "user", photo: "image camera", picture: "image", place: "map-pin", location: "map-pin", archive: "archive folder", tag: "tag tags", shelf: "book book-open", books: "book book-open", library: "book book-open", glasses: "eye", groceries: "shopping-cart shopping-bag utensils", rent: "house", bills: "receipt file-text", savings: "wallet piggy-bank", bus: "car", travel: "plane map", workout: "dumbbell", fitness: "dumbbell", food: "utensils", plant: "leaf potted-plant", source: "book-open link", history: "clock", resolve: "check circle-check", suggest: "lightbulb sparkles", warning: "triangle-alert" }
 const [a, b] = process.argv.slice(2)
 if (a === "--write") {
   const line = (k) => Object.keys(all[k]).sort().map((n) => `\`${n}\``).join(", ")
@@ -29,6 +29,7 @@ if (a === "--write") {
   const files = []; const walk = (d) => readdirSync(d).forEach((f) => { const p = path.join(d, f); if (statSync(p).isDirectory()) { if (!/node_modules|dist|components\/ui$|components\/extras$|\/kit$|lib\/ink$/.test(p)) walk(p) } else if (/\.([jt]sx?|html|css)$/.test(f)) files.push(p) }); walk(b ?? "src")
   // names the app draws itself: any object key with parts
   const own = new Set(files.flatMap((f) => [...readFileSync(f, "utf8").matchAll(/["']?([a-z][a-z0-9-]*)["']?: \{(?:[^{}]|\{[^{}]*\})*?\bparts:/g)].map((m) => m[1])))
+  for (const f of files) for (const m of readFileSync(f, "utf8").matchAll(/Object\.assign\((?:icons|doodles|stickers), *\{([^}]*)\}/g)) for (const k of m[1].matchAll(/["']?([a-z][\w-]*)["']? *:/gi)) own.add(k[1])
   let bad = 0
   for (const f of files) for (const m of readFileSync(f, "utf8").matchAll(/["'(`]((?:[\w./-]*\/)?kit\/(?:art|frames|textures)\/[\w./-]+\.(?:svg|png))/g)) if (!statSync(path.resolve(path.dirname(f), m[1]), { throwIfNoEntry: false })) { bad++; console.log(`${f}  no file ${m[1]}`) }
   for (const f of files) readFileSync(f, "utf8").split("\n").forEach((l, i) => { for (const m of l.matchAll(/<(Icon|Doodle|Sticker|WriteOn|Mascot|EmptyMedia)\b[^>]*?\b(name|pose|doodle)="([^"]+)"|\bicon: ["']([a-z][a-z0-9-]*)["']/g)) { const kind = m[1] ?? "Icon", n = m[3] ?? m[4]; const ok = own.has(n) || (kind === "WriteOn" ? all.Icon[n] ?? all.Doodle[n] : kind === "EmptyMedia" ? all[m[2] === "pose" ? "Mascot" : "Doodle"][n] : all[kind][n]) !== undefined || (n in aliases && kind !== "Mascot"); if (!ok) { bad++; console.log(`${f}:${i + 1}  no ${kind} called "${n}"`) } } })
@@ -37,7 +38,9 @@ if (a === "--write") {
   // whole words first ("tag" is not octAGon), then beginnings, then what is near in meaning
   const words = (n, t) => `${n} ${t}`.toLowerCase().split(/[^a-z0-9]+/), q = a?.toLowerCase()
   const find = (ok) => Object.entries(all).map(([k, set]) => [k, Object.entries(set).filter(([n, t]) => ok(n, words(n, t))).map(([n]) => n)]).filter(([, hit]) => hit.length)
-  let hits = !q ? find(() => true) : find((n, w) => n === q || q.split(/[\s-]+/).every((x) => w.some((y) => y === x || (x.length > 2 && y.startsWith(x)))))
+  const match = (ok) => find((n, w) => n === q || q.split(/[\s-]+/).every((x) => w.some((y) => ok(x, y))))
+  let hits = !q ? find(() => true) : match((x, y) => y === x || y === `${x}s`)
+  if (q && !hits.length) hits = match((x, y) => x.length > 2 && y.startsWith(x))
   const near = q && NEAR[q] ? find((n) => NEAR[q].split(" ").includes(n)) : []
   for (const [k, hit] of hits) console.log(`${k}: ${hit.join(", ")}`)
   if (q && aliases[q] && !hits.some(([, h]) => h.includes(aliases[q]))) console.log(`Icon: ${q} works too, it draws ${aliases[q]}`)

@@ -6,7 +6,7 @@ The browser's own <select> in a hand-drawn frame with a pencil chevron. You keep
 
 ## Must know
 
-- **Set:** `value`, `onChange`, `className="h-11"`
+- **Set:** `value`, `onChange`, `className="h-11 w-full"` (as wide as its words otherwise)
 - **Watch:** Words sit at the top in new Chromium without `styles/looseleaf-fixes.css`
 - **Keep:** It keeps the platform's own picker, so a phone gets its wheel.
 

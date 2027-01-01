@@ -12,7 +12,7 @@ Seven moments. If a screen has the moment, it has the motion. If it does not, le
 |---|---|---|
 | **The screen opens** | The title's mark draws itself, then the main cards drop in, 60 to 80 ms apart. Once per visit, not on every tab change | `<PageTitle>To<Underline animate>day</Underline></PageTitle>` and `<Reveal effect="drop" stagger={0.07} className="grid gap-4">…cards…</Reveal>` |
 | **Something is finished** | The tick is written, then red pencil goes through the words, then the count is rewritten. To make it feel special, let **one drawing on the screen grow** with each one done ([part 7](#7-sequences-worth-copying)) | `CheckRow`, `<FreshNumber value={left} />`, `<TallyUp count={done} />` (extras) |
-| **The last one, or a goal** | Confetti from the thing that did it, or a stamp, or a drawing that writes itself. One of them | `onCheckedChange={(c, row) => { … if (c && last) confetti({ origin: row }) }}`, `<WriteOn name="gift" size={96} />` |
+| **The last one, or a goal** | Confetti from the thing that did it, a stamp, or a drawing that writes itself. One of them, or a stamp with confetti for the very last step of something long | `onCheckedChange={(c, row) => { … if (c && last) confetti({ origin: row }) }}`, `<WriteOn name="gift" size={96} />` |
 | **Something new arrives** | A row or note is tossed in, a word soaks in, a toast lands on the pile | `className="animate-toss"` on the new item only, `<MessageText streaming>`, `toast.success("Saved")` |
 | **Something leaves** | It goes *somewhere*: onto the pile, under the deck, over the top of the pad, off the desk ([part 4](#4-paper-that-leaves)). Closing and undoing just fade | `className="x-file"`, `x-tuck`, `x-turn-up`, `x-bin` on the thing that goes |
 | **A value changes** | The pen carries on from where it was. Nothing jumps and nothing counts up | `Progress`, `ProgressLoop`, `FreshNumber`, `TallyUp` (extras) |
@@ -98,7 +98,8 @@ The original only has arrivals. These come with `looseleaf-fixes.css`. Put the c
 | `x-tuck` | drawn out sideways, pushed in under the pile | later, not yet, skip |
 | `x-turn-up` | the page turns up over the pad. The next one already lies below | next question, next day |
 | `x-lift-off`, with `x-away` on the others | taken from the desk towards you | opening one of several |
-| `x-bin` | drops off the desk, turning | delete, with Undo in the toast |
+| `x-bin` | drops off the desk, turning | delete a loose card or note, with Undo in the toast |
+| `x-strip` | the row becomes a strip of paper, slides out sideways, the gap closes. `--h` is its height (`72px` if you leave it out) | delete a row from a list on one sheet |
 
 `--wait: calc(var(--ll-dur-draw) * 0.9)` lets a mark be drawn on it first: circle in green, then file. Lock the buttons with `inert` while it goes. One screen to the next needs nothing more: the new cards drop in.
 
@@ -197,7 +198,7 @@ Curves: `ease-settle` for paper, `ease-pop` for marks, `ease-dialog` for sheets,
 ## 9. Reduced motion, calm, and checking
 
 - All tokens multiply by `--ll-motion`, which is 0 when the person asks for less motion, so every movement jumps to its end. Marks with `animate` still wait until they are scrolled into view and for their `delay`; they then appear at once. For JavaScript timers use `useReducedMotion()` from `@/hooks/use-live-motion`.
-- In `data-density="calm"` keep part 5 and the tick. Drop confetti, `Boil`, `WriteOn` and staggered arrivals.
+- **Inside** a `calm` part (table, ledger, form) nothing arrives one by one and nothing boils; ticks, strikes and soaking figures stay. The page around it keeps its entrance, and a real goal is celebrated, once. An app that is calm throughout (admin, legal) drops confetti and `WriteOn`.
 - **Look at it.** `node <this repo>/tools/film.mjs http://localhost:5173 strip.jpg --clip "#list" --click "#list [role=checkbox]" --at 0,100,200,300,500` saves a film strip like the ones above. One film takes 10 to 40 seconds, so run them one at a time or in the background. It films your own app, slows CSS, timers and confetti ten times, and gets to a later screen with `--before "click:text=Start; wait:800"`. Run `npm install` in this repo once first.
 - The live board of every movement is `#/s/motion` in the lab: `npm run lab`.
 - No React? The same motions as plain CSS classes: [plain-html](plain-html.md).

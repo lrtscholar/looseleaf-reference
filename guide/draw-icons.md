@@ -50,7 +50,7 @@ Path commands: `M L l Q C Z`, plus `O cx cy rx [ry]` for a circle drawn by hand 
 
 **Wide or tall?** `grid: [120, 64]` draws a street, a long table, a skyline. Everything stays as thick as in a 64 doodle, so keep 4 units free at each edge and use about 14 strokes for every 64 units of width. `size` is the longest side: `<Doodle>` thickens with it, so give a wide drawing `nibK: 0.05 * 64 / 120` (the longest side below the line). [party-art.ts](../demos/street-party/party-art.ts) has two.
 
-**No React?** `node <this repo>/tools/draw-check.mjs my-drawings.ts --svg kit/art` saves each one as a finished `.svg` next to the others, for `<img src="kit/art/doodles/terrace.svg">`.
+**No React?** `node <this repo>/tools/draw-check.mjs my-drawings.ts --svg kit/art` saves each one as a finished `.svg` next to the others, for `<img src="kit/art/doodles/terrace.svg">`. (It sorts them into `icons/`, `doodles/` and `stickers/` inside the folder you name; move them where you like.) In an image the lines grow with the picture: show a 120 wide drawing up to about 540 px, and for a full-width scene put two or three drawings beside each other.
 
 ## The rules that make it look right
 

@@ -1,3 +1,4 @@
+/* Written before the kit had .rows, .tool, .stepper, .flagged and .choices. In a new page use those: .programme is .rows, .x is .tool, .step is .stepper, .kind is .flagged. */
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 9; background: var(--ll-slip); padding: 8px 14px; }

@@ -48,7 +48,7 @@ form | React Hook Form's `control`, `name`, `render` | Add `noValidate`
 handwritten | `as`, `strength` | A few words only
 highlight | `tone` (yellow, pink, green, blue...), `cover`, `animate` | Uses its own tone names, not the pen names. Nothing draws itself without `animate`
 hover-card | `HoverCardTrigger asChild` | Never the only way to reach something: touch has no hover
-icon | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color | 160 names and 21 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class
+icon | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color, if the icon has an accent (house, utensils and some others have none) | 160 names and 21 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class
 index-card | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a div. Tall like a real card, so for rows in a list use `<Card stock="index-card">`. Lines are 30 px apart: for rows with checkboxes use `<Card stock="index-card">`. A flag needs 16 px of room beside it
 input-group | `align="inline-start"` on the addon | Button sizes start at `xs`
 input-otp | `maxLength={6}`; `index` on slots | -
@@ -65,7 +65,7 @@ menubar | `MenubarMenu` for each menu | Desktop only
 message-scroller | `autoScroll`, `messageId` on items | Needs a height
 message | `align="end"` for you; `streaming` on `MessageText` | -
 napkin | `fold`, `stain` | Title is a div. Not `coffee`
-native-select | `value`, `onChange`, `className="h-11"` | Words sit at the top in new Chromium without `styles/looseleaf-fixes.css`
+native-select | `value`, `onChange`, `className="h-11 w-full"` (as wide as its words otherwise) | Words sit at the top in new Chromium without `styles/looseleaf-fixes.css`
 navigation-menu | `viewport={false}` for simple menus; `active` on links | On phones use a `Sheet`
 notebook | `binding`, `side`, `pages`, `tone`, `curl` | Buttons stretch: `className="w-fit"`. Leave 16 px beside the wire
 page | `width`: sm (32rem), md, lg, xl, full; `holes="start"`, `tape`, `torn`, `stain` | `PageTitle as` sets the heading level, `h1` by default. Content stretches buttons: `className="w-fit"`. No underline: `underline="none"`, not `false`
@@ -79,7 +79,7 @@ prompt-input | `onSubmit(value)`, `status`: ready, submitted, streaming, error; 
 quote | `size`, `rule` on `QuoteText` | -
 radio-group | `value`, `onValueChange` | 16 px circles. As a card people can tap: `<FieldLabel card><Field orientation="horizontal"><FieldContent><FieldTitle className="w-full">…</FieldTitle></FieldContent><RadioGroupItem /></Field></FieldLabel>`
 rating | `value`, `onValueChange`, `icon` (star, heart, sun), `readOnly` | -
-receipt | `ends`; `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>` | `price` is text, format it yourself. `circled` is there at once; to draw it: `<ReceiptTotal><Circled animate>10.70</Circled></ReceiptTotal>`. Not `label` and `amount` on a line
+receipt | `ends`; `className="text-[15px]"` (lines are 13 px otherwise); `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>` | `price` is text, format it yourself. `circled` is there at once; to draw it: `<ReceiptTotal><Circled animate>10.70</Circled></ReceiptTotal>`. Not `label` and `amount` on a line
 resizable | `defaultSize`, `minSize`; `withHandle` | Needs a height. Stack on phones
 reveal | `effect`: wipe, soak, drop, pop, toss; `stagger` | Hidden until scrolled to: scroll before a screenshot
 ribbon | `variant`, `tone` | One per screen
