@@ -43,10 +43,12 @@ export function useScreens(first: Screen, { history: real = false }: { history?:
     const key = ++n.current
     setLayers((all) => [...all, { name, param, key }])
   }
+  /** Something else in the same place, without going deeper: the next room, the next message. */
+  const swap = (name: string, param?: string) => setLayers((all) => all.map((l) => (l.key === open[depth].key ? { ...l, name, param } : l)))
   const back = () => { if (depth) real ? history.back() : drop() }
   const home = () => { if (!depth) return; if (real) { history.go(-depth); drop(depth - 1) } else drop(depth) }
   const gone = (key: number) => setLayers((all) => all.filter((l) => l.key !== key))
-  return { layers, top: open[depth], depth, push, back, home, gone }
+  return { layers, top: open[depth], depth, push, swap, back, home, gone }
 }
 export type Screens = ReturnType<typeof useScreens>
 
