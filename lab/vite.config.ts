@@ -12,6 +12,7 @@ export default defineConfig({
   resolve: {
     alias: [
       { find: /^@\/components\/extras\//, replacement: path.join(root, "extras/components") + "/" }, // where the installer puts them
+      { find: /^@\/components\/pencil\//, replacement: path.join(root, "pencil/components") + "/" },
       { find: /^@\/hooks\/use-mark-ink$/, replacement: path.join(root, "extras/hooks/use-mark-ink.tsx") }, // the repaired one
       { find: /^@extras\//, replacement: path.join(root, "extras") + "/" },
       { find: /^@demos\//, replacement: path.join(root, "demos") + "/" },

@@ -68,6 +68,7 @@ Read this file whole, then the pages in section 1, in that order: about 15 minut
 | Which things go together | [guide/combining.md](guide/combining.md) |
 | Installing in a project | [guide/setup.md](guide/setup.md) |
 | **A new icon, doodle, sticker or idea in the same hand** | [guide/draw-icons.md](guide/draw-icons.md) |
+| **Pictures for navigation, link cards, exercises, food, things**, in a second hand: colored pencil, with a switch back | [pencil/GUIDE.md](pencil/GUIDE.md) |
 | A new component with drawn states, something to drag, parts that come and go | [guide/draw-your-own.md](guide/draw-your-own.md) |
 | Density, accessibility, right-to-left | [guide/access-and-density.md](guide/access-and-density.md) |
 | Something looks wrong | [guide/mistakes.md](guide/mistakes.md) |
@@ -109,7 +110,7 @@ Look at a real screenshot at phone and desktop width, not only the code: `node <
 - [ ] **Hover, focus and press** tried on every custom element? Keyboard loop visible?
 - [ ] **Names exist:** `node <this repo>/tools/names.mjs --check src`? A wrong icon name compiles and draws a boxed question mark.
 - [ ] **New icons and drawings** pass `tools/draw-check.mjs` and look like their neighbors?
-- [ ] **No** gray hairline boxes, pill buttons, blur shadows, gradients, emoji icons, other icon sets or system fonts (but for long reading)?
+- [ ] **No** gray hairline boxes, pill buttons, blur shadows, gradients, emoji icons, other icon sets (the optional pencil set in [pencil/](pencil/GUIDE.md) is the one exception) or system fonts (but for long reading)?
 - [ ] **Phone:** no sideways scroll, targets at least 44 px, tab bar for main places?
 - [ ] **Reduced motion and calm density** still read well?
 

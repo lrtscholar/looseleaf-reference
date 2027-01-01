@@ -21,6 +21,7 @@ Better still, put one line in the project's own `CLAUDE.md` or `AGENTS.md`: `Des
 | [components/](components/INDEX.md) | [One quick sheet](components/QUICK.md), and a page for each of the 123 components: picture, use in apps, the detail to keep, code, props |
 | [blocks/](blocks/INDEX.md) | 60 finished screens to start from |
 | [extras/](extras/README.md) | 14 new pieces and 21 new drawings in the same hand |
+| [pencil/](pencil/GUIDE.md) | Optional second style: colored-pencil app icons, moving exercises and 1,000 pictures, with a switch back |
 | [demos/](demos) | A phone app, dashboard, website, slides and email built from the guide |
 | [kit/](kit) | Icons, doodles, stickers, textures and fonts as files, and a plain HTML and CSS version |
 | [tokens/](tokens) | Colors, shadows, spacing and timing as CSS and JSON |

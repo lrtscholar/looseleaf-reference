@@ -2,13 +2,16 @@
 // Copies all of Looseleaf (and the extras) from a clone of this repo into a React 19 + Tailwind v4 app.
 // Works with no network and with a private repo.
 //   node /path/to/looseleaf-reference/tools/add-to-app.mjs [app folder] [--src src] [--blocks login-01,inbox] [--force]
+//   --pencil                      also the colored-pencil pictures (pencil/GUIDE.md), into public/pencil
+//   --pictures lunch-box,sneaker  with these of the 1,000 pictures. Run it again any time for more
 import fs from "node:fs"
 import path from "node:path"
 const repo = path.resolve(import.meta.dirname, "..")
 const args = process.argv.slice(2)
 const opt = (n) => { const i = args.indexOf(`--${n}`); return i < 0 ? undefined : args.splice(i, 2)[1] }
 const force = args.includes("--force") && args.splice(args.indexOf("--force"), 1).length > 0
-const src = opt("src"), blocks = opt("blocks")?.split(",") ?? []
+const src = opt("src"), blocks = opt("blocks")?.split(",") ?? [], pictures = opt("pictures")?.split(",") ?? []
+const pencil = pictures.length > 0 || (args.includes("--pencil") && args.splice(args.indexOf("--pencil"), 1).length > 0)
 const app = path.resolve(args[0] ?? ".")
 const base = path.join(app, src ?? (fs.existsSync(path.join(app, "src")) ? "src" : "."))
 if (!fs.existsSync(path.join(app, "package.json"))) { console.error(`No package.json in ${app}`); process.exit(1) }
@@ -27,6 +30,12 @@ copy(path.join(repo, "extras/kevin-sans-extra.css"), path.join(base, "styles/kev
 copy(path.join(repo, "extras/fonts"), path.join(base, "styles/fonts"))
 for (const b of blocks) copy(path.join(repo, "original/src/blocks", b), path.join(base, "blocks", b))
 copy(path.join(repo, "LICENSE"), path.join(base, "lib/ink/LICENSE"))
+if (pencil) {
+  const from = path.join(repo, "pencil"), pub = path.join(app, "public/pencil")
+  for (const f of ["picture.tsx", "pencil.css", "drawn.ts"]) copy(path.join(from, "components", f), path.join(base, "components/pencil", f))
+  copy(path.join(from, "drawn"), path.join(pub, "drawn")); copy(path.join(from, "LICENSES"), path.join(pub, "LICENSES"))
+  for (const f of pictures) fs.existsSync(path.join(from, "pictures", `${f}.webp`)) ? copy(path.join(from, "pictures", `${f}.webp`), path.join(pub, "pictures", `${f}.webp`)) : console.error(`No picture "${f}". Search: node ${path.relative(process.cwd(), path.join(repo, "tools/names.mjs"))} ${f.split("-").at(-1)}`)
+}
 const { dependencies } = JSON.parse(fs.readFileSync(path.join(repo, "original/package.json"), "utf8"))
 const mine = JSON.parse(fs.readFileSync(path.join(app, "package.json"), "utf8"))
 const have = { ...mine.dependencies, ...mine.devDependencies }
@@ -42,3 +51,4 @@ console.log(`\n2. Make your global CSS two lines:  @import "./styles/looseleaf.c
 4. Wrap the app once:  <InkProvider textures={["linen"]}><TooltipProvider>{app}</TooltipProvider><Toaster /></InkProvider>
    from "@/lib/ink/react", "@/components/ui/tooltip", "@/components/ui/sonner".
 5. Put a <Desk> at the root. On it one <Page> or a few cards (on phones: AppBar, cards, TabBar). Then read AGENTS.md, "Before you say it is done".`)
+if (pencil) console.log(`6. Pictures: @import "./components/pencil/pencil.css" after looseleaf.css, wrap the app in <PictureStyle initial="pencil"> from "@/components/pencil/picture", then <Picture name="home" />. Guide: pencil/GUIDE.md`)

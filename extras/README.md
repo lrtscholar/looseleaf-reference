@@ -26,6 +26,8 @@ Fifteen additions in the same hand, mostly for phone apps. They use the original
 
 **Also with the installer:** [looseleaf-fixes.css](looseleaf-fixes.css) (small repairs, five movements for [paper that leaves](../guide/animation.md)) and [kevin-sans-extra.css](kevin-sans-extra.css): 111 letters and signs the font lacks (£ € ¥ ° ½ ø æ ß ł š ¿), drawn with the same pen by [build_font_extra.py](../tools/build_font_extra.py).
 
+**A second hand:** [pencil/](../pencil/GUIDE.md) has colored-pencil pictures for navigation, link cards and exercises (some move), with a switch back to felt tip. Install with `--pencil`.
+
 **A repaired hook:** [use-mark-ink.tsx](hooks/use-mark-ink.tsx) stands in for the original. Without it, marks inside a sheet that is still dropping land up to 60 px beside their words. The installer and the registry already use it; if you copy `hooks/` by hand, take this one.
 
 **New drawings** are in [components/art](components/art): 21 icons (five of them exercises), 3 doodles, 2 stickers. `import "@/components/extras/art/register"` once and use them by name with `Icon`, `Doodle` and `Sticker`. How to draw more: [guide/draw-icons.md](../guide/draw-icons.md).
