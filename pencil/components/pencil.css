@@ -10,7 +10,7 @@
 /* a movement, shown in its two drawings like a flip book */
 .pp[data-play] > img { animation: pp-a var(--pp-beat, 1.6s) steps(1) infinite; }
 .pp:not([data-play]) > .pp-move { display: none; }
-.pp[data-play] > .pp-move { animation-name: pp-b; }
+.pp[data-play] > .pp-move { animation-name: pp-b; opacity: 0; } /* without animation (a still, motion turned off) only the first pose shows */
 @keyframes pp-a { 0%, 100% { opacity: 1 } 50% { opacity: 0 } }
 @keyframes pp-b { 0%, 100% { opacity: 0 } 50% { opacity: 1 } }
 /* arriving: dropped on the sheet */
