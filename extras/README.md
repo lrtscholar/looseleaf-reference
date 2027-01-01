@@ -1,6 +1,6 @@
 # Extras: pieces the original does not have
 
-Twenty-four additions in the same hand, mostly for phone apps. They use the original's pens, tokens and state rules. Copy the whole [components](components) folder (the installer puts it at `components/extras`), since they share [ink.ts](components/ink.ts).
+Twenty-four additions and a set of charts in the same hand, mostly for phone apps. They use the original's pens, tokens and state rules. Copy the whole [components](components) folder (the installer puts it at `components/extras`), since they share [ink.ts](components/ink.ts).
 
 ![All extras](../screens/extras/all.jpg)
 
@@ -12,6 +12,7 @@ Twenty-four additions in the same hand, mostly for phone apps. They use the orig
 | [DayStrip](components/day-strip.tsx) | A week in the calendar's language: hatched, underlined, circled, with event dots | Planners, bookings, trackers. Past days stay pressable here, so people can look back | `from`, `days`, `today`, `value`, `onChange`, `events`, `closed` (hatches days that cannot be chosen) |
 | [HabitGrid](components/habit-grid.tsx) | Weeks of done, partly, missed, today and to come, in one drawing. A day that becomes done is stamped on | Habits, attendance, practice | `days` (`done`, `part`, `missed`, `today`, `future`, `rest`), `cols`, `cell`, `tone` |
 | [OnLines](components/on-lines.tsx) | Puts words of any size on the printed lines of their sheet, wrapped or not ([how](../guide/paper.md#words-on-the-lines)) | Everything on ruled paper, notebooks and index cards | any `div` prop; `data-off-lines` on what should stay out |
+| [Charts](components/charts) | Fifteen chart types in one folder, and a board to make your own: dot rows, picture rows, waterfall, ruler, opinions, slope, forecast, guess, small charts, tape timeline, waffle, jars, ribbons, dot plot, quadrants | Any screen with figures. **Which one for which question: [guide/charts.md](../guide/charts.md)** | `label`, `data`, `onSelect`, `onMove`, `loading` |
 | [CheckRow](components/check-row.tsx) | A to-do line. The tick is written, then the words are struck | Tasks, packing, steps | `checked`, `onCheckedChange(checked, row)`, `detail`, `trailing`, `disabled` for a list that is only read |
 | [StatSlip](components/stat-slip.tsx) | One figure on a graph-colored slip (add `rules="graph"` for the printed grid); `record` circles it | Dashboards | `label`, `value`, `unit`, `note`, `trend`, `good` (is that direction welcome), `record` |
 | [Timeline, TimelineItem](components/timeline.tsx) | Steps down a pencil line: done ticked, now filled, next dashed | Delivery, programs, history | `state`, `title`, `time`, `icon`. A mark whose state changes is wiped on |
@@ -46,5 +47,7 @@ The last eight are for moving around an app: when to use which, and frame by fra
 **New drawings** are in [components/art](components/art): 26 icons (five of them exercises), 3 doodles, 2 stickers. `import "@/components/extras/art/register"` once and use them by name with `Icon`, `Doodle` and `Sticker`. How to draw more: [guide/draw-icons.md](../guide/draw-icons.md).
 
 ![New icons](../screens/extras/icons.jpg)
+
+![Map pin, ferry, lighthouse, tent, cassette](../screens/extras/icons-app.jpg)
 
 Code for all of them on one page: [examples/all.tsx](examples/all.tsx), and for moving around [examples/navigation.tsx](examples/navigation.tsx).

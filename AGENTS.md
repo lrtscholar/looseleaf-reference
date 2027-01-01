@@ -2,7 +2,7 @@
 
 Looseleaf is the house style for every app, site and document here. It is an interface drawn by hand on real paper: cream sheets on a sage desk, felt-tip lines, one terracotta marker, a yellow highlighter. It looks playful and works like a serious product.
 
-Read this file whole, then the pages in section 1, in that order: about 15 minutes of reading that decides whether the result looks right. Everything else is for looking up while you build. Do not open the whole library, and do not stop after this page.
+Read this file whole, then the pages in section 1, in that order. That reading decides whether the result looks right. Everything else is for looking up while you build. Do not open the whole library, and do not stop after this page.
 
 ![What it looks like](screens/pages/home.jpg)
 
@@ -62,6 +62,7 @@ Read this file whole, then the pages in section 1, in that order: about 15 minut
 | Paper, edges, printed lines and the words on them, tape, shadows | [guide/paper.md](guide/paper.md) |
 | Finished examples: detail page, timer, table with every state, review, game, booking form | [demos in blocks/INDEX.md](blocks/INDEX.md) |
 | **Animation: what exists, when to use it, code to copy** | [guide/animation.md](guide/animation.md) |
+| **Figures, surveys, plans, forecasts**: which chart for which question, fifteen types the original lacks, and how to make another | [guide/charts.md](guide/charts.md) |
 | What hover, press, focus and disabled look like | [guide/interaction.md](guide/interaction.md) |
 | How the same action differs by component, tone, size and density | [guide/variations.md](guide/variations.md) |
 | Exactly what each control does, seen by hand | [guide/hands-on/00-interaction-grammar.md](guide/hands-on/00-interaction-grammar.md), then the component's page |

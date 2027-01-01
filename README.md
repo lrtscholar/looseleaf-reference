@@ -17,12 +17,12 @@ Better still, put one line in the project's own `CLAUDE.md` or `AGENTS.md`: `Des
 | Folder | What it holds |
 |---|---|
 | [AGENTS.md](AGENTS.md) | The one page to read whole: rules, where to look, a check before finishing |
-| [guide/](guide) | [Flourishes](guide/flourishes.md) ([40 more with pictures](guide/hands-on/flourishes.md)), **[animation](guide/animation.md)**, [small variations](guide/variations.md), **[drawing new icons and elements](guide/draw-icons.md)**, interaction, look, paper, combining, apps, websites, other formats, setup, new components, mistakes |
+| [guide/](guide) | [Flourishes](guide/flourishes.md) ([40 more with pictures](guide/hands-on/flourishes.md)), **[animation](guide/animation.md)**, [small variations](guide/variations.md), **[drawing new icons and elements](guide/draw-icons.md)**, interaction, look, paper, combining, apps, **[moving around in apps](guide/navigation.md)**, websites, other formats, setup, new components, mistakes |
 | [components/](components/INDEX.md) | [One quick sheet](components/QUICK.md), and a page for each of the 123 components: picture, use in apps, the detail to keep, code, props |
 | [blocks/](blocks/INDEX.md) | 60 finished screens to start from |
 | [extras/](extras/README.md) | 14 new pieces and 21 new drawings in the same hand |
 | [pencil/](pencil/GUIDE.md) | Optional second style: 184 colored-pencil icons, topics and moving exercises, and 1,000 pictures findable by purpose, each also as line and in felt colors, with a switch back |
-| [demos/](demos) | Twelve finished examples built from the guide: phone, plants, training, flashcards, bakery back office, writing and review, pottery website, street party without React, landing page, dashboard, slides, email |
+| [demos/](demos) | Nineteen finished examples built from the guide: phone, a trip notebook, a listening app, a desktop studio, a house whose drawing is the menu, a language course, a check-in tablet, plants, training, flashcards, bakery back office, writing and review, pottery website, street party without React, landing page, dashboard, charts in a survey app, slides, email |
 | [kit/](kit) | Icons, doodles, stickers, textures and fonts as files, and a plain HTML and CSS version |
 | [tokens/](tokens) | Colors, shadows, spacing and timing as CSS and JSON |
 | [screens/](screens) | All pictures |

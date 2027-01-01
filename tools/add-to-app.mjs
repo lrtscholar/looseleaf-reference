@@ -14,7 +14,7 @@ const src = opt("src"), blocks = opt("blocks")?.split(",") ?? [], pictures = opt
 const pencil = pictures.length > 0 || (args.includes("--pencil") && args.splice(args.indexOf("--pencil"), 1).length > 0)
 const app = path.resolve(args[0] ?? ".")
 const base = path.join(app, src ?? "src")
-if (!fs.existsSync(path.join(app, "package.json"))) { console.error(`No package.json in ${app}`); process.exit(1) }
+if (!fs.existsSync(path.join(app, "package.json"))) { console.error(`No package.json in ${app}. Make the app first, for example:  npm create vite@latest my-app -- --template react-ts`); process.exit(1) }
 if (!src && !fs.existsSync(path.join(app, "src"))) fs.mkdirSync(path.join(app, "src")) // the guide and the demos expect src/
 let n = 0; const kept = []
 const copy = (from, to) => {
@@ -47,9 +47,9 @@ if (need.length) console.log(`\n1. npm install ${need.join(" ")}`)
 const dev = ["vite", "@vitejs/plugin-react", "typescript", "@types/react", "@types/react-dom", "@types/node", "tailwindcss", "@tailwindcss/vite"].filter((d) => !have[d])
 if (fs.existsSync(path.join(app, "next.config.js")) || have.next) { if (!have.tailwindcss) console.log("   npm install -D tailwindcss @tailwindcss/postcss") }
 else if (dev.length) console.log(`   npm install -D ${dev.join(" ")}   (for Vite; plugins: [react(), tailwindcss()] in vite.config.ts)`)
-console.log(`\n2. Make your global CSS two lines:  @import "./styles/looseleaf.css";  @import "./styles/looseleaf-fixes.css";
+console.log(`\n2. Your global CSS, the whole file:  @import "./styles/looseleaf.css";  @import "./styles/looseleaf-fixes.css";
 3. Point the "@/*" alias at ${path.relative(app, base) || "."}/* in tsconfig and the bundler.
 4. Wrap the app once:  <InkProvider textures={["linen"]}><TooltipProvider>{app}</TooltipProvider><Toaster /></InkProvider>
    from "@/lib/ink/react", "@/components/ui/tooltip", "@/components/ui/sonner".
 5. Put a <Desk> at the root. On it one <Page> or a few cards (on phones: AppBar, cards, TabBar). Then read AGENTS.md, "Before you say it is done".`)
-if (pencil) console.log(`6. Pictures: a third line of CSS,  @import "./components/pencil/pencil.css" after looseleaf.css, wrap the app in <PictureStyle initial="pencil"> from "@/components/pencil/picture", then <Picture name="home" />. Guide: pencil/GUIDE.md`)
+if (pencil) console.log(`6. Pictures: add to that CSS  @import "./components/pencil/pencil.css" after looseleaf.css, wrap the app in <PictureStyle initial="pencil"> from "@/components/pencil/picture", then <Picture name="home" />. Guide: pencil/GUIDE.md`)

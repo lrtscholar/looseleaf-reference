@@ -49,6 +49,7 @@ function linesOf(sheet: HTMLElement): Lines | null {
   return { pitch, first }
 }
 
+let size = 0 // of the words measured last
 const pen = typeof document === "undefined" ? null : document.createElement("canvas").getContext("2d")
 
 /** First baseline of the words in `el`, measured on the sheet as it lies (a sheet may still be falling, or lie turned). */
@@ -67,6 +68,7 @@ function baseline(el: HTMLElement, sheet: HTMLElement, back: DOMMatrix): number 
     if (!pen) return null
     pen.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
     const m = pen.measureText("x")
+    size = parseFloat(cs.fontSize)
     return middle + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2
   }
   return null
@@ -93,7 +95,7 @@ function layOnLines(root: HTMLElement): () => void {
   const undo: (() => void)[] = []
   if (!sheet || !lines || !sheet.offsetHeight) return () => {}
   const { pitch, first } = lines, back = flatten(sheet)
-  const set = (el: HTMLElement, key: "lineHeight" | "paddingTop" | "paddingBottom" | "top" | "position" | "alignItems" | "minHeight", v: string) => {
+  const set = (el: HTMLElement, key: "lineHeight" | "paddingTop" | "paddingBottom" | "top" | "position" | "alignItems" | "minHeight" | "marginTop" | "marginBottom", v: string) => {
     const was = el.style[key]
     undo.push(() => { el.style[key] = was })
     el.style[key] = v
@@ -102,10 +104,11 @@ function layOnLines(root: HTMLElement): () => void {
     for (let turn = 0; turn < 3; turn++) {
       const b = baseline(el, sheet, back)
       if (b === null) return
-      const k = Math.max(0, Math.ceil((b + GAP - first) / pitch - 0.01)), down = first + k * pitch - GAP - b, near = down > pitch - 5 && k > 0 ? down - pitch : down
+      const least = first - GAP - size * 0.72 < 13 ? Math.ceil((13 + GAP + size * 0.72 - first) / pitch) : 0 // large words keep clear of the top edge
+      const k = Math.max(least, Math.ceil((b + GAP - first) / pitch - 0.01)), down = first + k * pitch - GAP - b, near = down > pitch - 5 && k > least ? down - pitch : down
       if (Math.abs(near) < 0.3) return
       if (!push || Math.abs(near) <= 5 || turn === 2) {
-        const nearest = near > pitch / 2 && k > 0 ? near - pitch : near, cs = getComputedStyle(el)
+        const nearest = near > pitch / 2 && k > least ? near - pitch : near, cs = getComputedStyle(el)
         if (cs.position === "static") set(el, "position", "relative")
         return set(el, "top", `${(parseFloat(cs.top) || 0) + nearest}px`)
       }
@@ -127,10 +130,18 @@ function layOnLines(root: HTMLElement): () => void {
     const row = (/flex/.test(cs.display) && !cs.flexDirection.startsWith("column")) || (/grid/.test(cs.display) && cs.gridTemplateColumns.split(" ").length > 1)
     const stack = !words(el) && !row && !/table|inline/.test(cs.display) && kids.some((k) => !/^inline/.test(getComputedStyle(k).display))
     if (stack) return kids.forEach(visit)
-    if (row && /normal|center|stretch/.test(cs.alignItems)) set(el, "alignItems", "baseline") // everything in a row starts on its first line
+    if (baseline(el, sheet, back) === null) return // only a field, a button or a picture
+    if (!row) return place(el, true)
+    if (/normal|center|stretch/.test(cs.alignItems)) set(el, "alignItems", "baseline") // everything in a row starts on its first line
+    let tall = 0
+    for (const k of kids) if (baseline(k, sheet, back) === null && k.offsetHeight > pitch) { // a button may reach over the lines beside it
+      tall = Math.max(tall, k.offsetHeight); set(k, "marginTop", `${(pitch - k.offsetHeight) / 2}px`); set(k, "marginBottom", `${(pitch - k.offsetHeight) / 2}px`)
+    }
+    if (parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) <= 12) { set(el, "paddingTop", "0px"); set(el, "paddingBottom", "0px") }
+    const lines = Math.ceil(Math.max(el.offsetHeight, tall) / pitch - 0.02) * pitch, before = parseFloat(cs.paddingTop) // whole lines, so that a list keeps one rhythm
     place(el, true)
-    if (row) {
-      set(el, "minHeight", `${Math.ceil(el.offsetHeight / pitch - 0.02) * pitch}px`) // whole lines, so that a list keeps one rhythm
+    set(el, "minHeight", `${lines + parseFloat(getComputedStyle(el).paddingTop) - before}px`)
+    {
       kids.forEach((k) => { if (!k.matches(OWN_SURFACE)) place(k, false) })
       const b = baseline(el, sheet, back)
       if (b !== null) kids.forEach((k) => { if (k.getBoundingClientRect().height <= pitch + 8 && !k.textContent?.trim()) beside(k, b - 5.5) }) // a tick box or an icon goes with the first row of words
@@ -142,7 +153,7 @@ function layOnLines(root: HTMLElement): () => void {
     const cs = getComputedStyle(el), rows = Math.max(1, Math.ceil((parseFloat(cs.fontSize) * 0.9) / pitch))
     // large words that fit on one row stand on their line with the room above them, so the next words follow on the very next line
     if (rows > 1 && !title?.contains(el) && !/^inline/.test(cs.display) && el.offsetHeight < parseFloat(cs.fontSize) * 2 + parseFloat(cs.paddingTop)) {
-      const opens = !title && baseline(root, sheet, back) === baseline(el, sheet, back) && parseFloat(cs.fontSize) * 0.75 + 12 <= first // the first words of a sheet can stand on its first line
+      const opens = !title && baseline(root, sheet, back) === baseline(el, sheet, back) // nothing above them to keep clear of
       title = el; set(el, "paddingTop", opens ? "0px" : `${(rows - 1) * pitch}px`)
     }
     const lh = (title?.contains(el) ? 1 : rows) * pitch

@@ -10,7 +10,7 @@ Copy the whole [kit/](../kit) folder beside your page. It needs no build step an
 
 **What to read if you have no React:** AGENTS.md, [flourishes](flourishes.md), part 1 of [animation](animation.md), this page, then the page for your kind of thing ([websites](websites.md)), and [draw-icons](draw-icons.md) if you draw. Before the tools: `npm install` once in this repo. Skip components/QUICK.md and everything with props.
 
-**Start from the [street party](../demos/street-party/index.html)** ([css](../demos/street-party/party.css), [js](../demos/street-party/party.js)): a whole page with programme, list to tick and add to, prices, form with errors and confirmation, phone layout and its own drawings. [kit/demo.html](../kit/demo.html) shows every single class. Rule 2 of AGENTS.md ("use the real components") means this file and the drawings in the kit. All the other rules hold as they are: one desk, papers by meaning, one terracotta button, three functional flourishes, everything moves.
+**Take the class names from [kit/demo.html](../kit/demo.html), and the shape of a whole page from the [street party](../demos/street-party/index.html)** ([css](../demos/street-party/party.css), [js](../demos/street-party/party.js)): a whole page with programme, list to tick and add to, prices, form with errors and confirmation, phone layout and its own drawings. [kit/demo.html](../kit/demo.html) shows every single class. Rule 2 of AGENTS.md ("use the real components") means this file and the drawings in the kit. All the other rules hold as they are: one desk, papers by meaning, one terracotta button, three functional flourishes, everything moves.
 
 ![The street party, wide and on a phone](../screens/demos/street-party.jpg)
 
@@ -18,7 +18,7 @@ Copy the whole [kit/](../kit) folder beside your page. It needs no build step an
 |---|---|
 | The desk | `class="ll"` on `body` |
 | A sheet | `class="paper"`, plus one of `card`, `graph`, `ruled`, `index`, `pad`, `kraft`, `sticky`, `receipt`, `ticket`, `bar`. Its tilt is automatic; `level` keeps it straight (tables), `style="--tilt:.4deg"` sets it |
-| Words on printed lines | `class="paper ruled"` (`index`, `pad`) and looseleaf-lite.js: every `p`, heading, `li` and `.check` row sits on them by itself. `LL.lines()` for sheets you add later. `class="rows on-rules"` for one-line rows (hours, contents) |
+| Words on printed lines | `class="paper ruled"` (`index`, `pad`) and looseleaf-lite.js: every `p`, heading, `li` and `.check` row sits on them by itself. `LL.lines()` for sheets you add later. `margin` beside `ruled` adds the red line on the left. `class="rows on-rules"` for one-line rows (hours, contents) |
 | Tape, pin | `<img class="tape" src="kit/frames/tape-masking.svg" alt="">`, `class="tape right"`, `<img class="pin" src="kit/frames/pin.svg" alt="">` |
 | A category flag | `<span class="flag" style="--flag:var(--ll-sky)"></span>` |
 | Buttons | `btn`, and `main` (the one terracotta), `second`, `danger`. Works on links too |

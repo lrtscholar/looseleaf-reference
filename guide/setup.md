@@ -4,6 +4,8 @@ Needs React 19, Tailwind CSS v4 and the `@/*` import alias. A browser from the l
 
 ## A. Copy from a clone (works offline and with a private repo)
 
+No app yet? `npm create vite@latest my-app -- --template react-ts` first, then put `plugins: [react(), tailwindcss()]` and the alias in `vite.config.ts`.
+
 ```bash
 git clone --depth 1 https://github.com/lrtscholar/looseleaf-reference
 node looseleaf-reference/tools/add-to-app.mjs ./my-app            # all components, engine, styles, extras
@@ -92,7 +94,7 @@ node <this repo>/tools/shot.mjs 390x844 today.jpg http://localhost:5173 --before
 node <this repo>/tools/film.mjs http://localhost:5173 tick.jpg --size 390x844 --click "[role=checkbox]" --clip main --at 0,150,300,500
 ```
 
-Steps: `click:`, `fill:#name=Ada`, `key:Escape`, `hover:`, `scroll:`, `wait:`. In your own Playwright scripts, wait 2 seconds before a picture.
+Steps: `click:`, `fill:#name=Ada`, `key:Escape`, `hover:`, `scroll:#prices` or `scroll:600`, `wait:500`. In your own Playwright scripts, wait 2 seconds before a picture.
 
 ## Run this repo
 

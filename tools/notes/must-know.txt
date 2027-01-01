@@ -20,7 +20,7 @@ calendar | `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }
 callout | `direction="up-left"` (where the arrow points), `tone` | Not `from`
 card | `stock`, `tape`, `fastener`, `tilt={false}` for tables | Title is a div. `stock="graph"` prints no grid until you add `rules="graph"`. It is a flex column: wrap inline marks in a `<p>`
 carousel | `opts`, `orientation` | Arrows jump about 17 px when pressed (bug in the original). Slides are counted in tallies
-chart | `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart | The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button. A note can be moved with `dx`, `dy` (px, right and down) when it covers an axis. `showValues` prints figures on bars: only with up to five on a phone
+chart | `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart | The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button. A note can be moved with `dx`, `dy` (px, right and down) when it covers an axis. `showValues` prints figures on bars: only with up to five on a phone. **Fifteen more types (before and after, surveys, timelines, forecasts, flows, charts people draw or drag), and which to pick: [guide/charts.md](../guide/charts.md)**
 checkbox | `checked`, `onCheckedChange` | 16 px: `className="size-5"` on phones, no `size` prop. Let the label be the 44 px target, or use `CheckRow` from extras
 circled | `tone`, `shape`, `animate` | Bleeds 8 px: add `ms-3 me-3`. Stretches as a direct child of a flex or grid box: wrap in a `<p>`
 clipboard | `tone`; `stock`, `rules` on `ClipboardPaper` | At most 28rem wide. `ClipboardPaper` has lines: content in `OnLines`
@@ -48,7 +48,7 @@ form | React Hook Form's `control`, `name`, `render` | Add `noValidate`
 handwritten | `as`, `strength` | A few words only
 highlight | `tone` (yellow, pink, green, blue...), `cover`, `animate` | Uses its own tone names, not the pen names. Nothing draws itself without `animate`
 hover-card | `HoverCardTrigger asChild` | Never the only way to reach something: touch has no hover
-icon | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color, if the icon has an accent (house, utensils and some others have none) | 160 names and 21 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class
+icon | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color, if the icon has an accent (house, utensils and some others have none) | 160 names and 21 in extras (those are not in the type `IconName`: type your own lists as `string`): [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class
 index-card | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a div. Tall like a real card, so for rows in a list use `<Card stock="index-card">`. Content and footer go in `OnLines`, so that words stand on the lines. A flag needs 16 px of room beside it
 input-group | `align="inline-start"` on the addon | Button sizes start at `xs`
 input-otp | `maxLength={6}`; `index` on slots | -

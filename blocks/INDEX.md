@@ -1,6 +1,6 @@
 # Whole screens: start from the nearest one
 
-12 demos and 60 finished screens. Copy the nearest, then change the words and data.
+19 demos and 60 finished screens. Copy the nearest, then change the words and data.
 
 **Look at the demos first.** They were built from this guide, are complete, move, and can be copied as they are. Pick the nearest one, read its code, then use the screens further down for single parts.
 
@@ -10,6 +10,12 @@
 | [plants](../demos/plants/app.tsx) | A phone app with a **detail page and history**, an add form, its own icons, a drawing that grows with each job done | [see](../screens/demos/plants.jpg) |
 | [training](../demos/training/index.tsx) | A phone app for a **session with a timer**: one pinned current step, an invented control to drag and load, a receipt at the end, records, a chart page | [see](../screens/demos/training.jpg) |
 | [workout](../demos/workout/index.tsx) | A phone app in the **optional colored-pencil pictures**: navigation, link cards, exercises that move, a switch back to felt tip ([guide](../pencil/GUIDE.md)) | [see](../screens/pencil/workout.jpg) |
+| [trip](../demos/trip/index.tsx) | A phone app that shows two sides when wide: **dividers for days, a drawn map under a pull-up sheet**, stacked details, tickets | [see](../screens/demos/trip.jpg) |
+| [listen](../demos/listen/index.tsx) | A **player that opens from a bar**, a shelf, stacked sheets, swipes, search, a queue to reorder | [see](../screens/demos/listen.jpg) |
+| [fieldwork](../demos/fieldwork/index.tsx) | A **desktop tool with many things open**: tree, tabs, back and forward, Ctrl K, keys, two sheets side by side, marking text | [see](../screens/demos/fieldwork.jpg) |
+| [house](../demos/house/index.tsx) | Colored pencil: **a drawing that is the menu**, walking in and out, switches and sliders, the whole house set at once | [see](../screens/demos/house.jpg) |
+| [norsk](../demos/norsk/index.tsx) | Colored pencil: **a course as a trail**, full-screen lessons with three kinds of question, words collected | [see](../screens/demos/norsk.jpg) |
+| [checkin](../demos/checkin/index.tsx) | Colored pencil, tablet: **one question per screen**, branching, answers to go back to, signature, clears itself | [see](../screens/demos/checkin.jpg) |
 | [writing](../demos/writing/index.tsx) | Desktop and phone: **long reading, margin comments that are answered and resolved, suggested changes accepted or refused**, a list with search and tags | [see](../screens/demos/writing.jpg) |
 | [bakery](../demos/bakery/App.tsx) | A desktop back office: overview, **table with filter, sort, selection**, a status that changes, low stock, and **every loading, empty, error, saving and failed state** | [see](../screens/demos/bakery.jpg) |
 | [flashcards](../demos/flashcards/App.tsx) | Games and lessons: **a movement for every action**, quiz, score, streak | [see](../screens/demos/flashcards.jpg) |
@@ -17,6 +23,7 @@
 | [street party](../demos/street-party/index.html) | **A whole page without React**: programme with now and over, a list to tick and add to, prices, form with errors and confirmation, its own drawings | [see](../screens/demos/street-party.jpg) |
 | [website](../demos/website/index.tsx) | A short landing page | [see](../screens/demos/website.jpg) |
 | [dashboard](../demos/dashboard/index.tsx) | One page of figures: chart, receipt, table | [see](../screens/demos/dashboard.jpg) |
+| [charts](../demos/charts/index.tsx) | A survey app for phone and desktop, **made of charts**: a filter that redraws them, tapes and notes to drag, a guess to draw ([guide](../guide/charts.md)) | [see](../screens/demos/charts.jpg) |
 | [slides](../demos/slides/index.tsx), [email](../demos/email.html), [every plain class](../kit/demo.html) | A deck; an order email; the plain HTML parts | [slides](../screens/demos/slides.jpg), [email](../screens/demos/email.jpg), [plain](../screens/kit/demo.jpg) |
 
 ## 60 screens from the original

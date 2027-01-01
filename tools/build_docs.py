@@ -82,7 +82,7 @@ def uses(slug):
     for f in t:
         for g in ([f] if f.is_file() else f.rglob('*.tsx')): src += g.read_text()
     return sorted({m for m in re.findall(r'@/components/ui/([a-z0-9-]+)"', src)} & byslug)
-o = ['# Whole screens: start from the nearest one\n', '18 demos and 60 finished screens. Copy the nearest, then change the words and data.\n',
+o = ['# Whole screens: start from the nearest one\n', '19 demos and 60 finished screens. Copy the nearest, then change the words and data.\n',
      '**Look at the demos first.** They were built from this guide, are complete, move, and can be copied as they are. Pick the nearest one, read its code, then use the screens further down for single parts.\n',
      '| Demo | Start from it for | Picture |', '|---|---|---|',
      '| [phone](../demos/phone/index.tsx) | A phone app that becomes a sidebar app from `md` up: week strip, flagged cards, drawer form, tab bar. One file | [phone](../screens/demos/phone.jpg), [desktop](../screens/demos/phone-desktop.jpg) |',
@@ -102,6 +102,7 @@ o = ['# Whole screens: start from the nearest one\n', '18 demos and 60 finished 
      '| [street party](../demos/street-party/index.html) | **A whole page without React**: programme with now and over, a list to tick and add to, prices, form with errors and confirmation, its own drawings | [see](../screens/demos/street-party.jpg) |',
      '| [website](../demos/website/index.tsx) | A short landing page | [see](../screens/demos/website.jpg) |',
      '| [dashboard](../demos/dashboard/index.tsx) | One page of figures: chart, receipt, table | [see](../screens/demos/dashboard.jpg) |',
+     '| [charts](../demos/charts/index.tsx) | A survey app for phone and desktop, **made of charts**: a filter that redraws them, tapes and notes to drag, a guess to draw ([guide](../guide/charts.md)) | [see](../screens/demos/charts.jpg) |',
      '| [slides](../demos/slides/index.tsx), [email](../demos/email.html), [every plain class](../kit/demo.html) | A deck; an order email; the plain HTML parts | [slides](../screens/demos/slides.jpg), [email](../screens/demos/email.jpg), [plain](../screens/kit/demo.jpg) |\n',
      '## 60 screens from the original\n',
      '| Screen | Use it for | Flourish to keep |', '|---|---|---|']
