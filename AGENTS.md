@@ -113,7 +113,7 @@ In your summary, name the components used, the three or more flourishes, the mot
 | Installing in a project | [guide/setup.md](guide/setup.md) |
 | **A new icon, doodle, sticker or idea in the same hand** | [guide/draw-icons.md](guide/draw-icons.md) |
 | **Icons and pictures for navigation, link cards, food, things**: 1,277 in Blend, Felt and Pencil, findable by purpose, and the switch | [pencil/GUIDE.md](pencil/GUIDE.md) |
-| **Exercises**: 139 drawn, 107 with steps, by movement, equipment and muscle. Right about the movement, **not an example of the style** | [pencil/EXERCISES.md](pencil/EXERCISES.md) |
+| **Exercises**: 139 drawn, 107 with steps, by movement, equipment and muscle. Each in felt marker and in pen and colored pencil | [pencil/EXERCISES.md](pencil/EXERCISES.md) |
 | A new component with drawn states, something to drag, parts that come and go | [guide/draw-your-own.md](guide/draw-your-own.md) |
 | Density, accessibility, right-to-left | [guide/access-and-density.md](guide/access-and-density.md) |
 | Something looks wrong | [guide/mistakes.md](guide/mistakes.md) |

@@ -21,7 +21,7 @@
 | **Exercises and sports**: squat, plank, tennis, yoga-tree ... lifts with every kind of equipment ... 129 of them move | 139 | [board](../screens/pencil/exercises.jpg), **[how to do each](EXERCISES.md)** | 60 px |
 | **The 1,000** single pictures | 1,000 | [animals](../screens/pencil/pictures-animals.jpg), [food and kitchen](../screens/pencil/pictures-food.jpg), [nature](../screens/pencil/pictures-nature.jpg), [home, clothes, play](../screens/pencil/pictures-life.jpg), [work, school, tools](../screens/pencil/pictures-work.jpg), [places and stories](../screens/pencil/pictures-places-stories.jpg) | 44 px, up to 110 (215 for the 40 large ones) |
 
-> **These people are not an example of the style.** They show the movement correctly, but their hand is too smooth: an even thin line, real body proportions, exact machines, clean fills. Use them when an app needs the exercise shown. Never copy their look, never show them to an image model as the model, and judge no other drawing by them. The style is in [style-felt.jpg](../screens/pencil/style-felt.jpg) and [style-pen.jpg](../screens/pencil/style-pen.jpg).
+> **Every exercise is drawn twice**, once in felt marker (Blend and Felt) and once in pen and colored pencil (Pencil), so the switch changes the people along with everything else. Both are examples of the style: toy build with a large head, few parts, a fat uneven line. Look at them before you draw or order new people.
 
 **Find one by what it is for**, not only by what it is:
 
@@ -193,21 +193,34 @@ python3 <this repo>/pencil/tools/from_image.py things.png --names rake,oil-can,c
 python3 <this repo>/pencil/tools/from_image.py plot.png --scene plot.json --out public/pencil/drawn --list src/art/plot.ts --size 1600
 ```
 
-**People and movements.** The set's exercises were made this way, and [sources/people](sources/people) holds the sheets: good for the poses, **not for the style**. Show the model a style board instead ([felt](../screens/pencil/style-felt.jpg), [pen](../screens/pencil/style-pen.jpg)) and say "this hand, this line, this color".
+**People and movements.** The set's exercises were made this way: 23 sheets in each style, in [sources/people](sources/people). To add people that fit in, attach pictures instead of describing the style in words:
 
-- Ask for both poses of an exercise in one picture, start on the left and end on the right. Standing people: 2 rows of 4 figures. Lying people and machines: 3 rows of 2. Pure white, wide empty space between them, nothing touching or cut off. What to watch with machines, cables and bands: [EXERCISES.md](EXERCISES.md#add-one).
+1. **The style**: one of our sheets ([felt-01](sources/people/felt-01.webp) or [pencil-01](sources/people/pencil-01.webp)), or for anything other than people a board ([felt](../screens/pencil/style-felt.jpg), [pen](../screens/pencil/style-pen.jpg)).
+2. **The poses**: 12 figures on a wide sheet, 4 columns and 3 rows, so two exercises in a row, each start left and end right. A rough drawing or an older picture is enough; the model keeps the movement and changes only the hand.
+3. **A short prompt.** Long ones with many rules fail or are half followed:
+
+   > Redraw the second picture in exactly the style of the first: bold dark navy outline, slightly wobbly, flat felt-tip colors. Keep all drawings in the same places, same size, same poses, same people, same clothes, same objects. Pure white background, 16:9.
+
+   For pencil say "coarse diagonal colored pencil strokes with white paper shining through on everything, muted colors". Send the next sheets in the same chat ("in the style of the sheet you just made"). Ask for 2K.
+4. **Felt first, then pencil from the felt sheet.** That way both styles show the same poses. If a skin or shirt color keeps coming out wrong, color it right in the pose sheet; words do not help.
+5. Heads too small, bodies too slim: that is the look to avoid. Enlarge the heads in the pose sheet and have it redrawn.
+
+What to ask for, and to check:
+
+- Wide empty space between the figures, nothing touching or cut off. What to watch with machines, cables and bands: [EXERCISES.md](EXERCISES.md#add-one).
 - Say what stays: "Within a pair the same size, same place, same supporting hand and foot, same bench drawn complete and identical."
 - Describe each pose by its joints: "hips low just above the floor, knees bent, feet flat", "one level line from shoulders to knees, shins upright". The name of the exercise alone gives a wrong pose.
-- The cast, so that new people fit in: a young man (skin #e8b48c, short brown hair, tomato red T-shirt, navy trousers, butter yellow shoes), a young woman (skin #7a4a30, dark brown hair in a high bun, teal T-shirt, purple leggings, orange shoes), a woman of about fifty (skin #a8693f, short curly dark hair, butter yellow T-shirt, blue jogging trousers, tomato red shoes). Give the skin as a hex color, or it turns orange.
+- The cast, so that new people fit in: a man with a brown beard and quiff, red T-shirt, blue trousers; a woman with brown skin and a dark bun, in felt a green T-shirt and in pencil a teal one, purple leggings; a woman with short curls and a mustard T-shirt, blue trousers (in felt brown skin and dark hair, in pencil light skin and grey hair). In felt grey shoes, in pencil brown shoes and striped socks. Weights, frames and stacks slate grey in pencil and blue and yellow in felt, pads and bands red.
 - **Check every pose before you cut**: could someone copy it safely? Count arms, hands and feet. What came out wrong here: a head lying on the bench in a hip thrust, two poses that were the same, a stair missing in one of them. Ask for those again.
 
 `--pairs` then lays the two poses on each other and writes the second one too, so `play` works:
 
 ```sh
-python3 <this repo>/pencil/tools/from_image.py people.png --pairs squat,pull-up:top,leg-raise:left,running:air:first --out public/pencil/drawn --list src/art/people.ts
+python3 <this repo>/pencil/tools/from_image.py felt.png --pairs squat,pull-up:top,leg-raise:left,running:air:first,lunge,plank:left --grid 4x3 --only felt --out public/pencil/drawn --list src/art/people.ts
+python3 <this repo>/pencil/tools/from_image.py pencil.png --pairs ... --grid 4x3 --only pencil --out public/pencil/drawn
 ```
 
-After the name comes what lies still: the feet (when you say nothing), `top` (a bar), `left` or `right` (a head, a machine), `air` (nothing). `first` shows the left pose when the picture stands still, and `-` skips a pair. View both poses on a colored ground: white that should be see-through shows there, and `--keep x,y,radius` holds on to a white ball, `--open x,y,radius` opens a small gap, such as the loop of a band.
+Without `--only` one sheet gives all three styles, and the crayon is laid over it by the script; that is fine for objects, less good for people. After the name comes what lies still: the feet (when you say nothing), `top` (a bar), `left` or `right` (a head, a machine), `air` (nothing). `first` shows the left pose when the picture stands still, and `-` skips a pair. View both poses on a colored ground: white that should be see-through shows there, and `--keep x,y,radius` holds on to a white ball, `--open x,y,radius` opens a small gap, such as the loop of a band.
 
 `plot.json` names the places and runs roughly round each ([example](../demos/garden/art/source/plot.json)); the top of the script explains it. Use `addDrawings` as above, and check the line version of every place on the colored ground.
 

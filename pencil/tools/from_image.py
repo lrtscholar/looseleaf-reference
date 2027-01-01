@@ -1,6 +1,7 @@
 """Turn a generated picture (Nano Banana, GPT Image) into the three files a Picture needs: color, .felt and .line.
    python3 from_image.py sheet.png --names gate,rake,can  --out drawn --list names.ts [--size 560]      separate objects on white, named row by row
    python3 from_image.py people.png --pairs squat,lunge:left,running:air:first --out drawn --list names.ts                 two poses side by side in each row (start left, end right): also .move and .felt-move, lined up
+   python3 from_image.py people.png --pairs ... --grid 4x3 --only felt     the same from an even grid of 12 figures, drawn in one style already: only the files of that style (felt or pencil)
    python3 from_image.py scene.png --scene scene.json     --out drawn --list names.ts [--size 1400]     one drawing with places in it
 scene.json: { "name": "plot", "frame": [x, y, side], "ground": [r, g, b], "sky": 470, "places": { "peas": { "outline": [[x, y], ...], "front": "leeks", "top": 965, "foot": [[x, y], [x, y]], "board": [r, g, b] } } }
   outline  roughly round the place, through its ink line. Ground that runs in from outside stays see-through
@@ -44,8 +45,22 @@ def save(out, name, rgb, a, ink, size, rim=None, move=False, bold=0):
     flat = PAPER * (1 - ink[..., None]) + INK * ink[..., None]
     if rim is not None: flat = flat * rim[..., None] + rgb * (1 - rim[..., None])  # where a place meets the ground, the line picture keeps the true edge
     ink = thin
-    for kind, c in ((".move", crayon(rgb, ink)), (".felt-move", rgb)) if move else (("", crayon(rgb, ink)), (".felt", rgb), (".line", flat)):
+    if ONLY == "pencil": kinds = ((".move" if move else "", rgb),)
+    elif ONLY == "felt": kinds = ((".felt-move", rgb),) if move else ((".felt", rgb), (".line", flat))
+    else: kinds = ((".move", crayon(rgb, ink)), (".felt-move", rgb)) if move else (("", crayon(rgb, ink)), (".felt", rgb), (".line", flat))
+    for kind, c in kinds:
         im = Image.fromarray(np.dstack([c, a * 255]).clip(0, 255).astype(np.uint8)); im.resize((size, size), Image.LANCZOS).save(f"{out}/{name}{kind}.webp", quality=82, alpha_quality=80, method=6)
+
+def brush(rgb, across=4, add=1.2, wob=1.2, seed=3):
+    """The ink line of a colored pencil sheet as from a brush pen: `add` pixels fatter, uneven, and wobbly by `wob`. The unevenness repeats from drawing to drawing (`across` of them in a row), so that what lies still in a pair stays still."""
+    r = np.random.default_rng(seed); k = 2; h, w = rgb.shape[:2]; im = np.asarray(Image.fromarray(rgb.astype(np.uint8)).resize((w * k, h * k), 3)).astype(float); H, W = h * k, w * k; c = W // across
+    def noise(s): n = nd.gaussian_filter(r.standard_normal((H, c)), s, mode=("nearest", "wrap")); n /= n.std(); return np.tile(n, (1, across + 1))[:, :W]
+    y, x = np.mgrid[:H, :W]; y, x = y + noise(14 * k) * wob * k, x + noise(14 * k) * wob * k; im = np.stack([nd.map_coordinates(im[..., i], [y, x], order=1, mode="nearest") for i in range(3)], -1)
+    line = nd.binary_opening((im @ [0.3, 0.59, 0.11] < 62) & (np.ptp(im, -1) < 60)); l, _ = nd.label(line); line = (np.bincount(l.ravel())[l] > 900) & (l > 0)  # not the eyes
+    a = np.clip((add + noise(9 * k) * add * 0.28) * k - nd.distance_transform_edt(~line) + 0.5, 0, 1) * ~line; white = (im.min(-1) > 240) & (a == 0); im = im * (1 - a[..., None]) + INK * a[..., None]; im[white] = 255
+    return np.asarray(Image.fromarray(im.clip(0, 255).astype(np.uint8)).resize((w, h), 1)).astype(float)
+
+ONLY = None
 
 def square(a, x0, y0, x1, y1, pad=0.03):
     s = int(max(x1 - x0, y1 - y0) * (1 + 2 * pad)); x, y = (x0 + x1 - s) // 2, (y0 + y1 - s) // 2
@@ -53,7 +68,14 @@ def square(a, x0, y0, x1, y1, pad=0.03):
 
 def objects(rgb, names, o, thin=0):
     """The separate things on a sheet, row by row: (name, slice, label), with the picture, what is solid, and the ink."""
-    rgb, a = cut(rgb, 150 if thin else 700, thin=thin, keep=[[float(v) for v in c.split(',')] for c in (o.keep or '').split(';') if c], open=[[float(v) for v in c.split(',')] for c in (o.open or '').split(';') if c]); ink = ink_of(rgb * a[..., None] + 255 * (1 - a[..., None]))
+    rgb, a = cut(rgb, (40 if o.grid else 150) if thin else 700, thin=thin, keep=[[float(v) for v in c.split(',')] for c in (o.keep or '').split(';') if c], open=[[float(v) for v in c.split(',')] for c in (o.open or '').split(';') if c]); ink = ink_of(rgb * a[..., None] + 255 * (1 - a[..., None]))
+    if o.grid:  # drawings on an even grid: every piece belongs to the cell its middle lies in
+        C, R = map(int, o.grid.split("x")); q, n = nd.label(nd.binary_dilation(a > 0.3, iterations=3)); q *= a > 0.3; size = np.bincount(q.ravel(), minlength=n + 1); to = np.zeros(n + 1, int)
+        solid = a > 0.3; H, W = a.shape; free = lambda v, n: [0] + [min(range(int(i * len(v) / n) - len(v) // 14, int(i * len(v) / n) + len(v) // 14), key=lambda p: (v[max(p - 4, 0):p + 5].sum(), abs(p - i * len(v) / n))) for i in range(1, n)]  # the emptiest line near each edge of the grid
+        ys, xs = free(solid.sum(1), R), free(solid.sum(0), C)
+        for k, (y, x) in enumerate(nd.center_of_mass(q > 0, q, range(1, n + 1)), 1):
+            if size[k] > 90: to[k] = (np.searchsorted(ys, y) - 1) * C + np.searchsorted(xs, x)
+        l = to[q]; cells = nd.find_objects(l); return [(name, cells[i], i + 1) for i, name in enumerate(names)], rgb, a, ink, l
     l, n = nd.label(nd.binary_dilation(a > 0.3, iterations=24)); l *= a > 0.3
     bits = [(s, k + 1) for k, s in enumerate(nd.find_objects(l)) if (l[s] == k + 1).sum() > 1500]
     assert len(bits) == len(names), f"{len(bits)} objects found, {len(names)} names given"
@@ -72,29 +94,30 @@ def sheet(rgb, names, o):
 
 STILL = {"feet": (0, .8, 1, 1), "top": (0, 0, 1, .065), "left": (0, .3, .5, 1), "right": (.6, .3, 1, 1), "air": (0, 0, 1, 1)}  # air: nothing lies still, so the height on the sheet counts (a jump, a stride)
 
-def fit(A, L, x, y, rx, ry):
+def fit(A, L, x, y, rx, ry, hold=0):
     """Where in L the piece A lies best, near x, y: first roughly, then to the pixel."""
+    X, Y = x, y
     for f, rx, ry in ((4, rx, ry), (1, 5, min(ry, 5))):
         a, l = A[::f, ::f], L[::f, ::f]; h, w = a.shape; best = None
         for j in range((y - ry) // f, (y + ry) // f + 1):
             for i in range((x - rx) // f, (x + rx) // f + 1):
                 if i < 0 or j < 0 or i + w > l.shape[1] or j + h > l.shape[0]: continue
-                c = np.minimum(abs(a - l[j:j + h, i:i + w]), 60).mean()
+                c = np.minimum(abs(a - l[j:j + h, i:i + w]), 60).mean() + hold * (abs(j * f - Y) + abs(i * f - X) / 8)
                 if best is None or c < best[0]: best = (c, i * f, j * f)
         x, y = best[1:]
     return best
 
 def pairs(rgb, names, o):
     """Both poses in one frame, laid on each other where the drawing lies still, so that only what moves moves. `name:top` says where that is (STILL); `name:air:first` lets a still show the first pose. `-` leaves a pair out."""
-    names = [(n.split(":") + ["", ""])[:3] for n in names]; found, rgb, a, ink, l = objects(rgb, [(n, s or "feet", f) for n, s, f in names for _ in "12"], o, thin=4); P = 400; pad = lambda v, c=0: np.pad(v, ((P, P), (P, P)) + ((0, 0),) * (v.ndim - 2), constant_values=c)
+    names = [(n.split(":") + ["", ""])[:3] for n in names]; found, rgb, a, ink, l = objects(rgb, [(n, s or "feet", f) for n, s, f in names for _ in "12"], o, thin=2.5 if o.grid else 4); P = 400; pad = lambda v, c=0: np.pad(v, ((P, P), (P, P)) + ((0, 0),) * (v.ndim - 2), constant_values=c)
     L = np.where(a > 0.5, rgb @ [0.3, 0.59, 0.11], 255); rgb, a, ink, l = pad(rgb, 255), pad(a), pad(ink), pad(l); L = pad(L, 255)
     for ((name, still, first), s, k), (_, s2, k2) in zip(found[::2], found[1::2]):
         if name == "-": continue  # a pair we do not use
         b, b2 = ([t[1].start + P, t[0].start + P, t[1].stop + P, t[0].stop + P] for t in (s, s2)); w, h = b[2] - b[0], b[3] - b[1]; u = STILL[still]
         x0, y0, x1, y1 = b[0] + int(u[0] * w), b[1] + int(u[1] * h), b[0] + int(u[2] * w), b[1] + int(u[3] * h)
         if still == "feet": y0 = b[3] - 75  # the shoes, whatever the height of the drawing
-        one, two = (np.where(l == q, L, 255) for q in (k, k2)); off = {"top": b2[1] - b[1], "air": 0}.get(still, b2[3] - b[3])
-        _, x, y = fit(one[y0:y1, x0:x1], two, x0 + (b2[0] + b2[2] - b[0] - b[2]) // 2, y0 + off, 300, {"top": 120, "air": 0}.get(still, 60)); dx, dy = x - x0, y - y0
+        one, two = (np.where(l == q, L, 255) for q in (k, k2)); off = {"top": 0 if o.grid else b2[1] - b[1], "air": 0}.get(still, b2[3] - b[3])
+        _, x, y = fit(one[y0:y1, x0:x1], two, x0 + (b2[0] + b2[2] - b[0] - b[2]) // 2 if not o.grid else x0 + (L.shape[1] - 2 * P) // int(o.grid.split("x")[0]), y0 + off, 70 if o.grid else 300, {"top": 120, "air": 0}.get(still, 14), (.7 if ONLY == "pencil" else .25) if o.grid else 0); dx, dy = x - x0, y - y0
         box = (min(b[0], b2[0] - dx), min(b[1], b2[1] - dy), max(b[2], b2[2] - dx), max(b[3], b2[3] - dy))
         for key, ox, oy, move in ((k, 0, 0, not first), (k2, dx, dy, bool(first))):  # a still shows the end of the movement, or the start where the name says so
             mine = a * nd.binary_dilation(l == key, iterations=3); save(o.out, name, *(square(v, box[0] + ox, box[1] + oy, box[2] + ox, box[3] + oy)[0] for v in (rgb, mine, ink)), o.size, move=move, bold=o.bold)
@@ -137,8 +160,8 @@ def scene(rgb, sc, o):
         print(json.dumps({"name": name, "box": pc(box[0] - X, box[1] - Y, box[2] - box[0], box[3] - box[1]), "picture": pc(x - X, y - Y, s)}))
 
 if __name__ == "__main__":
-    q = argparse.ArgumentParser(); q.add_argument("image"); q.add_argument("--names"); q.add_argument("--pairs"); q.add_argument("--scene"); q.add_argument("--out", required=True); q.add_argument("--keep"); q.add_argument("--open"); q.add_argument("--bold", type=int, default=0); q.add_argument("--list"); q.add_argument("--size", type=int, default=560); o = q.parse_args()
-    os.makedirs(o.out, exist_ok=True); rgb = np.asarray(Image.open(o.image).convert("RGB")).astype(float)
+    q = argparse.ArgumentParser(); q.add_argument("image"); q.add_argument("--names"); q.add_argument("--pairs"); q.add_argument("--scene"); q.add_argument("--out", required=True); q.add_argument("--keep"); q.add_argument("--grid", help="4x3: columns and rows, when the drawings stand on an even grid (two pairs in a row)"); q.add_argument("--open"); q.add_argument("--only", choices=["felt", "pencil"], help="the sheet is drawn in this style already: write its files only"); q.add_argument("--bold", type=int, default=0); q.add_argument("--list"); q.add_argument("--size", type=int, default=560); o = q.parse_args(); ONLY = o.only
+    os.makedirs(o.out, exist_ok=True); rgb = np.asarray(Image.open(o.image).convert("RGB")).astype(float); rgb = brush(rgb, int(o.grid.split("x")[0]) if o.grid else 1) if ONLY == "pencil" else rgb
     if o.scene: sc = json.load(open(o.scene)); scene(rgb, sc, o); names = [sc["name"], *sc["places"]]
     elif o.pairs: names = o.pairs.split(","); pairs(rgb, names, o); names = [n.split(":")[0] for n in names]
     else: names = o.names.split(","); sheet(rgb, names, o)

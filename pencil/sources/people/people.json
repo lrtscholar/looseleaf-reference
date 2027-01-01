@@ -1,194 +1,281 @@
 {
  "sheets": [
   {
-   "file": "strength.webp",
-   "pairs": "squat,deadlift:feet:first,shoulder-press,bicep-curl"
+   "file": "felt-01.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "squat,deadlift:feet:first,lunge,push-up,mountain-climber:right,sit-up:right"
   },
   {
-   "file": "free-weights.webp",
-   "pairs": "lunge,kettlebell-swing,lateral-raise,-"
+   "file": "felt-02.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "glute-bridge:left,pull-up:top,bench-press,shoulder-press,bicep-curl,dumbbell-row"
   },
   {
-   "file": "bar-and-rope.webp",
-   "pairs": "pull-up:top,dip:right,jumping-jack:air,jump-rope:air:first"
+   "file": "felt-03.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "kettlebell-swing,running:air:first,walking:air:first,cycling,jump-rope:air:first,jumping-jack:air"
   },
   {
-   "file": "cardio.webp",
-   "pairs": "running:air:first,walking:air:first,boxing,stair-climb"
+   "file": "felt-04.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "boxing,step-up,bird-dog:left,side-plank:left,high-knees:feet:first,box-jump:right"
   },
   {
-   "file": "sports.webp",
-   "pairs": "tennis,football,basketball:air,climbing",
-   "keep": "2018,794,46;2979,715,46"
+   "file": "felt-05.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "dip:right,lateral-raise,hip-thrust:left,russian-twist:right,leg-raise:left,superman:right"
   },
   {
-   "file": "outdoors.webp",
-   "pairs": "hiking:air:first,-,box-jump:right,triangle-pose"
+   "file": "felt-06.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "cobra:left,triangle-pose,rowing-machine,treadmill:right:first,stair-climb,tennis"
   },
   {
-   "file": "floor-hands.webp",
-   "pairs": "push-up,mountain-climber:right,-"
+   "file": "felt-07.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "football,basketball:air,climbing,hiking:air:first,heel-slide:left,straight-leg-raise:left"
   },
   {
-   "file": "floor-back.webp",
-   "pairs": "sit-up:right,glute-bridge:left,leg-raise:left"
+   "file": "felt-08.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "knee-straighten:left,dumbbell-pullover,incline-push-up,cable-chest-press:left,inverted-row,single-leg-deadlift"
   },
   {
-   "file": "floor-belly.webp",
-   "pairs": "superman:right,cobra:left,bird-dog:left"
+   "file": "felt-09.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "barbell-lunge,band-deadlift::first,machine-row,band-pulldown:left,band-split-squat,back-extension"
   },
   {
-   "file": "bench.webp",
-   "pairs": "bench-press,-,dumbbell-row"
+   "file": "felt-10.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "pike-push-up,leg-press::first,goblet-squat,machine-shoulder-press,machine-chest-press,front-squat"
   },
   {
-   "file": "machines.webp",
-   "pairs": "cycling,rowing-machine,russian-twist:right"
+   "file": "felt-11.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "cable-squat:left,band-chest-press:left,lat-pulldown,assisted-pull-up,dumbbell-romanian-deadlift,band-row:left"
   },
   {
-   "file": "hips.webp",
-   "pairs": "hip-thrust:left,side-plank:left"
+   "file": "felt-12.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "band-squat,hack-squat,bodyweight-lunge,cable-reverse-lunge:left,cable-row,barbell-row"
   },
   {
-   "file": "step-and-run.webp",
-   "pairs": "step-up,treadmill:right:first"
+   "file": "felt-13.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "romanian-deadlift,cable-shoulder-press:left,cable-pull-through:left:first,bulgarian-split-squat,bodyweight-squat,dumbbell-bench-press"
   },
   {
-   "file": "still-standing.webp",
-   "names": "yoga-tree,meditate,wall-sit,warrior"
+   "file": "felt-14.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "leg-extension,leg-curl,band-shoulder-press,dumbbell-shoulder-press,calf-raise,shrug"
   },
   {
-   "file": "still-floor.webp",
-   "names": "plank,swimming,downward-dog,forward-fold,childs-pose,pigeon-pose"
+   "file": "felt-15.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "smith-lunge,straight-arm-pulldown:left,face-pull:left,cable-kickback:left,hip-abduction,band-lateral-walk"
   },
   {
-   "file": "high-knees.webp",
-   "pairs": "high-knees:feet:first"
+   "file": "felt-16.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "seated-calf-raise,dead-bug,chin-up,ab-wheel,hanging-leg-raise:left,nordic-curl:left"
   },
   {
-   "file": "knee.webp",
-   "pairs": "heel-slide:left,straight-leg-raise:left,knee-straighten:left"
+   "file": "felt-17.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "cable-crunch,reverse-fly,chest-fly,cable-crossover,hammer-curl,band-curl"
   },
   {
-   "file": "squats.webp",
-   "pairs": "bodyweight-squat,front-squat,goblet-squat,band-squat"
+   "file": "felt-18.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "overhead-triceps-extension,barbell-curl,side-bend,preacher-curl,band-lateral-raise,upright-row"
   },
   {
-   "file": "presses.webp",
-   "pairs": "dumbbell-bench-press,incline-push-up,pike-push-up"
+   "file": "felt-19.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "incline-curl:right,front-raise,pec-deck,band-pushdown:left,bicycle-crunch:air,farmers-carry:air"
   },
   {
-   "file": "pulldowns.webp",
-   "pairs": "cable-row,lat-pulldown,assisted-pull-up"
+   "file": "felt-20.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "cable-curl:left,triceps-pushdown:left,triceps-kickback:right,diamond-push-up,skull-crusher,wrist-curl:left"
   },
   {
-   "file": "back-machines.webp",
-   "pairs": "machine-shoulder-press,machine-row,back-extension"
+   "file": "felt-21.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "cable-lateral-raise:left,rear-delt-machine,incline-dumbbell-press,incline-bench-press,pallof-press:left,band-glute-bridge"
   },
   {
-   "file": "lunges.webp",
-   "pairs": "bodyweight-lunge,barbell-lunge,bulgarian-split-squat,band-split-squat"
+   "file": "felt-22.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "pairs": "band-pull-apart,concentration-curl,bench-dip:left"
   },
   {
-   "file": "rows.webp",
-   "pairs": "romanian-deadlift,barbell-row,inverted-row"
+   "file": "felt-23.webp",
+   "only": "felt",
+   "grid": "4x3",
+   "names": "plank,swimming,yoga-tree,downward-dog,forward-fold,meditate,wall-sit,warrior,childs-pose,pigeon-pose"
   },
   {
-   "file": "hinges.webp",
-   "pairs": "-,single-leg-deadlift,dumbbell-romanian-deadlift,band-deadlift::first"
+   "file": "pencil-01.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "squat,deadlift:feet:first,lunge,push-up,mountain-climber:right,sit-up:right"
   },
   {
-   "file": "leg-machines.webp",
-   "pairs": "leg-press::first,hack-squat,machine-chest-press"
+   "file": "pencil-02.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "glute-bridge:left,pull-up:top,bench-press,shoulder-press,bicep-curl,dumbbell-row"
   },
   {
-   "file": "door-bands.webp",
-   "pairs": "band-chest-press:left,band-row:left,band-pulldown:left"
+   "file": "pencil-03.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "kettlebell-swing,running:air:first,walking:air:first,cycling,jump-rope:air:first,jumping-jack:air"
   },
   {
-   "file": "cable-legs.webp",
-   "pairs": "cable-squat:left,cable-pull-through:left:first,cable-reverse-lunge:left"
+   "file": "pencil-04.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "boxing,step-up,bird-dog:left,side-plank:left,high-knees:feet:first,box-jump:right"
   },
   {
-   "file": "cable-press.webp",
-   "pairs": "cable-chest-press:left,cable-shoulder-press:left,dumbbell-pullover"
+   "file": "pencil-05.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "dip:right,lateral-raise,hip-thrust:left,russian-twist:right,leg-raise:left,superman:right"
   },
   {
-   "file": "leg-curls.webp",
-   "pairs": "leg-extension,leg-curl,-"
+   "file": "pencil-06.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "cobra:left,triangle-pose,rowing-machine,treadmill:right:first,stair-climb,tennis"
   },
   {
-   "file": "front-view.webp",
-   "pairs": "dumbbell-shoulder-press,band-shoulder-press,shrug,calf-raise"
+   "file": "pencil-07.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "football,basketball:air,climbing,hiking:air:first,heel-slide:left,straight-leg-raise:left"
   },
   {
-   "file": "cable-back.webp",
-   "pairs": "cable-kickback:left,face-pull:left,straight-arm-pulldown:left"
+   "file": "pencil-08.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "knee-straighten:left,dumbbell-pullover,incline-push-up,cable-chest-press:left,inverted-row,single-leg-deadlift"
   },
   {
-   "file": "calves-and-hips.webp",
-   "pairs": "seated-calf-raise,hip-abduction,band-lateral-walk"
+   "file": "pencil-09.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "barbell-lunge,band-deadlift::first,machine-row,band-pulldown:left,band-split-squat,back-extension"
   },
   {
-   "file": "smith.webp",
-   "pairs": "chin-up,smith-lunge,-"
+   "file": "pencil-10.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "pike-push-up,leg-press::first,goblet-squat,machine-shoulder-press,machine-chest-press,front-squat"
   },
   {
-   "file": "core.webp",
-   "pairs": "cable-crunch,ab-wheel,dead-bug"
+   "file": "pencil-11.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "cable-squat:left,band-chest-press:left,lat-pulldown,assisted-pull-up,dumbbell-romanian-deadlift,band-row:left"
   },
   {
-   "file": "bar-and-knees.webp",
-   "pairs": "-,hanging-leg-raise:left,nordic-curl:left"
+   "file": "pencil-12.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "band-squat,hack-squat,bodyweight-lunge,cable-reverse-lunge:left,cable-row,barbell-row"
   },
   {
-   "file": "flies.webp",
-   "pairs": "cable-crossover,chest-fly,reverse-fly"
+   "file": "pencil-13.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "romanian-deadlift,cable-shoulder-press:left,cable-pull-through:left:first,bulgarian-split-squat,bodyweight-squat,dumbbell-bench-press"
   },
   {
-   "file": "curls.webp",
-   "pairs": "barbell-curl,hammer-curl,band-curl,overhead-triceps-extension"
+   "file": "pencil-14.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "leg-extension,leg-curl,band-shoulder-press,dumbbell-shoulder-press,calf-raise,shrug"
   },
   {
-   "file": "raises.webp",
-   "pairs": "band-lateral-raise,front-raise,upright-row,side-bend"
+   "file": "pencil-15.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "smith-lunge,straight-arm-pulldown:left,face-pull:left,cable-kickback:left,hip-abduction,band-lateral-walk"
   },
   {
-   "file": "pec-deck.webp",
-   "pairs": "pec-deck,-,-"
+   "file": "pencil-16.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "seated-calf-raise,dead-bug,chin-up,ab-wheel,hanging-leg-raise:left,nordic-curl:left"
   },
   {
-   "file": "bench-curls.webp",
-   "pairs": "preacher-curl,incline-curl:right,-"
+   "file": "pencil-17.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "cable-crunch,reverse-fly,chest-fly,cable-crossover,hammer-curl,band-curl"
   },
   {
-   "file": "arm-cables.webp",
-   "pairs": "triceps-pushdown:left,cable-curl:left,band-pushdown:left"
+   "file": "pencil-18.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "overhead-triceps-extension,barbell-curl,side-bend,preacher-curl,band-lateral-raise,upright-row"
   },
   {
-   "file": "carry-and-crunch.webp",
-   "pairs": "farmers-carry:air,bicycle-crunch:air,-"
+   "file": "pencil-19.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "incline-curl:right,front-raise,pec-deck,band-pushdown:left,bicycle-crunch:air,farmers-carry:air"
   },
   {
-   "file": "triceps.webp",
-   "pairs": "skull-crusher,diamond-push-up,triceps-kickback:right"
+   "file": "pencil-20.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "cable-curl:left,triceps-pushdown:left,triceps-kickback:right,diamond-push-up,skull-crusher,wrist-curl:left"
   },
   {
-   "file": "shoulder-and-wrist.webp",
-   "pairs": "cable-lateral-raise:left,rear-delt-machine,wrist-curl:left"
+   "file": "pencil-21.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "cable-lateral-raise:left,rear-delt-machine,incline-dumbbell-press,incline-bench-press,pallof-press:left,band-glute-bridge"
   },
   {
-   "file": "inclines.webp",
-   "pairs": "incline-bench-press,incline-dumbbell-press,-"
+   "file": "pencil-22.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "pairs": "band-pull-apart,concentration-curl,bench-dip:left"
   },
   {
-   "file": "pallof-and-bridge.webp",
-   "pairs": "pallof-press:left,-,band-glute-bridge"
-  },
-  {
-   "file": "dip-and-pull-apart.webp",
-   "pairs": "concentration-curl,bench-dip:left,band-pull-apart",
-   "open": "1057,1436,70;1262,1436,70;1828,1420,70;2286,1420,70;1918,1353,70;2198,1353,70"
+   "file": "pencil-23.webp",
+   "only": "pencil",
+   "grid": "4x3",
+   "names": "plank,swimming,yoga-tree,downward-dog,forward-fold,meditate,wall-sit,warrior,childs-pose,pigeon-pose",
+   "open": "1312,306,16;722,688,10;836,688,10"
   }
  ],
  "words": {
