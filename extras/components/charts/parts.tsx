@@ -89,7 +89,7 @@ export function FlowRibbons({ data, tones = {}, height = 280, format = say, ...r
   const names = [...new Set(data.flatMap((d) => [d.from, d.to]))], depth = new Map(names.map((n) => [n, 0]))
   for (let k = 0; k < names.length; k++) for (const d of data) if (depth.get(d.to)! <= depth.get(d.from)! && k < names.length - 1) depth.set(d.to, depth.get(d.from)! + 1)
   const last = Math.max(0, ...depth.values()), sum = (n: string, k: "from" | "to") => data.reduce((a, d) => a + (d[k] === n ? d.value : 0), 0), size = (n: string) => Math.max(sum(n, "from"), sum(n, "to"))
-  const tone = new Map<string, Tone>(names.map((n, i) => [n, tones[n] ?? (sum(n, "from") ? toneAt(i) : "pencil")])) // places where things only end are graphite
+  const starts = names.filter((n) => sum(n, "from")), tone = new Map<string, Tone>(names.map((n) => [n, tones[n] ?? (sum(n, "from") ? toneAt(starts.indexOf(n)) : "pencil")])) // places where things only end are graphite
   const scene = (w: number, m: Measure): Scene => {
     const cols = Array.from({ length: last + 1 }, (_, c) => names.filter((n) => depth.get(n) === c)), gap = 26, top = 20, px = Math.min(...cols.map((c) => (height - top - 4 - gap * (c.length - 1)) / c.reduce((a, n) => a + size(n), 0))), nw = 11
     const x = linear(0, Math.max(1, last), 1, w - nw - 1), pos = new Map<string, { x: number; y: number; h: number; out: number; in: number }>()

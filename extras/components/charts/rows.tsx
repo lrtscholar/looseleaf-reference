@@ -62,7 +62,7 @@ export function DotRows({ data: given, tone = "ink-you", ends, note, sort, zero,
     })
     return { h: f.bottom + 24, marks, words, hits }
   }
-  return <Plot kind={two ? "before and after chart" : "dot chart"} scene={scene} empty={!given.length} onSelect={onSelect && ((i) => onSelect(order[i].i))}
+  return <Plot kind={two ? "before and after chart" : "dot chart"} scene={scene} empty={!given.length} tooltip={two} onSelect={onSelect && ((i) => onSelect(order[i].i))}
     table={{ head: two ? ["Name", ends?.[0] ?? "From", ends?.[1] ?? "To"] : ["Name", "Value"], rows: order.map((d) => (two ? [d.name, d.from === undefined ? "" : format(d.from), format(d.value)] : [d.name, format(d.value)])) }} {...rest} />
 }
 
@@ -112,15 +112,15 @@ export function PictoChart({ data, per, unit = "", size = 28, format = say, anim
 
 /* ------------------------------------------------------------ WaterfallChart */
 
-export interface WaterfallStep { name: string; value: number; /** A sum so far. Leave `value` out of your head: it is worked out. */ total?: boolean }
+export interface WaterfallStep { name: string; /** What is added, or taken away when below zero. Leave it out on a total. */ value?: number; /** A sum so far. It is worked out. */ total?: boolean }
 export interface WaterfallChartProps extends ChartProps {
-  /** In order. Plus and minus amounts, and `{ name: "Left over", total: true, value: 0 }` where a sum belongs. */
+  /** In order. Plus and minus amounts, and `{ name: "Left over", total: true }` where a sum belongs. */
   data: readonly WaterfallStep[]
 }
 /** How a start becomes an end: a receipt with a drawing beside each line. Green adds, hatched red takes away, graphite is the sum. */
 export function WaterfallChart({ data, format = say, ...rest }: WaterfallChartProps) {
   let run = 0
-  const steps = data.map((d) => { const from = d.total ? 0 : run; if (!d.total) run += d.value; return { ...d, from, to: run } })
+  const steps = data.map(({ value = 0, ...d }) => { const from = d.total ? 0 : run; if (!d.total) run += value; return { ...d, value, from, to: run } })
   const signed = (d: (typeof steps)[number]) => (d.total ? format(d.to) : `${d.value > 0 ? "+" : d.value < 0 ? "−" : ""}${format(Math.abs(d.value))}`)
   const scene = (w: number, m: (t: string, s?: number, b?: boolean) => number): Scene => {
     const f = rowFrame(w, steps.map((d) => d.name), m, { end: Math.max(...steps.map((d) => m(signed(d), 15, true))) + 16 })
@@ -171,7 +171,7 @@ export function RulerChart({ data, tone = "tangerine", unit = "", goalIs = "reac
       words.push(f.name(i), { text, x: clash ? g + 8 : b + 7, y: y - SIT, bold: true, halo: true })
       if (g !== undefined) marks.push({ t: "rule", x1: g, y1: y + 2, x2: g, y2: y - h - 11, pen: "redfelt", a: 1, w: 0.9, z: 3 }, { t: "area", pts: [[g, y - h - 11], [g + 10, y - h - 7.5], [g, y - h - 4]], tone: "red", a: 0.95, z: 3 })
       if (ok) marks.push({ t: "tick", x: (clash ? g + 8 : b + 7) + m(text, 15, true) + 5, y: y - 17, s: 15, part: "note", z: 3 })
-      return { ...f.row(i), cx: b, cy: y - h, title: d.name, rows: [{ value: `${text} ${unit}`.trim() }, ...(d.goal === undefined ? [] : [{ name: goalIs === "reach" ? "Goal" : "Limit", value: format(d.goal) }, { name: ok ? (goalIs === "reach" ? "Reached" : "Within") : goalIs === "reach" ? "Still to go" : "Over by", value: ok ? "yes" : format(Math.abs(d.goal - d.value)) }])], over: [{ t: "rule", x1: b, y1: y, x2: b, y2: ry + 11, dash: true, pen: "blue", a: 1, w: 1 }], behind: [{ t: "swipe", x: 0, y: y - h + 1, w, h: h - 2 }] }
+      return { ...f.row(i), cx: b, cy: y - h, title: d.name, rows: [{ value: `${text} ${unit}`.trim() }, ...(d.goal === undefined ? [] : [{ name: goalIs === "reach" ? "Goal" : "Limit", value: format(d.goal) }, ...(ok ? [] : [{ name: goalIs === "reach" ? "To go" : "Over by", value: format(Math.abs(d.goal - d.value)) }])])], over: [{ t: "rule", x1: b, y1: y, x2: b, y2: ry + 11, dash: true, pen: "blue", a: 1, w: 1 }], behind: [{ t: "swipe", x: 0, y: y - h + 1, w, h: h - 2 }] }
     })
     if (unit) words.push({ text: unit, x: f.stacked ? w : f.x0 - 12, y: f.stacked ? ry + rh + 16 : ry + 20, anchor: "end", size: 13, tone: "muted" })
     return { h: ry + rh + (unit && f.stacked ? 20 : 4), marks, words, hits }
@@ -194,6 +194,9 @@ export function OpinionChart({ data, levels, tones = ["tangerine", "ink-you"], f
   const n = levels.length, mid = n % 2 ? (n - 1) / 2 : -1, half = Math.floor(n / 2)
   const look = (k: number) => (k === mid ? { tone: "slip" as Tone, a: 1 } : { tone: tones[k < n / 2 ? 0 : 1], a: [0.92, 0.5, 0.25][k < half ? k : n - 1 - k] ?? 0.25 })
   const rows = data.map((d) => { const pct = shares(d.counts).map(parseFloat); return { ...d, pct, left: pct.slice(0, half).reduce((a, b) => a + b, 0), right: pct.slice(n - half).reduce((a, b) => a + b, 0) } })
+  // all figures in three short rows, mild before strong, since a taller slip would hide the next question
+  const sides = (pct: number[]) => [{ name: "For", value: pct.slice(n - half).map(format).join(" + ") }, ...(mid < 0 ? [] : [{ name: levels[mid], value: format(pct[mid]) }]), { name: "Against", value: pct.slice(0, half).reverse().map(format).join(" + ") }]
+  const side = (c: readonly number[], from: number, to: number) => format(Math.round((c.slice(from, to).reduce((a, b) => a + b, 0) / (c.reduce((a, b) => a + b, 0) || 1)) * 100)) // from the counts: a sum of rounded parts can be one off
   const scene = (w: number, m: (t: string, s?: number, b?: boolean) => number): Scene => {
     const k = key(levels.map((name, i) => ({ name, ...look(i) })), w, m), marks: Mark[] = [...k.marks], words: Word[] = [...k.words]
     const reachL = Math.max(1, ...rows.map((r) => r.left + (mid < 0 ? 0 : r.pct[mid] / 2))), reachR = Math.max(1, ...rows.map((r) => r.right + (mid < 0 ? 0 : r.pct[mid] / 2)))
@@ -213,12 +216,12 @@ export function OpinionChart({ data, levels, tones = ["tangerine", "ink-you"], f
         if (bw > m(format(p), 13) + 10) words.push({ text: format(p), x: x + bw / 2, y: by + 16, anchor: "middle", size: 13, tone: l.a > 0.9 && l.tone === "ink-you" ? "paper" : "ink", halo: i === mid })
         x += bw
       })
-      words.push({ text: format(Math.round(r.left)), x: x0 - 7, y: by + 16, anchor: "end", bold: true, size: 14 }, { text: format(Math.round(r.right)), x: x + 7, y: by + 16, bold: true, size: 14 })
+      words.push({ text: side(r.counts, 0, half), x: x0 - 7, y: by + 16, anchor: "end", bold: true, size: 14 }, { text: side(r.counts, n - half, n), x: x + 7, y: by + 16, bold: true, size: 14 })
       const cut = mid >= 0 && r.pct[mid] > 0 // the middle line stops at a neutral part, so that it does not cross its figure
       marks.push({ t: "rule", x1: cx, y1: by - 6, x2: cx, y2: cut ? by : by + h + 6, pen: "ink.fine", a: 1, w: 1, z: 2 })
       if (cut) marks.push({ t: "rule", x1: cx, y1: by + h, x2: cx, y2: by + h + 6, pen: "ink.fine", a: 1, w: 1, z: 2 })
       y = by + h + 10
-      return { x: 0, y: top, w, h: y - top, cx, cy: by, title: r.question, rows: levels.map((name, i) => ({ name, value: format(r.pct[i]) })).reverse(), over: [{ t: "brace", x: 2, y: by, h, pen: "blue" }] }
+      return { x: 0, y: top, w, h: y - top, cx, cy: by, title: r.question, rows: sides(r.pct), over: [{ t: "brace", x: 2, y: by, h, pen: "blue" }] }
     })
     return { h: y, marks, words, hits }
   }

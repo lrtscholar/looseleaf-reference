@@ -168,16 +168,22 @@ export function GuessLine({ data, given, height = 260, max, onReveal, format = s
   const geo = React.useRef({ i: (_x: number): number => 0, v: (_y: number): number => 0 }), lastAt = React.useRef<number | null>(null)
   const open = data.length - given, drawn = mine.filter((v) => v !== null).length, s = span([...data.map((d) => d.value), max ?? 0]), top = max ?? s.max
   const scene = (w: number, m: Measure): Scene => {
-    const x0 = Math.max(...s.ticks.map((t) => m(format(t), 13))) + 14, bot = height - 28, y = linear(s.min, top, bot, 16), x = linear(0, data.length - 1, x0 + 12, w - 16), axis = sideAxis(s.ticks.filter((t) => t <= top), y, x0, w, format)
-    geo.current = { i: (px) => Math.max(given, Math.min(data.length - 1, Math.round(((px - x0 - 12) / (w - 28 - x0)) * (data.length - 1)))), v: (py) => Math.max(s.min, Math.min(top, s.min + ((bot - py) / (bot - 16)) * (top - s.min))) }
+    const x0 = Math.max(...s.ticks.map((t) => m(format(t), 13))) + 14, bot = height - 28, y = linear(s.min, top, bot, 16), x = linear(0, data.length - 1, x0 + 12, w - 54), axis = sideAxis(s.ticks.filter((t) => t <= top), y, x0, w, format)
+    geo.current = { i: (px) => Math.max(given, Math.min(data.length - 1, Math.round(((px - x0 - 12) / (w - 66 - x0)) * (data.length - 1)))), v: (py) => Math.max(s.min, Math.min(top, s.min + ((bot - py) / (bot - 16)) * (top - s.min))) }
     const marks: Mark[] = [...axis.marks], words: Word[] = [...axis.words], every = Math.ceil((Math.max(...data.map((d) => m(d.label, 13))) + 8) / (x(1) - x(0)))
     data.forEach((d, i) => { if (i % every === 0) words.push({ text: d.label, x: x(i), y: height - 8, anchor: "middle", size: 13, tone: "muted" }) })
     const truth = data.map((d, i) => [x(i), y(d.value)] as Pt), known = truth.slice(0, given), from = known[given - 1]
     marks.push({ t: "line", pts: known, tone: "ink", w: 1.9, z: 2, part: "still" }, { t: "dot", x: from[0], y: from[1], r: 4.5, tone: "ink", z: 3, part: "still" })
     const guess: Pt[] = [from, ...mine.flatMap((v, i) => (v === null ? [] : [[x(i), y(v)] as Pt]))]
     if (guess.length > 1) marks.push({ t: "line", pts: guess, tone: "ink-you", w: 2.2, z: 2, part: "still" })
-    if (!shown && drawn < open) marks.push({ t: "dashbox", x: from[0] + 8, y: 12, w: w - from[0] - 10, h: bot - 14, pen: "blue.fine", part: "still" })
-    if (!shown && !drawn) words.push({ text: "draw the rest here", x: (from[0] + w) / 2 + 4, y: height / 2 - 6, anchor: "middle", tone: "blue", halo: true })
+    if (!shown && drawn < open) marks.push({ t: "dashbox", x: from[0] + 8, y: 12, w: w - from[0] - 50, h: bot - 14, pen: "blue.fine", part: "still" })
+    if (!shown && !drawn) words.push({ text: "draw the rest here", x: (from[0] + w) / 2 - 16, y: height / 2 - 6, anchor: "middle", tone: "blue", halo: true })
+    const end = mine[data.length - 1]
+    if (end !== null && end !== undefined) { // the names stand at the ends of the lines, and step aside for each other
+      const t = truth[data.length - 1][1], u = y(end), gap = shown ? Math.max(0, 17 - Math.abs(t - u)) / 2 : 0, up = u <= t ? -1 : 1
+      words.push({ text: "you", x: x(data.length - 1) + 9, y: u + 5 + up * gap, size: 14, tone: "blue", bold: true })
+      if (shown) words.push({ text: "in fact", x: x(data.length - 1) + 9, y: t + 5 - up * gap, size: 14, bold: true })
+    }
     const hits: Hit[] = data.slice(given).map((d, k) => {
       const i = given + k, v = mine[i], gap = x(1) - x(0)
       return { x: x(i) - gap / 2, y: 0, w: gap, h: height, cx: x(i), cy: y(v ?? (top + s.min) / 2), title: d.label, rows: [{ name: "You", value: v === null ? "not drawn yet" : format(Math.round(v * 10) / 10) }, ...(shown ? [{ name: "In fact", value: format(d.value) }] : [])], over: [{ t: "loop", x: x(i), y: y(v ?? (top + s.min) / 2), rx: 8, ry: 8, pen: "blue" }] }
@@ -206,7 +212,7 @@ export function GuessLine({ data, given, height = 260, max, onReveal, format = s
 /** The true line, inked over the guess from left to right. */
 function Truth({ data, given, s, ticks, height, format }: { data: GuessLineProps["data"]; given: number; s: [number, number]; ticks: number[]; height: number; format: (v: number) => string }) {
   const scene = (w: number, m: Measure): Scene => {
-    const x0 = Math.max(...ticks.map((t) => m(format(t), 13))) + 14, y = linear(s[0], s[1], height - 28, 16), x = linear(0, data.length - 1, x0 + 12, w - 16), pts = data.slice(given - 1).map((d, i) => [x(given - 1 + i), y(d.value)] as Pt)
+    const x0 = Math.max(...ticks.map((t) => m(format(t), 13))) + 14, y = linear(s[0], s[1], height - 28, 16), x = linear(0, data.length - 1, x0 + 12, w - 54), pts = data.slice(given - 1).map((d, i) => [x(given - 1 + i), y(d.value)] as Pt)
     return { h: height, words: [], hits: [], marks: [{ t: "line", pts, tone: "ink", w: 1.9 }, ...pts.slice(1).map(([a, b]): Mark => ({ t: "dot", x: a, y: b, r: 3.4, tone: "ink", z: 2 }))] }
   }
   return <div aria-hidden="true" className="pointer-events-none absolute inset-0"><Plot kind="answer" label="" scene={scene} table={{ head: [], rows: [] }} /></div>
