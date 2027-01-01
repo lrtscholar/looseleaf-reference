@@ -59,7 +59,7 @@
   }
   // ---- words on printed lines; the same as extras/components/on-lines.tsx, which has the explanations ----
   const GAP = 2.5
-  const OWN_SURFACE = "button,input,textarea,select,svg,img,canvas,video,[data-off-lines],.btn,.stamp,.flag,.flagged,.sr,.paper"
+  const OWN_SURFACE = ".tool,input,textarea,select,svg,img,canvas,video,[data-off-lines],.btn,.stamp,.flag,.flagged,.sr,.paper"
   function linesOf(sheet) {
     const cs = getComputedStyle(sheet), pitch = parseFloat(cs.getPropertyValue("--pitch")), first = parseFloat(cs.getPropertyValue("--first"))
     return pitch ? { pitch, first: first - (sheet.matches(".index") ? pitch : 0) } : null
@@ -76,7 +76,7 @@
       const range = document.createRange()
       range.selectNodeContents(n)
       const r = [...range.getClientRects()].find((q) => q.width > 1)
-      if (!r || getComputedStyle(host).position === "absolute") continue
+      if (!r || host !== el && getComputedStyle(host).position === "absolute") continue
       const s = sheet.getBoundingClientRect(), cs = getComputedStyle(host)
       const middle = back.transformPoint(new DOMPoint(r.left + r.width / 2 - s.left - s.width / 2, r.top + r.height / 2 - s.top - s.height / 2)).y + sheet.offsetHeight / 2
       if (!pen) return null
@@ -143,7 +143,11 @@
       const stack = !words(el) && !row && !/table|inline/.test(cs.display) && kids.some((k) => !/^inline/.test(getComputedStyle(k).display))
       if (stack) return kids.forEach(visit)
       if (baseline(el, sheet, back) === null) return
-      if (!row) return place(el, true)
+      const margin = [...el.children].filter((k) => getComputedStyle(k).position === "absolute" && k.matches("span,time,b,small,p,i") && !k.matches(OWN_SURFACE))
+      if (!row) {
+        place(el, true)
+        return margin.forEach((k) => place(k, false))
+      }
       if (/normal|center|stretch/.test(cs.alignItems)) set(el, "alignItems", "baseline")
       let tall = 0
       for (const k of kids) if (baseline(k, sheet, back) === null && k.offsetHeight > pitch) {
@@ -158,6 +162,7 @@
       const lines2 = Math.ceil(Math.max(el.offsetHeight, tall) / pitch - 0.02) * pitch, before = parseFloat(cs.paddingTop)
       place(el, true)
       set(el, "minHeight", `${lines2 + parseFloat(getComputedStyle(el).paddingTop) - before}px`)
+      margin.forEach((k) => place(k, false))
       {
         kids.forEach((k) => {
           if (!k.matches(OWN_SURFACE)) place(k, false)

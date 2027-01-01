@@ -81,6 +81,7 @@ Letters stand 2.5 px above the line, whatever their size, and tails cross it. Th
 | `IndexCard` | keep `IndexCardHeader` (its title stands on the red line), then `OnLines` around the content **and** the footer. Or all of it in `OnLines`: the first heading takes the red line |
 | A filled height, a footer at the bottom | `<OnLines className="flex flex-1 flex-col">` |
 | Numbered steps | `<ol>` of `<li className="grid grid-cols-[2rem_1fr]"><b>1</b><p>…</p></li>`; the number stands on the first line of its step |
+| A time or number out in the margin | `<span className="absolute end-full me-4 text-sm">8:15</span>` inside a `relative` row; it follows the row's line |
 | A label with a field, a form | plain paper is better. One field at the end of a list: put the row in `data-off-lines` |
 | A heading that may wrap | up to `text-3xl`; larger ones take two lines each |
 | Buttons, pictures, charts, badges | nothing: they keep their size, and the words after them find the next line |

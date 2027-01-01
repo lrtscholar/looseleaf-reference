@@ -26,9 +26,9 @@ export function measureLines() {
     const rows = [], walk = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT)
     for (let n; (n = walk.nextNode()); ) {
       const el = n.parentElement
-      if (!n.data.trim() || el.closest(".ll-paper,.paper") !== sheet || el.closest("button,[data-slot=button],.btn,svg,style,input,select,textarea,.sr-only,.sr,[data-slot=badge],[data-slot=label-tag],[data-slot=stamp],[data-slot=tape],[data-slot=sticker],[data-off-lines],.stamp,.flag")) continue
+      if (!n.data.trim() || el.closest(".ll-paper,.paper") !== sheet || el.closest("button[data-slot],button[data-ink-host],.tool,.link,[data-slot=button],.btn,svg,style,input,select,textarea,.sr-only,.sr,[data-slot=badge],[data-slot=label-tag],[data-slot=stamp],[data-slot=tape],[data-slot=sticker],[data-off-lines],.stamp,.flag")) continue
       if (!el.checkVisibility()) continue
-      let loose = false; for (let p = el; p && p !== sheet; p = p.parentElement) if (getComputedStyle(p).position === "absolute") loose = true
+      let loose = false; for (let p = el; p && p !== sheet; p = p.parentElement) if (getComputedStyle(p).position === "absolute" && !(p.matches("span,time,b,small,p,i") && p.closest("[data-slot=on-lines] li"))) loose = true
       if (loose) continue // a flag, a stamp or a note laid on top
       const cs = getComputedStyle(el); ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
       const m = ctx.measureText("x"), range = document.createRange(); range.selectNodeContents(n)

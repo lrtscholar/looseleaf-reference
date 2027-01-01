@@ -28,7 +28,8 @@ const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : Rea
 interface Lines { pitch: number; first: number }
 
 const GAP = 2.5 // the pen rests this far above the line; letters with tails cross it
-const OWN_SURFACE = "button,input,textarea,select,svg,img,canvas,video,[data-off-lines],[data-slot=button],[data-slot=badge],[data-slot=stamp],[data-slot=label-tag],[data-slot=paper],.ll-paper,.ll-stamp"
+// a plain <button> that is a row of words is laid on the lines like any other row
+const OWN_SURFACE = "button[data-slot],button[data-ink-host],input,textarea,select,svg,img,canvas,video,[data-off-lines],[data-slot=button],[data-slot=badge],[data-slot=stamp],[data-slot=label-tag],[data-slot=paper],.ll-paper,.ll-stamp"
 
 /** Reads the lines from the sheet itself, so that every kind of ruled paper, calm or not, works the same. */
 function linesOf(sheet: HTMLElement): Lines | null {
@@ -62,7 +63,7 @@ function baseline(el: HTMLElement, sheet: HTMLElement, back: DOMMatrix): number 
     if (skip && el.contains(skip)) continue
     const range = document.createRange(); range.selectNodeContents(n)
     const r = [...range.getClientRects()].find((q) => q.width > 1)
-    if (!r || getComputedStyle(host).position === "absolute") continue
+    if (!r || (host !== el && getComputedStyle(host).position === "absolute")) continue
     const s = sheet.getBoundingClientRect(), cs = getComputedStyle(host)
     const middle = back.transformPoint(new DOMPoint(r.left + r.width / 2 - s.left - s.width / 2, r.top + r.height / 2 - s.top - s.height / 2)).y + sheet.offsetHeight / 2
     if (!pen) return null
@@ -131,7 +132,8 @@ function layOnLines(root: HTMLElement): () => void {
     const stack = !words(el) && !row && !/table|inline/.test(cs.display) && kids.some((k) => !/^inline/.test(getComputedStyle(k).display))
     if (stack) return kids.forEach(visit)
     if (baseline(el, sheet, back) === null) return // only a field, a button or a picture
-    if (!row) return place(el, true)
+    const margin = ([...el.children] as HTMLElement[]).filter((k) => getComputedStyle(k).position === "absolute" && k.matches("span,time,b,small,p,i") && !k.matches(OWN_SURFACE)) // a time or a number out in the margin
+    if (!row) { place(el, true); return margin.forEach((k) => place(k, false)) }
     if (/normal|center|stretch/.test(cs.alignItems)) set(el, "alignItems", "baseline") // everything in a row starts on its first line
     let tall = 0
     for (const k of kids) if (baseline(k, sheet, back) === null && k.offsetHeight > pitch) { // a button may reach over the lines beside it
@@ -141,6 +143,7 @@ function layOnLines(root: HTMLElement): () => void {
     const lines = Math.ceil(Math.max(el.offsetHeight, tall) / pitch - 0.02) * pitch, before = parseFloat(cs.paddingTop) // whole lines, so that a list keeps one rhythm
     place(el, true)
     set(el, "minHeight", `${lines + parseFloat(getComputedStyle(el).paddingTop) - before}px`)
+    margin.forEach((k) => place(k, false))
     {
       kids.forEach((k) => { if (!k.matches(OWN_SURFACE)) place(k, false) })
       const b = baseline(el, sheet, back)

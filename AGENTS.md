@@ -14,7 +14,7 @@ Read this file whole, then the pages in section 1, in that order. That reading d
 2. [guide/flourishes.md](guide/flourishes.md), the small details that make it Looseleaf and not a beige theme, and **part 1 of [guide/animation.md](guide/animation.md)**, the seven motions every app needs (and part 4 if things can be removed, filed or resolved). Skipping these two is the most common failure.
 3. One of: [apps](guide/apps.md) (phone, desktop, dashboard), [websites](guide/websites.md), [other formats](guide/other-formats.md) (slides, documents, print, email, native, Figma).
 4. [components/QUICK.md](components/QUICK.md): its first part, then only the groups you will use. What to set and what goes wrong, one line for each component.
-5. The nearest finished thing: **one demo** from the table at the top of [blocks/INDEX.md](blocks/INDEX.md) (phone app, detail page, workout with timer, back office with every state, reading and review, game, website with booking, plain HTML page, slides). Start from its code.
+5. The nearest finished thing: **one demo** from the table at the top of [blocks/INDEX.md](blocks/INDEX.md) (phone apps with each kind of navigation, detail page, workout with timer, back office with every state, reading and review, game, website with booking, plain HTML page, slides). Start from its code.
 6. For a component you have not used yet, the "Must know" part at the top of `components/<name>.md`: one picture, the code and the traps. The rest of that page is for looking things up. A real product touches 15 to 25 components; that is fine. Never guess a prop: names differ from what you expect ([common wrong guesses](guide/mistakes.md)).
 
 ## 2. The rules
@@ -50,6 +50,7 @@ Read this file whole, then the pages in section 1, in that order. That reading d
 |---|---|
 | The details that make it stand out | [guide/flourishes.md](guide/flourishes.md) |
 | A phone app, desktop app or dashboard | [guide/apps.md](guide/apps.md), [extras](extras/README.md) |
+| **How people move around an app**: stacked screens, dividers, a map with a pull-up sheet, swiping rows, a trail, a player bar, a drawing as the menu | [guide/navigation.md](guide/navigation.md) |
 | **Long reading, margin comments, suggested changes, an assistant that edits** | [guide/reading-and-review.md](guide/reading-and-review.md) |
 | A landing page, docs, blog, shop or event | [guide/websites.md](guide/websites.md) |
 | Slides, PDF, social image, print, email, iOS, Android, Figma | [guide/other-formats.md](guide/other-formats.md), [kit/](kit/) |
