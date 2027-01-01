@@ -1,9 +1,10 @@
 // A film strip of a movement, so you can look at an animation instead of guessing. Works on your own running app.
 //   node tools/film.mjs <url or #/lab-route> out.jpg [--before "click:text=Orders; wait:500"] [--clip "<selector>"]
-//        [--click|--hover|--press "<selector>"] [--at 0,60,120,200,300] [--size 900x700] [--pad 24] [--cols 6] [--scale 1.5] [--width 1600]
+//        [--click|--hover|--press "<selector>"] [--drag "<selector>" --by 140,0] [--at 0,60,120,200,300] [--size 900x700] [--pad 24] [--cols 6] [--scale 1.5] [--width 1600]
 // Time is slowed ten times and stopped for each picture. CSS, setTimeout, setInterval, requestAnimationFrame and the clock
 // all slow down together, so confetti and a "Saving" of 900 ms show at their true moment. --at is in milliseconds as a person sees them.
 // One film takes 10 to 40 seconds (time is slowed), so run several in the background or one at a time.
+// A drag takes 300 ms and is let go after that, so give a few times below 300 and a few above.
 // Without an action the film starts at page load. --before gets you to the screen first, at normal speed.
 import { act, launch } from "./browser.mjs"
 import { writeFileSync } from "node:fs"
@@ -36,7 +37,7 @@ await page.addInitScript(() => {
   window.__film = (r) => { v0 = now(); r0 = real(); rate = r }
 })
 const speed = async (r) => { await cdp.send("Animation.setPlaybackRate", { playbackRate: r }); await page.evaluate((r) => window.__film(r), r) }
-const action = o.click ?? o.hover ?? o.press
+const action = o.click ?? o.hover ?? o.press ?? o.drag
 const target = url.startsWith("#") || url.startsWith("?") ? (process.env.LAB ?? "http://localhost:5181/") + url : url
 if (!action) await cdp.send("Animation.setPlaybackRate", { playbackRate: RATE })
 await page.goto(target)
@@ -61,8 +62,11 @@ if (o.clip) {
   if (b && (b.y < 0 || b.y + b.height > height)) console.log(`NOTE ${o.clip} is ${Math.round(b.height)} px high and reaches outside the ${height} px window: only the visible part is filmed. Use --size ${width}x${Math.ceil(b.height + 2 * pad + 40)}, or clip a smaller part.`)
 }
 let shown = 0, left = 0, since = Date.now()
-const shots = []
+const shots = [], from = o.drag && await page.locator(o.drag).first().boundingBox(), by = (o.by ?? "0,0").split(",").map(Number)
+let held = !!o.drag
+const pull = async (part) => { for (let i = 1; i <= 4; i++) await page.mouse.move(from.x + from.width / 2 + by[0] * (part - (4 - i) * 0.02), from.y + from.height / 2 + by[1] * (part - (4 - i) * 0.02)) }
 for (const ms of at) {
+  if (held) { await pull(Math.min(1, ms / 300)); if (ms > 300) { await page.mouse.up(); held = false } }
   await page.waitForTimeout(Math.max(0, (ms - left) / RATE - (Date.now() - since)))
   await speed(0)
   shown = left + (Date.now() - since) * RATE

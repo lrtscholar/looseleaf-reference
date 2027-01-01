@@ -81,7 +81,7 @@ export default function House() {
           </main>
         ) : tab === "notes" ? (
           <main className="mx-auto max-w-xl px-4 pt-5"><Paper rules="ruled" className="ps-14 pe-4 pb-5"><OnLines><h2 className="font-script text-3xl font-bold">What happened</h2>
-            <ul>{notes.map((n, i) => <li key={notes.length - i}><a href="#room" onClick={(e) => { e.preventDefault(); go(n.room) }} className="flex gap-3 text-[17px] text-ink no-underline outline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-(--ll-ink-you)"><span className="w-12 shrink-0 text-ink-soft">{n.at}</span><span className="min-w-0 flex-1 truncate">{n.text}</span><span className="text-ink-you">{room(n.room).name}</span></a></li>)}</ul></OnLines></Paper></main>
+            <ul>{notes.map((n, i) => <li key={notes.length - i}><a href="#room" onClick={(e) => { e.preventDefault(); go(n.room) }} className="flex gap-3 text-[17px] text-ink no-underline outline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-(--ll-ink-you)"><span className="w-12 shrink-0 text-ink-soft">{n.at}</span><span className="min-w-0 flex-1">{n.text}</span><span className="text-ink-you max-sm:hidden">{room(n.room).name}</span></a></li>)}</ul></OnLines></Paper></main>
         ) : (
           <main className="mx-auto max-w-xl px-4 pt-5"><Card className="gap-3 p-5"><h2 className="font-script text-3xl font-bold">How the house is drawn</h2><p>Crayon, flat colour or plain felt. Change it back whenever you like.</p><PictureStyleSwitch /></Card></main>
         )}

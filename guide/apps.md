@@ -2,6 +2,8 @@
 
 A Looseleaf app is a desk with the current page on it. Navigation is a pad you keep to hand. Everything you make in the app is a piece of paper with a history: ticked, struck, stamped, filed.
 
+**How people get from one place to the next** is a page of its own, with six more apps built around it: [navigation](navigation.md).
+
 Working examples, all built from this guide. Start from the nearest one:
 
 | Demo | Has |
@@ -30,7 +32,7 @@ Working examples, all built from this guide. Start from the nearest one:
 </div>
 ```
 
-- `AppBar`, `TabBar`, `AddButton`, `DayStrip`, `CheckRow`, `HabitGrid`, `StatSlip`, `Timeline`, `EdgeFlag`, `SyncNote` are in [extras](../extras/README.md). The original has no phone navigation, so use these rather than inventing one.
+- `AppBar`, `TabBar`, `AddButton`, `DayStrip`, `CheckRow`, `HabitGrid`, `StatSlip`, `Timeline`, `EdgeFlag`, `SyncNote` are in [extras](../extras/README.md). The original has no phone navigation, so use these rather than inventing one. Sheets that stack, dividers, a sheet over a map, swipes, a trail: [navigation](navigation.md).
 - The round `AddButton` floats over the last 80 px of the list. If rows end in buttons of their own, give the list `pb-24`, or put the add button in the `AppBar` instead.
 - Desk shows as a 20 px gutter (`px-5`) and between cards. A reading or form screen may be one full sheet instead (see `login-05`).
 - Flags stick out 15 px. A 20 px gutter holds them; at 16 or less they are cut off.

@@ -19,6 +19,8 @@ export function SwipeRow({ start, end, children, className, stock = "index-card"
   const box = React.useRef<HTMLDivElement>(null)
   const grab = React.useRef<{ x: number; y: number; from: number; on: boolean } | null>(null)
   const swiped = React.useRef(false)
+  const way = React.useRef(0) // only the notes on the side it was pulled to are there, also while it slides back
+  if (x) way.current = Math.sign(x)
   const side = (end?.length ?? 0) * 76
   const wide = () => box.current?.offsetWidth ?? 300
   const act = (a?: SwipeAction) => { setX(0); a?.onAct() }
@@ -31,10 +33,10 @@ export function SwipeRow({ start, end, children, className, stock = "index-card"
   )
   return (
     <div ref={box} data-slot="swipe-row" data-open={x ? true : undefined} className="relative isolate overflow-clip" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setX(0) }} onKeyDown={(e) => { if (e.key === "Escape" && x) { e.preventDefault(); setX(0) } }}>
-      {start ? <div aria-hidden={x <= 0} className="absolute inset-y-0.5 start-0 flex" style={{ width: Math.max(76, x) }}>{note(start, x > wide() / 2)}</div> : null}
-      {end?.length ? <div aria-hidden={x >= 0} className="absolute inset-y-0.5 end-0 flex" style={{ width: Math.max(side, -x) }}>{end.map((a, i) => note(a, !i && -x > wide() / 2))}</div> : null}
+      {start && way.current > 0 ? <div aria-hidden={x <= 0} className="absolute inset-y-0.5 start-0 flex" style={{ width: Math.max(76, x) }}>{note(start, x > wide() / 2)}</div> : null}
+      {end?.length && way.current < 0 ? <div aria-hidden={x >= 0} className="absolute inset-y-0.5 end-0 flex" style={{ width: Math.max(side, -x) }}>{end.map((a, i) => note(a, !i && -x > wide() / 2))}</div> : null}
       <Paper
-        stock={stock} rules="none" tilt={false} shadow="slip" className={cn("relative touch-pan-y", className)} {...props}
+        stock={stock} rules="none" tilt={false} shadow="slip" className={cn("relative touch-pan-y select-none", className)} {...props}
         style={{ transform: `translateX(${x}px) rotate(${held ? x / 260 : 0}deg)`, transition: held ? "none" : "transform var(--ll-dur-sheet) var(--ll-ease-settle)", ...props.style }}
         onPointerDown={(e) => { grab.current = { x: e.clientX, y: e.clientY, from: x, on: false }; swiped.current = false }}
         onPointerMove={(e) => {

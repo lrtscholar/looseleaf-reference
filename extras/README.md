@@ -1,6 +1,6 @@
 # Extras: pieces the original does not have
 
-Sixteen additions in the same hand, mostly for phone apps. They use the original's pens, tokens and state rules. Copy the whole [components](components) folder (the installer puts it at `components/extras`), since they share [ink.ts](components/ink.ts).
+Twenty-four additions in the same hand, mostly for phone apps. They use the original's pens, tokens and state rules. Copy the whole [components](components) folder (the installer puts it at `components/extras`), since they share [ink.ts](components/ink.ts).
 
 ![All extras](../screens/extras/all.jpg)
 
@@ -22,6 +22,18 @@ Sixteen additions in the same hand, mostly for phone apps. They use the original
 | [ProgressLoop](components/progress-loop.tsx) | A goal as a circle gone round with a marker. The pen carries on when the value changes, and it turns green when closed | Daily goals, budgets, course progress | `value` (0 to 1), `label`, `size`, `tone` |
 | [TallyUp](components/tally-up.tsx) | A tally that grows: only the new stroke is drawn | Streaks, right answers, sets done | as `Tally` |
 | [FreshNumber](components/fresh-number.tsx) | A figure that soaks in again when it changes | Counts, totals, scores | `value`, `live` |
+| [ScreenStack, useScreens](components/screen-stack.tsx) | Screens as a pile of sheets; drag from the left edge, Escape or Back takes one off | Opening a thing, and something inside it | `useScreens(first, { history })` gives `push`, `swap`, `back`, `home`; children `(screen, nav)` |
+| [DividerTabs](components/divider-tabs.tsx) | Colored dividers at the edge of a page; the leaf turns | Days, chapters, parts of one thing | `items` (`value`, `label`, `tone`), `value`, `onValueChange`, `side`; children `(value)` |
+| [PullSheet](components/pull-sheet.tsx) | A torn sheet over a map, at three heights | A list about a picture that stays usable | `height` (`peek`, `half`, `full`), `onHeightChange`, `peek`, `header` |
+| [Hotspot](components/hotspot.tsx) | A place in a drawing: yellow when pointed at, ringed when chosen | Maps, floor plans, diagrams | `at` in percent, `label`, `chosen`, `shape` |
+| [SwipeRow](components/swipe-row.tsx) | A row that slides off colored notes | Shortcuts in a list; repeat them behind "..." | `start`, `end`: `label`, `icon`, `tone`, `onAct` |
+| [FanButton](components/fan-button.tsx) | `AddButton` that tosses up two to four sticky notes | More than one thing to add | `label`, `choices` |
+| [Trail](components/trail.tsx) | A way with stops; the pen walks on when one is done | Courses, programmes | `stops`, `done`, `open`, `onOpen(stop, state, el)` |
+| [StepStrip](components/step-strip.tsx) | Boxes gone over in yellow, the current one underlined | One question per screen | `count`, `at`, `label` |
+
+![Eight ways to move around an app](../screens/extras/navigation.jpg)
+
+The last eight are for moving around an app: when to use which, and frame by frame, in [guide/navigation.md](../guide/navigation.md).
 
 ![WriteOn, a ticked row, marks, a signature and ProgressLoop, frame by frame](../screens/motion/pen.jpg)
 
@@ -31,8 +43,8 @@ Sixteen additions in the same hand, mostly for phone apps. They use the original
 
 **A repaired hook:** [use-mark-ink.tsx](hooks/use-mark-ink.tsx) stands in for the original. Without it, marks inside a sheet that is still dropping land up to 60 px beside their words. The installer and the registry already use it; if you copy `hooks/` by hand, take this one.
 
-**New drawings** are in [components/art](components/art): 21 icons (five of them exercises), 3 doodles, 2 stickers. `import "@/components/extras/art/register"` once and use them by name with `Icon`, `Doodle` and `Sticker`. How to draw more: [guide/draw-icons.md](../guide/draw-icons.md).
+**New drawings** are in [components/art](components/art): 26 icons (five of them exercises), 3 doodles, 2 stickers. `import "@/components/extras/art/register"` once and use them by name with `Icon`, `Doodle` and `Sticker`. How to draw more: [guide/draw-icons.md](../guide/draw-icons.md).
 
 ![New icons](../screens/extras/icons.jpg)
 
-Code for all of them on one page: [examples/all.tsx](examples/all.tsx).
+Code for all of them on one page: [examples/all.tsx](examples/all.tsx), and for moving around [examples/navigation.tsx](examples/navigation.tsx).
