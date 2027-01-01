@@ -68,7 +68,7 @@ Read this file whole, then the pages in section 1, in that order: about 15 minut
 | Which things go together | [guide/combining.md](guide/combining.md) |
 | Installing in a project | [guide/setup.md](guide/setup.md) |
 | **A new icon, doodle, sticker or idea in the same hand** | [guide/draw-icons.md](guide/draw-icons.md) |
-| **Pictures for navigation, link cards, exercises, food, things**: 1,182 in a second hand, colored pencil, findable by purpose, with a switch back | [pencil/GUIDE.md](pencil/GUIDE.md) |
+| **Pictures for navigation, link cards, exercises, food, things**: 1,184 in a second hand, colored pencil, findable by purpose, with a switch back | [pencil/GUIDE.md](pencil/GUIDE.md) |
 | A new component with drawn states, something to drag, parts that come and go | [guide/draw-your-own.md](guide/draw-your-own.md) |
 | Density, accessibility, right-to-left | [guide/access-and-density.md](guide/access-and-density.md) |
 | Something looks wrong | [guide/mistakes.md](guide/mistakes.md) |

@@ -4,6 +4,7 @@ import * as React from "react"
 import { Icon } from "@/components/ui/icon"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { icons, resolveIconName } from "@/lib/ink/art/icons"
+import "@/components/extras/art/register"
 import { cn } from "@/lib/utils"
 import { drawn } from "./drawn"
 
@@ -15,7 +16,7 @@ const drawings: Record<string, { m?: 1; t?: string }> = { ...drawn }
 /** Other names for the same drawing, so lucide names keep working. */
 const SAME: Record<string, string> = { house: "home", "message-circle": "message", "message-square": "message", "book-open": "book", "chart-column": "chart", "circle-help": "help", "circle-question-mark": "help", gear: "settings", edit: "pencil", "clipboard-list": "list-todo", "circle-user": "user", close: "x", envelope: "mail", filter: "funnel", sliders: "sliders-horizontal", microphone: "mic", box: "package", "shopping-bag": "grocery-list", books: "library", "map-pinned": "map", "calendar-days": "calendar", "credit-card-2": "credit-card", quote: "citation", "pull-up-bar": "pull-up", kettlebell: "kettlebell-swing" }
 /** The felt icon to go back to when its name differs. */
-const FELT: Record<string, string> = { message: "message-circle", chart: "chart-column", help: "circle-help", book: "book-open", "list-todo": "clipboard-list" }
+const FELT: Record<string, string> = { message: "message-circle", chart: "chart-column", help: "circle-help", book: "book-open", "list-todo": "clipboard", key: "key-round", shield: "shield-check", library: "book-open", notebook: "book-open", activity: "audio-waveform" }
 
 const Ctx = React.createContext<{ style: PictureStyleName; setStyle: (s: PictureStyleName) => void; base: Base }>({ style: "felt", setStyle: () => {}, base: "/pencil/" })
 
@@ -63,12 +64,13 @@ export function Picture({ name, size = 32, coloured, play, beat, drop, delay, la
 
   // felt: Looseleaf's own icon for an app icon (or for the `felt` name), everything else in flat felt colors. blend: everything in flat felt colors.
   const feltName = resolveIconName(felt ?? FELT[name] ?? FELT[id] ?? id), flat = style !== "pencil"
-  const own = style === "felt" && feltName in icons && (felt !== undefined || (!!def && size < 56 && !/\b(exercise|topic)\b/.test(def.t ?? "")))
+  const small = style === "felt" && !!def && size < 56 && !/\b(exercise|topic)\b/.test(def.t ?? ""), own = style === "felt" && feltName in icons && (felt !== undefined || small)
   if (own) return (
     <span {...shared} className={cn("pp place-items-center", className)} style={vars}>
       <Icon name={feltName} size={Math.round(size * 0.8)} tone={coloured === false || size < 28 ? "ui" : "doodle"} />
     </span>
   )
+  if (small) return <span {...shared} className={cn("pp", className)} style={vars}><img src={url(`${id}.line`)} alt="" draggable={false} /></span> // no such icon in Looseleaf: the line drawing keeps the row in one hand
   const img = (f: string, c?: string) => <img src={url(f)} alt="" draggable={false} decoding="async" className={c} />
   const k = flat ? ".felt" : ""
   return (

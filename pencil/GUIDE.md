@@ -4,7 +4,7 @@ Looseleaf's felt-tip icons are the default. This is the other hand: dark wobbly 
 
 | Style | App icons | Exercises, topics, the 1,000 |
 |---|---|---|
-| `felt` (Looseleaf) | Looseleaf's own icons | flat, in Looseleaf's felt colors |
+| `felt` (Looseleaf) | Looseleaf's own icons; one it lacks (truck, map-pin) becomes a line drawing, so a row stays one hand | flat, in Looseleaf's felt colors |
 | `blend` | colored: our outline, Looseleaf's felt colors | the same |
 | `pencil` | crayon | crayon |
 
@@ -17,7 +17,7 @@ Looseleaf's felt-tip icons are the default. This is the other hand: dark wobbly 
 | Set | How many | Look at | Good from |
 |---|---|---|---|
 | **App icons**: home, search, calendar, chart, lock, truck, wallet ... | 97 | [board](../screens/pencil/app-icons.jpg) | 24 px |
-| **Topics and results**: sleep, budget, exam, streak, empty-inbox, all-done ... | 35 | [board](../screens/pencil/topics.jpg) | 40 px |
+| **Topics and results**: sleep, budget, exam, streak, empty-inbox, all-done ... | 37 | [board](../screens/pencil/topics.jpg) | 40 px |
 | **Exercises and sports**: squat, plank, tennis, yoga-tree ... 39 of them move | 50 | [board](../screens/pencil/exercises.jpg) | 40 px |
 | **The 1,000** single pictures | 1,000 | [animals](../screens/pencil/pictures-animals.jpg), [food and kitchen](../screens/pencil/pictures-food.jpg), [nature](../screens/pencil/pictures-nature.jpg), [home, clothes, play](../screens/pencil/pictures-life.jpg), [work, school, tools](../screens/pencil/pictures-work.jpg), [places and stories](../screens/pencil/pictures-places-stories.jpg) | 44 px, up to 110 (215 for the 40 large ones) |
 
@@ -27,6 +27,8 @@ Looseleaf's felt-tip icons are the default. This is the other hand: dark wobbly 
 node <this repo>/tools/names.mjs deadline      # hourglass, pocket-watch, stopwatch
 node <this repo>/tools/names.mjs insurance     # finds the umbrella
 ```
+
+It knows words, not sentences: search one noun at a time. For an idea, ask what you could photograph for it: the place, the tool, the moment before or after.
 
 Each of the 1,000 has been looked at one by one, and what it shows and can stand for is written in [pictures.tsv](pictures.tsv) (name, purposes, look out). **Read the "look out" note, then look at the picture** before you use it: the plate is broken, the sock has a hole, the credit card is being cut up. Every picture has three files: `snail.webp`, `snail.line.webp`, `snail.felt.webp`. Boards show line, pencil, felt; the exercise board shows first pose, second pose, felt.
 
@@ -96,7 +98,7 @@ Change `data-picture`, `data-coloured` or `data-play` at any time and the pictur
 | Empty states, rewards, the top of a page | Status words and form errors: they need the red pencil |
 
 1. **One style in one row.** All five tabs, or none. All the link cards, or none.
-2. **One size in one group.** One picture of 120 px or more on a screen; a group of cards at 80 is fine beside it.
+2. **One size in one group.** One picture of 120 px or more on a screen; a group of cards at 80 is fine beside it. Within a group take all from ours or all from the 1,000: those are finer drawn.
 3. **Color means "here" or "done".** In tabs, steps and collections show the rest as line drawings (`coloured={false}`). Food, goods and people's own things stay colored even in such a list. In a list of choices, color them all.
 4. **The picture never speaks alone.** A word stands beside it, and the tab keeps its highlighter and blue bar.
 5. They are drawn for paper. On a dark surface add `className="pp-cut"` for the cream edge of a cut-out.
@@ -104,11 +106,13 @@ Change `data-picture`, `data-coloured` or `data-play` at any time and the pictur
 
 **Movement:** tabs color themselves in, links lift when pointed at (built in), a new picture uses `drop`, an exercise in use has `play`. Only one thing plays at a time: the current exercise, not the list. Where the list is the content, play the one that is due or pointed at, and give it a Stop button. Reduced motion shows the first pose.
 
-Finished example: [demos/workout](../demos/workout/index.tsx).
+Finished example: [demos/workout](../demos/workout/index.tsx). And what an agent made with this page alone, in `blend`:
+
+![A planner for a thesis, phone and desktop](../screens/pencil/thesis.jpg)
 
 ## 5. Draw a new one
 
-Look first: 1,182 exist, and they are also your models. Find the nearest thing by purpose, open it large, and ask what it does: which two planes are dark, where the one glint sits, what small surprise it has. Then write where the pen goes; the engine adds wobble, crayon, shading and the felt version.
+Look first: 1,184 exist, and they are also your models. Find the nearest thing by purpose, open it large, and ask what it does: which two planes are dark, where the one glint sits, what small surprise it has. Then write where the pen goes; the engine adds wobble, crayon, shading and the felt version.
 
 ```js
 // src/art/my-drawings.js
@@ -161,7 +165,7 @@ Later parts cover earlier ones. Paths: `M L l Q C Z`, `O cx cy rx [ry]` a circle
 7. One glint, upper left, on something smooth. Shading is automatic: never draw your own shadow.
 8. Few inner lines, 1 to 1.5 thick in an icon, with 5 units of air between them. Circles under radius 4 go angular. If it is mud at 24 px, take one away.
 9. Front or side view, flat. A box or a stack may be seen from above. No letters or words; ticks, plus signs and quote marks are fine.
-10. Use lucide's name when it has one, so the felt style finds its icon.
+10. Use lucide's name when it has one, so the felt style finds its icon. Tag a picture that is no icon `topic`: it then stays a picture in felt.
 
 **People** come from joints, so they are always the same small family. Copy the nearest in [exercises.js](components/draw/exercises.js) or [exercises-more.js](components/draw/exercises-more.js) and move the joints:
 

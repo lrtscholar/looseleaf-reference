@@ -132,6 +132,8 @@ export const drawn: Record<string, { m?: 1; t: string }> = {
   "invite-friend": { t: "topic, invitation, add a friend, refer, join" },
   "team-meeting": { t: "topic, meeting, team, discussion, group" },
   "deadline": { t: "topic, due, due date, time is up, alarm clock" },
+  "marked-draft": { t: "topic, draft, manuscript, chapter, feedback, revision" },
+  "lectern": { t: "topic, defence, defense, viva, talk, presentation, speech" },
   "squat": { m: 1, t: "exercise, workout, legs, barbell, strength" },
   "deadlift": { m: 1, t: "exercise, workout, back, legs, barbell, strength" },
   "lunge": { m: 1, t: "exercise, workout, legs, dumbbell" },
