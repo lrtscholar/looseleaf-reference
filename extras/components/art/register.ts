@@ -6,8 +6,9 @@ import { doodles } from '@/lib/ink/art/doodles'
 import { icons } from '@/lib/ink/art/icons'
 import { stickers } from '@/lib/ink/art/stickers'
 import { extraDoodles, extraStickers } from './doodles'
+import { appIcons } from './app-icons'
 import { extraIcons } from './icons'
 
-Object.assign(icons, extraIcons)
+Object.assign(icons, extraIcons, appIcons)
 Object.assign(doodles, extraDoodles)
 Object.assign(stickers, extraStickers)
