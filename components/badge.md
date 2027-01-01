@@ -7,7 +7,7 @@ A small mark that sits next to a word: a marker stamp, a highlighter swipe, a re
 ## Must know
 
 - **Set:** `variant`, `tone`, `count`, `tally`
-- **Watch:** Status that changes; use `Stamp` for final ones
+- **Watch:** `tone` colors the default variant only. Status that changes; use `Stamp` for final ones
 - **Keep:** A count can be written as tally marks. The warning badge is hatched, and the outline badge is a circled word.
 
 ```tsx

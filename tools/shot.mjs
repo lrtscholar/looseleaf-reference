@@ -26,14 +26,14 @@ for (let i = 0; i < rest.length; i += 2) {
   await page.waitForTimeout(Number(process.env.WAIT ?? 1800))
   // still being drawn or still falling? wait for it, up to four seconds more (a cold dev server is slow)
   await page.evaluate(async () => { const end = performance.now() + 4000; while (performance.now() < end && (document.fonts.status !== "loaded" || document.getAnimations().some((a) => a.playState === "running" && a.effect?.getTiming().iterations !== Infinity))) await new Promise((r) => setTimeout(r, 100)) })
-  // on a picture of the whole page a bar fixed to the bottom would float in the middle: let it lie at the end instead
-  if (process.env.FULL) await page.evaluate(() => { for (const el of document.querySelectorAll("body *")) if (getComputedStyle(el).position === "fixed" && el.getBoundingClientRect().top > innerHeight / 2) { document.body.style.position = "relative"; document.body.append(el); el.style.position = "absolute" } })
   const over = await page.evaluate(() => [document.documentElement, document.body].some((e) => /clip|hidden/.test(getComputedStyle(e).overflowX)) ? 0 : document.documentElement.scrollWidth - document.documentElement.clientWidth) // bleeding tape that is clipped does not scroll
   if (over > 0) console.log("WIDE", rest[i + 1], over)
+  // on a picture of the whole page a bar fixed to the bottom would float in the middle: let it lie at the end instead
+  if (process.env.FULL) await page.evaluate(() => { for (const el of document.querySelectorAll("body *")) if (getComputedStyle(el).position === "fixed" && el.getBoundingClientRect().top > innerHeight / 2) { document.body.style.position = "relative"; document.body.append(el); el.style.position = "absolute"; document.documentElement.style.overflowX = "clip" } })
   // on a page that clips, nothing scrolls but things can still be cut off: words, buttons and fields that reach past the edge
   const cut = await page.evaluate(() => [...document.querySelectorAll("h1,h2,h3,p,button,input,select,textarea,a,li,td,label")].filter((e) => { const b = e.getBoundingClientRect(); if (!b.width || b.right <= innerWidth + 2 || !e.checkVisibility()) return false; for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX) || /fixed|absolute/.test(getComputedStyle(p).position)) return false; return true }).slice(0, 3).map((e) => `${e.tagName.toLowerCase()} "${(e.textContent || e.name || "").trim().slice(0, 40)}"`))
   if (cut.length) console.log("CUT OFF at the right edge:", rest[i + 1], cut.join(", "))
-  await page.screenshot({ path: rest[i], type: "jpeg", quality: 80, fullPage: !!process.env.FULL })
+  await page.screenshot({ path: rest[i], type: "jpeg", quality: 80, ...(process.env.FULL ? { fullPage: true, clip: { x: 0, y: 0, width: width + Math.max(over, 0), height: await page.evaluate(() => document.documentElement.scrollHeight) } } : {}) })
   await page.close()
 }
 await browser.close()

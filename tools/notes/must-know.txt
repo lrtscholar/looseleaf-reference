@@ -8,7 +8,7 @@ aspect-ratio | `ratio={16 / 9}` | -
 asterisk | `mark`, `tone`, `href`, `label` | Give `label` when it links to a note
 attachment | `state`: uploading, processing, error, done; `size`; `orientation` | `AttachmentProgress value` draws the bar
 avatar | `size`: sm to xl, `ring`; `tone` on the fallback; `status` on the badge | One tone per person, everywhere
-badge | `variant`, `tone`, `count`, `tally` | Status that changes; use `Stamp` for final ones
+badge | `variant`, `tone`, `count`, `tally` | `tone` colors the default variant only. Status that changes; use `Stamp` for final ones
 boil | `active`, `fps` | One per screen at most
 bookmark | `pressed`, `onPressedChange`, `tone` | Needs an `aria-label`
 bracket | `kind="curly"`, `side`, `tone`, `animate` | Nothing draws itself without `animate`

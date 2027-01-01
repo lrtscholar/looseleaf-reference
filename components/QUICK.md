@@ -83,7 +83,7 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 | Component | Set | Watch |
 |---|---|---|
 | [avatar](avatar.md) | `size`: sm to xl, `ring`; `tone` on the fallback; `status` on the badge | One tone per person, everywhere |
-| [badge](badge.md) | `variant`, `tone`, `count`, `tally` | Status that changes; use `Stamp` for final ones |
+| [badge](badge.md) | `variant`, `tone`, `count`, `tally` | `tone` colors the default variant only. Status that changes; use `Stamp` for final ones |
 | [carousel](carousel.md) | `opts`, `orientation` | Arrows jump about 17 px when pressed (bug in the original). Slides are counted in tallies |
 | [item](item.md) | `variant`, `size`; `ruled` on `ItemGroup`; `asChild` for links | Title is a div |
 | [table](table.md) | `sticky`; `data-state="selected"` on a row | Put it in `grid-cols-1` or `min-w-0` or it widens the page. `tilt={false}` on its sheet. On phones turn rows into a list: guide/apps.md, "Patterns people ask for" |
