@@ -1,0 +1,104 @@
+"""Turn a generated picture (Nano Banana, GPT Image) into the three files a Picture needs: color, .felt and .line.
+   python3 from_image.py sheet.png --names gate,rake,can  --out drawn --list names.ts [--size 560]      separate objects on white, named row by row
+   python3 from_image.py scene.png --scene scene.json     --out drawn --list names.ts [--size 1400]     one drawing with places in it
+scene.json: { "name": "plot", "frame": [x, y, side], "ground": [r, g, b], "sky": 470, "places": { "peas": { "outline": [[x, y], ...], "front": "leeks", "top": 965, "foot": [[x, y], [x, y]], "board": [r, g, b] } } }
+  outline  roughly round the place, through its ink line. Ground that runs in from outside stays see-through
+  sky      above this row every white gap is see-through (between the pickets of a fence)
+  front    the place that stands before it: green or white things below the row `top` belong to that one, and the `board` is drawn on behind them down to `foot`.
+           List the places from back to front and draw them in that order
+It prints each place's box in percent of the frame, for Hotspot and WalkIn. Needs pillow, numpy, scipy."""
+import argparse, json, os
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage as nd
+
+INK, PAPER = np.array([32, 34, 54.0]), np.array([253, 250, 242.0])
+step = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1)
+far = lambda rgb, c: np.sqrt(((rgb - np.array(c, float)) ** 2).sum(-1))
+
+def ink_of(rgb):
+    """What is dark and thin: darker than what lies round it, and near the ink itself."""
+    L = rgb @ [0.3, 0.59, 0.11]; round_ = nd.grey_closing(L, size=(19, 19))
+    return step((round_ - L) / np.maximum(round_ - 45, 30), 0.3, 0.85) * step(-L, -125, -85)
+
+def cut(rgb, hole=700, sky=0):
+    """Takes the white paper away, outside, in gaps larger than `hole` and in any gap above the row `sky`, and the white out of the rim."""
+    white = rgb.min(-1) > 238; l, n = nd.label(white); size = np.bincount(l.ravel())
+    high = {i for i in np.unique(l[:sky]) if i and size[i] > 30}; edge = np.unique(np.concatenate([l[0], l[-1], l[:, 0], l[:, -1]])); off = np.isin(l, np.union1d(edge[edge > 0], [i for i in range(1, n + 1) if size[i] > hole or i in high]))
+    near = nd.binary_dilation(off, iterations=4); i = nd.distance_transform_edt(near, return_distances=False, return_indices=True); deep = rgb[i[0], i[1]]
+    ink = near & ~off & (rgb @ [0.3, 0.59, 0.11] < 150); deep = np.where(ink[..., None], INK, deep)
+    lost = (255 - rgb).sum(-1) / np.maximum((255 - deep).sum(-1), 20); a = np.where(near, np.clip(lost, 0, 1), 1) * ~off
+    return np.where(near[..., None], deep, rgb), a
+
+def crayon(rgb, ink, seed=3):
+    """The pencil style: the same drawing filled with short strokes, so paper shows between them."""
+    r = np.random.default_rng(seed); g = r.random(rgb.shape[:2]); g = nd.rotate(nd.gaussian_filter(g, (1.1, 9)), 38, reshape=False, mode="reflect"); g = (g - g.mean()) / g.std()
+    lift = step(g, 0.3, 2.2) * 0.42 * (1 - ink); return rgb * (1 - lift[..., None]) + PAPER * lift[..., None]
+
+def save(out, name, rgb, a, ink, size, rim=None):
+    flat = PAPER * (1 - ink[..., None]) + INK * ink[..., None]
+    if rim is not None: flat = flat * rim[..., None] + rgb * (1 - rim[..., None])  # where a place meets the ground, the line picture keeps the true edge
+    for kind, c in (("", crayon(rgb, ink)), (".felt", rgb), (".line", flat)):
+        im = Image.fromarray(np.dstack([c, a * 255]).clip(0, 255).astype(np.uint8)); im.resize((size, size), Image.LANCZOS).save(f"{out}/{name}{kind}.webp", quality=82, alpha_quality=80, method=6)
+
+def square(a, x0, y0, x1, y1, pad=0.03):
+    s = int(max(x1 - x0, y1 - y0) * (1 + 2 * pad)); x, y = (x0 + x1 - s) // 2, (y0 + y1 - s) // 2
+    big = np.pad(a, ((s, s), (s, s)) + ((0, 0),) * (a.ndim - 2)); return big[y + s:y + 2 * s, x + s:x + 2 * s], (x, y, s)
+
+def objects(rgb, names, o):
+    rgb, a = cut(rgb); ink = ink_of(rgb * a[..., None] + 255 * (1 - a[..., None]))
+    l, n = nd.label(nd.binary_dilation(a > 0.3, iterations=24)); l *= a > 0.3
+    bits = [(s, k + 1) for k, s in enumerate(nd.find_objects(l)) if (l[s] == k + 1).sum() > 1500]
+    assert len(bits) == len(names), f"{len(bits)} objects found, {len(names)} names given"
+    bits.sort(key=lambda b: b[0][0].start + b[0][0].stop); rows = []
+    for b in bits:  # a new row starts where the middle lies below the row before
+        m = (b[0][0].start + b[0][0].stop) / 2
+        if rows and m < max(x[0][0].stop for x in rows[-1]): rows[-1].append(b)
+        else: rows.append([b])
+    for name, (s, k) in zip(names, [b for r in rows for b in sorted(r, key=lambda b: b[0][1].start)]):
+        mine = nd.binary_dilation(l == k, iterations=3); box = (s[1].start, s[0].start, s[1].stop, s[0].stop)
+        save(o.out, name, *(square(v, *box)[0] for v in (rgb, a * mine, ink)), o.size)
+
+def big(m, n):
+    l, _ = nd.label(m); size = np.bincount(l.ravel()); size[0] = 0; return size[l] > n
+
+def scene(rgb, sc, o):
+    X, Y, S = sc["frame"]; yy = np.arange(rgb.shape[0])[:, None]
+    clean, a = cut(rgb, sc.get("gaps", 700), sc.get("sky", 0)); ink = ink_of(rgb); save(o.out, sc["name"], *(v[Y:Y + S, X:X + S] for v in (clean, a, ink)), o.size)
+    dark = nd.binary_dilation(ink > 0.5, iterations=2); L = rgb @ [0.3, 0.59, 0.11]; full, give, fill = {}, {}, {}
+    plant = (rgb[..., 1] > rgb[..., 0] + 8) & (L > 58) | (rgb.min(-1) > 205)
+    g, _ = nd.label((far(rgb, sc["ground"]) < 26) & ~dark); tops = [b[0] for b in nd.find_objects(g)]
+    behind = {p["front"]: max(y for _, y in p["foot"]) for p in sc["places"].values() if p.get("front")}
+    for name, p in sc["places"].items():
+        im = Image.new("L", rgb.shape[1::-1]); ImageDraw.Draw(im).polygon([tuple(q) for q in p["outline"]], fill=1); m = np.asarray(im).astype(bool)
+        # ground is only what runs on outside the outline: a pale leaf has the same color, but a line round it
+        out = set(np.unique(g[~m])) - {0}
+        if name in behind: out |= {i for i, t in enumerate(tops, 1) if behind[name] < t.start < behind[name] + 60}  # and what shows between the plants, under the board behind them
+        grass = nd.binary_dilation(np.isin(g, list(out)), iterations=2); m = m & ~grass
+        if p.get("front"):
+            (x0, y), (x1, _) = p["foot"]; xx = np.arange(rgb.shape[1])[None]; rows = (yy >= p["top"]) & (yy < y + 13)
+            f = plant & ~grass & rows & (abs(yy - y) > 6) & (xx > x0 + 8) & (xx < x1 - 8)  # the line at the foot of the board is not a plant: leave its rows out, then close the gap
+            f = nd.binary_dilation(nd.binary_closing(big(f, 30), np.ones((17, 1))), iterations=5) & rows & ~(grass & (yy < y))
+            give[p["front"]] = f; fill[name] = (f, p["foot"], p["board"]); m = (m | f) & ~(f & (yy > y + 3)) & (yy < y + 5)
+        full[name] = m
+    for name, m in full.items():
+        if name in behind: m = m & (yy > behind[name] + 10) | give[name]  # the foot of the board behind is not ours
+        m = big(m, 200); col, line = clean.copy(), ink.copy()
+        if name in fill:  # the board goes on behind the plants before it, so that the place is whole by itself
+            f, foot, board = fill[name]; im = Image.new("L", rgb.shape[1::-1]); ImageDraw.Draw(im).line([tuple(q) for q in foot], fill=255, width=6); base = nd.gaussian_filter(np.asarray(im) / 255, 0.7)
+            f = f.copy(); (x0, y), (x1, _) = foot; f[sc["places"][name]["top"]:y + 4, x0 + 24:x1 - 26] = True
+            col[f] = board; line[f] = base[f]; col = np.where((f & (base > 0))[..., None], col * (1 - base[..., None]) + INK * base[..., None], col)
+        ys, xs = np.where(m); box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+        soft = nd.gaussian_filter(m.astype(float), 0.8); rim = nd.gaussian_filter(nd.binary_erosion(m, iterations=3).astype(float), 0.8)
+        parts = [square(v, *box) for v in (col, soft * a, line, rim)]; x, y, s = parts[0][1]
+        save(o.out, name, *(q[0] for q in parts[:3]), min(o.size, max(400, s)), parts[3][0])
+        pc = lambda *v: [round(float(n) * 100 / S, 2) for n in v]
+        print(json.dumps({"name": name, "box": pc(box[0] - X, box[1] - Y, box[2] - box[0], box[3] - box[1]), "picture": pc(x - X, y - Y, s)}))
+
+if __name__ == "__main__":
+    q = argparse.ArgumentParser(); q.add_argument("image"); q.add_argument("--names"); q.add_argument("--scene"); q.add_argument("--out", required=True); q.add_argument("--list"); q.add_argument("--size", type=int, default=560); o = q.parse_args()
+    os.makedirs(o.out, exist_ok=True); rgb = np.asarray(Image.open(o.image).convert("RGB")).astype(float)
+    if o.scene: sc = json.load(open(o.scene)); scene(rgb, sc, o); names = [sc["name"], *sc["places"]]
+    else: names = o.names.split(","); objects(rgb, names, o)
+    if o.list: open(o.list, "w").write("// Written by pencil/tools/from_image.py. t = search words.\nexport const drawn: Record<string, { m?: 1; t: string }> = {\n" + "".join(f'  "{n}": {{ t: "topic, {n.replace("-", " ")}" }},\n' for n in names) + "}\n")
+    print(len(names), "drawings, three files each")

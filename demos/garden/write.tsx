@@ -15,7 +15,7 @@ export const KINDS: { kind: LogKind; label: string; picture: string; icon: strin
   { kind: "watered", label: "Watered", picture: "can", icon: "droplet", color: "blue" },
   { kind: "picked", label: "Picked", picture: "trug", icon: "basket", color: "orange" },
   { kind: "sowed", label: "Sowed", picture: "seed-packet", icon: "sprout", color: "green" },
-  { kind: "note", label: "A note", picture: "notebook", icon: "pencil", color: "yellow" },
+  { kind: "note", label: "A note", picture: "garden-notebook", icon: "pencil", color: "yellow" },
 ]
 const TITLE: Record<LogKind, string> = { watered: "You watered", picked: "You picked", sowed: "You sowed", note: "A note for the others" }
 
@@ -123,7 +123,7 @@ function Form({ k, here, s, onWrite }: Props & { k: LogKind }) {
                   on && "bg-hi/60 font-bold hover:bg-hi/60",
                 )}
               >
-                <Picture name={x.picture} detailed={x.detailed} size={54} />
+                <Picture name={x.picture} size={54} />
                 {x.name}
               </button>
             )

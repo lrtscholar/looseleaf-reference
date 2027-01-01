@@ -86,7 +86,7 @@ export function JobScreen({ plot, start, onLeave }: { plot: Plot; start: number;
                   {over ? (
                     <div ref={party} className="grid justify-items-center gap-4 text-center">
                       <div className="relative">
-                        <Picture name="garden-gate" detailed size={220} drop />
+                        <Picture name="garden-gate" size={220} drop />
                         <Stamp
                           text="OPEN"
                           sub="3 April"
@@ -114,7 +114,7 @@ export function JobScreen({ plot, start, onLeave }: { plot: Plot; start: number;
                     </div>
                   ) : (
                     <>
-                      <Picture name={step.picture} detailed size={200} drop={way > 0} className="self-center" />
+                      <Picture name={step.picture} size={200} drop={way > 0} className="self-center" />
                       <div>
                         <p className="text-lg text-ink-soft">
                           Step {at + 1}, about {step.minutes} minutes

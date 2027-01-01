@@ -38,15 +38,15 @@ import { Garden } from "./garden"
 import { JobScreen } from "./job"
 import { JobNote, Name, PlaceSheet, SAID } from "./place"
 import { statusOf, usePlot, useWide, type Plot } from "./store"
-import { drawn as plants } from "./art/plants-names"
+import { drawn as things } from "./art/things-names"
 import { drawn as ground } from "./art/plot-names"
 import { KINDS, WriteDown, type LogKind } from "./write"
 
 // The pictures from the 1,000 it uses: add-to-app.mjs . --pictures garden-gate,garden-shed,hoe,oil-can,rain-barrel,rake,trowel,wheelbarrow
-// Its own drawings (art/plot.js, art/plants.js) are rendered into art/drawn. In an app copy those files to public/pencil/drawn and leave `base` out.
+// Its own drawings were generated, then cut from the two pictures in art/source into art/drawn by pencil/tools/from_image.py (pencil/GUIDE.md, "Have it generated"). In an app copy those files to public/pencil/drawn and leave `base` out.
 const own = import.meta.glob<string>("./art/drawn/*.webp", { eager: true, query: "?url", import: "default" })
 const base = (f: string) => own[`./art/${f}`] ?? `/pencil/${f}`
-addDrawings({ ...ground, ...plants })
+addDrawings({ ...ground, ...things })
 
 const TABS = [
   ["plot", "Plot", "map"],
@@ -356,7 +356,7 @@ function Way({ plot, openJob }: { plot: Plot; openJob: (i: number) => void }) {
         size={88}
         label="The seven steps"
         done={n}
-        stops={STEPS.map((x, i) => ({ id: x.picture, label: x.name, picture: <Picture name={x.picture} detailed size={56} coloured={i <= n} /> }))}
+        stops={STEPS.map((x, i) => ({ id: x.picture, label: x.name, picture: <Picture name={x.picture} size={56} coloured={i <= n} /> }))}
         onOpen={(stop, state) => {
           const i = STEPS.findIndex((x) => x.picture === stop.id)
           if (state === "locked") setHint(`First: ${STEPS[n].name.toLowerCase()}.`)

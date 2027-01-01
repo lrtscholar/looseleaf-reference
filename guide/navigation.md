@@ -149,9 +149,11 @@ Time runs from left to right. These movements are built in.
 
 ## A drawing with places in it
 
-1. **Write the places down first**, as boxes on the 64 grid: `{ id, name, box: [x, y, w, h] }`. The drawing, the `Hotspot`s and the camera all read this list (times 100/64 for percent).
-2. **Draw only the ground**: walls, floor, beds, paths ([plot.js](../demos/garden/art/plot.js), [house.js](../demos/house/art/house.js)). `weight: 0.42`, `tags: ["scene", "topic"]`, rendered with `--size 1100` to `1400`. Floors level, so that things can stand on them.
-3. **Things are pictures of their own**, from the 1,000 or yours, placed in percent with their foot on the floor line. So each can be colored, pressed or moved.
-4. **Show a state by color.** Lay the ground once as lines and once colored, and cut the colored one to the places that are on: `clip-path` for each place ([garden.tsx](../demos/garden/garden.tsx)).
+Two ways to get the drawing. **Generated in one piece, then cut** looks best when there are plants, tools or anything else with a shape of its own, because everything comes from one hand ([how, with the prompts](../pencil/GUIDE.md#have-it-generated)). **In code** suits rooms, floors and boxes, and needs no image model.
+
+1. **Write the places down first**: `{ id, name, box }`. The `Hotspot`s and the camera read this list, in percent. In code, draw on the same 64 grid (times 100/64); for a generated drawing, [from_image.py](../pencil/tools/from_image.py) prints the boxes.
+2. **Lay the ground once**: walls, floor, paths. In code that is [house.js](../demos/house/art/house.js), with `weight: 0.42`, `tags: ["scene", "topic"]`, `--size 1100` to `1400`. Generated, it is the whole colored drawing ([garden.tsx](../demos/garden/garden.tsx)).
+3. **Every place or thing is a picture of its own** on top, in percent. So each can be colored, pressed or moved. Do not mix hands: a finely drawn shed beside plain boxes shows at once.
+4. **Show a state by color.** `coloured={false}` turns it into its line drawing, `true` colors it in again. Draw the places from back to front, so that leaves cover the bed behind them.
 5. **Names** lie on small labels of card at 14 px or more, also when the drawing is 340 px wide. Six to nine places fit on a phone.
 6. Say the same in words below or beside it: what is on, what needs doing.

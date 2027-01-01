@@ -184,6 +184,25 @@ squat: { weight: 0.84, pad: 2.5, tags: ["exercise", "workout", "legs"],
 
 Feet stand at y 55. Lengths to keep: head center to neck 8, neck to hip 15 to 16, thigh and shin 10 to 12, upper and lower arm 8 to 10. Arms count from the shoulder, a sixth of the way from neck to hip. Too long or too short shows at once. **The pose must be the exercise**: in a straight leg raise hip, knee and foot lie on one line. Look up a photo or description first, then view the figure at 400 px and ask whether someone could copy it. `pad: 5` gives air to a figure that reaches past the 64. The first arm and leg are the far ones; the near arm is drawn over the face, so keep it clear. Lying on the back with the head on the left is `face: 1`. Kneeling: knee at y 55, foot behind it. `sleeve: 0.2` helps a folded arm. Backs do not bend, and nobody is seen from behind. `move` is the other end of the movement; choose a pose whose outline really differs (a runner with legs together, not with legs swapped). Between the two poses keep everything still that stays still, or the whole body jumps. Keep the tag `exercise`, so that all of them stay figures in felt.
 
+### Have it generated
+
+For a whole scene, or for objects richer than the pen engine manages, ask an image model (Nano Banana in Gemini, GPT Image) and cut the result into `Picture` files. [garden](../demos/garden/index.tsx) was made this way: [the plot](../demos/garden/art/source/plot.webp) and [its tools](../demos/garden/art/source/things.webp) are two generated pictures. If you cannot reach an image model, ask the person for access or use the pen engine, and say which of the two it was.
+
+1. **Ask for the scene first**, square, on pure white. Say what stands where, row by row, from one viewpoint. Keep a plain area on each place for its name. Then add the style:
+
+   > Loose, playful, simple hand, shown only 300 pixels wide in an app. Few, big, charming shapes, no realism. Ink line like a felt-tip pen drawn by hand: dark navy-black, medium weight, slightly wobbly, lines do not always close. Flat fills of solid color, slightly misregistered from the lines, no shading, no watercolor, no texture. Palette: grass #7cb77b, dark leaf #3f8a5a, blue-green #5b9a98, wood #d9a566, soil #9a6a44, terracotta #d9683c, butter yellow #f2cf63, cream #f7efdc, tomato red #d8483a. No people, no text, no labels, no shadows, pure white background.
+
+2. **Ask for the single objects in the same chat**, so the hand stays the same: "Keep exactly this hand: same line, same weight, same flat colors. Now a sheet of 12 separate objects on pure white, 4 columns and 3 rows, wide space between them, no ground, no shadow, no text", then name them row by row.
+3. **Look before you cut.** Is every thing what it should be, whole, and different from its neighbors in outline alone? If not, say what to change and ask again.
+4. **Cut**, which writes the crayon, `.felt` and `.line` file of each:
+
+```sh
+python3 <this repo>/pencil/tools/from_image.py things.png --names rake,oil-can,can --out public/pencil/drawn --list src/art/things.ts
+python3 <this repo>/pencil/tools/from_image.py plot.png --scene plot.json --out public/pencil/drawn --list src/art/plot.ts --size 1600
+```
+
+`plot.json` names the places and runs roughly round each ([example](../demos/garden/art/source/plot.json)); the top of the script explains it. Use `addDrawings` as above, and check the line version of every place on the colored ground.
+
 **What to draw when nobody says.** [Undoodle](sources/undoodle/SKILL.md) lists what an AI always reaches for: lighthouses, mushrooms, moons, sleepy cats, tiny crowns. Take the object from the app's own world instead, in the middle of being used. Its rule against wobbly dark outlines and cream paper does not apply here, since that is the style asked for.
 
 **Ornament.** For something rich and medieval (an illuminated first letter, a crest, a game) use Inkloop's full kit, [Rune](sources/rune/SKILL.md). It is darker and busier: one piece on a page, never for navigation.

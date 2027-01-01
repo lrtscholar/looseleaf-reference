@@ -8,35 +8,7 @@ import { cn } from "@/lib/utils"
 import { PLACES, type Place, type Saved } from "./data"
 import { statusOf } from "./store"
 
-const U = 100 / 64
 const FULL = { position: "absolute", inset: 0, width: "100%", height: "100%" } as const
-const pct = ([x, y, w, h]: readonly number[]) => [x * U, y * U, w * U, h * U] as [number, number, number, number]
-/** The frame of a bed, without the grass round it. */
-const frame = (p: Place) => {
-  const [x, y, w] = p.box,
-    r = x + w,
-    t = y + 2.8
-  return [
-    [x + 1.5, t],
-    [r - 1.3, t],
-    [r - 0.6, y + 8.7],
-    [r, y + 8.7],
-    [r, y + 14.4],
-    [x - 0.1, y + 14.4],
-    [x - 0.1, y + 8.9],
-    [x + 0.8, y + 8.9],
-  ].map(([a, b]) => [a * U, b * U])
-}
-const inside = (p: Place) =>
-  `polygon(${frame(p)
-    .map(([a, b]) => `${a}% ${b}%`)
-    .join(", ")})`
-const BEDS = PLACES.filter((p) => p.bed)
-/** Everything but the beds: the grass, the path and the fence keep their color. */
-const OUTSIDE = `polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, ${BEDS.map((p) => {
-  const q = frame(p)
-  return [...q, q[0], [0, 0]].map(([a, b]) => `${a}% ${b}%`).join(", ")
-}).join(", ")})`
 
 /**
  * The plot is the menu. What is looked after is colored in, what needs somebody is only lines and carries a yellow note that says what.
@@ -59,7 +31,7 @@ export function Garden({
     near = walk ? here : undefined
   return (
     <WalkIn
-      to={near && pct(near.box)}
+      to={near && [near.at[0], near.box[1] - 4.5, near.at[2], near.box[3] + 4.5]}
       strip={0.56}
       role="group"
       aria-label="The plot, seen from the gate"
@@ -75,36 +47,23 @@ export function Garden({
         if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(e.clientY - f[1]) * 1.5) onSwipe?.(dx < 0 ? 1 : -1)
       }}
     >
-      <Picture name="plot" style={{ ...FULL, clipPath: OUTSIDE }} />
-      {PLACES.map((p) => {
-        const st = statusOf(p, s),
-          on = st.state !== "due"
-        return (
-          <div key={p.id} className="contents">
-            {p.bed ? <Picture name="plot" coloured={on} style={{ ...FULL, clipPath: inside(p) }} /> : null}
-            {p.pieces.map((q, i) => {
-              const tall = q.w * q.tall,
-                foot = p.bed ? p.box[1] + 10.4 : 18.6
-              return (
-                <div
-                  key={i}
-                  className="pointer-events-none absolute"
-                  style={{ left: `${q.x * U}%`, top: `${(foot - tall) * U}%`, width: `${q.w * U}%`, height: `${tall * U}%` }}
-                >
-                  <Picture name={q.picture} detailed={p.detailed} coloured={on} style={{ ...FULL, ...(q.flip ? { transform: "scaleX(-1)" } : {}) }} />
-                </div>
-              )
-            })}
-          </div>
-        )
-      })}
+      <Picture name="plot" style={FULL} />
+      {/* each place lies on the plot once more, cut out: as lines while it waits for somebody, colored in when it is done. Back to front, so leaves cover the bed behind them */}
+      {PLACES.map((p) => (
+        <Picture
+          key={p.id}
+          name={p.picture}
+          coloured={statusOf(p, s).state !== "due"}
+          style={{ position: "absolute", left: `${p.at[0]}%`, top: `${p.at[1]}%`, width: `${p.at[2]}%`, height: `${p.at[2]}%` }}
+        />
+      ))}
       {PLACES.map((p) => {
         const st = statusOf(p, s)
         return (
           <Hotspot
             key={p.id}
             data-door={p.id}
-            at={pct(p.box)}
+            at={p.box}
             chosen={here?.id === p.id && !walk}
             tabIndex={near ? -1 : 0}
             aria-hidden={near ? true : undefined}
