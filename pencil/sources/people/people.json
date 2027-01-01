@@ -1,76 +1,261 @@
 {
-  "sheets": [
-    {"file": "strength.webp", "pairs": "squat,deadlift:feet:first,shoulder-press,bicep-curl"},
-    {"file": "free-weights.webp", "pairs": "lunge,kettlebell-swing,lateral-raise,-"},
-    {"file": "bar-and-rope.webp", "pairs": "pull-up:top,dip:right,jumping-jack:air,jump-rope:air:first"},
-    {"file": "cardio.webp", "pairs": "running:air:first,walking:air:first,boxing,stair-climb"},
-    {"file": "sports.webp", "pairs": "tennis,football,basketball:air,climbing", "keep": "2018,794,46;2979,715,46"},
-    {"file": "outdoors.webp", "pairs": "hiking:air:first,-,box-jump:right,triangle-pose"},
-    {"file": "floor-hands.webp", "pairs": "push-up,mountain-climber:right,-"},
-    {"file": "floor-back.webp", "pairs": "sit-up:right,glute-bridge:left,leg-raise:left"},
-    {"file": "floor-belly.webp", "pairs": "superman:right,cobra:left,bird-dog:left"},
-    {"file": "bench.webp", "pairs": "bench-press,-,dumbbell-row"},
-    {"file": "machines.webp", "pairs": "cycling,rowing-machine,russian-twist:right"},
-    {"file": "hips.webp", "pairs": "hip-thrust:left,side-plank:left"},
-    {"file": "step-and-run.webp", "pairs": "step-up,treadmill:right:first"},
-    {"file": "still-standing.webp", "names": "yoga-tree,meditate,wall-sit,warrior"},
-    {"file": "still-floor.webp", "names": "plank,swimming,downward-dog,forward-fold,childs-pose,pigeon-pose"},
-    {"file": "high-knees.webp", "pairs": "high-knees:feet:first"},
-    {"file": "knee.webp", "pairs": "heel-slide:left,straight-leg-raise:left,knee-straighten:left"}
-  ],
-  "words": {
-    "squat": "exercise, workout, legs, barbell, strength",
-    "deadlift": "exercise, workout, back, legs, barbell, strength",
-    "lunge": "exercise, workout, legs, dumbbell",
-    "push-up": "exercise, workout, chest, arms, bodyweight",
-    "plank": "exercise, workout, core, abs, hold",
-    "mountain-climber": "exercise, workout, core, cardio",
-    "sit-up": "exercise, workout, core, abs, crunch",
-    "glute-bridge": "exercise, workout, glutes, core",
-    "pull-up": "exercise, workout, back, arms, bar",
-    "bench-press": "exercise, workout, chest, barbell, strength",
-    "shoulder-press": "exercise, workout, shoulders, barbell, overhead",
-    "bicep-curl": "exercise, workout, arms, dumbbell",
-    "dumbbell-row": "exercise, workout, back, dumbbell",
-    "kettlebell-swing": "exercise, workout, glutes, cardio, strength",
-    "running": "exercise, workout, cardio, jog, run",
-    "walking": "exercise, workout, cardio, steps, hike",
-    "cycling": "exercise, workout, cardio, bike, ride",
-    "swimming": "exercise, workout, cardio, pool, swim",
-    "jump-rope": "exercise, workout, cardio, skipping",
-    "jumping-jack": "exercise, workout, cardio, warm up, star jump",
-    "boxing": "exercise, workout, cardio, punch, fight",
-    "step-up": "exercise, workout, legs, stairs, box",
-    "yoga-tree": "exercise, workout, balance, yoga, flexibility",
-    "downward-dog": "exercise, workout, yoga, stretch, flexibility",
-    "forward-fold": "exercise, workout, stretch, hamstrings, cool down",
-    "meditate": "exercise, workout, rest, breathe, mindfulness, yoga",
-    "bird-dog": "exercise, workout, core, back, balance",
-    "side-plank": "exercise, workout, core, abs, hold",
-    "high-knees": "exercise, workout, cardio, warm up, legs",
-    "box-jump": "exercise, workout, legs, cardio, plyometrics",
-    "wall-sit": "exercise, workout, legs, hold",
-    "dip": "exercise, workout, triceps, chest, bodyweight",
-    "lateral-raise": "exercise, workout, shoulders, dumbbell",
-    "hip-thrust": "exercise, workout, glutes, barbell, strength",
-    "russian-twist": "exercise, workout, core, abs, ball",
-    "leg-raise": "exercise, workout, core, abs, floor",
-    "superman": "exercise, workout, back, core, floor",
-    "cobra": "exercise, workout, yoga, back, stretch",
-    "warrior": "exercise, workout, yoga, balance, legs",
-    "childs-pose": "exercise, workout, yoga, rest, stretch",
-    "triangle-pose": "exercise, workout, yoga, stretch, balance",
-    "pigeon-pose": "exercise, workout, yoga, hips, stretch",
-    "rowing-machine": "exercise, workout, cardio, back, machine",
-    "treadmill": "exercise, workout, cardio, running, machine",
-    "stair-climb": "exercise, workout, cardio, steps, legs",
-    "tennis": "exercise, workout, sport, racket, cardio",
-    "football": "exercise, workout, sport, soccer, ball, cardio",
-    "basketball": "exercise, workout, sport, ball, cardio",
-    "climbing": "exercise, workout, sport, bouldering, strength",
-    "hiking": "exercise, workout, cardio, outdoors, walk, backpack",
-    "heel-slide": "exercise, workout, knee, recovery, physiotherapy, bend",
-    "straight-leg-raise": "exercise, workout, knee, recovery, physiotherapy, thigh",
-    "knee-straighten": "exercise, workout, knee, recovery, physiotherapy, sitting, chair"
+ "sheets": [
+  {
+   "file": "strength.webp",
+   "pairs": "squat,deadlift:feet:first,shoulder-press,bicep-curl"
+  },
+  {
+   "file": "free-weights.webp",
+   "pairs": "lunge,kettlebell-swing,lateral-raise,-"
+  },
+  {
+   "file": "bar-and-rope.webp",
+   "pairs": "pull-up:top,dip:right,jumping-jack:air,jump-rope:air:first"
+  },
+  {
+   "file": "cardio.webp",
+   "pairs": "running:air:first,walking:air:first,boxing,stair-climb"
+  },
+  {
+   "file": "sports.webp",
+   "pairs": "tennis,football,basketball:air,climbing",
+   "keep": "2018,794,46;2979,715,46"
+  },
+  {
+   "file": "outdoors.webp",
+   "pairs": "hiking:air:first,-,box-jump:right,triangle-pose"
+  },
+  {
+   "file": "floor-hands.webp",
+   "pairs": "push-up,mountain-climber:right,-"
+  },
+  {
+   "file": "floor-back.webp",
+   "pairs": "sit-up:right,glute-bridge:left,leg-raise:left"
+  },
+  {
+   "file": "floor-belly.webp",
+   "pairs": "superman:right,cobra:left,bird-dog:left"
+  },
+  {
+   "file": "bench.webp",
+   "pairs": "bench-press,-,dumbbell-row"
+  },
+  {
+   "file": "machines.webp",
+   "pairs": "cycling,rowing-machine,russian-twist:right"
+  },
+  {
+   "file": "hips.webp",
+   "pairs": "hip-thrust:left,side-plank:left"
+  },
+  {
+   "file": "step-and-run.webp",
+   "pairs": "step-up,treadmill:right:first"
+  },
+  {
+   "file": "still-standing.webp",
+   "names": "yoga-tree,meditate,wall-sit,warrior"
+  },
+  {
+   "file": "still-floor.webp",
+   "names": "plank,swimming,downward-dog,forward-fold,childs-pose,pigeon-pose"
+  },
+  {
+   "file": "high-knees.webp",
+   "pairs": "high-knees:feet:first"
+  },
+  {
+   "file": "knee.webp",
+   "pairs": "heel-slide:left,straight-leg-raise:left,knee-straighten:left"
+  },
+  {
+   "file": "squats.webp",
+   "pairs": "bodyweight-squat,front-squat,goblet-squat,band-squat"
+  },
+  {
+   "file": "presses.webp",
+   "pairs": "dumbbell-bench-press,incline-push-up,pike-push-up"
+  },
+  {
+   "file": "pulldowns.webp",
+   "pairs": "cable-row,lat-pulldown,assisted-pull-up"
+  },
+  {
+   "file": "back-machines.webp",
+   "pairs": "machine-shoulder-press,machine-row,back-extension"
+  },
+  {
+   "file": "lunges.webp",
+   "pairs": "bodyweight-lunge,barbell-lunge,bulgarian-split-squat,band-split-squat"
+  },
+  {
+   "file": "rows.webp",
+   "pairs": "romanian-deadlift,barbell-row,inverted-row"
+  },
+  {
+   "file": "hinges.webp",
+   "pairs": "-,single-leg-deadlift,dumbbell-romanian-deadlift,band-deadlift::first"
+  },
+  {
+   "file": "leg-machines.webp",
+   "pairs": "leg-press::first,hack-squat,machine-chest-press"
+  },
+  {
+   "file": "door-bands.webp",
+   "pairs": "band-chest-press:left,band-row:left,band-pulldown:left"
+  },
+  {
+   "file": "cable-legs.webp",
+   "pairs": "cable-squat:left,cable-pull-through:left:first,cable-reverse-lunge:left"
+  },
+  {
+   "file": "cable-press.webp",
+   "pairs": "cable-chest-press:left,cable-shoulder-press:left,dumbbell-pullover"
+  },
+  {
+   "file": "leg-curls.webp",
+   "pairs": "leg-extension,leg-curl,-"
+  },
+  {
+   "file": "front-view.webp",
+   "pairs": "dumbbell-shoulder-press,band-shoulder-press,shrug,calf-raise"
+  },
+  {
+   "file": "cable-back.webp",
+   "pairs": "cable-kickback:left,face-pull:left,straight-arm-pulldown:left"
+  },
+  {
+   "file": "calves-and-hips.webp",
+   "pairs": "seated-calf-raise,hip-abduction,band-lateral-walk"
+  },
+  {
+   "file": "smith.webp",
+   "pairs": "chin-up,smith-lunge,-"
+  },
+  {
+   "file": "core.webp",
+   "pairs": "cable-crunch,ab-wheel,dead-bug"
+  },
+  {
+   "file": "bar-and-knees.webp",
+   "pairs": "-,hanging-leg-raise:left,nordic-curl:left"
+  },
+  {
+   "file": "flies.webp",
+   "pairs": "cable-crossover,chest-fly,reverse-fly"
   }
+ ],
+ "words": {
+  "squat": "exercise, workout, squat, barbell, quads, glutes, back, legs, strength",
+  "deadlift": "exercise, workout, hinge, barbell, back, glutes, hamstrings, legs, strength",
+  "lunge": "exercise, workout, lunge, dumbbell, quads, glutes, legs",
+  "push-up": "exercise, workout, push, bodyweight, chest, triceps, core, arms",
+  "plank": "exercise, workout, bodyweight, core, abs, hold",
+  "mountain-climber": "exercise, workout, core, cardio",
+  "sit-up": "exercise, workout, bodyweight, abs, core, crunch",
+  "glute-bridge": "exercise, workout, hinge, bodyweight, glutes, hamstrings, core",
+  "pull-up": "exercise, workout, pulldown, bodyweight, back, biceps, arms, bar",
+  "bench-press": "exercise, workout, push, barbell, chest, triceps, shoulders, strength",
+  "shoulder-press": "exercise, workout, press, barbell, shoulders, triceps, core, overhead",
+  "bicep-curl": "exercise, workout, dumbbell, biceps, arms",
+  "dumbbell-row": "exercise, workout, row, dumbbell, back, biceps",
+  "kettlebell-swing": "exercise, workout, hinge, kettlebell, glutes, hamstrings, core, cardio, strength",
+  "running": "exercise, workout, cardio, jog, run",
+  "walking": "exercise, workout, cardio, steps, hike",
+  "cycling": "exercise, workout, cardio, bike, ride",
+  "swimming": "exercise, workout, cardio, pool, swim",
+  "jump-rope": "exercise, workout, cardio, skipping",
+  "jumping-jack": "exercise, workout, cardio, warm up, star jump",
+  "boxing": "exercise, workout, cardio, punch, fight",
+  "step-up": "exercise, workout, lunge, bodyweight, quads, glutes, legs, stairs, box",
+  "yoga-tree": "exercise, workout, balance, yoga, flexibility",
+  "downward-dog": "exercise, workout, yoga, stretch, flexibility",
+  "forward-fold": "exercise, workout, stretch, hamstrings, cool down",
+  "meditate": "exercise, workout, rest, breathe, mindfulness, yoga",
+  "bird-dog": "exercise, workout, core, back, balance",
+  "side-plank": "exercise, workout, bodyweight, obliques, core, abs, hold",
+  "high-knees": "exercise, workout, cardio, warm up, legs",
+  "box-jump": "exercise, workout, legs, cardio, plyometrics",
+  "wall-sit": "exercise, workout, legs, hold",
+  "dip": "exercise, workout, push, bodyweight, chest, triceps, shoulders",
+  "lateral-raise": "exercise, workout, dumbbell, shoulders",
+  "hip-thrust": "exercise, workout, hinge, barbell, glutes, hamstrings, strength",
+  "russian-twist": "exercise, workout, bodyweight, obliques, abs, core, ball",
+  "leg-raise": "exercise, workout, bodyweight, abs, quads, core, floor",
+  "superman": "exercise, workout, bodyweight, back, glutes, core, floor",
+  "cobra": "exercise, workout, yoga, back, stretch",
+  "warrior": "exercise, workout, yoga, balance, legs",
+  "childs-pose": "exercise, workout, yoga, rest, stretch",
+  "triangle-pose": "exercise, workout, yoga, stretch, balance",
+  "pigeon-pose": "exercise, workout, yoga, hips, stretch",
+  "rowing-machine": "exercise, workout, cardio, back, machine",
+  "treadmill": "exercise, workout, cardio, running, machine",
+  "stair-climb": "exercise, workout, cardio, steps, legs",
+  "tennis": "exercise, workout, sport, racket, cardio",
+  "football": "exercise, workout, sport, soccer, ball, cardio",
+  "basketball": "exercise, workout, sport, ball, cardio",
+  "climbing": "exercise, workout, sport, bouldering, strength",
+  "hiking": "exercise, workout, cardio, outdoors, walk, backpack",
+  "heel-slide": "exercise, workout, knee, recovery, physiotherapy, bend",
+  "straight-leg-raise": "exercise, workout, knee, recovery, physiotherapy, thigh",
+  "knee-straighten": "exercise, workout, knee, recovery, physiotherapy, sitting, chair",
+  "dumbbell-pullover": "exercise, workout, pulldown, dumbbell, back, chest",
+  "incline-push-up": "exercise, workout, push, bodyweight, chest, triceps",
+  "cable-chest-press": "exercise, workout, push, cable, chest, triceps, core",
+  "inverted-row": "exercise, workout, row, bodyweight, back, biceps",
+  "single-leg-deadlift": "exercise, workout, hinge, bodyweight, hamstrings, glutes, core",
+  "barbell-lunge": "exercise, workout, lunge, barbell, quads, glutes, core",
+  "band-deadlift": "exercise, workout, hinge, band, glutes, hamstrings, back",
+  "machine-row": "exercise, workout, row, machine, back, biceps",
+  "band-pulldown": "exercise, workout, pulldown, band, back, biceps",
+  "band-split-squat": "exercise, workout, lunge, band, quads, glutes",
+  "back-extension": "exercise, workout, hinge, machine, back, glutes, hamstrings",
+  "pike-push-up": "exercise, workout, press, bodyweight, shoulders, triceps",
+  "leg-press": "exercise, workout, squat, machine, quads, glutes",
+  "goblet-squat": "exercise, workout, squat, dumbbell, quads, glutes, core",
+  "machine-shoulder-press": "exercise, workout, press, machine, shoulders, triceps",
+  "machine-chest-press": "exercise, workout, push, machine, chest, triceps, shoulders",
+  "front-squat": "exercise, workout, squat, barbell, quads, glutes, core",
+  "cable-squat": "exercise, workout, squat, cable, quads, glutes",
+  "band-chest-press": "exercise, workout, push, band, chest, triceps, shoulders",
+  "lat-pulldown": "exercise, workout, pulldown, cable, back, biceps",
+  "assisted-pull-up": "exercise, workout, pulldown, machine, back, biceps",
+  "dumbbell-romanian-deadlift": "exercise, workout, hinge, dumbbell, hamstrings, glutes, back",
+  "band-row": "exercise, workout, row, band, back, biceps",
+  "band-squat": "exercise, workout, squat, band, quads, glutes",
+  "hack-squat": "exercise, workout, squat, machine, quads, glutes",
+  "bodyweight-lunge": "exercise, workout, lunge, bodyweight, quads, glutes",
+  "cable-reverse-lunge": "exercise, workout, lunge, cable, quads, glutes",
+  "cable-row": "exercise, workout, row, cable, back, biceps",
+  "barbell-row": "exercise, workout, row, barbell, back, biceps",
+  "romanian-deadlift": "exercise, workout, hinge, barbell, hamstrings, glutes, back",
+  "cable-shoulder-press": "exercise, workout, press, cable, shoulders, triceps, core",
+  "cable-pull-through": "exercise, workout, hinge, cable, glutes, hamstrings",
+  "bulgarian-split-squat": "exercise, workout, lunge, dumbbell, quads, glutes",
+  "bodyweight-squat": "exercise, workout, squat, bodyweight, quads, glutes",
+  "dumbbell-bench-press": "exercise, workout, push, dumbbell, chest, triceps, shoulders",
+  "leg-extension": "exercise, workout, machine, quads",
+  "leg-curl": "exercise, workout, machine, hamstrings",
+  "band-shoulder-press": "exercise, workout, press, band, shoulders, triceps",
+  "dumbbell-shoulder-press": "exercise, workout, press, dumbbell, shoulders, triceps",
+  "calf-raise": "exercise, workout, dumbbell, calves",
+  "shrug": "exercise, workout, dumbbell, traps",
+  "smith-lunge": "exercise, workout, lunge, machine, quads, glutes",
+  "straight-arm-pulldown": "exercise, workout, cable, back",
+  "face-pull": "exercise, workout, cable, rear shoulders, back",
+  "cable-kickback": "exercise, workout, cable, glutes",
+  "hip-abduction": "exercise, workout, machine, glutes",
+  "band-lateral-walk": "exercise, workout, band, glutes",
+  "seated-calf-raise": "exercise, workout, machine, calves",
+  "dead-bug": "exercise, workout, bodyweight, core, abs",
+  "chin-up": "exercise, workout, pulldown, bodyweight, back, biceps",
+  "ab-wheel": "exercise, workout, bodyweight, abs, core",
+  "hanging-leg-raise": "exercise, workout, bodyweight, abs, grip",
+  "nordic-curl": "exercise, workout, bodyweight, hamstrings",
+  "cable-crunch": "exercise, workout, cable, abs",
+  "reverse-fly": "exercise, workout, dumbbell, rear shoulders, back",
+  "chest-fly": "exercise, workout, dumbbell, chest",
+  "cable-crossover": "exercise, workout, cable, chest"
+ }
 }
