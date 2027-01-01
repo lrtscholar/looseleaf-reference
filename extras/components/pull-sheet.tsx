@@ -52,8 +52,9 @@ export function PullSheet({ height, onHeightChange, peek = 124, label, header, c
             if (!h) return
             if (!h.moved) { if ((e.target as Element).closest("[data-grip]") || (document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-grip]"))) onHeightChange(height === "full" ? "peek" : ORDER[ORDER.indexOf(height) + 1]); return }
             const speed = (h.y - e.clientY) / Math.max(1, e.timeStamp - h.t)
-            if (Math.abs(speed) > 0.6) return move(Math.sign(speed))
-            onHeightChange(ORDER.reduce((a, b) => (Math.abs(shown(b) - now) < Math.abs(shown(a) - now) ? b : a)))
+            const near = ORDER.reduce((a, b) => (Math.abs(shown(b) - now) < Math.abs(shown(a) - now) ? b : a))
+            if (near === height && Math.abs(speed) > 0.6) return move(Math.sign(speed)) // a short flick goes one further
+            onHeightChange(near)
           }}
           onPointerCancel={() => { hold.current = null; setDrag(null) }}
         >

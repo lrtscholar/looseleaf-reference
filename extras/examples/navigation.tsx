@@ -73,7 +73,7 @@ function Fan() {
 }
 function Walk() {
   const [done, setDone] = useState(1)
-  return <Paper rules="none" tilt={false} className="h-full overflow-y-auto px-2 pt-3"><Trail label="Learn to bake" step={118} size={80} done={done} onOpen={(_, s) => s === "now" && setDone(done + 1)} stops={([["Flour", "leaf"], ["First loaf", "flame"], ["Crust", "star"], ["Rye", "moon"], ["Your own", "trophy"]] as [string, IconName][]).map(([label, icon]) => ({ id: label, label, picture: <Icon name={icon} size={36} /> }))} /></Paper>
+  return <Paper rules="none" tilt={false} className="h-full overflow-y-auto px-2 pt-3"><Trail open={0} label="Learn to bake" step={118} size={80} done={done} onOpen={(_, s) => s === "now" && setDone(done + 1)} stops={([["Flour", "leaf"], ["First loaf", "flame"], ["Crust", "star"], ["Rye", "moon"], ["Your own", "trophy"]] as [string, IconName][]).map(([label, icon]) => ({ id: label, label, picture: <Icon name={icon} size={36} /> }))} /></Paper>
 }
 function Steps() {
   const ASK = [["How many are coming?", ["Two", "Four", "More"]], ["Inside or out?", ["By the fire", "On the terrace"]], ["Anything we should know?", ["No", "A child's chair", "A dog"]]] as const

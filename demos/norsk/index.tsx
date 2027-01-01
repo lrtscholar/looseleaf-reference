@@ -52,7 +52,7 @@ export default function Norsk() {
           <div className={cn("grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start", tab === "settings" && "hidden")}>
             <Paper rules="none" tilt={false} className={cn("overflow-clip px-2 pt-5 pb-3", tab !== "map" && "max-md:hidden")}>
               <h2 className="px-3 font-script text-3xl font-bold">Norwegian, slowly</h2><p className="mb-3 px-3 text-ink-soft">{done} of {LESSONS.length} stops. About four minutes each.</p>
-              <Trail label="Lessons" done={done} stops={LESSONS.map((l, i) => ({ id: l.id, label: l.name, picture: <Picture name={l.picture} detailed size={58} coloured={i <= done} /> }))} onOpen={(s, _, el) => { stop.current = el; setAsked(LESSONS.find((l) => l.id === s.id)!) }} />
+              <Trail open={0} label="Lessons" done={done} stops={LESSONS.map((l, i) => ({ id: l.id, label: l.name, picture: <Picture name={l.picture} detailed size={58} coloured={i <= done} /> }))} onOpen={(s, _, el) => { stop.current = el; setAsked(LESSONS.find((l) => l.id === s.id)!) }} />
             </Paper>
             <section aria-label="Words" className={cn(tab === "map" && "max-md:hidden")}><div className="grid gap-5">{LESSONS.slice(0, done + 1).reverse().map((l) => { const known = at(l) < done; return (
               <Card key={l.id} tilt={at(l) % 2 ? 0.3 : -0.3} className="gap-3 p-4"><h2 className="font-script text-2xl font-bold">{l.name}{known ? "" : ", next"}</h2>

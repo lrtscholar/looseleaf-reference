@@ -56,6 +56,10 @@ export default function House() {
   const go = (id: string) => { setTab("home"); here ? nav.swap("room", id) : nav.push("room", id) }
   useEffect(() => { const esc = (e: KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented) nav.back() }; window.addEventListener("keydown", esc); return () => window.removeEventListener("keydown", esc) })
 
+  // the focus walks along: into the room's sheet, and back to the room's door
+  const was = useRef<string | undefined>(undefined)
+  useEffect(() => { if (here) document.querySelector<HTMLElement>("[data-room-sheet]")?.focus({ preventScroll: true }); else if (was.current) document.querySelector<HTMLElement>(`[data-door="${was.current}"]`)?.focus({ preventScroll: true }); was.current = here?.id }, [here?.id])
+
   const title = tab === "notes" ? "Today" : tab === "settings" ? "Settings" : here ? here.name : "Our house"
   const lit = ROOMS.filter((r) => isLit(r, state))
   return (
@@ -109,7 +113,7 @@ function Stage({ here, state, go, press }: { here?: Room; state: State; go: (id:
             <Picture name="cutaway" coloured={on} className="transition-[filter] duration-(--ll-dur-sheet)" style={{ ...FULL, clipPath: inside(r), filter: on ? `brightness(${0.82 + bright(r, state) * 0.002})` : undefined }} />
             {r.pieces.map((p) => <Stand key={p.picture} p={p} r={r}><Picture name={p.picture} coloured={on} style={FULL} /></Stand>)}
             {here?.id === r.id ? null : r.things.map((t) => <Stand key={t.id} p={t} r={r}><Picture name={t.picture} coloured={state[t.id].on} style={FULL} /></Stand>)}
-            {here?.id === r.id ? null : <Hotspot at={pct(r.box)} label={`${r.name}. ${on ? "Light on" : "Dark"}`} onClick={() => go(r.id)}><span className={cn("absolute start-[3%] top-[4%] origin-top-left bg-slip/85 px-1 text-sm leading-tight", r.id === "work" && "start-[50%] top-[22%] -translate-x-1/2", here && "opacity-0")}>{r.name}</span></Hotspot>}
+            {here?.id === r.id ? null : <Hotspot data-door={r.id} at={pct(r.box)} label={`${r.name}. ${on ? "Light on" : "Dark"}`} onClick={() => go(r.id)}><span className={cn("absolute start-[3%] top-[4%] origin-top-left bg-slip/85 px-1 text-sm leading-tight", r.id === "work" && "start-[50%] top-[22%] -translate-x-1/2", here && "opacity-0")}>{r.name}</span></Hotspot>}
             {here?.id === r.id ? r.things.map((t) => <Stand key={t.id} p={t} r={r}><button type="button" aria-pressed={state[t.id].on} aria-label={`${t.name}: ${t.say(state[t.id].on, state[t.id].value)}`} onClick={() => press(r, t)} className="absolute inset-0 cursor-pointer outline-offset-1 active:translate-y-[0.5px] focus-visible:outline-1 focus-visible:outline-(--ll-ink-you)"><Picture name={t.picture} coloured={state[t.id].on} style={FULL} /></button></Stand>) : null}
           </div>) })}
       </div>
@@ -126,7 +130,7 @@ function Stand({ p, r, children }: { p: Piece & { hang?: boolean }; r: Room; chi
 
 function RoomSheet({ r, state, set, go }: { r: Room; state: State; set: (r: Room, t: Thing, n: Partial<State[string]>) => void; go: (id: string) => void }) {
   return (
-    <div className="grid animate-in gap-4 fade-in-0 slide-in-from-bottom-4">
+    <div data-room-sheet tabIndex={-1} role="region" aria-label={r.name} className="grid animate-in gap-4 outline-none fade-in-0 slide-in-from-bottom-4">
       <nav aria-label="Next to this room" className="flex flex-wrap gap-2">{r.ways.map(([id, icon]) => <Button key={id} variant="outline" className="min-h-11" onClick={() => go(id)}><Icon name={icon} />{room(id).name}</Button>)}</nav>
       <Card stock="slip" tilt={false} className="gap-0 px-4 py-2"><ul>{r.things.map((t) => { const s = state[t.id]; return (
         <li key={t.id} className="border-b border-dashed border-pencil-mark py-3 last:border-0">
