@@ -22,7 +22,7 @@ Better still, put one line in the project's own `CLAUDE.md` or `AGENTS.md`: `Des
 | [blocks/](blocks/INDEX.md) | 60 finished screens to start from |
 | [extras/](extras/README.md) | 14 new pieces and 21 new drawings in the same hand |
 | [pencil/](pencil/GUIDE.md) | Optional second style: 184 colored-pencil icons, topics and moving exercises, and 1,000 pictures findable by purpose, each also as line and in felt colors, with a switch back |
-| [demos/](demos) | Twelve finished examples built from the guide: phone, plants, training, flashcards, bakery back office, writing and review, pottery website, street party without React, landing page, dashboard, slides, email |
+| [demos/](demos) | Thirteen finished examples built from the guide: phone, plants, training, flashcards, bakery back office, writing and review, pottery website, street party without React, landing page, dashboard, charts in a survey app, slides, email |
 | [kit/](kit) | Icons, doodles, stickers, textures and fonts as files, and a plain HTML and CSS version |
 | [tokens/](tokens) | Colors, shadows, spacing and timing as CSS and JSON |
 | [screens/](screens) | All pictures |

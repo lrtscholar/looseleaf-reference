@@ -175,7 +175,7 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 
 | Component | Set | Watch |
 |---|---|---|
-| [chart](chart.md) | `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart | The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button. A note can be moved with `dx`, `dy` (px, right and down) when it covers an axis. `showValues` prints figures on bars: only with up to five on a phone |
+| [chart](chart.md) | `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart | The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button. A note can be moved with `dx`, `dy` (px, right and down) when it covers an axis. `showValues` prints figures on bars: only with up to five on a phone. **Fifteen more types (before and after, surveys, timelines, forecasts, flows, charts people draw or drag), and which to pick: [guide/charts.md](../guide/charts.md)** |
 
 ## Stickers & doodles
 
