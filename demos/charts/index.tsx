@@ -3,7 +3,7 @@ import { toast } from "sonner"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { Icon, type IconName } from "@/components/ui/icon"
+import { Icon } from "@/components/ui/icon"
 import { Reveal } from "@/components/ui/reveal"
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider } from "@/components/ui/sidebar"
 import { Toaster } from "@/components/ui/sonner"
@@ -16,13 +16,10 @@ import { StatSlip } from "@/components/extras/stat-slip"
 import { TabBar, TabBarItem } from "@/components/extras/tab-bar"
 import { Picture, PictureStyle } from "@/components/pencil/picture"
 
-// In an app the files sit in public/pencil and no `base` is needed.
-const files = import.meta.glob<string>("../../pencil/{drawn,pictures}/steaming-mug*.webp", { eager: true, query: "?url", import: "default" })
-const base = (f: string) => files[`../../pencil/${f}`] ?? ""
 
 type Tab = "overview" | "answers" | "plan" | "guess"
 type Team = "all" | "studio" | "shop"
-const TABS: { id: Tab; icon: IconName; name: string; title: string }[] = [
+const TABS: { id: Tab; icon: string; name: string; title: string }[] = [
   { id: "overview", icon: "house", name: "Overview", title: "How we work" },
   { id: "answers", icon: "message-circle", name: "Answers", title: "Answers" },
   { id: "plan", icon: "calendar", name: "Plan", title: "The plan" },
@@ -71,12 +68,12 @@ export default function Survey() {
   }
 
   return (
-    <PictureStyle initial="pencil" base={base}>
+    <PictureStyle>
     <SidebarProvider className="ll-desk min-h-dvh overflow-x-clip">
       <Sidebar>
         <SidebarHeader className="px-4 pt-6"><p className="font-script text-2xl font-bold">Team survey</p></SidebarHeader>
         <SidebarContent><SidebarGroup><SidebarGroupContent><SidebarMenu>
-          {TABS.map((t) => <SidebarMenuItem key={t.id}><SidebarMenuButton isActive={tab === t.id} onClick={() => setTab(t.id)}><Icon name={t.icon} />{t.name}</SidebarMenuButton></SidebarMenuItem>)}
+          {TABS.map((t) => <SidebarMenuItem key={t.id}><SidebarMenuButton isActive={tab === t.id} onClick={() => setTab(t.id)}><Picture name={t.icon} size={26} coloured={tab === t.id} />{t.name}</SidebarMenuButton></SidebarMenuItem>)}
         </SidebarMenu></SidebarGroupContent></SidebarGroup></SidebarContent>
       </Sidebar>
       <div className="min-w-0 flex-1 pb-28 md:pb-12">
@@ -123,7 +120,7 @@ export default function Survey() {
             ]}
           </Reveal>
         </main>
-        <TabBar className="md:hidden">{TABS.map((t) => <TabBarItem key={t.id} asChild active={tab === t.id} icon={<Icon name={t.icon} />}><button type="button" onClick={() => setTab(t.id)}>{t.name}</button></TabBarItem>)}</TabBar>
+        <TabBar className="md:hidden">{TABS.map((t) => <TabBarItem key={t.id} asChild active={tab === t.id} icon={<Picture name={t.icon} size={28} coloured={tab === t.id} />}><button type="button" onClick={() => setTab(t.id)}>{t.name}</button></TabBarItem>)}</TabBar>
         <Toaster position="top-center" />
       </div>
     </SidebarProvider>

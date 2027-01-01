@@ -7,7 +7,7 @@ import { confetti } from "@/components/ui/confetti"
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
-import { Icon, type IconName } from "@/components/ui/icon"
+import { Icon } from "@/components/ui/icon"
 import { Input } from "@/components/ui/input"
 import { Mascot } from "@/components/ui/mascot"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
@@ -28,6 +28,7 @@ import { ProgressLoop } from "@/components/extras/progress-loop"
 import { StatSlip } from "@/components/extras/stat-slip"
 import { SyncNote } from "@/components/extras/sync-note"
 import { TabBar, TabBarItem } from "@/components/extras/tab-bar"
+import { Picture } from "@/components/pencil/picture"
 
 const TODAY = new Date(2026, 8, 17)
 const AREAS = { Work: "tomato", Home: "sky", Garden: "grass" } as const
@@ -40,7 +41,7 @@ const START: Task[] = [
   { id: 4, day: 18, area: "Garden", text: "Water the ferns" },
   { id: 5, day: 16, area: "Home", text: "Fix the tap", done: true },
 ]
-const PLACES: { id: "today" | "habits" | "notes"; icon: IconName; name: string }[] = [{ id: "today", icon: "house", name: "Today" }, { id: "habits", icon: "calendar-check", name: "Habits" }, { id: "notes", icon: "book-open", name: "Notes" }]
+const PLACES: { id: "today" | "habits" | "notes"; icon: string; name: string }[] = [{ id: "today", icon: "house", name: "Today" }, { id: "habits", icon: "calendar-check", name: "Habits" }, { id: "notes", icon: "book-open", name: "Notes" }]
 const HABIT = Array.from("ddmddddpdddmdddddtfff", (c) => ({ d: "done", m: "missed", p: "part", t: "today", f: "future" })[c] as HabitState)
 
 /** A planner built only from the guide: DayStrip, flagged cards, written ticks, tallies, a drawer form and a tab bar.
@@ -84,7 +85,7 @@ export default function Phone() {
       <Sidebar>
         <SidebarHeader className="px-4 pt-6"><p className="font-script text-2xl font-bold">Daybook</p></SidebarHeader>
         <SidebarContent><SidebarGroup><SidebarGroupContent><SidebarMenu>
-          {PLACES.map((p) => <SidebarMenuItem key={p.id}><SidebarMenuButton isActive={tab === p.id} onClick={() => go(p.id)}><Icon name={p.icon} />{p.name}</SidebarMenuButton></SidebarMenuItem>)}
+          {PLACES.map((p) => <SidebarMenuItem key={p.id}><SidebarMenuButton isActive={tab === p.id} onClick={() => go(p.id)}><Picture name={p.icon} size={26} coloured={tab === p.id} />{p.name}</SidebarMenuButton></SidebarMenuItem>)}
         </SidebarMenu></SidebarGroupContent></SidebarGroup></SidebarContent>
       </Sidebar>
     <div className="min-w-0 flex-1 pb-28 md:pb-12">
@@ -96,7 +97,7 @@ export default function Phone() {
         className="md:hidden"
         title={<Underline key={title} animate>{title}</Underline>}
         subtitle={date}
-        actions={<Button variant="ghost" size="icon" className="size-11" aria-label="Search"><Icon name="search" /></Button>}
+        actions={<Button variant="ghost" size="icon" className="size-11" aria-label="Search"><Picture name="search" size={26} /></Button>}
       />
       {tab === "today" ? (
         <main>
@@ -142,7 +143,7 @@ export default function Phone() {
       )}
       {tab === "today" ? <AddButton label="Add a task" className="fixed end-4 bottom-24 z-40 md:hidden" onClick={() => setOpen(true)} /> : null}
       <TabBar className="md:hidden">
-        {PLACES.map((p) => <TabBarItem key={p.id} asChild active={tab === p.id} icon={<Icon name={p.icon} />}><button type="button" onClick={() => go(p.id)}>{p.name}</button></TabBarItem>)}
+        {PLACES.map((p) => <TabBarItem key={p.id} asChild active={tab === p.id} icon={<Picture name={p.icon} size={28} coloured={tab === p.id} />}><button type="button" onClick={() => go(p.id)}>{p.name}</button></TabBarItem>)}
       </TabBar>
       <Drawer open={open} onOpenChange={setOpen}>
         <DrawerContent>

@@ -3,9 +3,6 @@ import { Card } from "@/components/ui/card"
 import { DotPlot, DotRows, FlowRibbons, ForecastChart, GuessLine, JarChart, OpinionChart, PictoChart, QuadrantBoard, RulerChart, SlopeChart, SmallCharts, TapeTimeline, WaffleChart, WaterfallChart, type QuadrantNote, type TapeItem } from "@/components/extras/charts"
 import { Picture, PictureStyle } from "@/components/pencil/picture"
 
-// Only for this page: the lab has no public folder. In an app the pictures sit in public/pencil and need no `base`.
-const files = import.meta.glob<string>("../../pencil/{drawn,pictures}/{apple,carrot,pear,coffee,*cup*}.webp", { eager: true, query: "?url", import: "default" })
-const base = (f: string) => files[`../../pencil/${f}`] ?? ""
 const PLAN: TapeItem[] = [
   { name: "Ask people to take part", start: "2027-01-04", end: "2027-01-15", kind: "washi-stripes", tone: "grape", done: true },
   { name: "Interviews", start: "2027-01-13", end: "2027-02-05", kind: "washi-dots", tone: "teal" },
@@ -27,7 +24,7 @@ function Box({ name, title, wide, children }: { name: string; title: string; wid
 export default function Charts() {
   const [plan, setPlan] = useState(PLAN), [notes, setNotes] = useState(NOTES)
   return (
-    <PictureStyle fixed="pencil" base={base}><div className="ll-desk min-h-screen overflow-x-clip p-4 sm:p-8"><div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-8 lg:grid-cols-2">
+    <PictureStyle fixed="pencil"><div className="ll-desk min-h-screen overflow-x-clip p-4 sm:p-8"><div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-8 lg:grid-cols-2">
       <Box name="DotRows" title="Letters kept us reading"><DotRows label="Pages read by kind" data={[{ name: "Letters", value: 84 }, { name: "Essays", value: 61 }, { name: "Maps", value: 47 }, { name: "Recipes", value: 30 }, { name: "Receipts", value: 12 }]} note={{ at: "max", text: "most read" }} /></Box>
       <Box name="DotRows, before and after" title="Three of four walk more now"><DotRows label="Steps a day" ends={["June", "December"]} tone="teal" data={[{ name: "Ada", from: 4200, value: 7800 }, { name: "Ben", from: 5100, value: 6400 }, { name: "Cleo", from: 8200, value: 7100 }, { name: "Dev", from: 3000, value: 8600 }]} /></Box>
       <Box name="PictoChart" title="Cups this week"><PictoChart label="Cups this week" unit="cups" data={[{ name: "Ada", value: 11, icon: "cup" }, { name: "Ben", value: 6, icon: "cup" }, { name: "Cleo", value: 8.5, icon: "cup" }]} /></Box>

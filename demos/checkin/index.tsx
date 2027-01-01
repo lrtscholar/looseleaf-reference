@@ -14,7 +14,6 @@ import { cn } from "@/lib/utils"
 import { OnLines } from "@/components/extras/on-lines"
 import { StepStrip } from "@/components/extras/step-strip"
 import { Picture, PictureStyle } from "@/components/pencil/picture"
-import "@/components/pencil/pencil.css"
 
 // In an app the files sit in public/pencil and no `base` is needed.
 const files = import.meta.glob<string>(["../../pencil/drawn/medicine*.webp", "../../pencil/pictures/{dog,cat,hare,parrot,tortoise,hamster,bandage,syringe,nail-clippers,weighing-scale,armchair,sun,hourglass,crescent-moon}*.webp"], { eager: true, query: "?url", import: "default" })

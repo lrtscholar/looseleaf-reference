@@ -15,29 +15,30 @@
 
 /* Chosen: lifted off the desk and drawn towards you. Give the others x-away. */
 @keyframes x-lift-off { 35% { transform: translateY(-14px) rotate(-1.2deg); } 100% { transform: translateY(-34px) rotate(0.4deg) scale(1.03); opacity: 0; } }
-.x-lift-off { position: relative; z-index: 5; animation: x-lift-off calc(var(--ll-dur-drop) * 1.2) var(--ll-ease-out) both; }
+.x-lift-off { position: relative; z-index: 5; animation: x-lift-off calc(var(--ll-dur-drop) * 1.2) var(--ll-ease-out) both !important; }
 @keyframes x-away { to { opacity: 0; } }
-.x-away { animation: x-away var(--ll-dur-fade) var(--ll-ease-out) both; }
+.x-away { animation: x-away var(--ll-dur-fade) var(--ll-ease-out) both !important; }
 
 /* Filed: lifted, then laid on a pile somewhere else. Set --dx, --dy (px to the pile) and --s (its size). --wait lets a mark be drawn first. */
 @keyframes x-file { 22% { transform: translate(0, -14px) rotate(-1.5deg); } 100% { transform: translate(var(--dx, 0px), var(--dy, 200px)) rotate(3deg) scale(var(--s, 0.2)); } }
-.x-file { z-index: 20; animation: x-file calc(var(--ll-dur-toss) * 1.15) cubic-bezier(0.45, 0, 0.3, 1) var(--wait, 0s) both; }
+.x-file { z-index: 20; animation: x-file calc(var(--ll-dur-toss) * 1.15) cubic-bezier(0.45, 0, 0.3, 1) var(--wait, 0s) both !important; }
 
 /* Later: drawn out to the side, then pushed in under the pile, to come round again. */
 @keyframes x-tuck { 0% { transform: none; z-index: 20; } 48% { transform: translate(-78%, -8px) rotate(-5deg); z-index: 20; } 49% { z-index: -1; } 100% { transform: translate(0, 10px) rotate(0.6deg) scale(0.99); z-index: -1; } }
-.x-tuck { animation: x-tuck calc(var(--ll-dur-toss) * 1.5) ease-in-out var(--wait, 0s) both; }
+.x-tuck { animation: x-tuck calc(var(--ll-dur-toss) * 1.5) ease-in-out var(--wait, 0s) both !important; }
 
 /* Next page: turned up over the top of the pad. The next page already lies underneath. */
 @keyframes x-turn-up { 15% { transform: perspective(1100px) rotateX(6deg); } 100% { transform: perspective(1100px) rotateX(96deg); } }
-.x-turn-up { transform-origin: 50% 0; backface-visibility: hidden; animation: x-turn-up calc(var(--ll-dur-toss) * 1.1) ease-in both; }
+.x-turn-up { transform-origin: 50% 0; backface-visibility: hidden; animation: x-turn-up calc(var(--ll-dur-toss) * 1.1) ease-in both !important; }
 
 /* Thrown away: dropped off the desk, turning. For delete, with Undo in a toast. */
 @keyframes x-bin { 20% { transform: translateY(-6px) rotate(-1deg); } 100% { transform: translateY(90px) rotate(7deg); opacity: 0; } }
-.x-bin { animation: x-bin var(--ll-dur-drop) cubic-bezier(0.5, 0, 0.9, 0.6) both; }
+.x-bin { animation: x-bin var(--ll-dur-drop) cubic-bezier(0.5, 0, 0.9, 0.6) both !important; }
 
+/* (!important on all of these: inside <Reveal stagger> the entrance would win, and the thing would never leave.) */
 /* A row leaves a list on a shared sheet: it becomes a strip of paper, slides out, the gap closes. --h is its height. */
 @keyframes x-strip { 0% { max-height: var(--h, 72px); min-height: var(--h, 0); } 14% { transform: rotate(-0.5deg); opacity: 1; } 52% { transform: translateX(56px) rotate(1.2deg); opacity: 0; max-height: var(--h, 72px); min-height: var(--h, 0); } 100% { transform: translateX(56px); opacity: 0; max-height: 0; min-height: 0; padding-block: 0; margin-block: 0; } }
-.x-strip { position: relative; z-index: 2; overflow: clip; background: var(--ll-slip); box-shadow: var(--ll-shadow-slip); animation: x-strip calc(var(--ll-dur-drop) * 1.3) var(--ll-ease-out) both; }
+.x-strip { position: relative; z-index: 2; overflow: clip; background: var(--ll-slip); box-shadow: var(--ll-shadow-slip); animation: x-strip calc(var(--ll-dur-drop) * 1.3) var(--ll-ease-out) both !important; }
 
 /* FlipCard spends nearly all its 600 ms turn in the first 150. With this class you see it turn. */
 .x-flip > [data-slot="flip-card-inner"] { transition-timing-function: cubic-bezier(0.4, 0, 0.3, 1.04); }

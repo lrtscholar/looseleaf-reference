@@ -1,5 +1,6 @@
 import * as React from "react"
 import { TabBar, TabBarItem } from "@/components/extras/tab-bar"
+import { Picture } from "@/components/pencil/picture"
 import { Icon } from "@/components/ui/icon"
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarProvider } from "@/components/ui/sidebar"
 import { isLow, ORDERS, STOCK, type Order } from "./data"
@@ -29,7 +30,7 @@ export default function App() {
         <SidebarContent><SidebarGroup><SidebarGroupContent><SidebarMenu>
           {places.map((p) => (
             <SidebarMenuItem key={p.href}>
-              <SidebarMenuButton asChild isActive={p.active}><a href={p.href}><Icon name={p.icon} /><span>{p.name}</span></a></SidebarMenuButton>
+              <SidebarMenuButton asChild isActive={p.active}><a href={p.href}><Picture name={p.icon} size={26} coloured={p.active} /><span>{p.name}</span></a></SidebarMenuButton>
               {p.count ? <SidebarMenuBadge><span className="sr-only">{p.say}: </span>{p.count}</SidebarMenuBadge> : null}
             </SidebarMenuItem>
           ))}
@@ -45,7 +46,7 @@ export default function App() {
         </div>
       </SidebarInset>
       <TabBar className="md:hidden">
-        {places.map((p) => <TabBarItem key={p.href} href={p.href} active={p.active} icon={<Icon name={p.icon} />}>{p.name}</TabBarItem>)}
+        {places.map((p) => <TabBarItem key={p.href} href={p.href} active={p.active} icon={<Picture name={p.icon} size={28} coloured={p.active} />}>{p.name}</TabBarItem>)}
       </TabBar>
     </SidebarProvider>
   )

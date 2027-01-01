@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { AppBar } from "@/components/extras/app-bar"
 import { TabBar, TabBarItem } from "@/components/extras/tab-bar"
+import { Picture } from "@/components/pencil/picture"
 import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/ui/icon"
 import { Underline } from "@/components/ui/underline"
@@ -67,7 +68,7 @@ export function App() {
           : <Today log={log} current={current} rest={rest} date={date} onDate={setDate} onPick={pick} onOpen={open} onLog={write} onUndo={undo} onRest={setRest} onFinish={finish} />}
       </main>
       <TabBar>
-        {PLACES.map((p) => <TabBarItem key={p.id} asChild active={place === p.id} icon={<Icon name={p.icon} />}><button type="button" onClick={() => go(p.id)}>{p.name}</button></TabBarItem>)}
+        {PLACES.map((p) => <TabBarItem key={p.id} asChild active={place === p.id} icon={<Picture name={p.icon} size={28} coloured={place === p.id} />}><button type="button" onClick={() => go(p.id)}>{p.name}</button></TabBarItem>)}
       </TabBar>
     </div>
   )

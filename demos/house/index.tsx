@@ -14,7 +14,6 @@ import { OnLines } from "@/components/extras/on-lines"
 import { useScreens } from "@/components/extras/screen-stack"
 import { TabBar, TabBarItem } from "@/components/extras/tab-bar"
 import { addDrawings, Picture, PictureStyle, PictureStyleSwitch } from "@/components/pencil/picture"
-import "@/components/pencil/pencil.css"
 import { drawn } from "./art/names"
 import { MOMENTS, NOTES, ROOMS, START, room, type Note, type Piece, type Room, type Thing } from "./data"
 

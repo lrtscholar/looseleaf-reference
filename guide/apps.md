@@ -26,11 +26,13 @@ Working examples, all built from this guide. Start from the nearest one:
   <main className="grid gap-5 px-5 pt-5"> ...cards... </main>
   <AddButton label="Add a task" className="fixed end-4 bottom-24 z-40" />
   <TabBar>
-    <TabBarItem asChild active icon={<Icon name="house" />}><Link to="/">Today</Link></TabBarItem>
+    <TabBarItem asChild active icon={<Picture name="home" size={28} coloured />}><Link to="/">Today</Link></TabBarItem>
     ...three to five
   </TabBar>
 </div>
 ```
+
+The places you are not in show as line drawings: `coloured={false}`. In a sidebar use `size={26}`.
 
 - `AppBar`, `TabBar`, `AddButton`, `DayStrip`, `CheckRow`, `HabitGrid`, `StatSlip`, `Timeline`, `EdgeFlag`, `SyncNote` are in [extras](../extras/README.md). The original has no phone navigation, so use these rather than inventing one. Sheets that stack, dividers, a sheet over a map, swipes, a trail: [navigation](navigation.md).
 - The round `AddButton` floats over the last 80 px of the list. If rows end in buttons of their own, give the list `pb-24`, or put the add button in the `AppBar` instead.

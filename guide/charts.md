@@ -18,6 +18,7 @@ The app in the picture is [demos/charts](../demos/charts/index.tsx). All types o
 | What changed for each, before and after? | `DotRows` with `from`; `SlopeChart` when the crossings are the story | over 8 lines in a slope |
 | Who was first, and when did that change? | `SlopeChart rank` | the distance between places matters |
 | How does it go over time? | original `LineChart`, `AreaChart`, `Sparkline` | |
+| Which month or week was biggest? | original `BarChart`, in time order, the best one circled | over 24 bars: a line |
 | The same, for 4 to 12 things? | `SmallCharts` | the things are parts of one whole |
 | On which days or hours? | original `Heatmap` (`variant="calendar"` or `"grid"`) | the exact figure matters |
 | What may happen next? | `ForecastChart` | you have no range for the guess. Then do not draw one |

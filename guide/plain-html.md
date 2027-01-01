@@ -34,8 +34,8 @@ Copy the whole [kit/](../kit) folder beside your page. It needs no build step an
 | Marks | `<mark>`, `circled`, `strike`, `today`, `hatched`, `stamp` (color: `--stamp`), and `pen` with its small svg for a line that draws itself |
 | Tabs | `tab-row` with `aria-current` or `aria-selected` |
 | Big hero words | `class="riso"`, color with `--riso` |
-| Pictures for navigation, exercises, food, things | The optional colored-pencil set works here too, with its switch: [pencil/GUIDE.md](../pencil/GUIDE.md), "No React?" |
-| Icons, doodles, stickers | `<img src="kit/art/icons/calendar.svg" width="24" alt="">`. Names: [NAMES.md](../kit/art/NAMES.md) |
+| Pictures for navigation, exercises, food, things | These start in the Blend look here too, with the switch: [pencil/GUIDE.md](../pencil/GUIDE.md), "No React?". Two files and a folder |
+| Felt icons inside buttons, doodles, stickers | `<img src="kit/art/icons/calendar.svg" width="24" alt="">`. Names: [NAMES.md](../kit/art/NAMES.md) |
 
 ## Motion
 

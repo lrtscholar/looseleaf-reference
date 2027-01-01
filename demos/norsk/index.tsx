@@ -12,7 +12,6 @@ import { AppBar } from "@/components/extras/app-bar"
 import { TabBar, TabBarItem } from "@/components/extras/tab-bar"
 import { Trail } from "@/components/extras/trail"
 import { Picture, PictureStyle, PictureStyleSwitch } from "@/components/pencil/picture"
-import "@/components/pencil/pencil.css"
 import { LESSONS, type Lesson } from "./data"
 import { LessonScreen } from "./lesson"
 

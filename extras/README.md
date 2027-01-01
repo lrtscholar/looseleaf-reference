@@ -40,7 +40,7 @@ The last eight are for moving around an app: when to use which, and frame by fra
 
 **Also with the installer:** [looseleaf-fixes.css](looseleaf-fixes.css) (small repairs, five movements for [paper that leaves](../guide/animation.md)) and [kevin-sans-extra.css](kevin-sans-extra.css): 111 letters and signs the font lacks (£ € ¥ ° ½ ø æ ß ł š ¿), drawn with the same pen by [build_font_extra.py](../tools/build_font_extra.py).
 
-**A second hand:** [pencil/](../pencil/GUIDE.md) has colored-pencil pictures for navigation, link cards and exercises (some move), with a switch back to felt tip. Install with `--pencil`.
+**Icons and pictures:** [pencil/](../pencil/GUIDE.md) has the icons new apps start with, for navigation, link cards and exercises (some move), in Blend, Felt and Pencil with a switch. The installer brings them.
 
 **A repaired hook:** [use-mark-ink.tsx](hooks/use-mark-ink.tsx) stands in for the original. Without it, marks inside a sheet that is still dropping land up to 60 px beside their words. The installer and the registry already use it; if you copy `hooks/` by hand, take this one.
 

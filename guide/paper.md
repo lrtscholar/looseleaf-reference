@@ -81,7 +81,7 @@ Letters stand 2.5 px above the line, whatever their size, and tails cross it. Th
 | `IndexCard` | keep `IndexCardHeader` (its title stands on the red line), then `OnLines` around the content **and** the footer. Or all of it in `OnLines`: the first heading takes the red line |
 | A filled height, a footer at the bottom | `<OnLines className="flex flex-1 flex-col">` |
 | Numbered steps | `<ol>` of `<li className="grid grid-cols-[2rem_1fr]"><b>1</b><p>…</p></li>`; the number stands on the first line of its step |
-| A time or number out in the margin | `<span className="absolute end-full me-4 text-sm">8:15</span>` inside a `relative` row; it follows the row's line |
+| A time or number out in the margin | `<span className="absolute end-full me-4 text-sm">8:15</span>` inside a `relative` row; it follows the row's line. There is room for five characters ("15:00"); a date such as "13 Aug" goes on a line of its own above |
 | A label with a field, a form | plain paper is better. One field at the end of a list: put the row in `data-off-lines` |
 | A heading that may wrap | up to `text-3xl`; larger ones take two lines each |
 | Buttons, pictures, charts, badges | nothing: they keep their size, and the words after them find the next line |
@@ -103,7 +103,7 @@ Letters stand 2.5 px above the line, whatever their size, and tails cross it. Th
 |---|---|---|
 | `tape` | `corner`, `top`, `both` | cards, dialogs, photos |
 | `tapeKind` | `masking`, `washi-dots`, `washi-stripes`, `washi-zigzag`, `washi-gingham`, `kraft`, `clear` | masking for work, washi for consumer |
-| `fastener` | `pin`, `clip`, `staple`, `binder-clip` | pin: in progress. clip: attached. binder clip: pads and sidebars |
+| `fastener` | `pin`, `clip`, `staple`, `binder-clip` | pin: in progress (it hangs 20 px into the sheet at the middle: on a sticky with one or two lines use tape, or `pt-8`). clip: attached. binder clip: pads and sidebars |
 | `fastenerTone` | `steel` or an accent | |
 
 Leave 24 px of room above and beside a taped or clipped sheet, or its parent will cut the prop off. `overflow-hidden` on a parent does the same.

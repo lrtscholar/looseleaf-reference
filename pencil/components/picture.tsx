@@ -7,24 +7,25 @@ import { icons, resolveIconName } from "@/lib/ink/art/icons"
 import "@/components/extras/art/register"
 import { cn } from "@/lib/utils"
 import { drawn } from "./drawn"
+import "./pencil.css"
 
 export type PictureStyleName = "felt" | "blend" | "pencil"
-const STYLES: PictureStyleName[] = ["felt", "blend", "pencil"]
+const STYLES: PictureStyleName[] = ["blend", "felt", "pencil"]
 type Base = string | ((file: string) => string)
 const drawings: Record<string, { m?: 1; t?: string }> = { ...drawn }
 
 /** Other names for the same drawing, so lucide names keep working. */
-const SAME: Record<string, string> = { house: "home", "message-circle": "message", "message-square": "message", "book-open": "book", "chart-column": "chart", "circle-help": "help", "circle-question-mark": "help", gear: "settings", edit: "pencil", "clipboard-list": "list-todo", "circle-user": "user", close: "x", envelope: "mail", filter: "funnel", sliders: "sliders-horizontal", microphone: "mic", box: "package", "shopping-bag": "grocery-list", books: "library", "map-pinned": "map", "calendar-days": "calendar", "credit-card-2": "credit-card", quote: "citation", "pull-up-bar": "pull-up", kettlebell: "kettlebell-swing" }
+const SAME: Record<string, string> = { house: "home", "message-circle": "message", "message-square": "message", "book-open": "book", "chart-column": "chart", "circle-help": "help", "circle-question-mark": "help", gear: "settings", edit: "pencil", "clipboard-list": "list-todo", "file-text": "file", "circle-user": "user", close: "x", envelope: "mail", filter: "funnel", sliders: "sliders-horizontal", microphone: "mic", box: "package", "shopping-bag": "grocery-list", books: "library", "map-pinned": "map", "calendar-days": "calendar", "credit-card-2": "credit-card", quote: "citation", "pull-up-bar": "pull-up", kettlebell: "kettlebell-swing" }
 /** The felt icon to go back to when its name differs. */
 const FELT: Record<string, string> = { message: "message-circle", chart: "chart-column", help: "circle-help", book: "book-open", "list-todo": "clipboard", key: "key-round", shield: "shield-check", library: "book-open", notebook: "book-open", activity: "audio-waveform" }
 
-const Ctx = React.createContext<{ style: PictureStyleName; setStyle: (s: PictureStyleName) => void; base: Base }>({ style: "felt", setStyle: () => {}, base: "/pencil/" })
+const Ctx = React.createContext<{ style: PictureStyleName; setStyle: (s: PictureStyleName) => void; base: Base }>({ style: "blend", setStyle: () => {}, base: "/pencil/" })
 
 /**
  * Put it once around the app. It decides how every `Picture` inside is drawn and remembers the choice.
- * `initial` is the style before anyone has chosen. Nest a second one with `fixed` to hold one area in one style.
+ * `initial` is the style before anyone has chosen: `blend`, our pen outline over Looseleaf's own colors. Nest a second one with `fixed` to hold one area in one style.
  */
-export function PictureStyle({ initial = "felt", fixed, storageKey = "picture-style", base, children }: { initial?: PictureStyleName; fixed?: PictureStyleName; storageKey?: string; base?: Base; children: React.ReactNode }) {
+export function PictureStyle({ initial = "blend", fixed, storageKey = "picture-style", base, children }: { initial?: PictureStyleName; fixed?: PictureStyleName; storageKey?: string; base?: Base; children: React.ReactNode }) {
   const outer = React.useContext(Ctx)
   const [chosen, setChosen] = React.useState<PictureStyleName>(initial)
   React.useEffect(() => { try { const s = localStorage.getItem(storageKey); if (STYLES.includes(s as PictureStyleName)) setChosen(s as PictureStyleName) } catch { /* private window */ } }, [storageKey])

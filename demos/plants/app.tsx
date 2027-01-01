@@ -4,6 +4,7 @@ import { AddButton } from "@/components/extras/add-button"
 import { AppBar } from "@/components/extras/app-bar"
 import { SyncNote } from "@/components/extras/sync-note"
 import { TabBar, TabBarItem } from "@/components/extras/tab-bar"
+import { Picture } from "@/components/pencil/picture"
 import { Button } from "@/components/ui/button"
 import { confetti } from "@/components/ui/confetti"
 import { Icon } from "@/components/ui/icon"
@@ -64,7 +65,7 @@ export function App() {
       <Sidebar>
         <SidebarHeader className="px-4 pt-6"><p className="font-script text-2xl font-bold">Windowsill</p></SidebarHeader>
         <SidebarContent><SidebarGroup><SidebarGroupContent><SidebarMenu>
-          {PLACES.map((p) => <SidebarMenuItem key={p.id}><SidebarMenuButton isActive={place === p.id} onClick={() => go(p.id)}><Icon name={p.icon} />{p.name}</SidebarMenuButton></SidebarMenuItem>)}
+          {PLACES.map((p) => <SidebarMenuItem key={p.id}><SidebarMenuButton isActive={place === p.id} onClick={() => go(p.id)}><Picture name={p.icon} size={26} coloured={place === p.id} />{p.name}</SidebarMenuButton></SidebarMenuItem>)}
         </SidebarMenu></SidebarGroupContent></SidebarGroup></SidebarContent>
       </Sidebar>
       <div className="min-w-0 flex-1 pb-32 md:pb-12">
@@ -83,7 +84,7 @@ export function App() {
         </main>
         {canAdd ? <AddButton label="Add a plant" className="fixed end-4 bottom-24 z-40 md:hidden" onClick={() => setAdding(true)} /> : null}
         <TabBar className="md:hidden">
-          {PLACES.map((p) => <TabBarItem key={p.id} asChild active={place === p.id} icon={<Icon name={p.icon} />}><button type="button" onClick={() => go(p.id)}>{p.name}</button></TabBarItem>)}
+          {PLACES.map((p) => <TabBarItem key={p.id} asChild active={place === p.id} icon={<Picture name={p.icon} size={28} coloured={place === p.id} />}><button type="button" onClick={() => go(p.id)}>{p.name}</button></TabBarItem>)}
         </TabBar>
         <AddPlant open={adding} onOpenChange={setAdding} onAdd={add} />
       </div>

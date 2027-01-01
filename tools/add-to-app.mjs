@@ -2,8 +2,8 @@
 // Copies all of Looseleaf (and the extras) from a clone of this repo into a React 19 + Tailwind v4 app.
 // Works with no network and with a private repo.
 //   node /path/to/looseleaf-reference/tools/add-to-app.mjs [app folder] [--src src] [--blocks login-01,inbox] [--force]
-//   --pencil                      also the colored-pencil pictures (pencil/GUIDE.md), into public/pencil
-//   --pictures lunch-box,sneaker  with these of the 1,000 pictures. Run it again any time for more
+//   --pictures lunch-box,sneaker  also these of the 1,000 pictures (pencil/GUIDE.md). Run it again any time for more
+//   --no-pictures                 without the Blend icons and pictures: felt lines only
 import fs from "node:fs"
 import path from "node:path"
 const repo = path.resolve(import.meta.dirname, "..")
@@ -11,7 +11,9 @@ const args = process.argv.slice(2)
 const opt = (n) => { const i = args.indexOf(`--${n}`); return i < 0 ? undefined : args.splice(i, 2)[1] }
 const force = args.includes("--force") && args.splice(args.indexOf("--force"), 1).length > 0
 const src = opt("src"), blocks = opt("blocks")?.split(",") ?? [], pictures = opt("pictures")?.split(",") ?? []
-const pencil = pictures.length > 0 || (args.includes("--pencil") && args.splice(args.indexOf("--pencil"), 1).length > 0)
+const flag = (n) => args.includes(n) && args.splice(args.indexOf(n), 1).length > 0
+flag("--pencil") // older name: it is the start now
+const pencil = !flag("--no-pictures")
 const app = path.resolve(args[0] ?? ".")
 const base = path.join(app, src ?? "src")
 if (!fs.existsSync(path.join(app, "package.json"))) { console.error(`No package.json in ${app}. Make the app first, for example:  npm create vite@latest my-app -- --template react-ts`); process.exit(1) }
@@ -49,7 +51,7 @@ if (fs.existsSync(path.join(app, "next.config.js")) || have.next) { if (!have.ta
 else if (dev.length) console.log(`   npm install -D ${dev.join(" ")}   (for Vite; plugins: [react(), tailwindcss()] in vite.config.ts)`)
 console.log(`\n2. Your global CSS, the whole file:  @import "./styles/looseleaf.css";  @import "./styles/looseleaf-fixes.css";
 3. Point the "@/*" alias at ${path.relative(app, base) || "."}/* in tsconfig and the bundler.
-4. Wrap the app once:  <InkProvider textures={["linen"]}><TooltipProvider>{app}</TooltipProvider><Toaster /></InkProvider>
-   from "@/lib/ink/react", "@/components/ui/tooltip", "@/components/ui/sonner".
+4. Wrap the app once:  <InkProvider textures={["linen"]}>${pencil ? "<PictureStyle>" : ""}<TooltipProvider>{app}</TooltipProvider><Toaster />${pencil ? "</PictureStyle>" : ""}</InkProvider>
+   from "@/lib/ink/react", ${pencil ? '"@/components/pencil/picture", ' : ""}"@/components/ui/tooltip", "@/components/ui/sonner".
 5. Put a <Desk> at the root. On it one <Page> or a few cards (on phones: AppBar, cards, TabBar). Then read AGENTS.md, "Before you say it is done".`)
-if (pencil) console.log(`6. Pictures: add to that CSS  @import "./components/pencil/pencil.css" after looseleaf.css, wrap the app in <PictureStyle initial="pencil"> from "@/components/pencil/picture", then <Picture name="home" />. Guide: pencil/GUIDE.md`)
+if (pencil) console.log(`6. Icons start in the Blend look: <Picture name="home" size={28} /> for places and things, <Icon /> inside buttons and for arrows. Guide: pencil/GUIDE.md`)

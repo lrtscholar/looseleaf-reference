@@ -12,9 +12,9 @@ node looseleaf-reference/tools/add-to-app.mjs ./my-app            # all componen
 node looseleaf-reference/tools/add-to-app.mjs ./my-app --blocks login-01,inbox
 ```
 
-It keeps files you have changed and prints the `npm install` line and the steps. **Updating later:** run it again with `--force`, or new files arrive beside old ones and do not fit. Unused components are dropped by the bundler; what stays is about 500 KB gzipped for a full app, because every icon and the ink engine come along.
+It brings the Blend icons too (`public/pencil`, 7 MB; the browser loads only those you show). More pictures: `--pictures lunch-box,thermos`. Without them: `--no-pictures`. It keeps files you have changed and prints the `npm install` line and the steps. **Updating later:** run it again with `--force`, or new files arrive beside old ones and do not fit. Unused components are dropped by the bundler; what stays is about 500 KB gzipped for a full app, because every icon and the ink engine come along.
 
-The installer puts the extras in `@/components/extras`, and the demos import them from there, so demo files can be copied as they are (put them in `src/demo/`).
+The installer puts the extras in `@/components/extras`, and the demos import them from there, so demo files can be copied as they are (put them in `src/demo/`). If a demo names pictures from the 1,000, its first lines say which to add with `--pictures`.
 
 ## B. One component by URL (public repo only)
 
@@ -38,16 +38,19 @@ npx shadcn@latest registry add "@looseleaf=https://raw.githubusercontent.com/lrt
 import { InkProvider } from "@/lib/ink/react"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Toaster } from "@/components/ui/sonner"
+import { PictureStyle } from "@/components/pencil/picture"
 
 <InkProvider textures={["linen"]}>   {/* the desk's weave, for ll-desk on any element */}
-  <TooltipProvider><App /></TooltipProvider>
-  <Toaster />
+  <PictureStyle>   {/* icons start as Blend */}
+    <TooltipProvider><App /></TooltipProvider>
+    <Toaster />
+  </PictureStyle>
 </InkProvider>
 ```
 
 - Mount `Toaster` once, here at the root. Inside a sheet it would be trapped under later content.
 - `looseleaf.css` already imports Tailwind and the fonts. Do not import Tailwind twice.
-- Vite: put the alias in `vite.config.ts` and in both `tsconfig.json` and `tsconfig.app.json`. The whole of both:
+- Vite: the alias goes in `vite.config.ts` and in the tsconfig that covers `src`. A new Vite app has three tsconfigs: add the `paths` line to `compilerOptions` of `tsconfig.app.json`, or delete `tsconfig.app.json` and `tsconfig.node.json`, use the one below, and change `tsc -b` to `tsc` in the build script:
 
 ```ts
 // vite.config.ts
@@ -59,7 +62,7 @@ export default defineConfig({ plugins: [react(), tailwindcss()], resolve: { alia
 ```
 
 ```json
-// tsconfig.json, for one tsconfig
+// tsconfig.json, when it is the only one
 { "compilerOptions": { "target": "ES2022", "lib": ["ES2023", "DOM", "DOM.Iterable"], "module": "ESNext", "moduleResolution": "Bundler", "jsx": "react-jsx", "strict": true, "noEmit": true, "skipLibCheck": true, "types": ["vite/client"], "paths": { "@/*": ["./src/*"] } }, "include": ["src"] }
 ```
 
@@ -94,7 +97,9 @@ node <this repo>/tools/shot.mjs 390x844 today.jpg http://localhost:5173 --before
 node <this repo>/tools/film.mjs http://localhost:5173 tick.jpg --size 390x844 --click "[role=checkbox]" --clip main --at 0,150,300,500
 ```
 
-Steps: `click:`, `fill:#name=Ada`, `key:Escape`, `hover:`, `scroll:#prices` or `scroll:600`, `wait:500`. In your own Playwright scripts, wait 2 seconds before a picture.
+Steps: `click:`, `fill:#name=Ada`, `key:Escape`, `hover:`, `scroll:#prices` or `scroll:600` (the page, or the sheet that scrolls inside it), `wait:500`. Each takes the first match that can be seen.
+
+**Mockups side by side** for the person to choose from: `node <this repo>/tools/mockups.mjs mockups.jpg 390x844 "A. Name=http://localhost:5173/?mock=a" "B. Name=..."`. In your own Playwright scripts, wait 2 seconds before a picture.
 
 ## Run this repo
 

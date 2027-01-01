@@ -1,22 +1,22 @@
-# Colored-pencil pictures: the optional second style
+# Icons and pictures: Blend to start with, Felt and Pencil one switch away
 
-Looseleaf's felt-tip icons are the default. This is the other hand: dark wobbly outline, crayon color, light from the upper left. It comes from two projects by Looseleaf's own author, [Inkloop](https://github.com/kevintngo/inkloop) (the pen) and [Undoodle](https://github.com/kevintngo/undoodle) (1,000 finished pictures). Use it when an app should feel like a picture book, or when the pictures are the content: exercises, recipes, places, collections, rewards. One switch changes every picture between three hands, and back:
+**New apps start with Blend**: a dark, wobbly pen outline over Looseleaf's own flat colors. It comes from two projects by Looseleaf's own author, [Inkloop](https://github.com/kevintngo/inkloop) (the pen) and [Undoodle](https://github.com/kevintngo/undoodle) (1,000 finished pictures), in the colors of the rest of the page. One switch changes every picture to the other two hands, and back. Keep that switch in the settings.
 
-| Style | App icons | Exercises, topics, the 1,000 |
-|---|---|---|
-| `felt` (Looseleaf) | Looseleaf's own icons; one it lacks (truck, map-pin) becomes a line drawing, so a row stays one hand | flat, in Looseleaf's felt colors |
-| `blend` | colored: our outline, Looseleaf's felt colors | the same |
-| `pencil` | crayon | crayon |
+| Style | App icons | Exercises, topics, the 1,000 | Choose it |
+|---|---|---|---|
+| **`blend`**, the start | our outline, Looseleaf's felt colors | the same | nearly always |
+| `felt` | Looseleaf's own line icons; one it lacks (truck, map-pin) becomes a line drawing | flat, in felt colors | sober tools, and when the person wants it plainer |
+| `pencil` | crayon, light from the upper left | crayon | picture books, food, children, exercise, a drawing as the menu |
 
 ![Each picture as line, pencil and felt](../screens/pencil/three-ways.jpg)
 
-![A workout app, in pencil and in felt](../screens/pencil/workout.jpg)
+![The same workout app in Blend, Pencil and Felt](../screens/pencil/workout.jpg)
 
 ## 1. What there is
 
 | Set | How many | Look at | Good from |
 |---|---|---|---|
-| **App icons**: home, search, calendar, chart, lock, truck, wallet ... | 97 | [board](../screens/pencil/app-icons.jpg) | 24 px |
+| **App icons**: home, search, calendar, chart, lock, truck, wallet ... | 101 | [board](../screens/pencil/app-icons.jpg) | 24 px |
 | **Topics and results**: sleep, budget, exam, streak, empty-inbox, all-done ... | 37 | [board](../screens/pencil/topics.jpg) | 40 px |
 | **Exercises and sports**: squat, plank, tennis, yoga-tree ... 39 of them move | 50 | [board](../screens/pencil/exercises.jpg) | 40 px |
 | **The 1,000** single pictures | 1,000 | [animals](../screens/pencil/pictures-animals.jpg), [food and kitchen](../screens/pencil/pictures-food.jpg), [nature](../screens/pencil/pictures-nature.jpg), [home, clothes, play](../screens/pencil/pictures-life.jpg), [work, school, tools](../screens/pencil/pictures-work.jpg), [places and stories](../screens/pencil/pictures-places-stories.jpg) | 44 px, up to 110 (215 for the 40 large ones) |
@@ -34,30 +34,30 @@ Each of the 1,000 has been looked at one by one, and what it shows and can stand
 
 ## 2. Put it in an app
 
+The installer brings the component and our own 188 drawings. Pictures from the 1,000 you name:
+
 ```sh
-node <this repo>/tools/add-to-app.mjs . --pencil --pictures lunch-box,thermos     # again later for more pictures
+node <this repo>/tools/add-to-app.mjs . --pictures lunch-box,thermos     # again later for more
 ```
-
-```css
-@import "./styles/looseleaf.css"; @import "./styles/looseleaf-fixes.css"; @import "./components/pencil/pencil.css";
-```
-
-This is a third line beside the usual two. In the repo run `npm install` once before its drawing tool.
 
 ```tsx
 import { Picture, PictureStyle, PictureStyleSwitch } from "@/components/pencil/picture"
 
-<PictureStyle initial="pencil"> {/* once, around the app */}
-  <TabBarItem active={tab === "home"} icon={<Picture name="home" size={30} coloured={tab === "home"} />}>Today</TabBarItem>
+<PictureStyle> {/* once, around the app; starts as Blend */}
+  <TabBarItem active={tab === "home"} icon={<Picture name="home" size={28} coloured={tab === "home"} />}>Today</TabBarItem>
+  <SidebarMenuButton isActive={tab === "home"}><Picture name="home" size={26} coloured={tab === "home"} />Today</SidebarMenuButton>
   <Picture name="squat" size={128} play label="Squat, shown moving" />
   <Picture name="lunch-box" size={96} />
+  <Button><Icon name="check" />Done</Button>   {/* inside a button: felt */}
 </PictureStyle>
 ```
+
+In this repo run `npm install` once before its drawing tool.
 
 | Prop | Does |
 |---|---|
 | `name` | One of ours, a lucide name for it (`house`, `message-circle`), or one of the 1,000 |
-| `size` | Pixels, square. 28 to 32 in a tab bar or sidebar (rows of 48), 40 to 48 in a list row, 80 to 128 on a card |
+| `size` | Pixels, square. 28 to 32 in a tab bar, 26 in a sidebar, 40 to 48 in a list row, 80 to 128 on a card |
 | `coloured` | `false` is the line drawing, `true` colors it in, scribbled from the upper left. Leave it out for a plain picture |
 | `play`, `beat` | Shows the two poses in turn; `beat` is seconds there and back (1.6; running 0.6, a slow squat 2.4) |
 | `drop`, `delay` | Falls onto the sheet when it appears |
@@ -69,11 +69,11 @@ import { Picture, PictureStyle, PictureStyleSwitch } from "@/components/pencil/p
 
 ```html
 <link rel="stylesheet" href="pencil/pencil.css">
-<script src="pencil/pencil-lite.js" data-base="pencil/" data-initial="pencil" defer></script>
+<script src="pencil/pencil-lite.js" data-base="pencil/" defer></script>
 
 <a href="#plan" aria-current="page"><span class="pp" data-picture="calendar" data-coloured="true" data-felt="kit/art/icons/calendar.svg" style="width:32px;height:32px"></span> Plan</a>
 <span class="pp" data-picture="squat" data-play style="width:112px;height:112px"></span>
-<button class="btn" data-picture-style="blend" aria-pressed="false">Blend</button>   <!-- felt, blend, pencil -->
+<button class="btn" data-picture-style="blend" aria-pressed="true">Blend</button>   <!-- blend, felt, pencil -->
 ```
 
 Change `data-picture`, `data-coloured` or `data-play` at any time and the picture follows. `data-felt` is the file for the felt style; leave it out and the flat version shows.
@@ -81,28 +81,33 @@ Change `data-picture`, `data-coloured` or `data-play` at any time and the pictur
 ## 3. Changing it, and changing it back
 
 - **The person decides:** put `<PictureStyleSwitch />` on the settings page. The choice is remembered.
-- **You decide:** `<PictureStyle initial="felt">`, or `const [style, setStyle] = usePictureStyle()`. `initial` is only for someone who has never chosen; while building, clear `localStorage["picture-style"]`.
+- **You decide:** `<PictureStyle initial="pencil">`, or `const [style, setStyle] = usePictureStyle()`. `initial` is only for someone who has never chosen; while building, clear `localStorage["picture-style"]`.
 - **One area only:** wrap it in `<PictureStyle fixed="pencil">`.
 - **Only two choices?** `<PictureStyleSwitch styles={["felt", "pencil"]} />`.
 - **Your own drawings** follow the switch too: flat in `felt` and `blend`, crayon in `pencil`.
 - Line drawings (`coloured={false}`) look the same in `blend` and `pencil`.
 - Nothing else in the app changes. Look at all the styles you offer before you say it is done.
 
-## 4. Where pencil goes, and where it does not
+## 4. Where a picture goes, and where the felt line stays
 
-| Pencil | Felt, always |
+| A picture (`Picture`) | A felt line (`Icon`), in every style |
 |---|---|
-| Tab bar and sidebar places | Inside buttons, inputs, menus, table cells |
-| Link cards, category tiles | Anything under 24 px |
-| Exercises, food, places, things people own | Bare interface arrows, chevrons, sort, drag, more |
-| Empty states, rewards, the top of a page | Status words and form errors: they need the red pencil |
+| Tab bar and sidebar places | Inside a button with words, a field, a menu, a table cell |
+| An icon button that stands alone on paper and shows a thing: search, settings, camera. 24 px or more | Arrows, chevrons, plus, close, sort, drag, more |
+| Link cards, category tiles, list rows | Anything under 24 px |
+| Exercises, food, places, things people own | Status words and form errors: they need the red pencil |
+| Empty states, rewards, the top of a page | |
+
+![Blend under each felt icon, 16 to 28 px, and in the four buttons](../screens/pencil/blend-small.jpg)
+
+Why not in buttons: on terracotta or yellow the picture's own colors fight the button's, and the one color that says "press me" is lost. Under 24 px the outline eats the color.
 
 1. **One style in one row.** All five tabs, or none. All the link cards, or none.
 2. **One size in one group.** One picture of 120 px or more on a screen; a group of cards at 80 is fine beside it. Within a group take all from ours or all from the 1,000: those are finer drawn.
 3. **Color means "here" or "done".** In tabs, steps and collections show the rest as line drawings (`coloured={false}`). Food, goods and people's own things stay colored even in such a list. In a list of choices, color them all.
 4. **The picture never speaks alone.** A word stands beside it, and the tab keeps its highlighter and blue bar.
 5. They are drawn for paper. On a dark surface add `className="pp-cut"` for the cream edge of a cut-out.
-6. With pencil pictures on a screen leave out doodles and stickers; Stubby may stay. They count in the charm budget of [AGENTS.md](../AGENTS.md), but navigation and content pictures do not.
+6. With pictures on a screen leave out doodles and stickers; Stubby may stay. They count in the charm budget of [AGENTS.md](../AGENTS.md), but navigation and content pictures do not.
 
 **Movement:** tabs color themselves in, links lift when pointed at (built in), a new picture uses `drop`, an exercise in use has `play`. Only one thing plays at a time: the current exercise, not the list. Where the list is the content, play the one that is due or pointed at, and give it a Stop button. Reduced motion shows the first pose.
 
@@ -112,7 +117,7 @@ Finished examples: [workout](../demos/workout/index.tsx) (tabs, link cards, exer
 
 ## 5. Draw a new one
 
-Look first: 1,184 exist, and they are also your models. Find the nearest thing by purpose, open it large, and ask what it does: which two planes are dark, where the one glint sits, what small surprise it has. Then write where the pen goes; the engine adds wobble, crayon, shading and the felt version.
+Look first: 1,188 exist, and they are also your models. Find the nearest thing by purpose, open it large, and ask what it does: which two planes are dark, where the one glint sits, what small surprise it has. Then write where the pen goes; the engine adds wobble, crayon, shading and the felt version.
 
 ```js
 // src/art/my-drawings.js

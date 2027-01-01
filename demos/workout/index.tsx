@@ -10,11 +10,8 @@ import { CheckRow } from "@/components/extras/check-row"
 import { ProgressLoop } from "@/components/extras/progress-loop"
 import { TabBar, TabBarItem } from "@/components/extras/tab-bar"
 import { Picture, PictureStyle, PictureStyleSwitch } from "@/components/pencil/picture"
-import "@/components/pencil/pencil.css"
 
-// In an app the files sit in public/pencil and no `base` is needed.
-const files = import.meta.glob<string>(["../../pencil/drawn/*.webp", "../../pencil/pictures/{yoga,sneaker,water,thermos,lunch-box,stopwatch,medal,banana,hot-air-balloon}*.webp"], { eager: true, query: "?url", import: "default" })
-const base = (f: string) => files[`../../pencil/${f}`] ?? ""
+// The pictures from the 1,000 it uses: add-to-app.mjs . --pictures yoga,sneaker,water,thermos,lunch-box,stopwatch,medal,banana,hot-air-balloon
 
 const SETS = [
   { id: "squat", name: "Barbell squat", detail: "3 sets of 8, 60 kg" },
@@ -25,15 +22,15 @@ const SETS = [
 const TABS = [["home", "Today"], ["calendar", "Plan"], ["chart", "Progress"], ["user", "You"]] as const
 const LINKS = [["running", "Cardio", "9 routines"], ["yoga-tree", "Balance", "6 routines"], ["forward-fold", "Stretching", "11 routines"], ["meditate", "Breathing", "4 routines"]] as const
 
-/** Pencil pictures where there is room for a picture (tabs, exercises, link cards), felt icons inside controls. One switch turns them all back. */
+/** Pictures where there is room for one (tabs, exercises, link cards), felt lines inside buttons. They start as Blend; the switch under You changes them all to Felt or Pencil. */
 export default function Workout() {
   const [tab, setTab] = useState<string>("home")
   const [done, setDone] = useState<string[]>([])
   const now = SETS.find((s) => !done.includes(s.id))
   return (
-    <PictureStyle initial="pencil" base={base}>
+    <PictureStyle>
       <Desk className="min-h-dvh overflow-x-clip pb-28">
-        <AppBar title={<Underline animate>{TABS.find((t) => t[0] === tab)![1]}</Underline>} actions={<Button variant="ghost" size="icon-lg" aria-label="Search"><Icon name="search" /></Button>} />
+        <AppBar title={<Underline animate>{TABS.find((t) => t[0] === tab)![1]}</Underline>} actions={<Button variant="ghost" size="icon-lg" aria-label="Search"><Picture name="search" size={26} /></Button>} />
         <main className="mx-auto flex max-w-xl flex-col gap-6 px-4 pt-5">
           {tab === "user" ? (
             <Card className="gap-4 p-5"><h2 className="font-script text-3xl">Pictures</h2><p>How pictures are drawn in the whole app. Change it back whenever you like.</p><PictureStyleSwitch /></Card>

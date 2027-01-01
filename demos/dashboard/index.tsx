@@ -5,7 +5,8 @@ import { Calendar } from "@/components/ui/calendar"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { BarChart, ChartContainer, ChartTooltip, ChartTooltipContent, Sparkline } from "@/components/ui/chart"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Icon, type IconName } from "@/components/ui/icon"
+import { Icon } from "@/components/ui/icon"
+import { Picture } from "@/components/pencil/picture"
 import { Receipt, ReceiptHeader, ReceiptLine, ReceiptLines, ReceiptTotal } from "@/components/ui/receipt"
 import { Reveal } from "@/components/ui/reveal"
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
@@ -16,7 +17,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Underline } from "@/components/ui/underline"
 import { StatSlip } from "@/components/extras/stat-slip"
 
-const NAV: [IconName, string][] = [["layout-dashboard", "Overview"], ["receipt", "Orders"], ["users", "Customers"], ["calendar", "Schedule"], ["settings", "Settings"]]
+const NAV: [string, string][] = [["layout-dashboard", "Overview"], ["receipt", "Orders"], ["users", "Customers"], ["calendar", "Schedule"], ["settings", "Settings"]]
 const WEEK = [["Mon", 42], ["Tue", 55], ["Wed", 38], ["Thu", 71], ["Fri", 64], ["Sat", 96], ["Sun", 47]].map(([day, n]) => ({ day, orders: n }))
 const MONTH = [["Aug 24", 310], ["Aug 31", 342], ["Sep 7", 398], ["Sep 14", 413]].map(([day, n]) => ({ day, orders: n }))
 const ORDERS = [["1284", "Ada Moss", "Sticker sheet", "Paid", "18.00"], ["1283", "Ben Okafor", "Kraft folders", "Waiting", "42.50"], ["1282", "Cleo Hart", "Index cards", "Paid", "9.20"], ["1281", "Dev Rao", "Wall planner", "Refunded", "24.00"]]
@@ -32,7 +33,7 @@ export default function Dashboard() {
       <Sidebar>
         <SidebarHeader className="px-4 pt-6"><p className="font-script text-2xl font-bold">Marigold Paper</p></SidebarHeader>
         <SidebarContent><SidebarGroup><SidebarGroupLabel>Shop</SidebarGroupLabel><SidebarGroupContent><SidebarMenu>
-          {NAV.map(([icon, name], i) => <SidebarMenuItem key={name}><SidebarMenuButton isActive={i === 0}><Icon name={icon} />{name}</SidebarMenuButton></SidebarMenuItem>)}
+          {NAV.map(([icon, name], i) => <SidebarMenuItem key={name}><SidebarMenuButton isActive={i === 0}><Picture name={icon} size={26} coloured={i === 0} />{name}</SidebarMenuButton></SidebarMenuItem>)}
         </SidebarMenu></SidebarGroupContent></SidebarGroup></SidebarContent>
       </Sidebar>
       <SidebarInset className="min-w-0 bg-transparent">
@@ -47,7 +48,7 @@ export default function Dashboard() {
             <StatSlip label="Best Saturday" value="96" record note="A new record" />
             <StatSlip label="Refunds" value="3" note="Two fewer than last week" trend="down" good />
           </Reveal>
-          <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[1.7fr_1fr]">
+          <div className="grid grid-cols-1 items-start gap-7 xl:grid-cols-[1.7fr_1fr]">
             <Card stock="graph" tape="corner">
               <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
                 <div><CardTitle><h2>Saturday is the busy day</h2></CardTitle><CardDescription>Orders {range === "week" ? "per day, this week" : "per week, this month"}</CardDescription></div>
@@ -61,7 +62,7 @@ export default function Dashboard() {
               <ReceiptTotal circled>3,723.60</ReceiptTotal>
             </Receipt>
           </div>
-          <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[1.7fr_1fr]">
+          <div className="grid grid-cols-1 items-start gap-7 xl:grid-cols-[1.7fr_1fr]">
             <Card tilt={false} data-density="compact">
               <CardHeader><CardTitle><h2>Latest orders</h2></CardTitle></CardHeader>
               <CardContent><Table><TableHeader><TableRow><TableHead>No.</TableHead><TableHead>Customer</TableHead><TableHead className="hidden sm:table-cell">Item</TableHead><TableHead>Status</TableHead><TableHead className="text-end">Total</TableHead><TableHead><span className="sr-only">Actions</span></TableHead></TableRow></TableHeader>
