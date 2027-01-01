@@ -7,7 +7,7 @@ A sheet of paper on the desk: a stock (paper, slip, index card, graph, kraft, st
 ## Must know
 
 - **Set:** `stock`, `edge={{ top: "torn" }}`, `tape`, `fastener`, `tilt={false}`, `rules`
-- **Watch:** Pass `size={[w, h]}` for drawn edges on a server. `ruled`: `leading-7`, top padding 16 px plus a multiple of 28
+- **Watch:** Pass `size={[w, h]}` for drawn edges on a server. With lines (`rules`): content in `<OnLines>`, no top padding, `ps-14` beside the red margin
 - **Keep:** 19 stocks, 7 edges, 9 rulings. The sheet tilts; the text never does.
 
 ```tsx

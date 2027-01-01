@@ -7,7 +7,7 @@ An open notebook on the desk: ruled paper with a red margin, bound with a wire s
 ## Must know
 
 - **Set:** `binding`, `side`, `pages`, `tone`, `curl`
-- **Watch:** Buttons stretch: `className="w-fit"`. Leave 16 px beside the wire
+- **Watch:** Buttons stretch: `className="w-fit"`. Leave 16 px beside the wire. Other text sizes or rows: `className="pt-0"` and `OnLines` inside
 - **Keep:** Wire spiral through punched holes, more pages peeking out below, a dog-ear that turns the page. The bindings differ: spiral, rings, stitched, reporter pad.
 
 ```tsx

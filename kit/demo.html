@@ -16,7 +16,7 @@ header,.wide{grid-column:1/-1}.row{display:flex;gap:18px;flex-wrap:wrap;align-it
 <div class="row"><button class="btn main" type="submit">Sign</button><button class="btn" type="button">Cancel</button><button class="btn" type="button" disabled>Later</button></div>
 </form></section>
 
-<section class="paper index drop" style="--wait:.07s"><span class="flag" style="--flag:var(--ll-sky)"></span><h3>Words</h3>petrichor<br>the smell of rain on dry earth<br><span class="muted">no. 0042</span></section>
+<section class="paper index drop" style="--wait:.07s"><span class="flag" style="--flag:var(--ll-sky)"></span><h3>Words</h3><p>petrichor</p><p>the smell of rain on dry earth</p><p class="muted">no. 0042</p></section>
 <section class="paper sticky toss" style="--wait:.3s"><img class="pin" src="frames/pin.svg" alt=""><h3>To do</h3>
 <label class="check todo"><input type="checkbox" checked><i></i><span>draw the frames</span></label><label class="check todo"><input type="checkbox"><i></i><span>finish the export</span></label></section>
 
@@ -30,7 +30,11 @@ header,.wide{grid-column:1/-1}.row{display:flex;gap:18px;flex-wrap:wrap;align-it
 <section class="paper kraft"><h3>In kraft</h3><div class="row"><img src="art/doodles/sun.svg" width="56" alt=""><img src="art/stickers/rocket.svg" width="70" alt=""><img src="art/stubby/wave.svg" width="70" alt=""><img src="art/icons/calendar.svg" width="26" alt=""></div><p><button class="btn second">Copy</button></p></section>
 <section class="paper card wide level" data-in="drop"><h3>Saturday</h3><ul class="rows"><li class="over"><time>11:00</time><b>Tables out</b><span class="flagged end" style="--flag:var(--ll-sky)">Setting up</span></li><li class="now"><time>14:30</time><span><b>The band</b>, <span class="today">now</span></span><span class="flagged end" style="--flag:var(--ll-grape)">Music</span></li><li><time>15:30</time><b>Cake judging</b><span class="flagged end" style="--flag:var(--ll-tomato)">Food</span></li></ul>
 <div class="row"><span id="t"></span><div class="stepper"><button class="tool" type="button" id="less" aria-label="One less"><img src="art/icons/minus.svg" width="20" alt=""></button><output id="o">4</output><button class="tool" type="button" id="more" aria-label="One more"><img src="art/icons/plus.svg" width="20" alt=""></button></div><button class="link" type="button" id="undo">Take one off the list</button><button class="btn" type="button" id="party">Done!</button></div></section>
-<section class="paper ruled"><p style="margin:0">Ruled paper has a line every 28 px, so set the text at 28 px too and keep every margin a multiple of it.</p></section>
+<section class="paper ruled"><h2>On the lines</h2><p>Words sit on the printed lines by themselves, large or small, and also when they run on to the next one.</p><p style="font-size:14px">Small print too.</p>
+  <label class="check"><input type="checkbox"><i></i><span>And a row with a box</span></label></section>
+<section class="paper index"><h3>Onion soup</h3><p>Six onions, sliced thin. Forty minutes in butter, on low.</p><p style="font-size:14px">Serves four</p></section>
+<section class="paper pad"><h3>Order 12</h3><p>Two flat whites</p><p style="font-size:22px">To take away</p></section>
+<section class="paper card"><ul class="rows on-rules"><li><span>Monday</span><span class="end">closed</span></li><li><span>Saturday</span><span class="end">09:30 to 13:00</span></li></ul></section>
 </main>
 <script src="looseleaf-lite.js"></script>
 <script>

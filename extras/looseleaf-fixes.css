@@ -45,3 +45,17 @@
 
 /* A sidebar row that is a link (asChild) has its mark last, where "truncate the last span" cut off the blue bracket. */
 [data-slot="sidebar-menu-button-mark"] { overflow: visible !important; }
+
+/* ---- Words on the line under them (lines PRINTED on the paper: use <OnLines> instead) ----
+   x-on-rule   one row of words with its own line below: hours, contents, names with a figure. Two spans, or more.
+   x-on-rules  on a Table whose rows are one line high */
+.x-on-rule { display: flex; align-items: last baseline; justify-content: space-between; gap: 12px; min-height: 40px; padding-bottom: 0; line-height: 1.2; border-bottom: 1.2px solid color-mix(in srgb, var(--ll-rule-blue) 82%, transparent); }
+.x-on-rule > * { position: relative; top: 3px; }
+.x-on-rules :is(th, td) { vertical-align: bottom; padding-block: 16px 0; line-height: 1.2; }
+.x-on-rules :is(th, td) > *, .x-on-rules td { position: relative; }
+/* A sidebar prints a line under every link; the original leaves the words floating above it. */
+[data-sidebar="menu-button"]:is([data-size="default"], [data-size="sm"]):not([data-density="calm"] *, [data-collapsible="icon"] *) { padding-block: 20px 0; }
+[data-sidebar="menu-button"][data-size="sm"]:not([data-density="calm"] *, [data-collapsible="icon"] *) { padding-block: 16px 0; }
+[data-sidebar="menu-button"]:is([data-size="default"], [data-size="sm"]):not([data-density="calm"] *, [data-collapsible="icon"] *) > [data-slot="sidebar-menu-button-mark"] { translate: 0 6px; }
+:is([data-slot="sidebar-menu-badge"], [data-slot="sidebar-menu-action"]):not([data-density="calm"] *, [data-collapsible="icon"] *) { translate: 0 8px; }
+[data-sidebar="menu-sub"]:not([data-density="calm"] *) { margin-top: 9px; }

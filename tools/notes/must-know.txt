@@ -23,7 +23,7 @@ carousel | `opts`, `orientation` | Arrows jump about 17 px when pressed (bug in 
 chart | `config` on the container; `data`, `xKey`, `annotations={[{ at: "max", text: "...", pen: "blue" }]}` on the chart | The container needs a height: `className="aspect-auto h-64 w-full"`. Give `label`. Do not use terracotta beside a terracotta button. A note can be moved with `dx`, `dy` (px, right and down) when it covers an axis. `showValues` prints figures on bars: only with up to five on a phone
 checkbox | `checked`, `onCheckedChange` | 16 px: `className="size-5"` on phones, no `size` prop. Let the label be the 44 px target, or use `CheckRow` from extras
 circled | `tone`, `shape`, `animate` | Bleeds 8 px: add `ms-3 me-3`. Stretches as a direct child of a flex or grid box: wrap in a `<p>`
-clipboard | `tone`; `stock`, `rules` on `ClipboardPaper` | At most 28rem wide
+clipboard | `tone`; `stock`, `rules` on `ClipboardPaper` | At most 28rem wide. `ClipboardPaper` has lines: content in `OnLines`
 code-block | `code`, `language`, `filename`, `diff`, `lineNumbers` | -
 collapsible | `defaultOpen`; `bracket="curly"` on the content | No brace without `bracket`
 combobox | `items`, `value`, `onValueChange`, `multiple`, `loading` | On phones prefer `NativeSelect`
@@ -49,7 +49,7 @@ handwritten | `as`, `strength` | A few words only
 highlight | `tone` (yellow, pink, green, blue...), `cover`, `animate` | Uses its own tone names, not the pen names. Nothing draws itself without `animate`
 hover-card | `HoverCardTrigger asChild` | Never the only way to reach something: touch has no hover
 icon | `name` (lucide names), `size`, `label`; `tone="doodle"` adds the color, if the icon has an accent (house, utensils and some others have none) | 160 names and 21 in extras: [NAMES](../kit/art/NAMES.md). A wrong one compiles and draws a boxed `?`. Inside buttons and toggles it is 16 px unless it has a `size-` class
-index-card | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a div. Tall like a real card, so for rows in a list use `<Card stock="index-card">`. Lines are 30 px apart: for rows with checkboxes use `<Card stock="index-card">`. A flag needs 16 px of room beside it
+index-card | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a div. Tall like a real card, so for rows in a list use `<Card stock="index-card">`. Content and footer go in `OnLines`, so that words stand on the lines. A flag needs 16 px of room beside it
 input-group | `align="inline-start"` on the addon | Button sizes start at `xs`
 input-otp | `maxLength={6}`; `index` on slots | -
 input | `aria-invalid`, `className="h-11"` for touch | 36 px high, 16 px text
@@ -67,10 +67,10 @@ message | `align="end"` for you; `streaming` on `MessageText` | -
 napkin | `fold`, `stain` | Title is a div. Not `coffee`
 native-select | `value`, `onChange`, `className="h-11 w-full"` (as wide as its words otherwise) | Words sit at the top in new Chromium without `styles/looseleaf-fixes.css`
 navigation-menu | `viewport={false}` for simple menus; `active` on links | On phones use a `Sheet`
-notebook | `binding`, `side`, `pages`, `tone`, `curl` | Buttons stretch: `className="w-fit"`. Leave 16 px beside the wire
+notebook | `binding`, `side`, `pages`, `tone`, `curl` | Buttons stretch: `className="w-fit"`. Leave 16 px beside the wire. Other text sizes or rows: `className="pt-0"` and `OnLines` inside
 page | `width`: sm (32rem), md, lg, xl, full; `holes="start"`, `tape`, `torn`, `stain` | `PageTitle as` sets the heading level, `h1` by default. Content stretches buttons: `className="w-fit"`. No underline: `underline="none"`, not `false`
 pagination | `isActive`, `size` | Links are 36 px
-paper | `stock`, `edge={{ top: "torn" }}`, `tape`, `fastener`, `tilt={false}`, `rules` | Pass `size={[w, h]}` for drawn edges on a server. `ruled`: `leading-7`, top padding 16 px plus a multiple of 28
+paper | `stock`, `edge={{ top: "torn" }}`, `tape`, `fastener`, `tilt={false}`, `rules` | Pass `size={[w, h]}` for drawn edges on a server. With lines (`rules`): content in `<OnLines>`, no top padding, `ps-14` beside the red margin
 peel-corner | `peeled`, `onPeeledChange`, `corner` | -
 polaroid | `scene` or an `<img>` inside `PolaroidImage`; `develop`, `date` | Scenes are hills, sea, house, night. For a drawing instead of a photo put it inside `PolaroidImage`: `<div className="grid size-full place-items-center bg-index-card"><Doodle … /></div>`
 popover | `PopoverTrigger asChild`; `pin`, `tape` on the content | -

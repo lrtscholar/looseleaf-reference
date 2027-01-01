@@ -114,6 +114,7 @@ Set `data-density="compact"` on the table area, `calm` on admin pages. Never til
 | **Two terracotta things meet** (a send button beside Accept) | only one is terracotta at a time: while something is typed, the other becomes `outline` |
 | **A switch on the bare desk** | `ToggleGroup` parts that are not chosen are see-through. On the desk, or sticky over cards, put it on a `Paper stock="slip"` |
 | **Saving in a button** | swap the icon for `<Spinner />`, keep the words close ("Saving"), set `aria-busy` and ignore clicks. Do not set `disabled`: that turns it dashed, which says "not available" |
+| **A list or note to write on** | a sheet with lines and `OnLines`, as in the phone demo ([how](paper.md#words-on-the-lines)) |
 | **Deleting a row** of a list on one sheet | `x-strip` on the row: it turns into a strip of paper, slides out and the gap closes. `x-bin` is for things that lie loose on the desk. Toast with Undo, the total soaks in |
 | **A list that loads** | `Skeleton` in the shape of the rows, then the rows. Cards drop in on the first visit only |
 | **An icon that appears in a button** | reserve its place, or the words jump 8 px: always render it, `className="invisible"` until needed |

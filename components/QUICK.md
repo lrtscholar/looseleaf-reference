@@ -108,16 +108,16 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 | Component | Set | Watch |
 |---|---|---|
 | [bookmark](bookmark.md) | `pressed`, `onPressedChange`, `tone` | Needs an `aria-label` |
-| [clipboard](clipboard.md) | `tone`; `stock`, `rules` on `ClipboardPaper` | At most 28rem wide |
+| [clipboard](clipboard.md) | `tone`; `stock`, `rules` on `ClipboardPaper` | At most 28rem wide. `ClipboardPaper` has lines: content in `OnLines` |
 | [desk](desk.md) | `objects={["clips"]}`, `as="main"` | One, at the root. Headings and one short line may stand on it; longer text needs paper |
 | [envelope](envelope.md) | `open`, `onOpenChange`, `stamp`, `airmail` | At most 24rem wide |
 | [folder](folder.md) | `defaultValue`; `value` on tabs and contents | Three to five tabs |
-| [index-card](index-card.md) | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a div. Tall like a real card, so for rows in a list use `<Card stock="index-card">`. Lines are 30 px apart: for rows with checkboxes use `<Card stock="index-card">`. A flag needs 16 px of room beside it |
+| [index-card](index-card.md) | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a div. Tall like a real card, so for rows in a list use `<Card stock="index-card">`. Content and footer go in `OnLines`, so that words stand on the lines. A flag needs 16 px of room beside it |
 | [label-tag](label-tag.md) | `shape`: price, round, luggage; `twine`, `string` | Title is a div. Twine sticks out above: leave room |
 | [napkin](napkin.md) | `fold`, `stain` | Title is a div. Not `coffee` |
-| [notebook](notebook.md) | `binding`, `side`, `pages`, `tone`, `curl` | Buttons stretch: `className="w-fit"`. Leave 16 px beside the wire |
+| [notebook](notebook.md) | `binding`, `side`, `pages`, `tone`, `curl` | Buttons stretch: `className="w-fit"`. Leave 16 px beside the wire. Other text sizes or rows: `className="pt-0"` and `OnLines` inside |
 | [page](page.md) | `width`: sm (32rem), md, lg, xl, full; `holes="start"`, `tape`, `torn`, `stain` | `PageTitle as` sets the heading level, `h1` by default. Content stretches buttons: `className="w-fit"`. No underline: `underline="none"`, not `false` |
-| [paper](paper.md) | `stock`, `edge={{ top: "torn" }}`, `tape`, `fastener`, `tilt={false}`, `rules` | Pass `size={[w, h]}` for drawn edges on a server. `ruled`: `leading-7`, top padding 16 px plus a multiple of 28 |
+| [paper](paper.md) | `stock`, `edge={{ top: "torn" }}`, `tape`, `fastener`, `tilt={false}`, `rules` | Pass `size={[w, h]}` for drawn edges on a server. With lines (`rules`): content in `<OnLines>`, no top padding, `ps-14` beside the red margin |
 | [polaroid](polaroid.md) | `scene` or an `<img>` inside `PolaroidImage`; `develop`, `date` | Scenes are hills, sea, house, night. For a drawing instead of a photo put it inside `PolaroidImage`: `<div className="grid size-full place-items-center bg-index-card"><Doodle … /></div>` |
 | [receipt](receipt.md) | `ends`; `className="text-[15px]"` (lines are 13 px otherwise); `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>` | `price` is text, format it yourself. `circled` is there at once; to draw it: `<ReceiptTotal><Circled animate>10.70</Circled></ReceiptTotal>`. Not `label` and `amount` on a line |
 | [sticky-note](sticky-note.md) | `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"` | Not `tone`. `done` strikes at once in black; to see it written, put `<Strike tone="red" animate show={done}>` around the words. Title is a div. Fills its column: give it a width |

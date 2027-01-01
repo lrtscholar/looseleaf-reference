@@ -23,6 +23,7 @@ import { DayStrip } from "@/components/extras/day-strip"
 import { EdgeFlag } from "@/components/extras/edge-flag"
 import { FreshNumber } from "@/components/extras/fresh-number"
 import { HabitGrid, type HabitState } from "@/components/extras/habit-grid"
+import { OnLines } from "@/components/extras/on-lines"
 import { ProgressLoop } from "@/components/extras/progress-loop"
 import { StatSlip } from "@/components/extras/stat-slip"
 import { SyncNote } from "@/components/extras/sync-note"
@@ -105,14 +106,14 @@ export default function Phone() {
             <>
               <p className="flex items-center gap-3 px-1 text-ink md:col-span-2">Done so far {done ? <Tally count={done} label={`${done} of ${mine.length} tasks done`} key={done} animate /> : "none yet"} <span className="text-ink-muted">of <FreshNumber value={mine.length} /></span></p>
               {(Object.keys(AREAS) as Area[]).filter((a) => mine.some((t) => t.area === a)).map((a) => (
-                <Card key={a} stock="index-card" seed={a} className="relative gap-1 px-4 py-4">
+                <Card key={a} stock="index-card" rules="index" seed={a} className="relative px-5 pt-0 pb-4">
                   <EdgeFlag tone={AREAS[a]} top={12} />
-                  <h2 className="px-1 font-script text-2xl font-bold">{a}</h2>
-                  <div className="px-1">
+                  <OnLines>
+                  <h2 className="font-script text-[26px] font-bold">{a}</h2>
                     {mine.filter((t) => t.area === a).map((t) => (
                       <CheckRow key={t.id} checked={!!t.done} detail={t.detail} className={t.id === added ? "animate-toss" : undefined} onCheckedChange={(c, row) => tick(t.id, c, row)}>{t.text}</CheckRow>
                     ))}
-                  </div>
+                  </OnLines>
                 </Card>
               ))}
             </>

@@ -12,6 +12,7 @@ import { Desk } from "@/components/ui/desk"
 import { Doodle } from "@/components/ui/doodle"
 import { Highlight } from "@/components/ui/highlight"
 import { Icon } from "@/components/ui/icon"
+import { OnLines } from "@/components/extras/on-lines"
 import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card"
 import { LabelTag, LabelTagDescription, LabelTagPrice, LabelTagTitle } from "@/components/ui/label-tag"
 import { Lettering } from "@/components/ui/lettering"
@@ -82,7 +83,7 @@ function ClassCard({ c, i, onPick }: { c: PotClass; i: number; onPick: (id: Clas
       <IndexCard {...HOLD[i]} className="relative h-full max-w-none" aria-labelledby={`k-${c.id}`} role="group">
         <EdgeFlag tone={c.tone} top={62}>{c.kind}</EdgeFlag>
         <IndexCardHeader><IndexCardTitle><h3 id={`k-${c.id}`}>{c.name}</h3></IndexCardTitle></IndexCardHeader>
-        <IndexCardContent className="flex flex-1 flex-col">
+        <IndexCardContent className="flex flex-1 flex-col"><OnLines className="flex flex-1 flex-col">
           <div className="flow-root">
             <div aria-hidden className="float-end ms-3 me-8 -mt-1 h-23">{c.id === "family" ? <Sticker name="first-mug" size={88} /> : <Doodle name={c.art} size={92} />}</div>
             <p>{c.when}</p><p>{c.hours}, <span className="ll-num">{euro(c.price)}</span></p><p>{c.text}</p>
@@ -91,7 +92,7 @@ function ClassCard({ c, i, onPick }: { c: PotClass; i: number; onPick: (id: Clas
             {full ? <p>next places in spring</p> : <p className="flex items-center gap-2">stools left <Tally count={c.left} size="sm" label={String(c.left)} /></p>}
             <Button variant="outline" className="min-h-11" disabled={full} asChild={!full}>{full ? "Full" : <a href="#book" onClick={() => onPick(c.id)}>Pick this<span className="sr-only">: {c.name}</span></a>}</Button>
           </div>
-        </IndexCardContent>
+        </OnLines></IndexCardContent>
       </IndexCard>
       {full ? <span className="absolute -top-5 end-6"><Stamp text="FULL" ink="red" w={104} tilt={6} label="Fully booked" /></span> : null}
     </div>

@@ -68,7 +68,7 @@ All values: [tokens/tokens.css](../tokens/tokens.css), [tokens/tokens.json](../t
 | H3 | script 30 / 1.25 bold | card groups |
 | H4 | hand 20 / 1.375 bold | |
 | Lead | hand 20 / 1.55 | one per page |
-| Body | hand 17 / 1.7 | 30 px pitch on ruled paper |
+| Body | hand 17 / 1.7 | on printed lines use `OnLines` |
 | Small, meta | hand 14 | the floor for labels |
 | Chart axes | hand 12 | the only exception |
 

@@ -24,24 +24,25 @@ Read this file whole, then the pages in section 1, in that order: about 15 minut
 2. Use the real components from [original/src/components/ui](original/src/components/ui) and the [extras](extras/README.md). Do not redraw them with CSS borders, `rounded-lg`, blurred shadows or gradients. No React? Then the components are [kit/](guide/plain-html.md).
 3. Choose the paper by meaning, before decorating: `graph` for numbers, `index-card` for records and lists, `receipt` for anything added up, `kraft` for packaging and footers, sticky notes for tasks and tips, `pad` for navigation, `napkin` for rough ideas. See [paper](guide/paper.md).
 4. No two neighbors alike: vary how sheets are held (tape, pin, clip, nothing) and let the seeded tilt do the rest. Text itself never tilts.
+5. **Words sit on printed lines, like handwriting.** In any sheet with lines (`rules`, `Notebook`, `IndexCard`, `ClipboardPaper`) wrap the content in [`OnLines`](extras/components/on-lines.tsx); a one-line row with a line under it gets `x-on-rule`. Lines through words are the quickest way to look wrong ([how](guide/paper.md#words-on-the-lines)).
 
 **Color is a pen with a job**
-5. Terracotta marker (`default` button) is the ONE main action on a screen (on a long page: in one screenful), and the "on" color of checks and switches.
-6. Yellow highlighter means pointed at, selected or current. Blue felt means *you*: what you typed, links, focus, today, your messages.
-7. Red pencil is danger and corrections, always with a word, icon or hatch. Green means done or correct. Graphite is secondary text and everything unavailable.
-8. The eight bright accents (tomato to bubblegum) are for flags, stickers, avatars and chart series, never for text or buttons.
+6. Terracotta marker (`default` button) is the ONE main action on a screen (on a long page: in one screenful), and the "on" color of checks and switches.
+7. Yellow highlighter means pointed at, selected or current. Blue felt means *you*: what you typed, links, focus, today, your messages.
+8. Red pencil is danger and corrections, always with a word, icon or hatch. Green means done or correct. Graphite is secondary text and everything unavailable.
+9. The eight bright accents (tomato to bubblegum) are for flags, stickers, avatars and chart series, never for text or buttons.
 
 **Type**
-9. `font-script` for titles and big numbers, `font-hand` for everything else, `font-type` for stamps and serials, `font-mono` for code only. No other fonts, with one exception: the paragraphs of long reading may offer a plain serif ([reading-and-review](guide/reading-and-review.md)). The [fixes file](guide/setup.md) adds £ € ¥ ° ½ and accented letters the font lacks; without it they fall back to a serif. Labels are at least 14 px, phone inputs at least 16 px.
+10. `font-script` for titles and big numbers, `font-hand` for everything else, `font-type` for stamps and serials, `font-mono` for code only. No other fonts, with one exception: the paragraphs of long reading may offer a plain serif ([reading-and-review](guide/reading-and-review.md)). The [fixes file](guide/setup.md) adds £ € ¥ ° ½ and accented letters the font lacks; without it they fall back to a serif. Labels are at least 14 px, phone inputs at least 16 px.
 
 **States and motion**
-10. Every state is drawn and already built in: hover adds a second pen line, press sinks 1 px, focus is a blue loop, disabled is dashed, invalid is red pencil with an exclamation mark. Never override them with opacity or background colors.
-11. **It moves like paper and ink.** Sheets drop, notes are tossed, words soak in, ticks and marks are written. Arriving is drawn, leaving is quick. Every screen has an entrance, and wherever something can be finished, added, removed or waited for, that moves too ([animation](guide/animation.md)). Marks draw themselves only with the `animate` prop (off by default). One thing at most keeps moving.
+11. Every state is drawn and already built in: hover adds a second pen line, press sinks 1 px, focus is a blue loop, disabled is dashed, invalid is red pencil with an exclamation mark. Never override them with opacity or background colors.
+12. **It moves like paper and ink.** Sheets drop, notes are tossed, words soak in, ticks and marks are written. Arriving is drawn, leaving is quick. Every screen has an entrance, and wherever something can be finished, added, removed or waited for, that moves too ([animation](guide/animation.md)). Marks draw themselves only with the `animate` prop (off by default). One thing at most keeps moving.
 
 **Charm has a budget**
-12. Per screen: one lettering or marked word in the title (and at most one highlighted phrase in the text), one or two fasteners, at most one mascot, at most two stickers or doodles, and **at least three functional flourishes** from the flourish page (hatched past days, category flags, circled record, tally counts, strike on done).
-13. Dense or serious **parts** (the table, the ledger, the long form) use `data-density="calm"` or `compact`; the page around them stays alive. Data stays level, aligned and in `ll-num` figures.
-14. Decoration never carries meaning alone and is hidden from screen readers. Meaning never rests on color alone.
+13. Per screen: one lettering or marked word in the title (and at most one highlighted phrase in the text), one or two fasteners, at most one mascot, at most two stickers or doodles, and **at least three functional flourishes** from the flourish page (hatched past days, category flags, circled record, tally counts, strike on done).
+14. Dense or serious **parts** (the table, the ledger, the long form) use `data-density="calm"` or `compact`; the page around them stays alive. Data stays level, aligned and in `ll-num` figures.
+15. Decoration never carries meaning alone and is hidden from screen readers. Meaning never rests on color alone.
 
 ## 3. Where to look
 
@@ -58,7 +59,7 @@ Read this file whole, then the pages in section 1, in that order: about 15 minut
 | How to use a component, in one line | [components/QUICK.md](components/QUICK.md) |
 | Which whole screen to start from | [blocks/INDEX.md](blocks/INDEX.md) |
 | Colors, type, the ten laws | [guide/look.md](guide/look.md) |
-| Paper, edges, rulings, tape, shadows | [guide/paper.md](guide/paper.md) |
+| Paper, edges, printed lines and the words on them, tape, shadows | [guide/paper.md](guide/paper.md) |
 | Finished examples: detail page, timer, table with every state, review, game, booking form | [demos in blocks/INDEX.md](blocks/INDEX.md) |
 | **Animation: what exists, when to use it, code to copy** | [guide/animation.md](guide/animation.md) |
 | What hover, press, focus and disabled look like | [guide/interaction.md](guide/interaction.md) |
@@ -98,6 +99,7 @@ To get the files into a project: `node <this repo>/tools/add-to-app.mjs <app>`. 
 Look at a real screenshot at phone and desktop width, not only the code: `node <this repo>/tools/shot.mjs 390x844 look.jpg http://localhost:5173`. It waits for the drawing to finish, clicks its way to other screens with `--before`, and reports sideways scroll. Then answer each line. If one is "no", fix it. If your product has no such moment (a game without a network, a slide), say so and go on.
 
 - [ ] **Desk and paper:** is there visible sage desk (or one full sheet on a phone), real paper grain, and sheets that differ?
+- [ ] **Words on the lines:** on every sheet with lines, do letters stand on them and never under or through them? `node <this repo>/tools/lines-check.mjs <address>` measures it.
 - [ ] **One terracotta thing** per screen? A default `Progress` or chart is terracotta too: give it another tone.
 - [ ] **Headings:** card titles are plain divs, so is there a real `h2` or `h3` inside?
 - [ ] **Three functional flourishes** present, and can you name them?

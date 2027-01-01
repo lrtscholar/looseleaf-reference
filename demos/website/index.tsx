@@ -5,7 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Desk } from "@/components/ui/desk"
 import { Highlight } from "@/components/ui/highlight"
 import { Icon } from "@/components/ui/icon"
-import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card"
+import { OnLines } from "@/components/extras/on-lines"
+import { IndexCard, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card"
 import { Lettering } from "@/components/ui/lettering"
 import { Page, PageContent, PageHeader, PageTitle } from "@/components/ui/page"
 import { Paper } from "@/components/ui/paper"
@@ -43,7 +44,7 @@ export default function Website() {
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-8" aria-labelledby="why">
           <h2 id="why" className="font-script text-4xl font-bold">Three <Underline animate>small</Underline> habits</h2>
           <Reveal effect="drop" stagger={0.09} threshold={0.15} className="mt-8 grid items-start gap-8 pe-4 md:grid-cols-3">
-            <IndexCard className="relative"><EdgeFlag tone="tomato" top={14} /><IndexCardHeader><IndexCardTitle><h3>Write</h3></IndexCardTitle></IndexCardHeader><IndexCardContent>One line for each thing. If it needs two, it is two things.</IndexCardContent></IndexCard>
+            <IndexCard className="relative"><EdgeFlag tone="tomato" top={14} /><IndexCardHeader><IndexCardTitle><h3>Write</h3></IndexCardTitle></IndexCardHeader><OnLines><p>One line for each thing. If it needs two, it is two things.</p></OnLines></IndexCard>
             <Card fastener="pin" className="md:mt-8"><CardHeader><CardTitle><h3>Tick</h3></CardTitle><CardDescription>With a real pen stroke</CardDescription></CardHeader><CardContent>The tick is written, then the words are crossed out. It is oddly pleasing.</CardContent></Card>
             <Polaroid className="mx-auto"><PolaroidImage scene="hills" develop /><PolaroidCaption>Rest</PolaroidCaption></Polaroid>
           </Reveal>

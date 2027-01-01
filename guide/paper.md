@@ -55,7 +55,43 @@ Tooth: **cold** is rough watercolor grain (big sheets), **fine** is smooth card 
 
 ## Rulings
 
-`none`, `ruled` (blue lines and a red margin), `ruled-hand`, `index`, `graph`, `dots`, `ledger`, `pad`, `window`. Text on ruled paper must sit on the lines: use 30 px line height (`leading-[30px]`), or the named components, which do it for you. If the text cannot follow the lines, choose plain paper.
+`none`, `ruled` (blue lines and a red margin), `ruled-hand`, `index`, `graph`, `dots`, `ledger`, `pad`, `window`. Use lines where someone would write: notes, lists, recipes, questions, a day's plan. Use plain paper under tables, charts and long forms.
+
+## Words on the lines
+
+![Headings, small print, wrapped rows, buttons and pictures, all on the lines](../screens/boards/lines.jpg)
+
+Letters stand 2.5 px above the line, whatever their size, and tails cross it. That is what makes a sheet look written on and not printed over. Do not work it out by hand:
+
+```tsx
+<Paper rules="ruled" className="ps-14 pe-5 pb-5">   {/* ps-14 clears the red margin; no top padding, no leading */}
+  <OnLines>                                        {/* @/components/extras/on-lines */}
+    <h2 className="font-script text-3xl font-bold">Packing</h2>
+    <p>Any size, any length. It wraps on to the next line.</p>
+    <CheckRow checked={done} onCheckedChange={tick}>Boots</CheckRow>
+    <p className="text-sm">Small print sits there too.</p>
+  </OnLines>
+</Paper>
+```
+
+| You have | Do |
+|---|---|
+| `Paper` or `Card` with `rules`, `ClipboardPaper` | `OnLines` around everything in it |
+| `Notebook` | the same, and `className="pt-0"` on the notebook |
+| `IndexCard` | keep `IndexCardHeader` (its title stands on the red line), then `OnLines` around the content **and** the footer. Or all of it in `OnLines`: the first heading takes the red line |
+| A filled height, a footer at the bottom | `<OnLines className="flex flex-1 flex-col">` |
+| Buttons, pictures, charts, badges | nothing: they keep their size, and the words after them find the next line |
+| Something laid on top (a note, a flag) | `data-off-lines`, or position it absolutely |
+| `Textarea ruled` | already right |
+| A list with a line under each row, one line of words | `<div className="x-on-rule"><span>Monday</span><span>closed</span></div>`; on a `Table` with one-line rows `className="x-on-rules"`. The sidebar does it by itself |
+| Rows of two lines or with buttons | the line is a divider there: center the row between the lines |
+| Plain HTML | `class="paper ruled"`, `index` or `pad`, with [looseleaf-lite.js](plain-html.md): automatic. Rows: `class="rows on-rules"` |
+
+- It follows the words: a longer text, another width, a font that loads late or a row that appears are laid again at once.
+- Put words in an element (`p`, `li`, `span`), not loose beside a heading.
+- Spacing between blocks is rounded to whole lines, so `mt-3` is one free line. A row with `min-h-11` takes two lines, which is a good touch target.
+- `FlipCard` faces and centered words: give them `rules="none"`, or `OnLines` too.
+- Look, then measure: `node tools/lines-check.mjs http://localhost:5173 [--before "click:text=Notes"]` names every row of words that is off, and by how much. `WIDTH=390` for a phone.
 
 ## Held by
 
