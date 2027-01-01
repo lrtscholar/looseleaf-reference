@@ -18,7 +18,7 @@
 |---|---|---|---|
 | **App icons**: home, search, calendar, chart, lock, truck, wallet ... | 101 | [board](../screens/pencil/app-icons.jpg) | 24 px |
 | **Topics and results**: sleep, budget, exam, streak, empty-inbox, all-done ... | 37 | [board](../screens/pencil/topics.jpg) | 40 px |
-| **Exercises and sports**: squat, plank, tennis, yoga-tree ... 39 of them move | 50 | [board](../screens/pencil/exercises.jpg) | 40 px |
+| **Exercises and sports**: squat, plank, tennis, yoga-tree ... 42 of them move | 53 | [board](../screens/pencil/exercises.jpg) | 40 px |
 | **The 1,000** single pictures | 1,000 | [animals](../screens/pencil/pictures-animals.jpg), [food and kitchen](../screens/pencil/pictures-food.jpg), [nature](../screens/pencil/pictures-nature.jpg), [home, clothes, play](../screens/pencil/pictures-life.jpg), [work, school, tools](../screens/pencil/pictures-work.jpg), [places and stories](../screens/pencil/pictures-places-stories.jpg) | 44 px, up to 110 (215 for the 40 large ones) |
 
 **Find one by what it is for**, not only by what it is:
@@ -34,7 +34,7 @@ Each of the 1,000 has been looked at one by one, and what it shows and can stand
 
 ## 2. Put it in an app
 
-The installer brings the component and our own 188 drawings. Pictures from the 1,000 you name:
+The installer brings the component and our own 191 drawings. Pictures from the 1,000 you name:
 
 ```sh
 node <this repo>/tools/add-to-app.mjs . --pictures lunch-box,thermos     # again later for more
@@ -118,7 +118,7 @@ Finished examples: [workout](../demos/workout/index.tsx) (tabs, link cards, exer
 
 ## 5. Draw a new one
 
-Look first: 1,188 exist, and they are also your models. Find the nearest thing by purpose, open it large, and ask what it does: which two planes are dark, where the one glint sits, what small surprise it has. Then write where the pen goes; the engine adds wobble, crayon, shading and the felt version.
+Look first: 1,191 exist, and they are also your models. Find the nearest thing by purpose, open it large, and ask what it does: which two planes are dark, where the one glint sits, what small surprise it has. Then write where the pen goes; the engine adds wobble, crayon, shading and the felt version.
 
 ```js
 // src/art/my-drawings.js
@@ -176,13 +176,13 @@ Later parts cover earlier ones. Paths: `M L l Q C Z`, `O cx cy rx [ry]` a circle
 **People** come from joints, so they are always the same small family. Copy the nearest in [exercises.js](components/draw/exercises.js) or [exercises-more.js](components/draw/exercises-more.js) and move the joints:
 
 ```js
-squat: { weight: 0.92, tags: ["exercise", "workout", "legs"],
+squat: { weight: 0.84, pad: 2.5, tags: ["exercise", "workout", "legs"],
   parts: [ground(), ...figure(down)], move: [ground(), ...figure({ ...down, ...up })] }
 // down = { look: "a" | "b" | "c", face: 1 right | -1 left | 0 front, head: [x,y], neck, hip,
 //          arms: [[elbow, hand], [elbow, hand]], legs: [[knee, foot], [knee, foot]], toes: [dx,dy], back: [parts], mid: [parts], front: [parts] }
 ```
 
-Feet stand at y 55. Lengths to keep: head center to neck 8, neck to hip 15 to 16, thigh and shin 10 to 12, upper and lower arm 8 to 10. Arms count from the shoulder, a sixth of the way from neck to hip. Too long or too short shows at once. The first arm and leg are the far ones; the near arm is drawn over the face, so keep it clear. Lying on the back with the head on the left is `face: 1`. Kneeling: knee at y 55, foot behind it. `sleeve: 0.2` helps a folded arm. Backs do not bend, and nobody is seen from behind. `move` is the other end of the movement; choose a pose whose outline really differs (a runner with legs together, not with legs swapped). Between the two poses keep everything still that stays still, or the whole body jumps. Keep the tag `exercise`, so that all of them stay figures in felt.
+Feet stand at y 55. Lengths to keep: head center to neck 8, neck to hip 15 to 16, thigh and shin 10 to 12, upper and lower arm 8 to 10. Arms count from the shoulder, a sixth of the way from neck to hip. Too long or too short shows at once. **The pose must be the exercise**: in a straight leg raise hip, knee and foot lie on one line. Look up a photo or description first, then view the figure at 400 px and ask whether someone could copy it. `pad: 5` gives air to a figure that reaches past the 64. The first arm and leg are the far ones; the near arm is drawn over the face, so keep it clear. Lying on the back with the head on the left is `face: 1`. Kneeling: knee at y 55, foot behind it. `sleeve: 0.2` helps a folded arm. Backs do not bend, and nobody is seen from behind. `move` is the other end of the movement; choose a pose whose outline really differs (a runner with legs together, not with legs swapped). Between the two poses keep everything still that stays still, or the whole body jumps. Keep the tag `exercise`, so that all of them stay figures in felt.
 
 **What to draw when nobody says.** [Undoodle](sources/undoodle/SKILL.md) lists what an AI always reaches for: lighthouses, mushrooms, moons, sleepy cats, tiny crowns. Take the object from the app's own world instead, in the middle of being used. Its rule against wobbly dark outlines and cream paper does not apply here, since that is the style asked for.
 

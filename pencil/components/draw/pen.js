@@ -46,12 +46,12 @@ export function points(d) {
   return out
 }
 
-/** A bent tube (arm, leg, rope, handle) as a closed path: `tube("M10 10 L20 30 L12 44", 7)`. Width may be [start, end]. */
+/** A bent tube (arm, leg, rope, handle) as a closed path: `tube("M10 10 L20 30 L12 44", 7)`. Width may be [start, end], or more, evenly spread: [7, 5, 5.4, 3.4] is a leg with a knee and a calf. */
 export function tube(d, width) {
-  const [w0, w1] = Array.isArray(width) ? width : [width, width]
+  const ws = Array.isArray(width) ? width : [width, width], w0 = ws[0]
   let p = points(d)[0].p
   for (let r = 0; r < Math.round(w0); r++) p = p.map((q, i) => (i && i < p.length - 1 ? [(p[i - 1][0] + 2 * q[0] + p[i + 1][0]) / 4, (p[i - 1][1] + 2 * q[1] + p[i + 1][1]) / 4] : q))
-  const half = (i) => (w0 + ((w1 - w0) * i) / (p.length - 1)) / 2, dir = (i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)]; return Math.atan2(b[1] - a[1], b[0] - a[0]) }
+  const half = (i) => { const u = (i / (p.length - 1)) * (ws.length - 1), j = Math.min(ws.length - 2, Math.floor(u)); return (ws[j] + (ws[j + 1] - ws[j]) * (u - j)) / 2 }, dir = (i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)]; return Math.atan2(b[1] - a[1], b[0] - a[0]) }
   const side = (s) => p.map((q, i) => { const a = dir(i) + (s * Math.PI) / 2; return [q[0] + Math.cos(a) * half(i), q[1] + Math.sin(a) * half(i), half(i)] }).filter(([x, y, h]) => p.every((q) => Math.hypot(q[0] - x, q[1] - y) > h * 0.94))
   const cap = (i, a) => [-60, -30, 0, 30, 60].map((g) => [p[i][0] + Math.cos(a + (g * Math.PI) / 180) * half(i), p[i][1] + Math.sin(a + (g * Math.PI) / 180) * half(i)])
   const ring = [...side(-1), ...cap(p.length - 1, dir(p.length - 1)), ...side(1).reverse(), ...cap(0, dir(0) + Math.PI)]
@@ -72,7 +72,8 @@ const wob = (p, closed, amp, roll) => {
 }
 
 export function drawPencil(ctx, def, px, { seed = "a", weight = def.weight ?? 1, mode = "pencil" } = {}) {
-  const G = def.grid ?? 64, k = px / G, layer = () => { const c = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(px, px) : Object.assign(document.createElement("canvas"), { width: px, height: px }); const x = c.getContext("2d"); x.scale(k, k); x.lineCap = x.lineJoin = "round"; return x }
+  const G = def.grid ?? 64, pad = def.pad ?? 0, k = px / (G + 2 * pad), // pad: air around, for a drawing that needs all 64
+    layer = () => { const c = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(px, px) : Object.assign(document.createElement("canvas"), { width: px, height: px }); const x = c.getContext("2d"); x.scale(k, k); x.translate(pad, pad); x.lineCap = x.lineJoin = "round"; return x }
   const colour = mode === "pencil", roll = rng(seed), W = 1.4 * weight
   const trace = (c, sub) => { c.moveTo(...sub.p[0]); for (const q of sub.p.slice(1)) c.lineTo(...q); if (sub.closed) c.closePath() }
   const shape = (subs, c) => { c.beginPath(); subs.forEach((s) => trace(c, s)) }
@@ -117,7 +118,7 @@ export function drawPencil(ctx, def, px, { seed = "a", weight = def.weight ?? 1,
     const p = wob(s.p, s.closed || closed, amp, roll), W1 = W * w * f; ctx.strokeStyle = color; ctx.globalAlpha = a
     for (let i = 0; i < p.length - 1; i += 3) { ctx.beginPath(); ctx.lineWidth = W1 * roll(0.82, 1.14); ctx.moveTo(...p[i]); for (let j = i + 1; j <= Math.min(i + 3, p.length - 1); j++) ctx.lineTo(...p[j]); ctx.stroke() }
     ctx.globalAlpha = 1 } }
-  ctx.save(); ctx.scale(k, k); ctx.lineCap = ctx.lineJoin = "round"
+  ctx.save(); ctx.scale(k, k); ctx.translate(pad, pad); ctx.lineCap = ctx.lineJoin = "round"
   for (const q of flat(def)) {
     if (q[0] === "ground") { if (!colour) continue; const [, x, y, rx] = q; ctx.save(); for (let i = 0; i < rx * 0.9; i++) { const t = roll(-1, 1), yy = y + t * 1.5, half = rx * Math.sqrt(1 - t * t) * roll(0.3, 0.8), cx = x + roll(-0.4, 0.4) * rx; ctx.strokeStyle = "#8f97bd"; ctx.globalAlpha = roll(0.15, 0.42); ctx.lineWidth = roll(0.5, 1); ctx.beginPath(); ctx.moveTo(cx - half, yy); ctx.lineTo(cx + half, yy + roll(-0.3, 0.3)); ctx.stroke() } ctx.restore() }
     else if (q[0] === "p") { fill(q[1], q[2], q[3]); if (q[3]?.line !== 0) line(q[2], q[3]?.line ?? 1, INK, true) }

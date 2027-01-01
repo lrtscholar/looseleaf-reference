@@ -4,7 +4,7 @@ export const plate = (x, y, r, c = "red") => [["p", "black", `O${x} ${y} ${r}`],
 export const bell = (x, y, w = 9) => [["t", "grey", `M${x - w / 2} ${y} L${x + w / 2} ${y}`, 2.4], ["p", "black", `O${x - w / 2} ${y} 2.5 3.9`], ["p", "black", `O${x + w / 2} ${y} 2.5 3.9`]]
 // `to` is the other end of the movement: only the joints that change. It becomes the second frame, so the picture can show the exercise.
 export const ex = (tags, f, { floor = ground(), to } = {}) => { const draw = (g) => [...(floor ? [floor] : []), ...figure(g)]
-  return { weight: 0.92, tags: ["exercise", "workout", ...tags], parts: draw(f), ...(to ? { move: draw({ ...f, ...to }) } : {}) } }
+  return { weight: 0.84, pad: 2.5, tags: ["exercise", "workout", ...tags], parts: draw(f), ...(to ? { move: draw({ ...f, ...to }) } : {}) } }
 export const kettle = (x, y) => [["t", "black", `M${x} ${y} L${x + 6} ${y - 5} L${x + 8} ${y + 2}`, 2.2], ["p", "black", `O${x + 7} ${y + 5} 5.8`], ["g", `M${x + 4} ${y + 3} L${x + 5} ${y + 1.8}`, 1.1]]
 export const spokes = (x, y) => [["p", "black", `O${x} ${y} 10.5`, { shade: 0.4 }], ["p", "white", `O${x} ${y} 7.6`, { shade: 0.5, line: 0.7 }], ["s", `M${x - 6} ${y - 4} L${x + 6} ${y + 4}`, 0.4], ["s", `M${x - 4.5} ${y + 6} L${x + 4.5} ${y - 6}`, 0.4]]
 

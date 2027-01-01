@@ -188,4 +188,7 @@ export const drawn: Record<string, { m?: 1; t: string }> = {
   "basketball": { m: 1, t: "exercise, workout, sport, ball, cardio" },
   "climbing": { m: 1, t: "exercise, workout, sport, bouldering, strength" },
   "hiking": { m: 1, t: "exercise, workout, cardio, outdoors, walk, backpack" },
+  "heel-slide": { m: 1, t: "exercise, workout, knee, recovery, physiotherapy, bend" },
+  "straight-leg-raise": { m: 1, t: "exercise, workout, knee, recovery, physiotherapy, thigh" },
+  "knee-straighten": { m: 1, t: "exercise, workout, knee, recovery, physiotherapy, sitting, chair" },
 }
