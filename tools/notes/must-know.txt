@@ -31,7 +31,7 @@ command | `CommandDialog` with `open`, `onOpenChange`, `title` | Give the list a
 confetti | `ConfettiTrigger`, or call `confetti({ origin: element })` | Once per achievement. Pass the row or button as `origin`, or it bursts from the wrong place
 context-menu | Same parts as a dropdown menu; `variant="destructive"` | Always offer the same actions behind a visible button
 corkboard | `value`, `onValueChange`; `x`, `y`, `pinned` on each note | Needs a height. Give each note a `label`
-date-picker | `value`, `onValueChange`, `min`, `max`, `format` | Pass `min` so past days are hatched
+date-picker | `value`, `onValueChange`, `min`, `max`, `format`, `invalid` | Wrong is `invalid` here, not `aria-invalid`. Pass `min` so past days are hatched
 desk | `objects={["clips"]}`, `as="main"` | One, at the root. Headings and one short line may stand on it; longer text needs paper
 dialog | `DialogTitle` is required; `tape`, `stock` on the content | On phones use `Drawer`
 direction | `dir="rtl"` | Use `ps-`, `pe-`, `start-`, `end-` classes

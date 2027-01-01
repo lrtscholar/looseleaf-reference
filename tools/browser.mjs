@@ -9,13 +9,16 @@ export const launch = () => chromium.launch(process.env.CHROME || found ? { exec
 /** The first one that can be seen: an app often has a header for phones and one for desktops. */
 const seen = (page, sel) => page.locator(sel).filter({ visible: true }).first()
 
+/** Press it, or the point where it is when something see-through lies over it (the whole row of a CheckRow). */
+const press = (page, it) => it.click({ timeout: 2500 }).catch(async (e) => { const b = await it.boundingBox({ timeout: 500 }).catch(() => null); if (!b) throw e; await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2) })
+
 /** Steps to reach a screen: "click:text=Orders; fill:#name=Ada; key:Escape; hover:.card; scroll:#prices (or scroll:600, in pixels); wait:500" */
 export async function act(page, steps) {
   for (const s of steps.split(";").map((x) => x.trim()).filter(Boolean)) {
     const [, verb, rest] = s.match(/^(\w+):(.*)$/s) ?? []
     if (verb === "wait") await page.waitForTimeout(Number(rest))
     else if (verb === "key") await page.keyboard.press(rest)
-    else if (verb === "click") await seen(page, rest).click()
+    else if (verb === "click") await press(page, seen(page, rest))
     else if (verb === "hover") await seen(page, rest).hover()
     else if (verb === "scroll" && /^-?\d+$/.test(rest)) await page.evaluate((y) => { // the page, or the tallest box that scrolls inside it (a ScreenStack)
       const was = scrollY; scrollBy(0, y); if (scrollY !== was) return

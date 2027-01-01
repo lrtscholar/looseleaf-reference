@@ -200,7 +200,14 @@
         undo = layOnLines(root)
       }
     }
-    const words = new MutationObserver(again), size2 = new ResizeObserver(() => {
+    const still = () => {
+      for (let el = root; el; el = el.parentElement) for (const a of el.getAnimations?.() ?? []) if (a.effect?.getComputedTiming().endTime !== Infinity) a.finished.then(() => again(), () => again())
+    }
+    requestAnimationFrame(still)
+    const words = new MutationObserver(() => {
+      again()
+      still()
+    }), size2 = new ResizeObserver(() => {
       if (root.offsetWidth !== width) {
         width = root.offsetWidth
         again()

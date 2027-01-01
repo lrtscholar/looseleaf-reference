@@ -15,11 +15,13 @@ function CheckRow({ checked, onCheckedChange, children, detail, trailing, disabl
   const id = React.useId()
   const row = React.useRef<HTMLDivElement>(null)
   const [touched, setTouched] = React.useState(false)
+  const [was] = React.useState(checked), write = touched || checked !== was // also when another button ticks it ("Took both")
+  React.useEffect(() => { if (checked !== was) setTouched(true) }, [checked, was])
   return (
     <div ref={row} data-slot="check-row" data-done={checked || undefined} className={cn("relative flex min-h-12 items-center gap-3 py-1.5", className)} {...props}>
-      <Checkbox id={id} className="z-[1] size-5" disabled={disabled} checked={checked} onCheckedChange={(c) => { setTouched(true); onCheckedChange?.(c === true, row.current) }} aria-describedby={detail ? `${id}-d` : undefined} />
+      <Checkbox id={id} data-touched={write ? "" : undefined} className="z-[1] size-5" disabled={disabled} checked={checked} onCheckedChange={(c) => { setTouched(true); onCheckedChange?.(c === true, row.current) }} aria-describedby={detail ? `${id}-d` : undefined} />
       <label htmlFor={id} className={cn("min-w-0 flex-1 font-hand text-[17px] leading-snug after:absolute after:inset-0", !disabled && "cursor-pointer")}>
-        <Strike asChild show={checked} animate={touched} delay={touched ? 260 : 0}>
+        <Strike asChild show={checked} animate={write} delay={write ? 260 : 0}>
           <span className={cn("transition-colors duration-(--ll-dur-sheet)", checked && "text-muted-foreground")}>{children}</span>
         </Strike>
         {detail ? <span id={`${id}-d`} className="block text-sm text-muted-foreground">{detail}</span> : null}

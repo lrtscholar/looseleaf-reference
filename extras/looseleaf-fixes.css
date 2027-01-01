@@ -60,3 +60,12 @@
 [data-sidebar="menu-button"]:is([data-size="default"], [data-size="sm"]):not([data-density="calm"] *, [data-collapsible="icon"] *) > [data-slot="sidebar-menu-button-mark"] { translate: 0 6px; }
 :is([data-slot="sidebar-menu-badge"], [data-slot="sidebar-menu-action"]):not([data-density="calm"] *, [data-collapsible="icon"] *) { translate: 0 8px; }
 [data-sidebar="menu-sub"]:not([data-density="calm"] *) { margin-top: 9px; }
+
+/* Reduced motion gives everything a 0.01 ms transition; OnLines would then measure where the words were, not where they are. */
+@media (prefers-reduced-motion: reduce) { [data-slot="on-lines"], [data-slot="on-lines"] * { transition-property: none !important; } }
+[data-motion="reduced"] :is([data-slot="on-lines"], [data-slot="on-lines"] *) { transition-property: none !important; }
+
+/* A new card straight inside <Reveal stagger> keeps its own arrival. */
+[data-slot="reveal"] > .animate-toss { animation: var(--animate-toss) !important; }
+[data-slot="reveal"] > .animate-pop { animation: var(--animate-pop) !important; }
+[data-slot="reveal"] > .animate-soak { animation: var(--animate-soak) !important; }

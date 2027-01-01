@@ -152,7 +152,7 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 | [calendar](calendar.md) | `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }}`. Several days: `mode="range"`, `selected={{ from, to }}`, `excludeDisabled` (a range cannot run over a taken day), `max` (counts nights: 4 is five days) | No hatching without `disabled`. No paper of its own: put it in a Card. Cells 40 px, arrows 32: on phones `className="[--cell:2.75rem]"`, which needs 308 px inside the card (`px-2`), or use `DayStrip` |
 | [checkbox](checkbox.md) | `checked`, `onCheckedChange` | 16 px: `className="size-5"` on phones, no `size` prop. Let the label be the 44 px target, or use `CheckRow` from extras |
 | [combobox](combobox.md) | `items`, `value`, `onValueChange`, `multiple`, `loading` | On phones prefer `NativeSelect` |
-| [date-picker](date-picker.md) | `value`, `onValueChange`, `min`, `max`, `format` | Pass `min` so past days are hatched |
+| [date-picker](date-picker.md) | `value`, `onValueChange`, `min`, `max`, `format`, `invalid` | Wrong is `invalid` here, not `aria-invalid`. Pass `min` so past days are hatched |
 | [dropzone](dropzone.md) | `accept`, `maxSize`, `onDrop`; `file`, `progress`, `status` on items |  |
 | [field](field.md) | `data-invalid` on `Field`, `orientation="horizontal"`; `errors` or children on `FieldError` | Also set `aria-invalid` on the control, and `noValidate` on the form |
 | [form](form.md) | React Hook Form's `control`, `name`, `render` | Add `noValidate` |

@@ -10,8 +10,8 @@ Open:
 
 ## Must know
 
-- **Set:** `value`, `onValueChange`, `min`, `max`, `format`
-- **Watch:** Pass `min` so past days are hatched
+- **Set:** `value`, `onValueChange`, `min`, `max`, `format`, `invalid`
+- **Watch:** Wrong is `invalid` here, not `aria-invalid`. Pass `min` so past days are hatched
 - **Keep:** It reads "tomorrow" and "9/17/26" as typed, in blue felt because you wrote it.
 
 ```tsx

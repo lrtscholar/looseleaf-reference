@@ -18,7 +18,7 @@ This is what separates Looseleaf from a beige theme. Use every row whose moment 
 | **In progress** | pinned; what waits lies loose | `fastener="pin"` on that one |
 | **You are here** | yellow swipe, a blue bar or bracket, and the icon colored in; the open tab stands taller | `TabBar`, `Sidebar` with `isActive`, `Tabs` |
 | **Not available** | dashed pencil, or hatched; a word says why | built in to `disabled` |
-| **Wrong** | red pencil, "!", a wavy line | `aria-invalid` with `FieldError`, form `noValidate` |
+| **Wrong** | red pencil, "!", a wavy line | `aria-invalid` (`invalid` on `DatePicker`) with `FieldError`, form `noValidate` |
 | **Yours** | what people typed is blue, what the app printed is black | built in |
 | **It was, it is** | the old price or word is struck and stays readable | `Strike` |
 | **Added up** | a till receipt with pinked ends | `Receipt` |
@@ -38,7 +38,7 @@ A screen that has the moment has the movement. Looks finished but sits still: th
 | **Something is finished** | tick, strike, and the count is rewritten. Better still: one drawing on the screen grows with each one done | `CheckRow`, `<FreshNumber value={left} />`, `<TallyUp count={done} />` |
 | **The last one, a goal** | confetti from the thing that did it, or a stamp | `onCheckedChange={(c, row) => c && last && confetti({ origin: row })}` |
 | **Something new** | the new row or note is tossed in; words soak in; a toast lands | `className={n.id === added ? "animate-toss" : undefined}`, `toast.success("Saved")` |
-| **Something leaves** | it goes somewhere: slides out as a strip, drops off the desk, is laid on a pile | `x-strip` (row), `x-bin` (loose sheet), `x-file` (pile) on it, and change the data in `onAnimationEnd` when `e.animationName` matches; Undo in the toast |
+| **Something leaves** | it goes somewhere: slides out as a strip, drops off the desk, is laid on a pile | `x-strip` (row), `x-bin` (loose sheet), `x-file` (pile) on it (`x-strip` needs its height in `style={{ "--h": "90px" }}` if the row is over 72 px), and change the data in `onAnimationEnd` when `e.animationName` matches; Undo in the toast |
 | **A value changes** | the pen carries on from where it was | `Progress`, `ProgressLoop`, `FreshNumber` |
 | **Waiting** | something is being drawn | `Spinner` in the button with `aria-busy`, `Skeleton`, `TypingIndicator` |
 
@@ -101,7 +101,7 @@ Follow the steps it prints. `src/index.css` is two lines, `@import "./styles/loo
 Ours are in `@/components/extras/<name>`: AppBar, TabBar, AddButton, DayStrip, CheckRow, EdgeFlag, OnLines, StatSlip, Timeline, FreshNumber, TallyUp, ProgressLoop, WriteOn, SyncNote, the navigation pieces and fifteen [charts](charts.md). All others are in `@/components/ui/<name>`.
 
 - **Titles are plain divs** in Card, IndexCard, Item, StickyNote, Ticket, Alert and Empty: put a real `h2` inside. `PageTitle`, Dialog, Drawer and Sheet titles are headings.
-- `Card`, `Page`, `Paper`: `stock` is the material, `rules` the printed lines, `tape`, `fastener`, `tilt={false}` for tables. `stock="graph"` prints no grid without `rules="graph"`.
+- `Card`, `Page`, `Paper`: `stock` is the material, `rules` the printed lines, `tape` is `"corner"`, `"top"` or `"both"`, `fastener` is `"pin"`, `"clip"` ..., `tilt={false}` for tables. `stock="graph"` prints no grid without `rules="graph"`; a grid is for figures, so leave it off under words and charts.
 - `StickyNote` takes `color`, not `tone`. `Callout` takes `direction`, `Arrow` takes `pointAt`. `Reveal` counts in seconds, `delay` on marks in milliseconds.
 - `Progress` and charts are terracotta by default: give them another `tone` beside a terracotta button.
 - `Circled` bleeds 8 px and stretches in a flex box: wrap it in a `<p>`.
@@ -121,6 +121,7 @@ Look at its picture, then read its main file. Start from its code.
 | sheets, maps, tickets, a player | [trip](../demos/trip/index.tsx) ([picture](../screens/demos/trip.jpg)), [listen](../demos/listen/index.tsx) |
 | a session with a timer, exercise | [training](../demos/training/index.tsx), [workout](../demos/workout/index.tsx) ([picture](../screens/pencil/workout.jpg)) |
 | a course, a game, cards to learn | [norsk](../demos/norsk/index.tsx), [flashcards](../demos/flashcards/App.tsx) |
+| places in a drawing, work to do round them | [garden](../demos/garden/index.tsx) ([picture](../screens/demos/garden.jpg)) |
 | a form, one question at a time | [checkin](../demos/checkin/index.tsx) |
 | a back office with tables and states | [bakery](../demos/bakery/App.tsx) ([picture](../screens/demos/bakery.jpg)) |
 | a desktop tool, writing and review | [fieldwork](../demos/fieldwork/index.tsx), [writing](../demos/writing/index.tsx) |
