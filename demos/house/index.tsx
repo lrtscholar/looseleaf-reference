@@ -131,7 +131,7 @@ function RoomSheet({ r, state, set, go }: { r: Room; state: State; set: (r: Room
       <Card stock="slip" tilt={false} className="gap-0 px-4 py-2"><ul>{r.things.map((t) => { const s = state[t.id]; return (
         <li key={t.id} className="border-b border-dashed border-pencil-mark py-3 last:border-0">
           <label className="flex min-h-11 cursor-pointer items-center gap-3"><Picture name={t.picture} size={48} coloured={s.on} /><span className="min-w-0 flex-1"><span className="block font-bold leading-tight">{t.name}</span><span className="text-ink-soft">{t.say(s.on, s.value)}</span></span><Switch checked={s.on} onCheckedChange={(on) => set(r, t, { on })} aria-label={t.name} /></label>
-          {t.range && s.on ? <div className="animate-in py-2 ps-15 pe-1 fade-in-0 slide-in-from-top-2"><Slider aria-label={`${t.name}: how much`} min={t.range[0]} max={t.range[1]} step={t.range[2]} value={[s.value]} getValueText={(v) => t.say(true, v)} onValueChange={([value]) => set(r, t, { value })} /></div> : null}
+          {t.range && s.on ? <div className="animate-in py-2 ps-15 pe-1 fade-in-0 slide-in-from-top-2"><Slider tone={t.light ? "hi" : "blue"} aria-label={`${t.name}: how much`} min={t.range[0]} max={t.range[1]} step={t.range[2]} value={[s.value]} getValueText={(v) => t.say(true, v)} onValueChange={([value]) => set(r, t, { value })} /></div> : null}
         </li>) })}</ul></Card>
     </div>
   )

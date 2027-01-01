@@ -24,10 +24,10 @@ function StopButton({ stop, state, size, onOpen }: { stop: Stop; state: StopStat
  * A course or a programme as a way to walk: each stop is a picture on a round of card. What is walked is a green felt line, what is to come are pencil dashes.
  * When `done` grows, the pen draws the next leg and then the stop is ringed. `open` is how many stops after the current one can already be entered.
  */
-export function Trail({ stops, done, open = 1, step = 142, size = 92, onOpen, label, className }: {
+export function Trail({ stops, done, open = 1, step = 128, size = 92, onOpen, label, className }: {
   stops: Stop[]; done: number; open?: number; step?: number; size?: number; onOpen: (stop: Stop, state: StopState, el: HTMLElement) => void; label: string; className?: string
 }) {
-  const top = size / 2 + 12, height = top + (stops.length - 1) * step + size / 2 + 44
+  const top = size / 2 + 12, height = top + (stops.length - 1) * step + size / 2 + 12
   const box = React.useRef<HTMLOListElement>(null)
   const [w, setW] = React.useState(340)
   React.useLayoutEffect(() => { const el = box.current; if (!el) return; const see = new ResizeObserver(() => setW(el.clientWidth)); see.observe(el); return () => see.disconnect() }, [])
@@ -41,9 +41,9 @@ export function Trail({ stops, done, open = 1, step = 142, size = 92, onOpen, la
       {stops.map((s, i) => {
         const state: StopState = i < done ? "done" : i === done ? "now" : i <= done + open ? "next" : "locked"
         return (
-          <li key={s.id} data-stop={state} className="absolute flex w-36 -translate-x-1/2 flex-col items-center font-hand" style={{ left: at[i][0], top: at[i][1] - size / 2 }}>
+          <li key={s.id} data-stop={state} className="absolute -translate-x-1/2 font-hand" style={{ left: at[i][0], top: at[i][1] - size / 2 }}>
             <span key={state} className={cn(grew && i === done && "animate-pop")} style={grew ? { animationDelay: "calc(var(--ll-dur-draw) * 1.2)" } : undefined}><StopButton stop={s} state={state} size={size} onOpen={() => onOpen(s, state, box.current!.querySelectorAll<HTMLElement>("[data-stop] button")[i])} /></span>
-            <span className={cn("mt-1 px-1 text-center text-base leading-tight", state === "now" && "font-bold", state === "locked" && "text-ink-muted")} aria-hidden>{s.label}</span>
+            <span className={cn("absolute top-1/2 w-max -translate-y-1/2 text-base leading-tight", at[i][0] > w / 2 ? "end-full me-3 text-end" : "start-full ms-3 text-start", state === "now" && "font-bold", state === "locked" && "text-ink-muted")} style={{ maxWidth: Math.max(at[i][0], w - at[i][0]) - size / 2 - 16 }} aria-hidden>{s.label}</span>
           </li>
         )
       })}
