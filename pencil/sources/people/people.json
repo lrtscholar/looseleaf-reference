@@ -144,6 +144,51 @@
   {
    "file": "flies.webp",
    "pairs": "cable-crossover,chest-fly,reverse-fly"
+  },
+  {
+   "file": "curls.webp",
+   "pairs": "barbell-curl,hammer-curl,band-curl,overhead-triceps-extension"
+  },
+  {
+   "file": "raises.webp",
+   "pairs": "band-lateral-raise,front-raise,upright-row,side-bend"
+  },
+  {
+   "file": "pec-deck.webp",
+   "pairs": "pec-deck,-,-"
+  },
+  {
+   "file": "bench-curls.webp",
+   "pairs": "preacher-curl,incline-curl:right,-"
+  },
+  {
+   "file": "arm-cables.webp",
+   "pairs": "triceps-pushdown:left,cable-curl:left,band-pushdown:left"
+  },
+  {
+   "file": "carry-and-crunch.webp",
+   "pairs": "farmers-carry:air,bicycle-crunch:air,-"
+  },
+  {
+   "file": "triceps.webp",
+   "pairs": "skull-crusher,diamond-push-up,triceps-kickback:right"
+  },
+  {
+   "file": "shoulder-and-wrist.webp",
+   "pairs": "cable-lateral-raise:left,rear-delt-machine,wrist-curl:left"
+  },
+  {
+   "file": "inclines.webp",
+   "pairs": "incline-bench-press,incline-dumbbell-press,-"
+  },
+  {
+   "file": "pallof-and-bridge.webp",
+   "pairs": "pallof-press:left,-,band-glute-bridge"
+  },
+  {
+   "file": "dip-and-pull-apart.webp",
+   "pairs": "concentration-curl,bench-dip:left,band-pull-apart",
+   "open": "1057,1436,70;1262,1436,70;1828,1420,70;2286,1420,70;1918,1353,70;2198,1353,70"
   }
  ],
  "words": {
@@ -256,6 +301,35 @@
   "cable-crunch": "exercise, workout, cable, abs",
   "reverse-fly": "exercise, workout, dumbbell, rear shoulders, back",
   "chest-fly": "exercise, workout, dumbbell, chest",
-  "cable-crossover": "exercise, workout, cable, chest"
+  "cable-crossover": "exercise, workout, cable, chest",
+  "hammer-curl": "exercise, workout, dumbbell, biceps, forearms",
+  "band-curl": "exercise, workout, band, biceps",
+  "overhead-triceps-extension": "exercise, workout, dumbbell, triceps",
+  "barbell-curl": "exercise, workout, barbell, biceps",
+  "side-bend": "exercise, workout, dumbbell, obliques",
+  "preacher-curl": "exercise, workout, barbell, biceps",
+  "band-lateral-raise": "exercise, workout, band, shoulders",
+  "upright-row": "exercise, workout, barbell, shoulders, traps",
+  "incline-curl": "exercise, workout, dumbbell, biceps",
+  "front-raise": "exercise, workout, dumbbell, shoulders",
+  "pec-deck": "exercise, workout, machine, chest",
+  "band-pushdown": "exercise, workout, band, triceps",
+  "bicycle-crunch": "exercise, workout, bodyweight, abs, obliques",
+  "farmers-carry": "exercise, workout, dumbbell, grip, core, traps",
+  "cable-curl": "exercise, workout, cable, biceps",
+  "triceps-pushdown": "exercise, workout, cable, triceps",
+  "triceps-kickback": "exercise, workout, dumbbell, triceps",
+  "diamond-push-up": "exercise, workout, bodyweight, triceps, chest",
+  "skull-crusher": "exercise, workout, barbell, triceps",
+  "wrist-curl": "exercise, workout, dumbbell, forearms",
+  "cable-lateral-raise": "exercise, workout, cable, shoulders",
+  "rear-delt-machine": "exercise, workout, machine, rear shoulders",
+  "incline-dumbbell-press": "exercise, workout, dumbbell, upper chest, shoulders, triceps",
+  "incline-bench-press": "exercise, workout, barbell, upper chest, shoulders, triceps",
+  "pallof-press": "exercise, workout, band, core, obliques",
+  "band-glute-bridge": "exercise, workout, hinge, band, glutes, hamstrings",
+  "band-pull-apart": "exercise, workout, band, rear shoulders, back",
+  "concentration-curl": "exercise, workout, dumbbell, biceps",
+  "bench-dip": "exercise, workout, bodyweight, triceps, chest"
  }
 }

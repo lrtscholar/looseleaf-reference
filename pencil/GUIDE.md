@@ -18,7 +18,7 @@
 |---|---|---|---|
 | **App icons**: home, search, calendar, chart, lock, truck, wallet ... | 101 | [board](../screens/pencil/app-icons.jpg) | 24 px |
 | **Topics and results**: sleep, budget, exam, streak, empty-inbox, all-done ... | 37 | [board](../screens/pencil/topics.jpg) | 40 px |
-| **Exercises and sports**: squat, plank, tennis, yoga-tree ... 43 of them move | 53 | [board](../screens/pencil/exercises.jpg) | 60 px |
+| **Exercises and sports**: squat, plank, tennis, yoga-tree ... lifts with every kind of equipment ... 129 of them move | 139 | [board](../screens/pencil/exercises.jpg), **[how to do each](EXERCISES.md)** | 60 px |
 | **The 1,000** single pictures | 1,000 | [animals](../screens/pencil/pictures-animals.jpg), [food and kitchen](../screens/pencil/pictures-food.jpg), [nature](../screens/pencil/pictures-nature.jpg), [home, clothes, play](../screens/pencil/pictures-life.jpg), [work, school, tools](../screens/pencil/pictures-work.jpg), [places and stories](../screens/pencil/pictures-places-stories.jpg) | 44 px, up to 110 (215 for the 40 large ones) |
 
 **Find one by what it is for**, not only by what it is:
@@ -112,13 +112,13 @@ Why not in buttons: on terracotta or yellow the picture's own colors fight the b
 
 **Movement:** tabs color themselves in, links lift when pointed at (built in), a new picture uses `drop`, an exercise in use has `play`. Only one thing plays at a time: the current exercise, not the list. Where the list is the content, play the one that is due or pointed at, and give it a Stop button. With reduced motion the picture stands still in its most telling pose.
 
-Finished examples: [workout](../demos/workout/index.tsx) (tabs, link cards, exercises), [house](../demos/house/index.tsx) and [garden](../demos/garden/index.tsx) (a drawing that is the menu: on is colored, off is lines), [norsk](../demos/norsk/index.tsx) (a trail, pictures as answers), [checkin](../demos/checkin/index.tsx) (big choices on a tablet). Pictures of them: [navigation](../guide/navigation.md#six-apps-six-ways). And what an agent made with this page alone, in `blend`:
+Finished examples: [workout](../demos/workout/index.tsx) (tabs, link cards, exercises), [moves](../demos/moves/index.tsx) (how to do an exercise with the equipment you have), [house](../demos/house/index.tsx) and [garden](../demos/garden/index.tsx) (a drawing that is the menu: on is colored, off is lines), [norsk](../demos/norsk/index.tsx) (a trail, pictures as answers), [checkin](../demos/checkin/index.tsx) (big choices on a tablet). Pictures of them: [navigation](../guide/navigation.md#six-apps-six-ways). And what an agent made with this page alone, in `blend`:
 
 ![A planner for a thesis, phone and desktop](../screens/pencil/thesis.jpg)
 
 ## 5. Draw a new one
 
-Look first: 1,191 exist, and they are also your models. Find the nearest thing by purpose, open it large, and ask what it does: which two planes are dark, where the one glint sits, what small surprise it has. Then write where the pen goes; the engine adds wobble, crayon, shading and the felt version.
+Look first: 1,277 exist, and they are also your models. Find the nearest thing by purpose, open it large, and ask what it does: which two planes are dark, where the one glint sits, what small surprise it has. Then write where the pen goes; the engine adds wobble, crayon, shading and the felt version.
 
 ```js
 // src/art/my-drawings.js
@@ -172,7 +172,7 @@ Later parts cover earlier ones. Paths: `M L l Q C Z`, `O cx cy rx [ry]` a circle
 9. Front or side view, flat. A box or a stack may be seen from above. No letters or words; ticks, plus signs and quote marks are fine.
 10. Use lucide's name when it has one, so the felt style finds its icon. Tag a picture that is no icon `topic`: it then stays a picture in felt.
 
-**People: have them generated** (next part). The 53 exercises in the set are, and a figure drawn in code looks stiff beside them. Without an image model, `figure` in [figure.js](components/draw/figure.js) draws one from its joints; [exercises.js](components/draw/exercises.js) has examples to copy. Then draw all people of that app this way, and never put both kinds in one list.
+**People: have them generated** (next part). The 139 exercises in the set are, and a figure drawn in code looks stiff beside them. Without an image model, `figure` in [figure.js](components/draw/figure.js) draws one from its joints; [exercises.js](components/draw/exercises.js) has examples to copy. Then draw all people of that app this way, and never put both kinds in one list.
 
 ### Have it generated
 
@@ -193,7 +193,7 @@ python3 <this repo>/pencil/tools/from_image.py plot.png --scene plot.json --out 
 
 **People and movements.** The set's own exercises were made this way, and [sources/people](sources/people) holds the sheets. To add one, show the model a sheet from there and say "same hand, same line, same flat colors".
 
-- Ask for both poses of an exercise in one picture, start on the left and end on the right. Standing people: 2 rows of 4 figures. Lying people and machines: 3 rows of 2. Pure white, wide empty space between them, nothing touching or cut off.
+- Ask for both poses of an exercise in one picture, start on the left and end on the right. Standing people: 2 rows of 4 figures. Lying people and machines: 3 rows of 2. Pure white, wide empty space between them, nothing touching or cut off. What to watch with machines, cables and bands: [EXERCISES.md](EXERCISES.md#add-one).
 - Say what stays: "Within a pair the same size, same place, same supporting hand and foot, same bench drawn complete and identical."
 - Describe each pose by its joints: "hips low just above the floor, knees bent, feet flat", "one level line from shoulders to knees, shins upright". The name of the exercise alone gives a wrong pose.
 - The cast, so that new people fit in: a young man (skin #e8b48c, short brown hair, tomato red T-shirt, navy trousers, butter yellow shoes), a young woman (skin #7a4a30, dark brown hair in a high bun, teal T-shirt, purple leggings, orange shoes), a woman of about fifty (skin #a8693f, short curly dark hair, butter yellow T-shirt, blue jogging trousers, tomato red shoes). Give the skin as a hex color, or it turns orange.
@@ -205,7 +205,7 @@ python3 <this repo>/pencil/tools/from_image.py plot.png --scene plot.json --out 
 python3 <this repo>/pencil/tools/from_image.py people.png --pairs squat,pull-up:top,leg-raise:left,running:air:first --out public/pencil/drawn --list src/art/people.ts
 ```
 
-After the name comes what lies still: the feet (when you say nothing), `top` (a bar), `left` or `right` (a head, a machine), `air` (nothing). `first` shows the left pose when the picture stands still, and `-` skips a pair. View both poses on a colored ground: white that should be see-through shows there, and `--keep x,y,radius` holds on to a white ball.
+After the name comes what lies still: the feet (when you say nothing), `top` (a bar), `left` or `right` (a head, a machine), `air` (nothing). `first` shows the left pose when the picture stands still, and `-` skips a pair. View both poses on a colored ground: white that should be see-through shows there, and `--keep x,y,radius` holds on to a white ball, `--open x,y,radius` opens a small gap, such as the loop of a band.
 
 `plot.json` names the places and runs roughly round each ([example](../demos/garden/art/source/plot.json)); the top of the script explains it. Use `addDrawings` as above, and check the line version of every place on the colored ground.
 

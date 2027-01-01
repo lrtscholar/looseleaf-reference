@@ -22,11 +22,12 @@ def ink_of(rgb):
     L = rgb @ [0.3, 0.59, 0.11]; round_ = nd.grey_closing(L, size=(19, 19))
     return step((round_ - L) / np.maximum(round_ - 45, 30), 0.3, 0.85) * step(-L, -125, -85)
 
-def cut(rgb, hole=700, sky=0, thin=0, keep=()):
-    """`thin`: white no wider than twice this stays white, such as the sole of a shoe; `keep`: circles x, y, r in which it stays too, such as a ball. Takes the white paper away, outside, in gaps larger than `hole` and in any gap above the row `sky`, and the white out of the rim."""
+def cut(rgb, hole=700, sky=0, thin=0, keep=(), open=()):
+    """`thin`: white no wider than twice this stays white, such as the sole of a shoe; `keep`: circles x, y, r in which it stays too, such as a ball; `open`: circles in which every white gap is see-through, such as the loop of a band. Takes the white paper away, outside, in gaps larger than `hole` and in any gap above the row `sky`, and the white out of the rim."""
     white = rgb.min(-1) > 238; l, n = nd.label(white); size = np.bincount(l.ravel())
     high = {i for i in np.unique(l[:sky]) if i and size[i] > 30}; edge = np.unique(np.concatenate([l[0], l[-1], l[:, 0], l[:, -1]])); wide = nd.maximum(nd.distance_transform_edt(white), l, range(n + 1)) if thin else np.full(n + 1, 1e9); off = np.isin(l, np.union1d(edge[edge > 0], [i for i in range(1, n + 1) if size[i] > hole and wide[i] > thin or i in high]))
     for x, y, r in keep: off[np.hypot(np.arange(off.shape[1])[None] - x, np.arange(off.shape[0])[:, None] - y) < r] = False
+    for x, y, r in open: off |= white & (np.hypot(np.arange(off.shape[1])[None] - x, np.arange(off.shape[0])[:, None] - y) < r)
     near = nd.binary_dilation(off, iterations=4); i = nd.distance_transform_edt(near, return_distances=False, return_indices=True); deep = rgb[i[0], i[1]]
     ink = near & ~off & (rgb @ [0.3, 0.59, 0.11] < 150); deep = np.where(ink[..., None], INK, deep)
     lost = (255 - rgb).sum(-1) / np.maximum((255 - deep).sum(-1), 20); a = np.where(near, np.clip(lost, 0, 1), 1) * ~off
@@ -52,7 +53,7 @@ def square(a, x0, y0, x1, y1, pad=0.03):
 
 def objects(rgb, names, o, thin=0):
     """The separate things on a sheet, row by row: (name, slice, label), with the picture, what is solid, and the ink."""
-    rgb, a = cut(rgb, 150 if thin else 700, thin=thin, keep=[[float(v) for v in c.split(',')] for c in (o.keep or '').split(';') if c]); ink = ink_of(rgb * a[..., None] + 255 * (1 - a[..., None]))
+    rgb, a = cut(rgb, 150 if thin else 700, thin=thin, keep=[[float(v) for v in c.split(',')] for c in (o.keep or '').split(';') if c], open=[[float(v) for v in c.split(',')] for c in (o.open or '').split(';') if c]); ink = ink_of(rgb * a[..., None] + 255 * (1 - a[..., None]))
     l, n = nd.label(nd.binary_dilation(a > 0.3, iterations=24)); l *= a > 0.3
     bits = [(s, k + 1) for k, s in enumerate(nd.find_objects(l)) if (l[s] == k + 1).sum() > 1500]
     assert len(bits) == len(names), f"{len(bits)} objects found, {len(names)} names given"
@@ -136,7 +137,7 @@ def scene(rgb, sc, o):
         print(json.dumps({"name": name, "box": pc(box[0] - X, box[1] - Y, box[2] - box[0], box[3] - box[1]), "picture": pc(x - X, y - Y, s)}))
 
 if __name__ == "__main__":
-    q = argparse.ArgumentParser(); q.add_argument("image"); q.add_argument("--names"); q.add_argument("--pairs"); q.add_argument("--scene"); q.add_argument("--out", required=True); q.add_argument("--keep"); q.add_argument("--bold", type=int, default=0); q.add_argument("--list"); q.add_argument("--size", type=int, default=560); o = q.parse_args()
+    q = argparse.ArgumentParser(); q.add_argument("image"); q.add_argument("--names"); q.add_argument("--pairs"); q.add_argument("--scene"); q.add_argument("--out", required=True); q.add_argument("--keep"); q.add_argument("--open"); q.add_argument("--bold", type=int, default=0); q.add_argument("--list"); q.add_argument("--size", type=int, default=560); o = q.parse_args()
     os.makedirs(o.out, exist_ok=True); rgb = np.asarray(Image.open(o.image).convert("RGB")).astype(float)
     if o.scene: sc = json.load(open(o.scene)); scene(rgb, sc, o); names = [sc["name"], *sc["places"]]
     elif o.pairs: names = o.pairs.split(","); pairs(rgb, names, o); names = [n.split(":")[0] for n in names]

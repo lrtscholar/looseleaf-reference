@@ -25,7 +25,7 @@ t=(R/'pencil/components/drawn.ts').read_text(); a=re.findall(r'^  "([^"]+)": \{.
 kind=lambda g:'x' if 'exercise, workout' in g else 't' if g.startswith('topic') else 'a'
 board([n for n,g in a if kind(g)=='a'],'app-icons',7,64,('.line','','.felt'))
 board([n for n,g in a if kind(g)=='t'],'topics',6,80,('.line','','.felt'))
-board([n for n,g in a if kind(g)=='x'],'exercises',4,112,('.felt-move','.felt','.line',''))
+board([n for n,g in a if kind(g)=='x'],'exercises',6,84,('.felt-move','.felt','.line',''))
 pick='snail hourglass umbrella backpack teapot strawberry sneaker lighthouse robot watering-can guitar octopus'.split(); pick=[n for n in pick if (R/f'pencil/pictures/{n}.webp').exists()]
 S=Image.new('RGB',(4*330,-(-len(pick)//4)*130),'#f8f5ee'); D=ImageDraw.Draw(S)
 for i,n in enumerate(pick):

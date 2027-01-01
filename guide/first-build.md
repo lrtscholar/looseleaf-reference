@@ -119,7 +119,7 @@ Look at its picture, then read its main file. Start from its code.
 | a phone app, planner, tracker | [phone](../demos/phone/index.tsx) ([picture](../screens/demos/phone.jpg)): one file, becomes a desktop app |
 | things with a page and a history each | [plants](../demos/plants/app.tsx) ([picture](../screens/demos/plants.jpg)) |
 | sheets, maps, tickets, a player | [trip](../demos/trip/index.tsx) ([picture](../screens/demos/trip.jpg)), [listen](../demos/listen/index.tsx) |
-| a session with a timer, exercise | [training](../demos/training/index.tsx), [workout](../demos/workout/index.tsx) ([picture](../screens/pencil/workout.jpg)) |
+| a session with a timer, exercise | [training](../demos/training/index.tsx), [workout](../demos/workout/index.tsx) ([picture](../screens/pencil/workout.jpg)), [moves](../demos/moves/index.tsx) ([picture](../screens/demos/moves.jpg)) |
 | a course, a game, cards to learn | [norsk](../demos/norsk/index.tsx), [flashcards](../demos/flashcards/App.tsx) |
 | places in a drawing, work to do round them | [garden](../demos/garden/index.tsx) ([picture](../screens/demos/garden.jpg)) |
 | a form, one question at a time | [checkin](../demos/checkin/index.tsx) |

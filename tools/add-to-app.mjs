@@ -35,7 +35,7 @@ for (const b of blocks) copy(path.join(repo, "original/src/blocks", b), path.joi
 copy(path.join(repo, "LICENSE"), path.join(base, "lib/ink/LICENSE"))
 if (pencil) {
   const from = path.join(repo, "pencil"), pub = path.join(app, "public/pencil")
-  for (const f of ["picture.tsx", "pencil.css", "drawn.ts"]) copy(path.join(from, "components", f), path.join(base, "components/pencil", f))
+  for (const f of ["picture.tsx", "pencil.css", "drawn.ts", "exercises.ts"]) copy(path.join(from, "components", f), path.join(base, "components/pencil", f))
   copy(path.join(from, "drawn"), path.join(pub, "drawn")); copy(path.join(from, "LICENSES"), path.join(pub, "LICENSES"))
   for (const f of pictures) if (fs.existsSync(path.join(from, "drawn", `${f}.webp`)) && !fs.existsSync(path.join(from, "pictures", `${f}.webp`))) console.log(`"${f}" is one of our own drawings and always comes along.`); else fs.existsSync(path.join(from, "pictures", `${f}.webp`)) ? ["", ".line", ".felt"].forEach((k) => copy(path.join(from, "pictures", `${f}${k}.webp`), path.join(pub, "pictures", `${f}${k}.webp`))) : console.error(`No picture "${f}". Search: node ${path.relative(process.cwd(), path.join(repo, "tools/names.mjs"))} ${f.split("-").at(-1)}`)
 }
