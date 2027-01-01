@@ -1,5 +1,6 @@
 """Turn a generated picture (Nano Banana, GPT Image) into the three files a Picture needs: color, .felt and .line.
    python3 from_image.py sheet.png --names gate,rake,can  --out drawn --list names.ts [--size 560]      separate objects on white, named row by row
+   python3 from_image.py people.png --pairs squat,lunge    --out drawn --list names.ts                 two poses side by side in each row (start left, end right): also .move and .felt-move, lined up
    python3 from_image.py scene.png --scene scene.json     --out drawn --list names.ts [--size 1400]     one drawing with places in it
 scene.json: { "name": "plot", "frame": [x, y, side], "ground": [r, g, b], "sky": 470, "places": { "peas": { "outline": [[x, y], ...], "front": "leeks", "top": 965, "foot": [[x, y], [x, y]], "board": [r, g, b] } } }
   outline  roughly round the place, through its ink line. Ground that runs in from outside stays see-through
@@ -21,10 +22,10 @@ def ink_of(rgb):
     L = rgb @ [0.3, 0.59, 0.11]; round_ = nd.grey_closing(L, size=(19, 19))
     return step((round_ - L) / np.maximum(round_ - 45, 30), 0.3, 0.85) * step(-L, -125, -85)
 
-def cut(rgb, hole=700, sky=0):
-    """Takes the white paper away, outside, in gaps larger than `hole` and in any gap above the row `sky`, and the white out of the rim."""
+def cut(rgb, hole=700, sky=0, thin=0):
+    """`thin`: white no wider than twice this stays white, such as the sole of a shoe. Takes the white paper away, outside, in gaps larger than `hole` and in any gap above the row `sky`, and the white out of the rim."""
     white = rgb.min(-1) > 238; l, n = nd.label(white); size = np.bincount(l.ravel())
-    high = {i for i in np.unique(l[:sky]) if i and size[i] > 30}; edge = np.unique(np.concatenate([l[0], l[-1], l[:, 0], l[:, -1]])); off = np.isin(l, np.union1d(edge[edge > 0], [i for i in range(1, n + 1) if size[i] > hole or i in high]))
+    high = {i for i in np.unique(l[:sky]) if i and size[i] > 30}; edge = np.unique(np.concatenate([l[0], l[-1], l[:, 0], l[:, -1]])); wide = nd.maximum(nd.distance_transform_edt(white), l, range(n + 1)) if thin else np.full(n + 1, 1e9); off = np.isin(l, np.union1d(edge[edge > 0], [i for i in range(1, n + 1) if size[i] > hole and wide[i] > thin or i in high]))
     near = nd.binary_dilation(off, iterations=4); i = nd.distance_transform_edt(near, return_distances=False, return_indices=True); deep = rgb[i[0], i[1]]
     ink = near & ~off & (rgb @ [0.3, 0.59, 0.11] < 150); deep = np.where(ink[..., None], INK, deep)
     lost = (255 - rgb).sum(-1) / np.maximum((255 - deep).sum(-1), 20); a = np.where(near, np.clip(lost, 0, 1), 1) * ~off
@@ -35,18 +36,19 @@ def crayon(rgb, ink, seed=3):
     r = np.random.default_rng(seed); g = r.random(rgb.shape[:2]); g = nd.rotate(nd.gaussian_filter(g, (1.1, 9)), 38, reshape=False, mode="reflect"); g = (g - g.mean()) / g.std()
     lift = step(g, 0.3, 2.2) * 0.42 * (1 - ink); return rgb * (1 - lift[..., None]) + PAPER * lift[..., None]
 
-def save(out, name, rgb, a, ink, size, rim=None):
+def save(out, name, rgb, a, ink, size, rim=None, move=False):
     flat = PAPER * (1 - ink[..., None]) + INK * ink[..., None]
     if rim is not None: flat = flat * rim[..., None] + rgb * (1 - rim[..., None])  # where a place meets the ground, the line picture keeps the true edge
-    for kind, c in (("", crayon(rgb, ink)), (".felt", rgb), (".line", flat)):
+    for kind, c in ((".move", crayon(rgb, ink)), (".felt-move", rgb)) if move else (("", crayon(rgb, ink)), (".felt", rgb), (".line", flat)):
         im = Image.fromarray(np.dstack([c, a * 255]).clip(0, 255).astype(np.uint8)); im.resize((size, size), Image.LANCZOS).save(f"{out}/{name}{kind}.webp", quality=82, alpha_quality=80, method=6)
 
 def square(a, x0, y0, x1, y1, pad=0.03):
     s = int(max(x1 - x0, y1 - y0) * (1 + 2 * pad)); x, y = (x0 + x1 - s) // 2, (y0 + y1 - s) // 2
     big = np.pad(a, ((s, s), (s, s)) + ((0, 0),) * (a.ndim - 2)); return big[y + s:y + 2 * s, x + s:x + 2 * s], (x, y, s)
 
-def objects(rgb, names, o):
-    rgb, a = cut(rgb); ink = ink_of(rgb * a[..., None] + 255 * (1 - a[..., None]))
+def objects(rgb, names, o, thin=0):
+    """The separate things on a sheet, row by row: (name, slice, label), with the picture, what is solid, and the ink."""
+    rgb, a = cut(rgb, thin=thin); ink = ink_of(rgb * a[..., None] + 255 * (1 - a[..., None]))
     l, n = nd.label(nd.binary_dilation(a > 0.3, iterations=24)); l *= a > 0.3
     bits = [(s, k + 1) for k, s in enumerate(nd.find_objects(l)) if (l[s] == k + 1).sum() > 1500]
     assert len(bits) == len(names), f"{len(bits)} objects found, {len(names)} names given"
@@ -55,9 +57,25 @@ def objects(rgb, names, o):
         m = (b[0][0].start + b[0][0].stop) / 2
         if rows and m < max(x[0][0].stop for x in rows[-1]): rows[-1].append(b)
         else: rows.append([b])
-    for name, (s, k) in zip(names, [b for r in rows for b in sorted(r, key=lambda b: b[0][1].start)]):
+    return [(name, *b) for name, b in zip(names, [b for r in rows for b in sorted(r, key=lambda b: b[0][1].start)])], rgb, a, ink, l
+
+def sheet(rgb, names, o):
+    found, rgb, a, ink, l = objects(rgb, names, o)
+    for name, s, k in found:
         mine = nd.binary_dilation(l == k, iterations=3); box = (s[1].start, s[0].start, s[1].stop, s[0].stop)
         save(o.out, name, *(square(v, *box)[0] for v in (rgb, a * mine, ink)), o.size)
+
+def pairs(rgb, names, o):
+    """Both poses in one frame, laid on each other where most of the drawing agrees, so that only what moves moves."""
+    found, rgb, a, ink, l = objects(rgb, [n for n in names for _ in "12"], o, thin=8); L = np.where(a > 0.5, rgb @ [0.3, 0.59, 0.11], 255)
+    for (name, s, k), (_, s2, k2) in zip(found[::2], found[1::2]):
+        b = [s[1].start, s[0].start, s[1].stop, s[0].stop]; y0, dx, dy = b[3] - 40, s2[1].start - b[0], s2[0].stop - b[3]
+        x0, x1, y0 = b[0] + 14, b[0] + (b[2] - b[0]) // 2, max(14, b[1] + 14); A = L[y0:b[3], x0:x1]  # the half that lies still
+        dx, dy = min(((i, j) for i in range(dx - 14, dx + 15) for j in range(dy - 14, dy + 15)), key=lambda q: np.minimum(abs(A[::2, ::2] - L[y0 + q[1]:b[3] + q[1], x0 + q[0]:x1 + q[0]][::2, ::2]), 60).mean())
+        box = (min(b[0], s2[1].start - dx), min(b[1], s2[0].start - dy), max(b[2], s2[1].stop - dx), max(b[3], s2[0].stop - dy)); pad = lambda v: np.pad(v, ((60, 60), (60, 60)) + ((0, 0),) * (v.ndim - 2))
+        for key, ox, oy, move in ((k, 0, 0, True), (k2, dx, dy, False)):  # the end of the movement is what a still shows
+            mine = a * nd.binary_dilation(l == key, iterations=3); save(o.out, name, *(square(pad(v), box[0] + ox + 60, box[1] + oy + 60, box[2] + ox + 60, box[3] + oy + 60)[0] for v in (rgb, mine, ink)), o.size, move=move)
+        print(f"{name}: second pose lies {dx}, {dy} from the first")
 
 def big(m, n):
     l, _ = nd.label(m); size = np.bincount(l.ravel()); size[0] = 0; return size[l] > n
@@ -96,9 +114,10 @@ def scene(rgb, sc, o):
         print(json.dumps({"name": name, "box": pc(box[0] - X, box[1] - Y, box[2] - box[0], box[3] - box[1]), "picture": pc(x - X, y - Y, s)}))
 
 if __name__ == "__main__":
-    q = argparse.ArgumentParser(); q.add_argument("image"); q.add_argument("--names"); q.add_argument("--scene"); q.add_argument("--out", required=True); q.add_argument("--list"); q.add_argument("--size", type=int, default=560); o = q.parse_args()
+    q = argparse.ArgumentParser(); q.add_argument("image"); q.add_argument("--names"); q.add_argument("--pairs"); q.add_argument("--scene"); q.add_argument("--out", required=True); q.add_argument("--list"); q.add_argument("--size", type=int, default=560); o = q.parse_args()
     os.makedirs(o.out, exist_ok=True); rgb = np.asarray(Image.open(o.image).convert("RGB")).astype(float)
     if o.scene: sc = json.load(open(o.scene)); scene(rgb, sc, o); names = [sc["name"], *sc["places"]]
-    else: names = o.names.split(","); objects(rgb, names, o)
-    if o.list: open(o.list, "w").write("// Written by pencil/tools/from_image.py. t = search words.\nexport const drawn: Record<string, { m?: 1; t: string }> = {\n" + "".join(f'  "{n}": {{ t: "topic, {n.replace("-", " ")}" }},\n' for n in names) + "}\n")
+    elif o.pairs: names = o.pairs.split(","); pairs(rgb, names, o)
+    else: names = o.names.split(","); sheet(rgb, names, o)
+    if o.list: open(o.list, "w").write("// Written by pencil/tools/from_image.py. t = search words.\nexport const drawn: Record<string, { m?: 1; t: string }> = {\n" + "".join(f'  "{n}": {{ {"m: 1, " if o.pairs else ""}t: "topic, {n.replace("-", " ")}" }},\n' for n in names) + "}\n")
     print(len(names), "drawings, three files each")

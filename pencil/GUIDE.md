@@ -201,6 +201,12 @@ python3 <this repo>/pencil/tools/from_image.py things.png --names rake,oil-can,c
 python3 <this repo>/pencil/tools/from_image.py plot.png --scene plot.json --out public/pencil/drawn --list src/art/plot.ts --size 1600
 ```
 
+**People and movements.** Ask for both poses of one exercise in the same picture, start on the left and end on the right, one exercise per row, and say: "Within a row, head, body, arms, mat or chair are identical in size, position and shape; only the moving leg changes." Describe each pose by its joints ("completely straight from hip to heel, no bend in the knee", "foot flat on the mat"), and the person once, with clothes and colors. Then `--pairs` lays the two on each other and writes the second pose too, so `play` works. [Three knee exercises](sources/people/knee.webp) were made this way.
+
+```sh
+python3 <this repo>/pencil/tools/from_image.py people.png --pairs heel-slide,straight-leg-raise,knee-straighten --out public/pencil/drawn --list src/art/people.ts --size 640
+```
+
 `plot.json` names the places and runs roughly round each ([example](../demos/garden/art/source/plot.json)); the top of the script explains it. Use `addDrawings` as above, and check the line version of every place on the colored ground.
 
 **What to draw when nobody says.** [Undoodle](sources/undoodle/SKILL.md) lists what an AI always reaches for: lighthouses, mushrooms, moons, sleepy cats, tiny crowns. Take the object from the app's own world instead, in the middle of being used. Its rule against wobbly dark outlines and cream paper does not apply here, since that is the style asked for.
