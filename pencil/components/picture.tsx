@@ -71,7 +71,7 @@ export function Picture({ name, size = 32, coloured, play, beat, drop, delay, la
       <Icon name={feltName} size={Math.round(size * 0.8)} tone={coloured === false || size < 28 ? "ui" : "doodle"} />
     </span>
   )
-  if (small) return <span {...shared} className={cn("pp", className)} style={vars}><img src={url(`${id}.line`)} alt="" draggable={false} /></span> // no such icon in Looseleaf: the line drawing keeps the row in one hand
+  if (small) return <span {...shared} className={cn("pp", className)} style={vars}><img src={url(`${id}.${coloured ? "felt" : "line"}`)} alt="" draggable={false} style={{ scale: 0.84 }} /></span> // no such icon in Looseleaf: our line drawing, colored where you are, at the size of its neighbors
   const img = (f: string, c?: string) => <img src={url(f)} alt="" draggable={false} decoding="async" className={c} />
   const k = flat ? ".felt" : ""
   return (

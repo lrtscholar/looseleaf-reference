@@ -6,8 +6,8 @@ A month on planner paper. The grid is ruled by hand, the day you chose is circle
 
 ## Must know
 
-- **Set:** `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }}`
-- **Watch:** No hatching without `disabled`. No paper of its own: put it in a Card. Cells 40 px, arrows 32: on phones `className="[--cell:2.75rem]"` and `min-h-11` arrows, or use `DayStrip`
+- **Set:** `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }}`. Several days: `mode="range"`, `selected={{ from, to }}`, `excludeDisabled` (a range cannot run over a taken day), `max` (counts nights: 4 is five days)
+- **Watch:** No hatching without `disabled`. No paper of its own: put it in a Card. Cells 40 px, arrows 32: on phones `className="[--cell:2.75rem]"`, which needs 308 px inside the card (`px-2`), or use `DayStrip`
 - **Keep:** Days you cannot pick are hatched out in pencil, so past days read as crossed off up to today; today carries only a blue felt underline; the chosen day is circled in marker; a range is one highlighter swipe per week. Four marks, no color fills.
 
 ```tsx

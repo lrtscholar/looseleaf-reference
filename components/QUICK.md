@@ -85,7 +85,7 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 | [avatar](avatar.md) | `size`: sm to xl, `ring`; `tone` on the fallback; `status` on the badge | One tone per person, everywhere |
 | [badge](badge.md) | `variant`, `tone`, `count`, `tally` | `tone` colors the default variant only. Status that changes; use `Stamp` for final ones |
 | [carousel](carousel.md) | `opts`, `orientation` | Arrows jump about 17 px when pressed (bug in the original). Slides are counted in tallies |
-| [item](item.md) | `variant`, `size`; `ruled` on `ItemGroup`; `asChild` for links | Title is a div |
+| [item](item.md) | `variant`, `size`; `ruled` on `ItemGroup`; `asChild` for links | Title is a div. In the media slot a `Picture` of 40 to 48 px, or a felt `Icon` under 24 |
 | [table](table.md) | `sticky`; `data-state="selected"` on a row | Put it in `grid-cols-1` or `min-w-0` or it widens the page. `tilt={false}` on its sheet. On phones turn rows into a list: guide/apps.md, "Patterns people ask for" |
 
 ## Interactive
@@ -120,7 +120,7 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 | [paper](paper.md) | `stock`, `edge={{ top: "torn" }}`, `tape`, `fastener`, `tilt={false}`, `rules` | Pass `size={[w, h]}` for drawn edges on a server. With lines (`rules`): content in `<OnLines>`, no top padding, `ps-14` beside the red margin |
 | [polaroid](polaroid.md) | `scene` or an `<img>` inside `PolaroidImage`; `develop`, `date` | Scenes are hills, sea, house, night. For a drawing instead of a photo put it inside `PolaroidImage`: `<div className="grid size-full place-items-center bg-index-card"><Doodle … /></div>` |
 | [receipt](receipt.md) | `ends`; `className="text-[15px]"` (lines are 13 px otherwise); `<ReceiptLine qty={2} price="6.20">name</ReceiptLine>`; `<ReceiptTotal circled>10.70</ReceiptTotal>` | `price` is text, format it yourself. `circled` is there at once; to draw it: `<ReceiptTotal><Circled animate>10.70</Circled></ReceiptTotal>`. Not `label` and `amount` on a line |
-| [sticky-note](sticky-note.md) | `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"` | Not `tone`. `done` strikes at once in black; to see it written, put `<Strike tone="red" animate show={done}>` around the words. Title is a div. Fills its column: give it a width |
+| [sticky-note](sticky-note.md) | `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"` | Not `tone`. `done` strikes at once in black; to see it written, put `<Strike tone="red" animate show={done}>` around the words. Title is a div. Fills its column: give it a width. At least 160 px high: `min-h-0` for one line |
 | [tape](tape.md) | `kind`, `length`, `angle` | Usually you want `tape` on the paper |
 | [ticket](ticket.md) | `stub`, `stock`, `punched` | At most 32rem wide: `mx-auto`, or `max-w-none`. Title is a div |
 
@@ -149,7 +149,7 @@ What to set and what goes wrong, for all 123. Read down to Layout, then the grou
 
 | Component | Set | Watch |
 |---|---|---|
-| [calendar](calendar.md) | `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }}` | No hatching without `disabled`. No paper of its own: put it in a Card. Cells 40 px, arrows 32: on phones `className="[--cell:2.75rem]"` and `min-h-11` arrows, or use `DayStrip` |
+| [calendar](calendar.md) | `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }}`. Several days: `mode="range"`, `selected={{ from, to }}`, `excludeDisabled` (a range cannot run over a taken day), `max` (counts nights: 4 is five days) | No hatching without `disabled`. No paper of its own: put it in a Card. Cells 40 px, arrows 32: on phones `className="[--cell:2.75rem]"`, which needs 308 px inside the card (`px-2`), or use `DayStrip` |
 | [checkbox](checkbox.md) | `checked`, `onCheckedChange` | 16 px: `className="size-5"` on phones, no `size` prop. Let the label be the 44 px target, or use `CheckRow` from extras |
 | [combobox](combobox.md) | `items`, `value`, `onValueChange`, `multiple`, `loading` | On phones prefer `NativeSelect` |
 | [date-picker](date-picker.md) | `value`, `onValueChange`, `min`, `max`, `format` | Pass `min` so past days are hatched |

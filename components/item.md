@@ -7,7 +7,7 @@ A row for lists of things: an icon or photo, a title with a line of description,
 ## Must know
 
 - **Set:** `variant`, `size`; `ruled` on `ItemGroup`; `asChild` for links
-- **Watch:** Title is a div
+- **Watch:** Title is a div. In the media slot a `Picture` of 40 to 48 px, or a felt `Icon` under 24
 - **Keep:** Rows sit on ruled paper and a link row lights under a highlighter swipe. It costs no drawings, so use hundreds.
 
 ```tsx

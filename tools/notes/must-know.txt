@@ -16,7 +16,7 @@ breadcrumb | `BreadcrumbPage` for the current page, `asChild` on links | -
 bubble | `variant="default"` is you (blue), `muted` is them; `align="end"` for you; `tail` | Keep blue for the person using the app
 button-group | `orientation` | Children are ordinary `Button`s, usually `variant="outline"`
 button | `variant`: default (terracotta, one per screen), outline, secondary, ghost, destructive, link; `size`: sm, lg, icon | 36 px high, `lg` 40. For touch add `min-h-11`. Stretches in a Card or Page: `className="w-fit"`
-calendar | `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }}` | No hatching without `disabled`. No paper of its own: put it in a Card. Cells 40 px, arrows 32: on phones `className="[--cell:2.75rem]"` and `min-h-11` arrows, or use `DayStrip`
+calendar | `mode="single"`, `selected`, `onSelect`, `disabled={{ before: today }}`. Several days: `mode="range"`, `selected={{ from, to }}`, `excludeDisabled` (a range cannot run over a taken day), `max` (counts nights: 4 is five days) | No hatching without `disabled`. No paper of its own: put it in a Card. Cells 40 px, arrows 32: on phones `className="[--cell:2.75rem]"`, which needs 308 px inside the card (`px-2`), or use `DayStrip`
 callout | `direction="up-left"` (where the arrow points), `tone` | Not `from`
 card | `stock`, `tape`, `fastener`, `tilt={false}` for tables | Title is a div. `stock="graph"` prints no grid until you add `rules="graph"`. It is a flex column: wrap inline marks in a `<p>`
 carousel | `opts`, `orientation` | Arrows jump about 17 px when pressed (bug in the original). Slides are counted in tallies
@@ -53,7 +53,7 @@ index-card | `flag="sky"`, `stack={2}`, `hole` | At most 28rem wide. Title is a 
 input-group | `align="inline-start"` on the addon | Button sizes start at `xs`
 input-otp | `maxLength={6}`; `index` on slots | -
 input | `aria-invalid`, `className="h-11"` for touch | 36 px high, 16 px text
-item | `variant`, `size`; `ruled` on `ItemGroup`; `asChild` for links | Title is a div
+item | `variant`, `size`; `ruled` on `ItemGroup`; `asChild` for links | Title is a div. In the media slot a `Picture` of 40 to 48 px, or a felt `Icon` under 24
 kbd | Children are the key | Hide on touch
 label-tag | `shape`: price, round, luggage; `twine`, `string` | Title is a div. Twine sticks out above: leave room
 label | `htmlFor`, `required` | -
@@ -105,7 +105,7 @@ sticker-board | `value`, `onValueChange`, `bounds` | Needs a height
 sticker-picker | `onSelect`, `recent` | -
 sticker-sheet | `stickers`, `columns`, `onPeel` | -
 sticker | `name`, `size`, `rotate`, `peel` | Cross an edge. Two per screen. 96 names: [NAMES](../kit/art/NAMES.md)
-sticky-note | `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"` | Not `tone`. `done` strikes at once in black; to see it written, put `<Strike tone="red" animate show={done}>` around the words. Title is a div. Fills its column: give it a width
+sticky-note | `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"` | Not `tone`. `done` strikes at once in black; to see it written, put `<Strike tone="red" animate show={done}>` around the words. Title is a div. Fills its column: give it a width. At least 160 px high: `min-h-0` for one line
 strike | `tone`, `kind`, `show`, `animate` | `show={done}` turns it on and off
 switch | `checked`, `onCheckedChange`, `size` | 24 px high: let its row be the target
 table | `sticky`; `data-state="selected"` on a row | Put it in `grid-cols-1` or `min-w-0` or it widens the page. `tilt={false}` on its sheet. On phones turn rows into a list: guide/apps.md, "Patterns people ask for"

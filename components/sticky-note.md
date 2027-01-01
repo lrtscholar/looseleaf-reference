@@ -7,7 +7,7 @@ A square of colored paper with a gum band, turned a little more than a page. Fiv
 ## Must know
 
 - **Set:** `color`, `done`, `onDoneChange`, `curl`, `fastener="pin"`
-- **Watch:** Not `tone`. `done` strikes at once in black; to see it written, put `<Strike tone="red" animate show={done}>` around the words. Title is a div. Fills its column: give it a width
+- **Watch:** Not `tone`. `done` strikes at once in black; to see it written, put `<Strike tone="red" animate show={done}>` around the words. Title is a div. Fills its column: give it a width. At least 160 px high: `min-h-0` for one line
 - **Keep:** Color carries meaning by its first word. Done gets a green felt tick and a strike. Curl one corner; pin what is in progress.
 
 ```tsx

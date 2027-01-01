@@ -5,7 +5,7 @@
 | Style | App icons | Exercises, topics, the 1,000 | Choose it |
 |---|---|---|---|
 | **`blend`**, the start | our outline, Looseleaf's felt colors | the same | nearly always |
-| `felt` | Looseleaf's own line icons; one it lacks (truck, map-pin) becomes a line drawing | flat, in felt colors | sober tools, and when the person wants it plainer |
+| `felt` | Looseleaf's own line icons; one it lacks (truck, wrench, store) becomes our drawing, in lines | flat, in felt colors | sober tools, and when the person wants it plainer |
 | `pencil` | crayon, light from the upper left | crayon | picture books, food, children, exercise, a drawing as the menu |
 
 ![Each picture as line, pencil and felt](../screens/pencil/three-ways.jpg)
@@ -84,6 +84,7 @@ Change `data-picture`, `data-coloured` or `data-play` at any time and the pictur
 - **You decide:** `<PictureStyle initial="pencil">`, or `const [style, setStyle] = usePictureStyle()`. `initial` is only for someone who has never chosen; while building, clear `localStorage["picture-style"]`.
 - **One area only:** wrap it in `<PictureStyle fixed="pencil">`.
 - **Only two choices?** `<PictureStyleSwitch styles={["felt", "pencil"]} />`.
+- **What to show beside the switch:** app icons and one exercise. The 1,000 look nearly the same in Blend and Felt, since both are flat.
 - **Your own drawings** follow the switch too: flat in `felt` and `blend`, crayon in `pencil`.
 - Line drawings (`coloured={false}`) look the same in `blend` and `pencil`.
 - Nothing else in the app changes. Look at all the styles you offer before you say it is done.
@@ -94,7 +95,7 @@ Change `data-picture`, `data-coloured` or `data-play` at any time and the pictur
 |---|---|
 | Tab bar and sidebar places | Inside a button with words, a field, a menu, a table cell |
 | An icon button that stands alone on paper and shows a thing: search, settings, camera. 24 px or more | Arrows, chevrons, plus, close, sort, drag, more |
-| Link cards, category tiles, list rows | Anything under 24 px |
+| Link cards, category tiles, list rows, settings rows | Anything under 24 px |
 | Exercises, food, places, things people own | Status words and form errors: they need the red pencil |
 | Empty states, rewards, the top of a page | |
 
@@ -104,7 +105,7 @@ Why not in buttons: on terracotta or yellow the picture's own colors fight the b
 
 1. **One style in one row.** All five tabs, or none. All the link cards, or none.
 2. **One size in one group.** One picture of 120 px or more on a screen; a group of cards at 80 is fine beside it. Within a group take all from ours or all from the 1,000: those are finer drawn.
-3. **Color means "here" or "done".** In tabs, steps and collections show the rest as line drawings (`coloured={false}`). Food, goods and people's own things stay colored even in such a list. In a list of choices, color them all.
+3. **Color means "here" or "done".** In tabs, steps and collections show the rest as line drawings (`coloured={false}`). Food, goods and people's own things stay colored even in such a list, unless lines mean "not here now" (lent out, used up) and a word says so. In a list of choices, color them all.
 4. **The picture never speaks alone.** A word stands beside it, and the tab keeps its highlighter and blue bar.
 5. They are drawn for paper. On a dark surface add `className="pp-cut"` for the cream edge of a cut-out.
 6. With pictures on a screen leave out doodles and stickers; Stubby may stay. They count in the charm budget of [AGENTS.md](../AGENTS.md), but navigation and content pictures do not.

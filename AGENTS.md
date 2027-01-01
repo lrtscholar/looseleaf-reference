@@ -10,7 +10,7 @@ Read this file whole, then the pages in section 1, in that order. That reading d
 
 **No React?** Read this file, the two pages in step 2, [guide/plain-html.md](guide/plain-html.md) and the page for your product in step 3. Skip 4 and 6.
 
-1. This file, to the end.
+1. This file, to the end. Install with [guide/setup.md](guide/setup.md) when you reach the mockups.
 2. [guide/flourishes.md](guide/flourishes.md), the small details that make it Looseleaf and not a beige theme, and **part 1 of [guide/animation.md](guide/animation.md)**, the seven motions every app needs (and part 4 if things can be removed, filed or resolved). Skipping these two is the most common failure.
 3. One of: [apps](guide/apps.md) (phone, desktop, dashboard) **together with [navigation](guide/navigation.md)**, how people get around, [websites](guide/websites.md), [other formats](guide/other-formats.md) (slides, documents, print, email, native, Figma).
 4. [components/QUICK.md](components/QUICK.md): its first part, then only the groups you will use. What to set and what goes wrong, one line for each component.
@@ -27,6 +27,8 @@ The person picks the design; you do not guess it. Right after reading, before an
 4. Put them on one picture: `node <this repo>/tools/mockups.mjs mockups.jpg 390x844 "A. Everything on one page=http://localhost:5173/?mock=a" "B. ...=..."`. Look at it yourself and fix what is wrong.
 5. **Show that picture** in your message, with one line for each (what it is good at), which one you would take and why, and one question: which one, and what should change? Then **stop and wait**. "B with the calendar from A" is a good answer.
 6. Build from the chosen one, keep its code, and delete the others.
+
+![What to show: two ideas for a tool library, made by an agent with this file](screens/mockups.jpg)
 
 **Changing an app that exists:** one mockup of the changed screen is enough; for a small repair, none. **They already gave you a design, or said to just build:** skip the question.
 **Nobody can answer** (you run on a schedule, as a test, or for another agent): make two versions, choose by the list in section 6, go on without waiting, and hand over the mockup picture with the result, saying which you took and why.
@@ -124,7 +126,7 @@ Look at a real screenshot at phone and desktop width, not only the code: `node <
 - [ ] **One terracotta thing** per screen? Ticks in checkboxes do not count. A default `Progress` or chart is terracotta too: give it another tone.
 - [ ] **Headings:** card titles are plain divs, so is there a real `h2` or `h3` inside?
 - [ ] **Three functional flourishes** present, and can you name them?
-- [ ] **Unavailable is hatched or dashed, today is a blue underline (and its row is yellow when it is also the current one), chosen is circled or highlighted, done is ticked and struck?** Check every list, calendar and form.
+- [ ] **Unavailable is hatched or dashed, today is a blue underline (and its row is yellow when it is also the current one), chosen is circled (several days in a row: one yellow swipe), done is ticked and struck?** Check every list, calendar and form.
 - [ ] **Categories** have one accent each, used the same everywhere (flag, dot, avatar) and written in words?
 - [ ] **Counts and records:** small counts as tallies, the best or total value circled?
 - [ ] **Empty, loading, error, offline and success** states drawn, not left as defaults? (Stubby, Skeleton, FieldError, toast paper)
