@@ -1,6 +1,6 @@
 # Animation: what moves, when, and the code
 
-Looseleaf is a **moving** design. Screens built from it look finished in a screenshot and dead in the hand if this page is skipped. Read part 1. Look things up in the rest.
+Looseleaf is a **moving** design. Screens built from it look finished in a screenshot and dead in the hand without it. Part 1 is also in [first-build](first-build.md), shorter. Look things up in the rest.
 
 ![Things arriving: drop, toss, pop, wipe, soak, one after another](../screens/motion/arrivals.jpg)
 

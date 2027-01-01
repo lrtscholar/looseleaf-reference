@@ -1,8 +1,9 @@
 # Looseleaf reference
 
-> A hand-drawn, paper-based design system for apps, sites, slides and documents (React 19, Tailwind v4, Radix). Read AGENTS.md whole first.
+> A hand-drawn, paper-based design system for apps, sites, slides and documents (React 19, Tailwind v4, Radix). Read AGENTS.md and guide/first-build.md whole first.
 
-- [AGENTS.md](AGENTS.md): rules, reading order, final check
+- [AGENTS.md](AGENTS.md): rules, mockups first, final check, where to look
+- [guide/first-build.md](guide/first-build.md): details, movement, code, names; read second
 - [guide/flourishes.md](guide/flourishes.md): the small details that define the look
 - [guide/animation.md](guide/animation.md): every movement, when to use it, code
 - [guide/variations.md](guide/variations.md): how one action differs by component, tone, size, density

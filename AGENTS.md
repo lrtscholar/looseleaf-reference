@@ -2,20 +2,19 @@
 
 Looseleaf is the house style for every app, site and document here. It is an interface drawn by hand on real paper: cream sheets on a sage desk, felt-tip lines, one terracotta marker, a yellow highlighter. It looks playful and works like a serious product.
 
-Read this file whole, then the pages in section 1, in that order. That reading decides whether the result looks right. Everything else is for looking up while you build. Do not open the whole library, and do not stop after this page.
+**Read two pages and one example, then start.** This file and the next are short so that you can read them to the end. Everything else is for looking up, at the moment you need it.
 
 ![What it looks like](screens/pages/home.jpg)
 
-## 1. Read in this order
+## 1. What to read
 
-**No React?** Read this file, the two pages in step 2, [guide/plain-html.md](guide/plain-html.md) and the page for your product in step 3. Skip 4 and 6.
+1. **This file**, to the end.
+2. **[guide/first-build.md](guide/first-build.md)**, to the end: the small details, the seven movements, the code of a screen, the names people get wrong. Skipping it is the most common failure.
+3. **One example** from the table at its foot: its picture and its main file.
 
-1. This file, to the end. Install with [guide/setup.md](guide/setup.md) when you reach the mockups.
-2. [guide/flourishes.md](guide/flourishes.md), the small details that make it Looseleaf and not a beige theme, and **part 1 of [guide/animation.md](guide/animation.md)**, the seven motions every app needs (and part 4 if things can be removed, filed or resolved). Skipping these two is the most common failure.
-3. One of: [apps](guide/apps.md) (phone, desktop, dashboard) **together with [navigation](guide/navigation.md)**, how people get around, [websites](guide/websites.md), [other formats](guide/other-formats.md) (slides, documents, print, email, native, Figma).
-4. [components/QUICK.md](components/QUICK.md): its first part, then only the groups you will use. What to set and what goes wrong, one line for each component.
-5. The nearest finished thing: **one demo** from the table at the top of [blocks/INDEX.md](blocks/INDEX.md) (phone apps with each kind of navigation, detail page, workout with timer, back office with every state, reading and review, game, website with booking, plain HTML page, slides). Start from its code.
-6. For a component you have not used yet, the "Must know" part at the top of `components/<name>.md`: one picture, the code and the traps. The rest of that page is for looking things up. A real product touches 15 to 25 components; that is fine. Never guess a prop: names differ from what you expect ([common wrong guesses](guide/mistakes.md)).
+For something other than an app, one short page more: [websites](guide/websites.md), [slides, print, email, native](guide/other-formats.md), or [no React](guide/plain-html.md) (then skip sections 3 to 5 of first-build: the class names are there).
+
+While you build, open a page from section 5 when its moment comes: the chart guide when you draw a chart, a component's page before you first use it. Never guess a prop.
 
 ## 2. Show mockups before you build
 
@@ -31,7 +30,7 @@ The person picks the design; you do not guess it. Right after reading, before an
 ![What to show: two ideas for a tool library, made by an agent with this file](screens/mockups.jpg)
 
 **Changing an app that exists:** one mockup of the changed screen is enough; for a small repair, none. **They already gave you a design, or said to just build:** skip the question.
-**Nobody can answer** (you run on a schedule, as a test, or for another agent): make two versions, choose by the list in section 6, go on without waiting, and hand over the mockup picture with the result, saying which you took and why.
+**Nobody can answer** (you run on a schedule, as a test, or for another agent): make two versions, choose by the list in section 4, go on without waiting, and hand over the mockup picture with the result, saying which you took and why.
 
 ## 3. The rules
 
@@ -57,65 +56,11 @@ The person picks the design; you do not guess it. Right after reading, before an
 13. **It moves like paper and ink.** Sheets drop, notes are tossed, words soak in, ticks and marks are written. Arriving is drawn, leaving is quick. Every screen has an entrance, and wherever something can be finished, added, removed or waited for, that moves too ([animation](guide/animation.md)). Marks draw themselves only with the `animate` prop (off by default). One thing at most keeps moving.
 
 **Charm has a budget**
-14. Per screen: one lettering or marked word in the title (and at most one highlighted phrase in the text), one or two fasteners, at most one mascot, at most two stickers or doodles, and **at least three functional flourishes** from the flourish page (hatched past days, category flags, circled record, tally counts, strike on done).
+14. Per screen: one lettering or marked word in the title (and at most one highlighted phrase in the text), one or two fasteners, at most one mascot, at most two stickers or doodles, and **at least three functional flourishes** from [first-build](guide/first-build.md) (hatched past days, category flags, circled record, tally counts, strike on done).
 15. Dense or serious **parts** (the table, the ledger, the long form) use `data-density="calm"` or `compact`; the page around them stays alive. Data stays level, aligned and in `ll-num` figures.
 16. Decoration never carries meaning alone and is hidden from screen readers. Meaning never rests on color alone.
 
-## 4. Where to look
-
-| You are building or deciding | Open |
-|---|---|
-| The details that make it stand out | [guide/flourishes.md](guide/flourishes.md) |
-| A phone app, desktop app or dashboard | [guide/apps.md](guide/apps.md), [extras](extras/README.md) |
-| **How people move around an app**: stacked screens, dividers, a map with a pull-up sheet, swiping rows, a trail, a player bar, a drawing as the menu | [guide/navigation.md](guide/navigation.md) |
-| **Long reading, margin comments, suggested changes, an assistant that edits** | [guide/reading-and-review.md](guide/reading-and-review.md) |
-| A landing page, docs, blog, shop or event | [guide/websites.md](guide/websites.md) |
-| Slides, PDF, social image, print, email, iOS, Android, Figma | [guide/other-formats.md](guide/other-formats.md), [kit/](kit/) |
-| **A page with no React** (plain HTML, Vue, a server template) | [guide/plain-html.md](guide/plain-html.md) |
-| Is there an icon, doodle or sticker of a ...? | [kit/art/NAMES.md](kit/art/NAMES.md), or `node tools/names.mjs plant` (finds by meaning too) |
-| Which component | [components/INDEX.md](components/INDEX.md) |
-| How to use a component, in one line | [components/QUICK.md](components/QUICK.md) |
-| Which whole screen to start from | [blocks/INDEX.md](blocks/INDEX.md) |
-| Colors, type, the ten laws | [guide/look.md](guide/look.md) |
-| Paper, edges, printed lines and the words on them, tape, shadows | [guide/paper.md](guide/paper.md) |
-| Finished examples: detail page, timer, table with every state, review, game, booking form | [demos in blocks/INDEX.md](blocks/INDEX.md) |
-| **Animation: what exists, when to use it, code to copy** | [guide/animation.md](guide/animation.md) |
-| **Figures, surveys, plans, forecasts**: which chart for which question, fifteen types the original lacks, and how to make another | [guide/charts.md](guide/charts.md) |
-| What hover, press, focus and disabled look like | [guide/interaction.md](guide/interaction.md) |
-| How the same action differs by component, tone, size and density | [guide/variations.md](guide/variations.md) |
-| Exactly what each control does, seen by hand | [guide/hands-on/00-interaction-grammar.md](guide/hands-on/00-interaction-grammar.md), then the component's page |
-| 40 more flourishes, each with a picture | [guide/hands-on/flourishes.md](guide/hands-on/flourishes.md) |
-| Which things go together | [guide/combining.md](guide/combining.md) |
-| Installing in a project | [guide/setup.md](guide/setup.md) |
-| **A new icon, doodle, sticker or idea in the same hand** | [guide/draw-icons.md](guide/draw-icons.md) |
-| **Icons and pictures for navigation, link cards, exercises, food, things**: 1,188 in Blend, Felt and Pencil, findable by purpose, and the switch | [pencil/GUIDE.md](pencil/GUIDE.md) |
-| A new component with drawn states, something to drag, parts that come and go | [guide/draw-your-own.md](guide/draw-your-own.md) |
-| Density, accessibility, right-to-left | [guide/access-and-density.md](guide/access-and-density.md) |
-| Something looks wrong | [guide/mistakes.md](guide/mistakes.md) |
-| Everything the original site said | [guide/site-notes.md](guide/site-notes.md) |
-
-## 5. The shortest correct app
-
-```tsx
-// main.tsx: once. styles/looseleaf.css and looseleaf-fixes.css are your only global styles.
-<InkProvider textures={["linen"]}>   {/* @/lib/ink/react */}
-  <PictureStyle>         {/* @/components/pencil/picture: icons in Blend, and the switch */}
-  <TooltipProvider>      {/* @/components/ui/tooltip */}
-    <Desk className="min-h-dvh p-4 sm:p-10" objects={["clips"]}>
-      <Page tape="corner">
-        <PageHeader><PageTitle>Today</PageTitle></PageHeader>
-        <PageContent>...</PageContent>
-      </Page>
-    </Desk>
-  </TooltipProvider>
-  <Toaster />            {/* @/components/ui/sonner */}
-  </PictureStyle>
-</InkProvider>
-```
-
-To get the files into a project: `node <this repo>/tools/add-to-app.mjs <app>`. It copies everything, lists the packages to install, and needs no network. Details in [setup](guide/setup.md).
-
-## 6. Before you say it is done
+## 4. Before you say it is done
 
 Look at a real screenshot at phone and desktop width, not only the code: `node <this repo>/tools/shot.mjs 390x844 look.jpg http://localhost:5173`. It waits for the drawing to finish, clicks its way to other screens with `--before`, and reports sideways scroll. Then answer each line. If one is "no", fix it. If your product has no such moment (a game without a network, a slide), say so and go on.
 
@@ -140,3 +85,35 @@ Look at a real screenshot at phone and desktop width, not only the code: `node <
 - [ ] **Reduced motion and calm density** still read well?
 
 In your summary, name the components used, the three or more flourishes, the motions, and what you checked by looking.
+
+## 5. Look it up when you need it
+
+| You are building or deciding | Open |
+|---|---|
+| More flourishes, and sets that go together | [guide/flourishes.md](guide/flourishes.md) |
+| How to use a component: what to set, what goes wrong | its page in `components/`, or all 123 in one line each: [components/QUICK.md](components/QUICK.md) |
+| A phone app, desktop app or dashboard | [guide/apps.md](guide/apps.md), [extras](extras/README.md) |
+| **How people move around an app**: stacked screens, dividers, a map with a pull-up sheet, swiping rows, a trail, a player bar, a drawing as the menu | [guide/navigation.md](guide/navigation.md) |
+| **Long reading, margin comments, suggested changes, an assistant that edits** | [guide/reading-and-review.md](guide/reading-and-review.md) |
+| A landing page, docs, blog, shop or event | [guide/websites.md](guide/websites.md) |
+| Slides, PDF, social image, print, email, iOS, Android, Figma | [guide/other-formats.md](guide/other-formats.md), [kit/](kit/) |
+| **A page with no React** (plain HTML, Vue, a server template) | [guide/plain-html.md](guide/plain-html.md) |
+| Is there an icon, doodle or sticker of a ...? | [kit/art/NAMES.md](kit/art/NAMES.md), or `node tools/names.mjs plant` (finds by meaning too) |
+| Which component | [components/INDEX.md](components/INDEX.md) |
+| Which whole screen to start from | [blocks/INDEX.md](blocks/INDEX.md) |
+| Colors, type, the ten laws | [guide/look.md](guide/look.md) |
+| Paper, edges, printed lines and the words on them, tape, shadows | [guide/paper.md](guide/paper.md) |
+| **Animation: what exists, when to use it, code to copy** | [guide/animation.md](guide/animation.md) |
+| **Figures, surveys, plans, forecasts**: which chart for which question, fifteen types the original lacks, and how to make another | [guide/charts.md](guide/charts.md) |
+| What hover, press, focus and disabled look like | [guide/interaction.md](guide/interaction.md) |
+| How the same action differs by component, tone, size and density | [guide/variations.md](guide/variations.md) |
+| Exactly what each control does, seen by hand | [guide/hands-on/00-interaction-grammar.md](guide/hands-on/00-interaction-grammar.md), then the component's page |
+| 40 more flourishes, each with a picture | [guide/hands-on/flourishes.md](guide/hands-on/flourishes.md) |
+| Which things go together | [guide/combining.md](guide/combining.md) |
+| Installing in a project | [guide/setup.md](guide/setup.md) |
+| **A new icon, doodle, sticker or idea in the same hand** | [guide/draw-icons.md](guide/draw-icons.md) |
+| **Icons and pictures for navigation, link cards, exercises, food, things**: 1,188 in Blend, Felt and Pencil, findable by purpose, and the switch | [pencil/GUIDE.md](pencil/GUIDE.md) |
+| A new component with drawn states, something to drag, parts that come and go | [guide/draw-your-own.md](guide/draw-your-own.md) |
+| Density, accessibility, right-to-left | [guide/access-and-density.md](guide/access-and-density.md) |
+| Something looks wrong | [guide/mistakes.md](guide/mistakes.md) |
+| Everything the original site said | [guide/site-notes.md](guide/site-notes.md) |

@@ -8,7 +8,7 @@ A full copy of [Looseleaf](https://github.com/kevintngo/looseleaf), the hand-dra
 
 Paste this into any project:
 
-> Use the Looseleaf design. Read `AGENTS.md` in https://github.com/lrtscholar/looseleaf-reference to the end, then follow its reading order. Install with `tools/add-to-app.mjs`. Before you finish, go through section 5 of that file against real screenshots at phone and desktop width, and tell me which flourishes you used.
+> Use the Looseleaf design. Read `AGENTS.md` in https://github.com/lrtscholar/looseleaf-reference and the page it names next (`guide/first-build.md`) to the end, and show me mockups first. Install with `tools/add-to-app.mjs`. Before you finish, go through section 4 of that file against real screenshots at phone and desktop width, and tell me which flourishes you used.
 
 Better still, put one line in the project's own `CLAUDE.md` or `AGENTS.md`: `Design: follow https://github.com/lrtscholar/looseleaf-reference/blob/main/AGENTS.md`.
 

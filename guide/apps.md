@@ -1,6 +1,6 @@
 # Apps: phone, desktop, dashboard
 
-A Looseleaf app is a desk with the current page on it. Navigation is a pad you keep to hand. Everything you make in the app is a piece of paper with a history: ticked, struck, stamped, filed.
+A Looseleaf app is a desk with the current page on it. Navigation is a pad you keep to hand. Look things up here; what every app needs is in [first-build](first-build.md). Everything you make in the app is a piece of paper with a history: ticked, struck, stamped, filed.
 
 **How people get from one place to the next** is a page of its own, with six more apps built around it: [navigation](navigation.md).
 

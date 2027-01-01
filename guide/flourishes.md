@@ -1,6 +1,6 @@
 # Flourishes: the small details that make it Looseleaf
 
-Any agent can produce cream cards on green. What makes a screen stand out is that **state is shown the way a person would mark paper**. Read this whole page. Pick at least three *functional* flourishes for every screen, then add charm within the budget.
+Any agent can produce cream cards on green. What makes a screen stand out is that **state is shown the way a person would mark paper**. The short version is in [first-build](first-build.md); open this page for more of them, for what belongs together on one screen, and when a screen feels plain.
 
 ![29 flourishes](../screens/boards/flourishes.jpg)
 

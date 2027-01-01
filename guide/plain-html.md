@@ -8,7 +8,7 @@ Copy the whole [kit/](../kit) folder beside your page. It needs no build step an
 <body class="ll"> <main> <section class="paper drop"> … </section> </main> </body>
 ```
 
-**What to read if you have no React:** AGENTS.md, [flourishes](flourishes.md), part 1 of [animation](animation.md), this page, then the page for your kind of thing ([websites](websites.md)), and [draw-icons](draw-icons.md) if you draw. Before the tools: `npm install` once in this repo. Skip components/QUICK.md and everything with props.
+**What to read if you have no React:** AGENTS.md, sections 1 and 2 of [first-build](first-build.md), this page, then the page for your kind of thing ([websites](websites.md)), and [draw-icons](draw-icons.md) if you draw. Before the tools: `npm install` once in this repo. Skip components/QUICK.md and everything with props.
 
 **Take the class names from [kit/demo.html](../kit/demo.html), and the shape of a whole page from the [street party](../demos/street-party/index.html)** ([css](../demos/street-party/party.css), [js](../demos/street-party/party.js)): a whole page with programme, list to tick and add to, prices, form with errors and confirmation, phone layout and its own drawings. [kit/demo.html](../kit/demo.html) shows every single class. Rule 2 of AGENTS.md ("use the real components") means this file and the drawings in the kit. All the other rules hold as they are: one desk, papers by meaning, one terracotta button, three functional flourishes, everything moves.
 
